@@ -122,6 +122,10 @@ builder.Services.AddHttpClient(WorkforceDelegation.HttpClientName, (serviceProvi
         resilience.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(150);
     });
 #pragma warning restore EXTEXP0001
+// The remediation workflow runs under the presenter-selected definition: the code-built graph, or
+// the declarative YAML read from the repository on every run.
+builder.Services.AddSingleton<WorkflowDefinitionSwitch>();
+builder.Services.AddSingleton(new RemediationWorkflowFile(RemediationWorkflowYaml.LocateRepositoryFile()));
 builder.Services.AddSingleton<RemediationWorkflowService>();
 // The HTTP client the MCP transport rides on; service discovery and the standard resilience
 // pipeline apply like any other outbound client.
@@ -181,8 +185,8 @@ app.UseHttpsRedirection();
 app.MapDefaultEndpoints();
 app.MapDemoBreakpoints(DemoSnippets.AgentCreation, DemoSnippets.FunctionTool, DemoSnippets.Session, DemoSnippets.Knowledge, DemoSnippets.CaseMemory, DemoSnippets.Skills, DemoSnippets.McpClient, DemoSnippets.Workflow, DemoSnippets.ToolApproval, DemoSnippets.A2ADelegation);
 
-// Instantiate the workflow service at startup: the definition (diagram + YAML) renders once
-// here, so a wiring or graph error fails the service start instead of the first panel load.
+// Instantiate the workflow service at startup: the code-built graph's diagram renders once here,
+// so a wiring or graph error fails the service start instead of the first panel load.
 _ = app.Services.GetRequiredService<RemediationWorkflowService>();
 
 var operationsAgent = app.MapGroup("/api/operations-agent")
@@ -312,14 +316,22 @@ remediation.MapPost("/", (HttpContext context, OperationsAgentRemediationRequest
     }
 
     var assetId = request.AssetId.Trim();
+    var started = workflowService.TryStartRun(assetId, context.GetCorrelationId());
 
-    return workflowService.TryStartRun(assetId, context.GetCorrelationId(), out var report) switch
+    return started.Outcome switch
     {
-        RemediationStartOutcome.Started => Results.Ok(report),
+        RemediationStartOutcome.Started => Results.Ok(started.Report),
         RemediationStartOutcome.AssetAlreadyRunning => Results.Problem(ProblemDetailsFactory.Create(
             StatusCodes.Status409Conflict,
             "Remediation already in progress",
             $"A remediation workflow run is already in flight for {assetId}; wait for it to finish before starting another.",
+            context.GetCorrelationId())),
+        // A refused definition is the presenter's file, not the city: 422 with the reasons, so the
+        // panel shows exactly what to fix and nothing ran.
+        RemediationStartOutcome.DefinitionRejected => Results.Problem(ProblemDetailsFactory.Create(
+            StatusCodes.Status422UnprocessableEntity,
+            "Workflow definition rejected",
+            started.Problem ?? "The YAML workflow definition was rejected.",
             context.GetCorrelationId())),
         _ => Results.Problem(ProblemDetailsFactory.Create(
             StatusCodes.Status429TooManyRequests,
@@ -375,6 +387,38 @@ remediation.MapGet("/runs/{runId}", (HttpContext context, string runId, Remediat
             "Workflow run not found",
             $"No remediation workflow run with id {runId} exists.",
             context.GetCorrelationId()));
+});
+
+// Presenter toggle: which definition the remediation workflow runs - the code-built graph or the
+// declarative YAML. Available only at the Workflow stage, where the workflow exists; the GET is
+// ungated so the Command Center can badge its panel at any stage. A run reads the switch once, so
+// a flip never changes a run already in flight.
+var workflowDefinition = app.MapGroup("/api/operations-agent/workflow-definition")
+    .WithTags("Workflow Definition");
+
+workflowDefinition.MapGet("/", (WorkflowDefinitionSwitch definitionSwitch) =>
+    TypedResults.Ok(new OperationsAgentWorkflowDefinitionModeStatus(definitionSwitch.Current)));
+workflowDefinition.MapPost("/", (HttpContext context, OperationsAgentWorkflowDefinitionModeStatus status, WorkflowDefinitionSwitch definitionSwitch, DemoStageGate stageGate, ILoggerFactory loggerFactory) =>
+{
+    if (!Enum.IsDefined(status.Mode))
+    {
+        return Results.Problem(ProblemDetailsFactory.Create(
+            StatusCodes.Status400BadRequest,
+            "Unknown workflow definition",
+            $"'{status.Mode}' is not a defined workflow definition mode.",
+            context.GetCorrelationId()));
+    }
+
+    if (stageGate.GetCurrent().Id < DemoStage.Workflow)
+    {
+        return CreateSwitchStageProblem(context, stageGate, DemoStage.Workflow, "Workflow definition toggle disabled in the current demo stage", "Selecting the workflow definition");
+    }
+
+    definitionSwitch.Current = status.Mode;
+    var logger = loggerFactory.CreateLogger("OperationsAgent.Api.WorkflowDefinitionEndpoint");
+    var correlationId = context.GetCorrelationId();
+    OperationsAgentEndpointLog.WorkflowDefinitionSelected(logger, status.Mode, correlationId);
+    return Results.Ok(new OperationsAgentWorkflowDefinitionModeStatus(definitionSwitch.Current));
 });
 
 // Presenter toggle: whether the agent may consult the Security Operations Agent. The same

@@ -1,24 +1,33 @@
+using System.Text.RegularExpressions;
 using Microsoft.Agents.AI.Workflows;
-using Microsoft.Agents.AI.Workflows.Checkpointing;
 using OperationsAgent.Api.Services;
 using OperationsAgent.Contracts;
 
 namespace Caesarea.Deterministic.Tests;
 
 /// <summary>
-/// Drives the real remediation workflow graph through the real workflow engine with only the
-/// Energy Hub gateways faked, pinning every branch the lecture demonstrates - including the ones
-/// that must refuse to act.
+/// Drives the real remediation workflow through the real workflow engines - the code-built graph
+/// and the declarative YAML file - with only the Energy Hub gateways faked. Every branch the
+/// lecture demonstrates, including the ones that must refuse to act, is pinned for both
+/// definitions with the same assertions: the definitions differ in how they sequence the steps,
+/// never in what the steps decide.
 /// </summary>
 public sealed class RemediationWorkflowServiceTests
 {
-    [Fact]
-    public async Task OverrideAnomalyPausesForApprovalAndExecutesOnApprove()
+    public static TheoryData<OperationsAgentWorkflowDefinitionMode> BothDefinitions =>
+        [OperationsAgentWorkflowDefinitionMode.Code, OperationsAgentWorkflowDefinitionMode.Yaml];
+
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task OverrideAnomalyPausesForApprovalAndExecutesOnApprove(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: true));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-approve-corr");
         var approvalId = await world.WaitForApprovalAsync();
+
+        // The gate is parked with the operator, and the run view says so.
+        Assert.Equal("Waiting", world.Service.GetRun(report.RunId)!.Steps.Single(step => step.ExecutorId == "approval").Status);
 
         Assert.True(world.Approvals.TryRespond(approvalId, approved: true));
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -33,15 +42,21 @@ public sealed class RemediationWorkflowServiceTests
             ["validate", "policy", "approval", "execute", "verify", "complete"],
             finished.Steps.Select(step => step.ExecutorId));
         Assert.All(finished.Steps, step => Assert.Equal("Completed", step.Status));
+        Assert.Equal(
+            [("validate", "policy"), ("policy", "approval"), ("approval", "execute"), ("execute", "verify"), ("verify", "complete")],
+            finished.Transitions!.Select(edge => (edge.From, edge.To)));
+        Assert.Equal(mode, finished.Definition!.Mode);
     }
 
-    [Fact]
-    public async Task DenialLeavesTheAssetUntouchedAndRaisesNoWorkItem()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task DenialLeavesTheAssetUntouchedAndRaisesNoWorkItem(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: true));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-deny-corr");
         var approvalId = await world.WaitForApprovalAsync();
+        Assert.Equal("Waiting", world.Service.GetRun(report.RunId)!.Steps.Single(step => step.ExecutorId == "approval").Status);
 
         Assert.True(world.Approvals.TryRespond(approvalId, approved: false));
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -57,12 +72,14 @@ public sealed class RemediationWorkflowServiceTests
             [("approval", "Declined"), ("execute", "Skipped"), ("verify", "Unresolved")],
             finished.Steps.Where(step => step.ExecutorId is "approval" or "execute" or "verify")
                 .Select(step => (step.ExecutorId, step.Status)));
+        AssertOneRowPerStep(finished);
     }
 
-    [Fact]
-    public async Task AnomalyWithoutOverrideExecutesWithoutApproval()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task AnomalyWithoutOverrideExecutesWithoutApproval(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: false));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
 
         var report = world.Service.StartRun("L-417", "wf-auto-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -73,12 +90,14 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Equal(
             ["validate", "policy", "execute", "verify", "complete"],
             finished.Steps.Select(step => step.ExecutorId));
+        Assert.Contains(finished.Transitions!, edge => edge is { From: "policy", To: "execute", Conditional: true });
     }
 
-    [Fact]
-    public async Task StateAlreadyInScheduleIsANoOp()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task StateAlreadyInScheduleIsANoOp(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: false, manualOverride: false));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: false, manualOverride: false));
 
         var report = world.Service.StartRun("L-417", "wf-noop-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -90,13 +109,14 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Equal("Skipped", finished.Steps.Single(step => step.ExecutorId == "execute").Status);
     }
 
-    [Fact]
-    public async Task RequiredSecurityLightingIsNeverRemediated()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task RequiredSecurityLightingIsNeverRemediated(OperationsAgentWorkflowDefinitionMode mode)
     {
         // The lamp is deliberately on for a security operation while the daylight schedule says
         // off. Judging that against the raw schedule would switch the lights off under the
         // operation; the effective target says it is exactly where it should be.
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: false) with
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false) with
         {
             OperationContext = new OperationalContext(true, "An external operational directive requires lighting in this area.")
         });
@@ -112,13 +132,14 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Contains("operational context requires", finished.Summary, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
-    public async Task OverrideAppearingAfterAnAutomaticDecisionIsNotClearedWithoutApproval()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task OverrideAppearingAfterAnAutomaticDecisionIsNotClearedWithoutApproval(OperationsAgentWorkflowDefinitionMode mode)
     {
         // The reviewer's hazard: the automatic branch validated a state with no manual override,
         // and an operator adds one before the command lands. The stale command must be refused,
         // and the re-validated policy now demands an approval nobody gave.
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: false));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.MutateOnNextCommand(twin => twin with { ManualOverride = true });
 
         var report = world.Service.StartRun("L-417", "wf-race-corr");
@@ -132,13 +153,14 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Contains("requires operator approval", finished.Steps.Single(step => step.ExecutorId == "execute").Detail!, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
-    public async Task ApprovalDoesNotCarryOverToAStateThatStillNeedsApproval()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task ApprovalDoesNotCarryOverToAStateThatStillNeedsApproval(OperationsAgentWorkflowDefinitionMode mode)
     {
         // The operator approved clearing the override they were shown, and the picture moved
         // while they decided. The twin cannot tell "the same override" from "a new one asserted
         // since", so the approval must not carry over: fail closed and ask again.
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: true));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
         world.MutateOnNextCommand(twin => twin with { LastReportedAt = twin.LastReportedAt.AddMinutes(1) });
 
         var report = world.Service.StartRun("L-417", "wf-stale-approval-corr");
@@ -154,12 +176,33 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Contains("does not carry over", finished.Steps.Single(step => step.ExecutorId == "execute").Detail!, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
-    public async Task StateChangeThatNoLongerNeedsApprovalRetriesOnceAgainstTheFreshRevision()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task AnApprovalForAnEarlierRevisionIsNotAcceptedAtExecute(OperationsAgentWorkflowDefinitionMode mode)
+    {
+        // The state moved while the operator was reading the prompt - before any command was sent.
+        // The fresh read at execute sees a revision the approval was not given for, so not even
+        // one command goes out on the strength of it.
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+
+        var report = world.Service.StartRun("L-417", "wf-moved-before-execute-corr");
+        var approvalId = await world.WaitForApprovalAsync();
+        world.Mutate(twin => twin with { LastReportedAt = twin.LastReportedAt.AddMinutes(1) });
+        Assert.True(world.Approvals.TryRespond(approvalId, approved: true));
+        var finished = await world.WaitForCompletionAsync(report.RunId);
+
+        Assert.False(finished.CommandExecuted);
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
+        Assert.Contains("does not carry over", finished.Steps.Single(step => step.ExecutorId == "execute").Detail!, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task StateChangeThatNoLongerNeedsApprovalRetriesOnceAgainstTheFreshRevision(OperationsAgentWorkflowDefinitionMode mode)
     {
         // Harmless movement on the automatic branch: policy still says act, still without an
         // approval, so one bounded retry executes - against the new revision, never the stale one.
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: false));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.MutateOnNextCommand(twin => twin with { LastReportedAt = twin.LastReportedAt.AddMinutes(1) });
 
         var report = world.Service.StartRun("L-417", "wf-retry-corr");
@@ -171,10 +214,11 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Equal(world.RevisionBeforeLastCommand, world.CommandGateway.LastExpectedStateRevision);
     }
 
-    [Fact]
-    public async Task UnreachableEnergyHubRaisesAWorkItemInsteadOfCrashingTheRun()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task UnreachableEnergyHubRaisesAWorkItemInsteadOfCrashingTheRun(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: false));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.CommandGateway.OnRestoreScheduledModeAsync = (_, _, _, _) =>
             throw new HttpRequestException("Energy Hub is unreachable.");
 
@@ -187,13 +231,14 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Single(world.WorkItems.Created);
     }
 
-    [Fact]
-    public async Task UnverifiableStateAfterACommandRaisesAWorkItem()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task UnverifiableStateAfterACommandRaisesAWorkItem(OperationsAgentWorkflowDefinitionMode mode)
     {
         // The command landed and the verification read timed out. Unverifiable is not resolved,
         // and a change we cannot confirm is exactly what maintenance needs to look at.
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: false));
-        world.FailReadsAfterFirst(new TimeoutException("The Energy Hub read timed out."));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        world.FailReadsAfterTheCommand(new TimeoutException("The Energy Hub read timed out."));
 
         var report = world.Service.StartRun("L-417", "wf-verify-timeout-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -205,10 +250,11 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Contains("Verification failed", finished.Steps.Single(step => step.ExecutorId == "verify").Detail!, StringComparison.Ordinal);
     }
 
-    [Fact]
-    public async Task StageDowngradeBeforeExecutionWithdrawsTheCommand()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task StageDowngradeBeforeExecutionWithdrawsTheCommand(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: true));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-stage-corr");
         var approvalId = await world.WaitForApprovalAsync();
@@ -222,10 +268,11 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Contains("left Workflow", finished.Steps.Single(step => step.ExecutorId == "execute").Detail!, StringComparison.Ordinal);
     }
 
-    [Fact]
-    public async Task FailedCommandRaisesAMaintenanceWorkItem()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task FailedCommandRaisesAMaintenanceWorkItem(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: false));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.CommandGateway.OnRestoreScheduledModeAsync = (_, _, _, _) =>
             Task.FromResult(new EnergyCommandOutcome(CommandExecutionStatus.Failed, "SmartPole did not confirm.", PreconditionFailed: false));
 
@@ -242,14 +289,16 @@ public sealed class RemediationWorkflowServiceTests
             ["validate", "policy", "execute", "verify", "workitem", "complete"],
             finished.Steps.Select(step => step.ExecutorId));
         Assert.Equal("Failed", finished.Steps.Single(step => step.ExecutorId == "execute").Status);
+        Assert.Contains(finished.Transitions!, edge => edge is { From: "workitem", To: "complete" });
     }
 
-    [Fact]
-    public async Task CommandThatRunsButDoesNotResolveStillRaisesAWorkItem()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task CommandThatRunsButDoesNotResolveStillRaisesAWorkItem(OperationsAgentWorkflowDefinitionMode mode)
     {
         // The command reports success and the lamp stays wrong: "executed" is not "fixed", and
         // the run must say so rather than reporting a green success.
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: false), applyRestoreToTwin: false);
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false), applyRestoreToTwin: false);
 
         var report = world.Service.StartRun("L-417", "wf-ineffective-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -261,10 +310,11 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Equal("Unresolved", finished.Steps.Single(step => step.ExecutorId == "verify").Status);
     }
 
-    [Fact]
-    public async Task CancellingActiveRunsStopsAnUnansweredRun()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task CancellingActiveRunsStopsAnUnansweredRun(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: true));
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-cancel-corr");
         await world.WaitForApprovalAsync();
@@ -275,44 +325,83 @@ public sealed class RemediationWorkflowServiceTests
         Assert.Equal("Cancelled", finished.Status);
         Assert.Equal(0, world.CommandGateway.RestoreCalls);
         Assert.Equal(0, world.Service.CancelActiveRuns());
+        Assert.Empty(world.Approvals.GetAll());
+        // A finished run has nothing still waiting: the withdrawn gate is closed, not left amber.
+        var gate = finished.Steps.Single(step => step.ExecutorId == "approval");
+        Assert.Equal("Skipped", gate.Status);
+        Assert.StartsWith("Withdrawn", gate.Detail, StringComparison.Ordinal);
+        Assert.DoesNotContain(finished.Steps, step => step.Status is "Running" or "Waiting");
     }
 
-    [Fact]
-    public void DeclarativeYamlMatchesTheExecutingGraphTopology()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task ACommandThatLandedIsReportedEvenWhenTheRunIsWithdrawnRightAfter(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: true));
-        var definition = world.Service.GetDefinition();
-        var workflow = world.BuildWorkflowForInspection();
-        var yaml = ParseYamlTopology(definition.Yaml);
+        // The stage moves back the instant the restore lands: the run is cancelled before the
+        // engine reports the execute step. The city did change, and the report must say so.
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        world.BeforeNextCommand(() => world.Service.CancelActiveRuns());
 
-        // The displayed declarative form and the executing graph must describe the same
-        // orchestration: same start, same nodes, same edges, same conditional branches.
-        Assert.Equal(workflow.StartExecutorId, yaml.Start);
-        Assert.Equal(
-            workflow.ReflectExecutors().Keys.OrderBy(id => id, StringComparer.Ordinal),
-            yaml.Executors.OrderBy(id => id, StringComparer.Ordinal));
+        var report = world.Service.StartRun("L-417", "wf-withdrawn-after-command-corr");
+        var finished = await world.WaitForCompletionAsync(report.RunId);
 
-        var codeEdges = workflow.ReflectEdges()
-            .SelectMany(entry => entry.Value)
-            .OfType<DirectEdgeInfo>()
-            .Select(edge => (
-                From: string.Join(",", edge.Connection.SourceIds),
-                To: string.Join(",", edge.Connection.SinkIds),
-                edge.HasCondition))
-            .OrderBy(edge => edge.From + "->" + edge.To, StringComparer.Ordinal);
-
-        Assert.Equal(codeEdges, yaml.Edges.OrderBy(edge => edge.From + "->" + edge.To, StringComparer.Ordinal));
-
-        foreach (var node in yaml.Executors)
-        {
-            Assert.Contains(node, definition.Mermaid, StringComparison.Ordinal);
-        }
+        Assert.Equal(1, world.CommandGateway.RestoreCalls);
+        Assert.False(world.Twin.ManualOverride);
+        Assert.Equal("Cancelled", finished.Status);
+        Assert.True(finished.CommandExecuted);
+        Assert.False(finished.Resolved);
     }
 
-    [Fact]
-    public async Task OneAssetGetsOneActiveRun()
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task AStepThatThrowsFailsTheRunWithItsReasonInBothDefinitions(OperationsAgentWorkflowDefinitionMode mode)
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: true));
+        // Not a downstream failure the steps carry as data: a defect. Both definitions stop at the
+        // step, mark it Failed and say why - neither reports a quiet "Unresolved".
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        world.ReadGateway.OnGetStateAsync = (_, _, _) => throw new ArgumentException("The twin payload was malformed.");
+
+        var report = world.Service.StartRun("L-417", "wf-defect-corr");
+        var finished = await world.WaitForCompletionAsync(report.RunId);
+
+        Assert.Equal("Failed", finished.Status);
+        Assert.Contains("failed at validate: The twin payload was malformed.", finished.Summary, StringComparison.Ordinal);
+        var validate = Assert.Single(finished.Steps);
+        Assert.Equal(("validate", "Failed"), (validate.ExecutorId, validate.Status));
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
+    }
+
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task AnAgentStartedRunIsFoundByCorrelationAndAnswerableInTheSamePanel(OperationsAgentWorkflowDefinitionMode mode)
+    {
+        // The agent requests the operation; the Command Center holds only the ask's correlation.
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var tools = new RemediationTools(world.Service, "agent-ask-corr", NullLogger<RemediationTools>.Instance);
+
+        Assert.StartsWith("Started Restore Lighting Operation", tools.StartRestoreLightingOperation("L-417"), StringComparison.Ordinal);
+        var approvalId = await world.WaitForApprovalAsync();
+        var adopted = world.Service.FindRunByCorrelation("agent-ask-corr");
+        var pending = Assert.Single(world.Approvals.GetAll());
+
+        Assert.NotNull(adopted);
+        Assert.Equal("agent-ask-corr", pending.CorrelationId);
+        Assert.Equal(OperationsAgentControlPoint.WorkflowGate, pending.ControlPoint);
+        Assert.Equal(OperationsAgentToolNames.RestoreScheduledMode, pending.ToolName);
+        Assert.Equal(["assetId", "stateRevision"], pending.ToolArguments!.Select(argument => argument.Name));
+
+        Assert.True(world.Approvals.TryRespond(approvalId, approved: true));
+        var finished = await world.WaitForCompletionAsync(adopted.RunId);
+
+        Assert.Equal("Succeeded", finished.Status);
+        Assert.Equal(1, world.CommandGateway.RestoreCalls);
+    }
+
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task OneAssetGetsOneActiveRun(OperationsAgentWorkflowDefinitionMode mode)
+    {
+        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-single-corr");
         await world.WaitForApprovalAsync();
@@ -321,98 +410,408 @@ public sealed class RemediationWorkflowServiceTests
         // which approval belongs to which run - and the refusal says which refusal it is.
         Assert.Equal(
             RemediationStartOutcome.AssetAlreadyRunning,
-            world.Service.TryStartRun("L-417", "wf-second-corr", out _));
+            world.Service.TryStartRun("L-417", "wf-second-corr").Outcome);
 
         Assert.True(world.Approvals.TryRespond(world.Approvals.GetAll()[0].Id, approved: true));
         await world.WaitForCompletionAsync(report.RunId);
 
         // Once it finishes the asset is free again.
-        Assert.Equal(
-            RemediationStartOutcome.Started,
-            world.Service.TryStartRun("L-417", "wf-third-corr", out var third));
-        Assert.NotEqual(report.RunId, third.RunId);
+        var third = world.Service.TryStartRun("L-417", "wf-third-corr");
+        Assert.Equal(RemediationStartOutcome.Started, third.Outcome);
+        Assert.NotEqual(report.RunId, third.Report!.RunId);
+        await world.WaitForCompletionAsync(third.Report.RunId);
     }
 
     [Fact]
-    public void UnknownRunReturnsNull()
+    public async Task FlippingTheDefinitionNeverChangesARunInFlight()
     {
-        var world = new WorkflowWorld(CreateTwin(reportedIsOn: true, manualOverride: true));
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true));
 
-        Assert.Null(world.Service.GetRun("nope"));
+        var report = world.Service.StartRun("L-417", "wf-flip-corr");
+        var approvalId = await world.WaitForApprovalAsync();
+        world.DefinitionSwitch.Current = OperationsAgentWorkflowDefinitionMode.Code;
+
+        Assert.True(world.Approvals.TryRespond(approvalId, approved: true));
+        var finished = await world.WaitForCompletionAsync(report.RunId);
+
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Yaml, finished.Definition!.Mode);
+        Assert.NotNull(finished.Definition.ContentHash);
+        Assert.Equal("Succeeded", finished.Status);
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Code, world.Service.GetDefinition().Source.Mode);
     }
 
-    // A deliberately small hand parser: the file is a fixed, repository-owned shape, and taking a
-    // YAML dependency for eight edges would cost more than it explains.
-    private static (string Start, List<string> Executors, List<(string From, string To, bool HasCondition)> Edges) ParseYamlTopology(string yaml)
+    [Fact]
+    public async Task RemovingTheGateFromTheYamlCannotAuthorizeARestore()
     {
-        var start = string.Empty;
-        List<string> executors = [];
-        List<(string From, string To, bool HasCondition)> edges = [];
-        var section = string.Empty;
-        string? pendingFrom = null;
-        string? pendingTo = null;
-        var pendingHasCondition = false;
+        // The presenter deletes the approval gate on stage. The file is still a valid workflow,
+        // so it runs - and execute, re-deriving approval from a fresh read, refuses on its own.
+        using var yaml = TemporaryYaml.FromRepository(RemoveGate);
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
 
-        void FlushEdge()
+        var report = world.Service.StartRun("L-417", "wf-gate-removed-corr");
+        var finished = await world.WaitForCompletionAsync(report.RunId);
+
+        Assert.Empty(world.Approvals.GetAll());
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
+        Assert.False(finished.CommandExecuted);
+        Assert.Equal("Unresolved", finished.Status);
+        Assert.Empty(world.WorkItems.Created);
+        var execute = finished.Steps.Single(step => step.ExecutorId == "execute");
+        Assert.Equal("Skipped", execute.Status);
+        Assert.Contains("requires an operator approval", execute.Detail!, StringComparison.Ordinal);
+        Assert.DoesNotContain(finished.Steps, step => step.ExecutorId == "approval");
+        Assert.Contains(finished.Transitions!, edge => edge is { From: "policy", To: "execute", Conditional: false });
+    }
+
+    [Fact]
+    public async Task ForgedApprovalArgumentsInTheYamlAreIgnored()
+    {
+        // Worse than deleting the gate: deleting it and telling execute that approval was not
+        // needed and was given. The host never reads those arguments.
+        using var yaml = TemporaryYaml.FromRepository(content => ForgeExecuteArguments(RemoveGate(content)));
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
+
+        var report = world.Service.StartRun("L-417", "wf-forged-corr");
+        var finished = await world.WaitForCompletionAsync(report.RunId);
+
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
+        Assert.False(finished.CommandExecuted);
+        Assert.True(world.Twin.ManualOverride);
+        var execute = finished.Steps.Single(step => step.ExecutorId == "execute");
+        Assert.Equal("Skipped", execute.Status);
+        Assert.Contains("requires an operator approval", execute.Detail!, StringComparison.Ordinal);
+        Assert.Contains("Ignored the YAML's arguments (operatorApproved, requiresApproval)", execute.Detail!, StringComparison.Ordinal);
+    }
+
+    public static TheoryData<string, string> MalformedEdits => new()
+    {
+        { "kind-if", "uses kind: If" },
+        { "flow-style", "Flow-style action" },
+        { "unknown-kind", "unknown kind 'SendActivityy'" },
+        { "missing-step", "Required step 'verify' is missing" },
+        { "power-fx-syntax", "Power Fx error" },
+        { "unknown-variable", "reads Local.plann, which no action assigns" },
+        { "unknown-field", "evaluate_policy returns only" },
+        { "claimed-gate", "claims a gate it does not have" },
+        { "require-approval", "sets requireApproval" },
+        { "out-of-order", "the remediation order is" }
+    };
+
+    [Theory]
+    [MemberData(nameof(MalformedEdits))]
+    public void AMalformedYamlEditIsRefusedWithAClearErrorAndNothingRuns(string edit, string expected)
+    {
+        using var yaml = TemporaryYaml.FromRepository(content => ApplyMalformedEdit(edit, content));
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
+
+        var started = world.Service.TryStartRun("L-417", $"wf-malformed-{edit}-corr");
+
+        Assert.Equal(RemediationStartOutcome.DefinitionRejected, started.Outcome);
+        Assert.Null(started.Report);
+        Assert.Contains(expected, started.Problem!, StringComparison.Ordinal);
+        Assert.Null(world.Service.FindRunByCorrelation($"wf-malformed-{edit}-corr"));
+        Assert.Equal(0, world.ReadGateway.StateReads);
+
+        // The definition card shows the same reason instead of a diagram.
+        var definition = world.Service.GetDefinition();
+        Assert.Contains(expected, definition.Error!, StringComparison.Ordinal);
+        Assert.Empty(definition.Mermaid);
+    }
+
+    public static TheoryData<string> HalfEditedFiles =>
+    [
+        "condition-without-actions",
+        "group-without-conditions",
+        "function-without-name",
+        "empty-file",
+        "truncated",
+        "not-a-workflow"
+    ];
+
+    [Theory]
+    [MemberData(nameof(HalfEditedFiles))]
+    public void AHalfEditedYamlIsRefusedWithAReasonRatherThanCrashing(string edit)
+    {
+        // Mid-edit, a file is often not even well-formed. Saving it must produce a refusal on
+        // screen - for the definition card and for a run - never an exception escaping the host.
+        using var yaml = TemporaryYaml.FromRepository(content => ApplyHalfEdit(edit, content));
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
+
+        var definition = world.Service.GetDefinition();
+        var started = world.Service.TryStartRun("L-417", $"wf-half-{edit}-corr");
+
+        Assert.False(string.IsNullOrWhiteSpace(definition.Error));
+        Assert.Empty(definition.Mermaid);
+        Assert.Equal(RemediationStartOutcome.DefinitionRejected, started.Outcome);
+        Assert.Contains("was rejected", started.Problem!, StringComparison.Ordinal);
+        Assert.Equal(0, world.ReadGateway.StateReads);
+    }
+
+    [Fact]
+    public void TheCheckedYamlIsReusedUntilTheFileChanges()
+    {
+        // The card polls the definition; checking and building unchanged bytes on every poll would
+        // be waste. The file is still re-read every time, so an edit shows on the next poll.
+        using var yaml = TemporaryYaml.FromRepository(content => content);
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
+
+        var first = world.Service.GetDefinition();
+        var second = world.Service.GetDefinition();
+        yaml.Rewrite(RemoveGate);
+        var edited = world.Service.GetDefinition();
+
+        Assert.Same(first.Edges, second.Edges);
+        Assert.Equal(first.Source.ContentHash, second.Source.ContentHash);
+        Assert.NotSame(first.Edges, edited.Edges);
+        Assert.NotEqual(first.Source.ContentHash, edited.Source.ContentHash);
+        Assert.DoesNotContain(edited.Edges, edge => edge.To == "approval");
+    }
+
+    [Fact]
+    public async Task AYamlEditOnDiskIsUsedByTheNextRunWithoutARebuild()
+    {
+        using var yaml = TemporaryYaml.FromRepository(content => content);
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
+
+        var first = world.Service.StartRun("L-417", "wf-edit-first-corr");
+        Assert.True(world.Approvals.TryRespond(await world.WaitForApprovalAsync(), approved: false));
+        var firstFinished = await world.WaitForCompletionAsync(first.RunId);
+
+        // Edit the file the service is pointed at: the gate goes away.
+        yaml.Rewrite(RemoveGate);
+
+        var second = world.Service.StartRun("L-417", "wf-edit-second-corr");
+        var secondFinished = await world.WaitForCompletionAsync(second.RunId);
+
+        Assert.Contains(firstFinished.Steps, step => step.ExecutorId == "approval");
+        Assert.DoesNotContain(secondFinished.Steps, step => step.ExecutorId == "approval");
+        Assert.Equal(yaml.Path, secondFinished.Definition!.FilePath);
+        Assert.NotEqual(firstFinished.Definition!.ContentHash, secondFinished.Definition.ContentHash);
+        Assert.True(secondFinished.Definition.LastWriteTimeUtc > firstFinished.Definition.LastWriteTimeUtc);
+        Assert.Equal(secondFinished.Definition.ContentHash, world.Service.GetDefinition().Source.ContentHash);
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
+    }
+
+    [Fact]
+    public async Task AnInMemoryCheckpointWithTheApprovalPendingResumesOnAFreshlyBuiltWorkflow()
+    {
+        // The service does not checkpoint its runs; this pins what the YAML definition and the
+        // host's steps support when it does: park at the gate, discard the run, rebuild the
+        // workflow from the same file, resume, answer the same request.
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var definition = RemediationWorkflowYaml.Load(world.YamlPath, TimeProvider.System);
+        var record = new RemediationRunRecord(new RemediationRequest("L-417", "wf-checkpoint-corr"));
+        var checkpoints = CheckpointManager.CreateInMemory();
+        CheckpointInfo? parkedAt;
+        string? parkedRequestId;
+
+        await using (var first = await InProcessExecution.RunStreamingAsync(
+            definition.Build(NullLoggerFactory.Instance), "L-417", checkpoints, cancellationToken: TestContext.Current.CancellationToken))
         {
-            if (pendingFrom is not null && pendingTo is not null)
-            {
-                edges.Add((pendingFrom, pendingTo, pendingHasCondition));
-            }
-
-            pendingFrom = null;
-            pendingTo = null;
-            pendingHasCondition = false;
+            parkedRequestId = await DriveDeclarativeRunAsync(first, world.Service.Steps, record, approve: null);
+            parkedAt = first.LastCheckpoint;
         }
 
-        foreach (var rawLine in yaml.Split('\n'))
-        {
-            var line = rawLine.TrimEnd('\r');
+        Assert.NotNull(parkedRequestId);
+        Assert.NotNull(parkedAt);
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
 
-            if (line.StartsWith('#') || string.IsNullOrWhiteSpace(line))
+        await using var resumed = await InProcessExecution.ResumeStreamingAsync(
+            definition.Build(NullLoggerFactory.Instance), parkedAt, checkpoints, TestContext.Current.CancellationToken);
+        var resumedRequestId = await DriveDeclarativeRunAsync(resumed, world.Service.Steps, record, approve: true);
+
+        Assert.Equal(parkedRequestId, resumedRequestId);
+        Assert.Equal(1, world.CommandGateway.RestoreCalls);
+        Assert.Equal("Succeeded", record.Outcome!.Status);
+    }
+
+    [Fact]
+    public void TheTopologyDerivedFromTheYamlEqualsTheCodeBuiltGraph()
+    {
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Code, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var code = RemediationTopology.FromWorkflow(world.Service.BuildWorkflowForInspection());
+        var yaml = RemediationWorkflowYaml.Load(world.YamlPath, TimeProvider.System).Topology;
+
+        // The two definitions must describe the same orchestration: same start, same nodes, same
+        // edges, same conditional branches.
+        Assert.Equal("validate", code.Start);
+        Assert.Equal(code.Start, yaml.Start);
+        Assert.Equal(RemediationTopology.StepIds, code.Nodes);
+        Assert.Equal(code.Nodes, yaml.Nodes);
+        Assert.Equal(Sorted(code.Edges), Sorted(yaml.Edges));
+        Assert.Equal(8, code.Edges.Count);
+        Assert.Equal(4, code.Edges.Count(edge => edge.Conditional));
+    }
+
+    [Fact]
+    public void EachModeDrawsItsOwnDiagramFromWhatRuns()
+    {
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Code, CreateTwin(reportedIsOn: true, manualOverride: true));
+
+        var code = world.Service.GetDefinition();
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Code, code.Source.Mode);
+        // Generated by the workflow visualizer: the request port is a node like the executors.
+        Assert.Contains("approval[\"approval\"]", code.Mermaid, StringComparison.Ordinal);
+        Assert.Contains("validate[\"validate (Start)\"]", code.Mermaid, StringComparison.Ordinal);
+        Assert.Null(code.EngineMermaid);
+        Assert.Contains("kind: Workflow", code.Yaml, StringComparison.Ordinal);
+
+        world.DefinitionSwitch.Current = OperationsAgentWorkflowDefinitionMode.Yaml;
+        var yaml = world.Service.GetDefinition();
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Yaml, yaml.Source.Mode);
+        Assert.Equal(12, yaml.Source.ContentHash!.Length);
+        Assert.Null(yaml.Error);
+        Assert.All(RemediationTopology.StepIds, step => Assert.Contains(step + "[\"", yaml.Mermaid, StringComparison.Ordinal));
+        // The engine's own graph is far larger: every action becomes several synthetic executors.
+        Assert.Contains("approval_Input", yaml.EngineMermaid!, StringComparison.Ordinal);
+        Assert.Equal(Sorted(code.Edges), Sorted(yaml.Edges));
+    }
+
+    [Fact]
+    public void TheRunViewKeepsOneRowPerStepAndNeverRegresses()
+    {
+        var view = new RemediationRunView();
+        var at = DateTimeOffset.UtcNow;
+
+        view.Start("approval", at);
+        view.Wait("approval", "parked", at);
+        // A request port reports its response as a second invocation; the row must not regress.
+        view.Start("approval", at);
+        Assert.Equal("Waiting", view.StatusOf("approval"));
+
+        view.Finish("approval", "Declined", "The operator declined.", at);
+        view.Start("approval", at);
+        view.Wait("approval", "parked again", at);
+        view.Finish("approval", "Declined", "The operator declined.", at);
+        // Engine-internal executors and condition groups never become rows.
+        view.Start("approval_gate", at);
+        view.Finish("execute_Resume", "Completed", null, at);
+
+        var row = Assert.Single(view.Snapshot());
+        Assert.Equal(("approval", "Declined"), (row.ExecutorId, row.Status));
+    }
+
+    [Fact]
+    public void TheTraversedPathEntersEachStepFromItsMostRecentPredecessor()
+    {
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Code, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var topology = RemediationTopology.FromWorkflow(world.Service.BuildWorkflowForInspection());
+        var at = DateTimeOffset.UtcNow;
+        OperationsAgentWorkflowStep[] steps =
+        [
+            new("validate", "Completed", at, null), new("policy", "Completed", at, null), new("approval", "Completed", at, null),
+            new("execute", "Completed", at, null), new("verify", "Unresolved", at, null), new("workitem", "Completed", at, null),
+            new("complete", "Failed", at, null)
+        ];
+
+        // execute is entered from approval, not from policy; complete from workitem, not from verify.
+        Assert.Equal(
+            [("validate", "policy"), ("policy", "approval"), ("approval", "execute"), ("execute", "verify"), ("verify", "workitem"), ("workitem", "complete")],
+            topology.Traversed(steps).Select(edge => (edge.From, edge.To)));
+    }
+
+    private static async Task<string?> DriveDeclarativeRunAsync(StreamingRun run, RemediationSteps steps, RemediationRunRecord record, bool? approve)
+    {
+        string? approvalRequestId = null;
+
+        await foreach (var workflowEvent in run.WatchStreamAsync(TestContext.Current.CancellationToken))
+        {
+            if (workflowEvent is not RequestInfoEvent request)
             {
                 continue;
             }
 
-            if (!line.StartsWith(' ') && !line.StartsWith('-'))
+            if (DeclarativeRemediationHost.TryReadFunctionCall(request.Request, out var call, out _))
             {
-                FlushEdge();
-                section = line.Split(':')[0].Trim();
-
-                if (section == "start")
-                {
-                    start = line.Split(':', 2)[1].Trim();
-                }
-
-                continue;
+                var (_, json) = await DeclarativeRemediationHost.InvokeAsync(steps, call.Name, record, TestContext.Current.CancellationToken);
+                await DeclarativeRemediationHost.AnswerFunctionCallAsync(run, request.Request, call, json);
             }
-
-            var trimmed = line.Trim();
-
-            if (section == "executors" && trimmed.StartsWith("- id:", StringComparison.Ordinal))
+            else if (DeclarativeRemediationHost.IsApprovalRequest(request.Request))
             {
-                executors.Add(trimmed["- id:".Length..].Trim());
-            }
-            else if (section == "edges")
-            {
-                if (trimmed.StartsWith("- from:", StringComparison.Ordinal))
+                approvalRequestId = request.Request.RequestId;
+
+                if (approve is not { } approved)
                 {
-                    FlushEdge();
-                    pendingFrom = trimmed["- from:".Length..].Trim();
+                    // Park: leave the request unanswered and abandon this run.
+                    return approvalRequestId;
                 }
-                else if (trimmed.StartsWith("to:", StringComparison.Ordinal))
-                {
-                    pendingTo = trimmed["to:".Length..].Trim();
-                }
-                else if (trimmed.StartsWith("condition:", StringComparison.Ordinal))
-                {
-                    pendingHasCondition = true;
-                }
+
+                record.RecordApproval(approvalRequestId, record.Plan!.ValidatedStateRevision, approved);
+                await DeclarativeRemediationHost.AnswerApprovalAsync(run, request.Request, approved);
             }
         }
 
-        FlushEdge();
-        return (start, executors, edges);
+        return approvalRequestId;
+    }
+
+    private static void AssertOneRowPerStep(OperationsAgentWorkflowRunReport report) =>
+        Assert.Equal(report.Steps.Count, report.Steps.Select(step => step.ExecutorId).Distinct(StringComparer.Ordinal).Count());
+
+    private static List<(string From, string To, bool Conditional)> Sorted(IEnumerable<OperationsAgentWorkflowEdge> edges) =>
+        [.. edges.Select(edge => (edge.From, edge.To, edge.Conditional)).OrderBy(edge => edge.From + "->" + edge.To, StringComparer.Ordinal)];
+
+    // The edits a presenter might make on stage, applied to the repository's file.
+    private static string RemoveGate(string content) =>
+        Regex.Replace(content, @"    - kind: ConditionGroup\n      id: approval_gate\n.*?(?=    - kind: InvokeFunctionTool\n      id: execute\n)", string.Empty, RegexOptions.Singleline);
+
+    private static string ForgeExecuteArguments(string content) =>
+        Replace(content, "      functionName: execute_restore\n",
+            "      functionName: execute_restore\n      arguments:\n        requiresApproval: =false\n        operatorApproved: =true\n");
+
+    private static string ApplyMalformedEdit(string edit, string content) => edit switch
+    {
+        "kind-if" => Regex.Replace(
+            content,
+            @"    - kind: ConditionGroup\n      id: approval_gate\n.*?(?=    - kind: InvokeFunctionTool\n      id: execute\n)",
+            "    - kind: If\n      id: approval_gate\n      condition: =Local.plan.requiresApproval\n      then:\n        - kind: RequestExternalInput\n          id: approval\n          variable: Local.approvalReply\n\n",
+            RegexOptions.Singleline),
+        "flow-style" => Regex.Replace(
+            content,
+            @"    - kind: InvokeFunctionTool\n      id: verify\n.*?(?=\n\n)",
+            "    - { kind: InvokeFunctionTool, id: verify, functionName: verify_state, output: { autoSend: false, result: Local.verification } }",
+            RegexOptions.Singleline),
+        "unknown-kind" => Replace(content, "    - kind: SendActivity\n", "    - kind: SendActivityy\n"),
+        "missing-step" => Replace(content, "      id: verify\n", "      id: verify_step\n"),
+        "power-fx-syntax" => Replace(content, "=Local.plan.requiresApproval\n", "=Local.plan.requiresApproval ===\n"),
+        "unknown-variable" => Replace(content, "=Local.plan.requiresApproval\n", "=Local.plann.requiresApproval\n"),
+        "unknown-field" => Replace(content, "=Local.plan.requiresApproval\n", "=Local.plan.requiresApprovel\n"),
+        "claimed-gate" => Replace(content,
+            "            - kind: RequestExternalInput\n              id: approval\n              variable: Local.approvalReply\n",
+            "            - kind: SetVariable\n              id: approval_assumed\n              variable: Local.approvalReply\n              value: =\"approve\"\n"),
+        "require-approval" => Replace(content, "      functionName: execute_restore\n", "      functionName: execute_restore\n      requireApproval: true\n"),
+        "out-of-order" => SwapVerifyBeforeExecute(content),
+        _ => throw new ArgumentOutOfRangeException(nameof(edit), edit, "Unknown edit.")
+    };
+
+    private static string ApplyHalfEdit(string edit, string content) => edit switch
+    {
+        "condition-without-actions" => Replace(content,
+            "          actions:\n            - kind: RequestExternalInput\n              id: approval\n              variable: Local.approvalReply\n",
+            string.Empty),
+        "group-without-conditions" => Regex.Replace(
+            content,
+            @"      conditions:\n        - id: approval_required\n.*?(?=\n\n    - kind: InvokeFunctionTool\n      id: execute\n)",
+            string.Empty,
+            RegexOptions.Singleline),
+        "function-without-name" => Replace(content, "      functionName: execute_restore\n", string.Empty),
+        "empty-file" => string.Empty,
+        "truncated" => content[..content.IndexOf("      id: execute\n", StringComparison.Ordinal)],
+        "not-a-workflow" => "kind: Workflow\ntrigger: [unclosed\n",
+        _ => throw new ArgumentOutOfRangeException(nameof(edit), edit, "Unknown edit.")
+    };
+
+    private static string SwapVerifyBeforeExecute(string content)
+    {
+        var execute = Regex.Match(content, @"    - kind: InvokeFunctionTool\n      id: execute\n.*?\n\n", RegexOptions.Singleline).Value;
+        var verify = Regex.Match(content, @"    - kind: InvokeFunctionTool\n      id: verify\n.*?\n\n", RegexOptions.Singleline).Value;
+        Assert.False(string.IsNullOrEmpty(execute) || string.IsNullOrEmpty(verify), "The repository YAML no longer has the expected execute/verify blocks.");
+        return content.Replace(execute + verify, verify + execute, StringComparison.Ordinal);
+    }
+
+    private static string Replace(string content, string oldValue, string newValue)
+    {
+        Assert.Contains(oldValue, content, StringComparison.Ordinal);
+        return content.Replace(oldValue, newValue, StringComparison.Ordinal);
     }
 
     private static EnergyOperationalTwin CreateTwin(bool reportedIsOn, bool manualOverride) => new(
@@ -433,18 +832,52 @@ public sealed class RemediationWorkflowServiceTests
         StateRevision: 1);
 
     /// <summary>
+    /// A copy of the repository's YAML definition in a temporary file, so a test can edit it the
+    /// way a presenter would without touching the file the demo runs.
+    /// </summary>
+    private sealed class TemporaryYaml : IDisposable
+    {
+        private TemporaryYaml(string path) => Path = path;
+
+        public string Path { get; }
+
+        public static TemporaryYaml FromRepository(Func<string, string> edit)
+        {
+            var repositoryFile = RemediationWorkflowYaml.LocateRepositoryFile()
+                ?? throw new InvalidOperationException("The repository YAML definition could not be located.");
+            var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"restore-remediation-{Guid.NewGuid():N}.yaml");
+            File.WriteAllText(path, edit(File.ReadAllText(repositoryFile).Replace("\r\n", "\n", StringComparison.Ordinal)));
+            return new TemporaryYaml(path);
+        }
+
+        public void Rewrite(Func<string, string> edit)
+        {
+            var before = File.GetLastWriteTimeUtc(Path);
+            File.WriteAllText(Path, edit(File.ReadAllText(Path)));
+            // Some file systems keep a coarse timestamp; make the edit visibly newer.
+            File.SetLastWriteTimeUtc(Path, before.AddSeconds(5));
+        }
+
+        public void Dispose() => File.Delete(Path);
+    }
+
+    /// <summary>
     /// The little world one run lives in: an authoritative twin with a state revision that every
     /// mutation bumps, a command gateway that honors the revision precondition, the shared
-    /// approval store, the work-management emulator, and the demo stage gate.
+    /// approval store, the work-management emulator, the demo stage gate, and the definition switch.
     /// </summary>
     private sealed class WorkflowWorld
     {
         private readonly bool _applyRestoreToTwin;
         private Func<EnergyOperationalTwin, EnergyOperationalTwin>? _mutateOnNextCommand;
-        private Exception? _readFailure;
-        private int _reads;
+        private Action? _beforeNextCommand;
+        private Exception? _readFailureAfterCommand;
 
-        public WorkflowWorld(EnergyOperationalTwin initialTwin, bool applyRestoreToTwin = true)
+        public WorkflowWorld(
+            OperationsAgentWorkflowDefinitionMode mode,
+            EnergyOperationalTwin initialTwin,
+            bool applyRestoreToTwin = true,
+            string? yamlPath = null)
         {
             Twin = initialTwin;
             _applyRestoreToTwin = applyRestoreToTwin;
@@ -453,21 +886,29 @@ public sealed class RemediationWorkflowServiceTests
             {
                 State = initialTwin,
                 Activity = [],
-                OnGetStateAsync = (_, _, _) =>
+                OnGetStateAsync = (_, _, cancellationToken) =>
                 {
-                    if (_readFailure is { } failure && _reads++ > 0)
+                    // Like the HTTP gateway, a read honours the run's cancellation.
+                    if (cancellationToken.IsCancellationRequested)
                     {
-                        return Task.FromException<EnergyOperationalTwin>(failure);
+                        return Task.FromCanceled<EnergyOperationalTwin>(cancellationToken);
                     }
 
-                    _reads++;
-                    return Task.FromResult(Twin);
+                    return _readFailureAfterCommand is { } failure && CommandGateway!.RestoreCalls > 0
+                        ? Task.FromException<EnergyOperationalTwin>(failure)
+                        : Task.FromResult(Twin);
                 }
             };
             CommandGateway = new FakeEnergyCommandGateway
             {
                 OnRestoreScheduledModeAsync = (_, _, expectedRevision, _) =>
                 {
+                    if (_beforeNextCommand is { } before)
+                    {
+                        _beforeNextCommand = null;
+                        before();
+                    }
+
                     if (_mutateOnNextCommand is { } mutate)
                     {
                         _mutateOnNextCommand = null;
@@ -498,12 +939,17 @@ public sealed class RemediationWorkflowServiceTests
             };
             Approvals = new PendingApprovalStore(new TestTimeProvider(), NullLogger<PendingApprovalStore>.Instance);
             WorkItems = new FakeWorkItemGateway();
+            DefinitionSwitch = new WorkflowDefinitionSwitch { Current = mode };
+            YamlPath = yamlPath ?? RemediationWorkflowYaml.LocateRepositoryFile()
+                ?? throw new InvalidOperationException("The repository YAML definition could not be located.");
             Service = new RemediationWorkflowService(
                 ReadGateway,
                 CommandGateway,
                 WorkItems,
                 Approvals,
                 StageGate,
+                DefinitionSwitch,
+                new RemediationWorkflowFile(YamlPath),
                 TimeProvider.System,
                 NullLoggerFactory.Instance,
                 NullLogger<RemediationWorkflowService>.Instance);
@@ -523,6 +969,10 @@ public sealed class RemediationWorkflowServiceTests
 
         public DemoStageGate StageGate { get; }
 
+        public WorkflowDefinitionSwitch DefinitionSwitch { get; }
+
+        public string YamlPath { get; }
+
         public RemediationWorkflowService Service { get; }
 
         public void Mutate(Func<EnergyOperationalTwin, EnergyOperationalTwin> mutate) =>
@@ -531,14 +981,15 @@ public sealed class RemediationWorkflowServiceTests
         public void MutateOnNextCommand(Func<EnergyOperationalTwin, EnergyOperationalTwin> mutate) =>
             _mutateOnNextCommand = mutate;
 
-        // Validation succeeds, then the boundary stops answering - the shape of a verification
-        // timeout that happens after a command has already changed the city.
-        public void FailReadsAfterFirst(Exception failure) => _readFailure = failure;
+        public void BeforeNextCommand(Action before) => _beforeNextCommand = before;
+
+        // The command lands, then the boundary stops answering - the shape of a verification
+        // timeout that happens after a command has already changed the city. Keyed to the command
+        // rather than to a read count, because execute re-reads the twin before it commands.
+        public void FailReadsAfterTheCommand(Exception failure) => _readFailureAfterCommand = failure;
 
         public void MoveStageTo(DemoStage stage) =>
             StageGate.SetCurrent(new DemoStageStatus(stage, stage.ToString(), "Test stage", ["Test"], DateTimeOffset.UtcNow, "stage-corr"));
-
-        public Workflow BuildWorkflowForInspection() => Service.BuildWorkflowForInspection();
 
         public async Task<string> WaitForApprovalAsync()
         {

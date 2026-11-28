@@ -127,6 +127,30 @@ public sealed class StageTransitionEffectsTests
     }
 
     [Fact]
+    public void DowngradeBelowWorkflowResetsTheDefinitionToTheCodeBuiltGraph()
+    {
+        // Re-entering Workflow starts from the builder, so the flip to YAML is a live beat.
+        var (effects, definition) = CreateEffectsWithDefinition();
+        definition.Current = OperationsAgentWorkflowDefinitionMode.Yaml;
+
+        effects.Apply(previous: DemoStage.Workflow, current: DemoStage.InteractiveInput);
+
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Code, definition.Current);
+    }
+
+    [Fact]
+    public void MovesAtOrAboveWorkflowKeepTheDefinitionSelection()
+    {
+        var (effects, definition) = CreateEffectsWithDefinition();
+        definition.Current = OperationsAgentWorkflowDefinitionMode.Yaml;
+
+        effects.Apply(previous: DemoStage.Workflow, current: DemoStage.ToolApproval);
+        effects.Apply(previous: DemoStage.ToolApproval, current: DemoStage.Workflow);
+
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Yaml, definition.Current);
+    }
+
+    [Fact]
     public void ForwardMoveIntoHostingKeepsTheHabitatSelection()
     {
         var (effects, _, _, habitat) = CreateEffectsWithHabitat();
@@ -145,12 +169,25 @@ public sealed class StageTransitionEffectsTests
 
     private static (StageTransitionEffects Effects, PendingApprovalStore Approvals, ToolSourceSwitch ToolSource, AgentHabitatSwitch Habitat) CreateEffectsWithHabitat()
     {
+        var (effects, approvals, toolSource, habitat, _) = CreateAllEffects();
+        return (effects, approvals, toolSource, habitat);
+    }
+
+    private static (StageTransitionEffects Effects, WorkflowDefinitionSwitch Definition) CreateEffectsWithDefinition()
+    {
+        var (effects, _, _, _, definition) = CreateAllEffects();
+        return (effects, definition);
+    }
+
+    private static (StageTransitionEffects Effects, PendingApprovalStore Approvals, ToolSourceSwitch ToolSource, AgentHabitatSwitch Habitat, WorkflowDefinitionSwitch Definition) CreateAllEffects()
+    {
         var approvals = new PendingApprovalStore(new TestTimeProvider(), NullLogger<PendingApprovalStore>.Instance);
         var toolSource = new ToolSourceSwitch();
         var habitat = new AgentHabitatSwitch();
+        var definition = new WorkflowDefinitionSwitch();
         var effects = new StageTransitionEffects(
-            approvals, toolSource, habitat, CreateWorkflowService(approvals), new SecurityConsultSwitch(), CreateWarmup(), CreateWorkforceWarmup(), NullLogger<StageTransitionEffects>.Instance);
-        return (effects, approvals, toolSource, habitat);
+            approvals, toolSource, habitat, CreateWorkflowService(approvals), definition, new SecurityConsultSwitch(), CreateWarmup(), CreateWorkforceWarmup(), NullLogger<StageTransitionEffects>.Instance);
+        return (effects, approvals, toolSource, habitat, definition);
     }
 
     internal static SecurityAgentWarmup CreateWarmup() =>
@@ -166,6 +203,8 @@ public sealed class StageTransitionEffectsTests
             new FakeWorkItemGateway(),
             approvals,
             new DemoStageGate(DemoStage.Workflow),
+            new WorkflowDefinitionSwitch(),
+            new RemediationWorkflowFile(RemediationWorkflowYaml.LocateRepositoryFile()),
             TimeProvider.System,
             NullLoggerFactory.Instance,
             NullLogger<RemediationWorkflowService>.Instance);

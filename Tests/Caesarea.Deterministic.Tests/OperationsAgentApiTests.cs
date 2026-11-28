@@ -374,6 +374,104 @@ public sealed class OperationsAgentApiTests
         Assert.Equal("McpTools", await ReadRequiredStageAsync(response));
     }
 
+    [Fact]
+    public async Task TheWorkflowDefinitionToggleIsRefusedBelowTheWorkflowStage()
+    {
+        await using var world = new ApiWorld(DemoStage.InteractiveInput);
+        using var client = world.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/operations-agent/workflow-definition/",
+            new OperationsAgentWorkflowDefinitionModeStatus(OperationsAgentWorkflowDefinitionMode.Yaml),
+            JsonOptions,
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Equal("Workflow", await ReadRequiredStageAsync(response));
+
+        // Reading the switch is harmless at any stage: the Command Center badges its panel with it.
+        var status = await client.GetFromJsonAsync<OperationsAgentWorkflowDefinitionModeStatus>(
+            "/api/operations-agent/workflow-definition/", JsonOptions, TestContext.Current.CancellationToken);
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Code, status!.Mode);
+    }
+
+    [Fact]
+    public async Task TheWorkflowDefinitionToggleFlipsAndTheDefinitionFollows()
+    {
+        await using var world = new ApiWorld(DemoStage.Workflow);
+        using var client = world.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/operations-agent/workflow-definition/",
+            new OperationsAgentWorkflowDefinitionModeStatus(OperationsAgentWorkflowDefinitionMode.Yaml),
+            JsonOptions,
+            TestContext.Current.CancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        var definition = await client.GetFromJsonAsync<OperationsAgentWorkflowDefinition>(
+            "/api/operations-agent/remediation/definition", JsonOptions, TestContext.Current.CancellationToken);
+
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Yaml, definition!.Source.Mode);
+        Assert.NotNull(definition.Source.ContentHash);
+        Assert.Null(definition.Error);
+        Assert.Contains("approval", definition.Mermaid, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task TheWorkflowDefinitionToggleRejectsAnUndefinedValue()
+    {
+        await using var world = new ApiWorld(DemoStage.Workflow);
+        using var client = world.CreateClient();
+
+        using var content = new StringContent("""{"mode":42}""", System.Text.Encoding.UTF8, "application/json");
+        using var response = await client.PostAsync(
+            new Uri("/api/operations-agent/workflow-definition/", UriKind.Relative), content, TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task ARejectedYamlDefinitionRefusesTheRunWithItsReasons()
+    {
+        // A file the declarative runtime would partly skip never runs: the start is refused with
+        // the reason, so the panel shows what to fix instead of a run that silently lost a step.
+        var path = Path.Combine(Path.GetTempPath(), $"restore-remediation-{Guid.NewGuid():N}.yaml");
+        await File.WriteAllTextAsync(
+            path,
+            """
+            kind: Workflow
+            trigger:
+              kind: OnConversationStart
+              id: broken
+              actions:
+                - kind: If
+                  id: gate
+                  condition: =true
+            """,
+            TestContext.Current.CancellationToken);
+
+        try
+        {
+            await using var world = new ApiWorld(DemoStage.Workflow, services =>
+            {
+                services.RemoveAll<RemediationWorkflowFile>();
+                services.AddSingleton(new RemediationWorkflowFile(path));
+            });
+            world.Services.GetRequiredService<WorkflowDefinitionSwitch>().Current = OperationsAgentWorkflowDefinitionMode.Yaml;
+            using var client = world.CreateClient();
+
+            using var response = await StartRemediationAsync(client, "L-417");
+
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
+            var problem = await response.Content.ReadFromJsonAsync<JsonElement>(JsonOptions, TestContext.Current.CancellationToken);
+            Assert.Contains("kind: If", problem.GetProperty("detail").GetString(), StringComparison.Ordinal);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
     // The refusal names the stage that would allow the switch, so the switchboard can offer to go there.
     private static async Task<string?> ReadRequiredStageAsync(HttpResponseMessage response)
     {

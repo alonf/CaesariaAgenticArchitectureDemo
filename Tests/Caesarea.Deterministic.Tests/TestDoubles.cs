@@ -309,10 +309,16 @@ internal sealed class FakeEnergyReadGateway : IEnergyReadGateway
 
     public Func<string, int, string, CancellationToken, Task<IReadOnlyList<ActivityRecord>>>? OnGetRecentActivityAsync { get; set; }
 
-    public Task<EnergyOperationalTwin> GetStateAsync(string assetId, string correlationId, CancellationToken cancellationToken) =>
-        OnGetStateAsync is not null
+    public int StateReads { get; private set; }
+
+    public Task<EnergyOperationalTwin> GetStateAsync(string assetId, string correlationId, CancellationToken cancellationToken)
+    {
+        StateReads++;
+
+        return OnGetStateAsync is not null
             ? OnGetStateAsync(assetId, correlationId, cancellationToken)
             : Task.FromResult(State);
+    }
 
     public Task<IReadOnlyList<ActivityRecord>> GetRecentActivityAsync(string assetId, int limit, string correlationId, CancellationToken cancellationToken) =>
         OnGetRecentActivityAsync is not null

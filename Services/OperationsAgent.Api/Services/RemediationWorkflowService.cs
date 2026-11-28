@@ -1,12 +1,15 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using System.Reflection;
 using Microsoft.Agents.AI.Workflows;
+using Microsoft.Agents.AI.Workflows.Declarative;
+using Microsoft.Extensions.AI;
 
 namespace OperationsAgent.Api.Services;
 
 /// <summary>
-/// Why a remediation run did or did not start. The two refusals point at different problems, so
-/// they are different answers.
+/// Why a remediation run did or did not start. The refusals point at different problems, so they
+/// are different answers.
 /// </summary>
 public enum RemediationStartOutcome
 {
@@ -17,47 +20,66 @@ public enum RemediationStartOutcome
     AssetAlreadyRunning,
 
     /// <summary>The service is already running as many remediations as it admits.</summary>
-    CapacityReached
+    CapacityReached,
+
+    /// <summary>The selected YAML definition was refused when it was loaded; nothing ran.</summary>
+    DefinitionRejected
 }
 
 /// <summary>
-/// Runs the explicit remediation workflow: a code-built, deterministic orchestration graph
-/// (validate, policy, an operator-approval gate when policy demands one, execute, verify, a
-/// maintenance work item when the correction did not hold, complete) whose live steps stream to
-/// the Command Center. The same graph renders itself as a Mermaid diagram, and the equivalent
-/// declarative YAML is displayed beside it - one orchestration, two expressions.
+/// The answer to a request to start a remediation run.
+/// </summary>
+/// <param name="Outcome">Whether the run started, and if not, why.</param>
+/// <param name="Report">The initial run report, when the run started.</param>
+/// <param name="Problem">The presenter-facing reason, when the run was refused.</param>
+public sealed record RemediationStartResult(
+    RemediationStartOutcome Outcome,
+    OperationsAgentWorkflowRunReport? Report = null,
+    string? Problem = null);
+
+/// <summary>
+/// Hosts the remediation workflow: validate, policy, an operator-approval gate when policy demands
+/// one, execute, verify, a maintenance work item when the correction did not hold, complete. The
+/// same steps run under either of two definitions - the graph built in C#, or the declarative YAML
+/// file - selected at runtime. The host owns everything the definitions must not: the run record,
+/// the operator's approval, the live step view, and the outcome.
 /// </summary>
 public sealed partial class RemediationWorkflowService
 {
     private static readonly TimeSpan RunBudget = TimeSpan.FromMinutes(5);
     private const int MaxRetainedRuns = 20;
     private const int MaxConcurrentRuns = 8;
+    private const string ApprovalStep = DeclarativeRemediationHost.ApprovalStep;
 
-    private readonly IEnergyReadGateway _readGateway;
-    private readonly IEnergyCommandGateway _commandGateway;
-    private readonly IWorkItemGateway _workItems;
+    private readonly RemediationSteps _steps;
     private readonly PendingApprovalStore _pendingApprovals;
-    private readonly DemoStageGate _stageGate;
+    private readonly WorkflowDefinitionSwitch _definitionSwitch;
+    private readonly RemediationWorkflowFile _workflowFile;
     private readonly TimeProvider _timeProvider;
     private readonly ILoggerFactory _loggerFactory;
     private readonly ILogger<RemediationWorkflowService> _logger;
     private readonly ConcurrentDictionary<string, RunState> _runs = new(StringComparer.Ordinal);
     private readonly ConcurrentQueue<string> _runOrder = new();
     private readonly Lock _startGate = new();
-    private readonly OperationsAgentWorkflowDefinition _definition;
+    private readonly string _codeMermaid;
+    private readonly RemediationTopology _codeTopology;
+    private readonly Lock _yamlGate = new();
+    private CheckedYaml? _lastCheckedYaml;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="RemediationWorkflowService"/> class. The
-    /// workflow definition is rendered here, at startup, from the same builder the runs use -
-    /// the diagram cannot drift from the executing graph.
+    /// code-built graph's diagram and topology are rendered here, at startup, from the same
+    /// builder the runs use - the diagram cannot drift from the executing graph.
     /// </summary>
     /// <param name="readGateway">The authoritative Energy Hub read gateway.</param>
     /// <param name="commandGateway">The Energy Hub command gateway used by the execute step.</param>
     /// <param name="workItems">The work-management emulator used by the failure branch.</param>
-    /// <param name="pendingApprovals">The interactive-input bridge the approval gate parks in.</param>
+    /// <param name="pendingApprovals">The operator-approval bridge the Command Center answers.</param>
     /// <param name="stageGate">The demo stage gate rechecked immediately before any command.</param>
+    /// <param name="definitionSwitch">The presenter's choice of definition for new runs.</param>
+    /// <param name="workflowFile">Where the declarative YAML definition lives.</param>
     /// <param name="timeProvider">The time source for step timestamps.</param>
-    /// <param name="loggerFactory">The factory used for executor loggers.</param>
+    /// <param name="loggerFactory">The factory used for step and runtime loggers.</param>
     /// <param name="logger">The service logger.</param>
     public RemediationWorkflowService(
         IEnergyReadGateway readGateway,
@@ -65,28 +87,56 @@ public sealed partial class RemediationWorkflowService
         IWorkItemGateway workItems,
         PendingApprovalStore pendingApprovals,
         DemoStageGate stageGate,
+        WorkflowDefinitionSwitch definitionSwitch,
+        RemediationWorkflowFile workflowFile,
         TimeProvider timeProvider,
         ILoggerFactory loggerFactory,
         ILogger<RemediationWorkflowService> logger)
     {
-        _readGateway = readGateway ?? throw new ArgumentNullException(nameof(readGateway));
-        _commandGateway = commandGateway ?? throw new ArgumentNullException(nameof(commandGateway));
-        _workItems = workItems ?? throw new ArgumentNullException(nameof(workItems));
+        ArgumentNullException.ThrowIfNull(readGateway);
+        ArgumentNullException.ThrowIfNull(commandGateway);
+        ArgumentNullException.ThrowIfNull(workItems);
+        ArgumentNullException.ThrowIfNull(stageGate);
         _pendingApprovals = pendingApprovals ?? throw new ArgumentNullException(nameof(pendingApprovals));
-        _stageGate = stageGate ?? throw new ArgumentNullException(nameof(stageGate));
+        _definitionSwitch = definitionSwitch ?? throw new ArgumentNullException(nameof(definitionSwitch));
+        _workflowFile = workflowFile ?? throw new ArgumentNullException(nameof(workflowFile));
         _timeProvider = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
         _loggerFactory = loggerFactory ?? throw new ArgumentNullException(nameof(loggerFactory));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _definition = new OperationsAgentWorkflowDefinition(
-            WorkflowVisualizer.ToMermaidString(CreateRemediationWorkflow()),
-            RemediationWorkflowYaml.Content);
+        _steps = new RemediationSteps(readGateway, commandGateway, workItems, stageGate, loggerFactory.CreateLogger<RemediationSteps>());
+
+        var inspection = CreateRemediationWorkflow(new RemediationRunRecord(new RemediationRequest("inspection", "inspection")));
+        _codeMermaid = WorkflowVisualizer.ToMermaidString(inspection);
+        _codeTopology = RemediationTopology.FromWorkflow(inspection);
     }
 
     /// <summary>
-    /// Gets the workflow definition: the Mermaid diagram generated from the code-built graph and
-    /// the equivalent declarative YAML.
+    /// Gets the definition the next run would execute. For YAML the file is read from disk now,
+    /// so the card shows the file as it stands - or why it would be refused.
     /// </summary>
-    public OperationsAgentWorkflowDefinition GetDefinition() => _definition;
+    /// <returns>The current definition.</returns>
+    public OperationsAgentWorkflowDefinition GetDefinition()
+    {
+        if (_definitionSwitch.Current == OperationsAgentWorkflowDefinitionMode.Code)
+        {
+            return new OperationsAgentWorkflowDefinition(
+                new OperationsAgentWorkflowDefinitionSource(OperationsAgentWorkflowDefinitionMode.Code),
+                _codeMermaid,
+                _codeTopology.Edges,
+                ReadYamlForDisplay());
+        }
+
+        try
+        {
+            var yaml = LoadYaml();
+            return new OperationsAgentWorkflowDefinition(
+                yaml.Source, yaml.Topology.ToMermaid(), yaml.Topology.Edges, yaml.Content, yaml.EngineMermaid);
+        }
+        catch (RemediationDefinitionException rejected)
+        {
+            return new OperationsAgentWorkflowDefinition(rejected.Definition, string.Empty, [], rejected.Content, Error: rejected.Message);
+        }
+    }
 
     /// <summary>
     /// Starts one remediation run in the background and returns its initial report immediately;
@@ -96,32 +146,48 @@ public sealed partial class RemediationWorkflowService
     /// <param name="correlationId">The correlation identifier spanning the run.</param>
     /// <returns>The initial run report carrying the run identifier.</returns>
     public OperationsAgentWorkflowRunReport StartRun(string assetId, string correlationId) =>
-        TryStartRun(assetId, correlationId, out var report) is RemediationStartOutcome.Started
+        TryStartRun(assetId, correlationId) is { Outcome: RemediationStartOutcome.Started, Report: { } report }
             ? report
             : throw new InvalidOperationException($"A remediation workflow run could not be started for {assetId}.");
 
     /// <summary>
-    /// Starts one remediation run, unless the asset already has one in flight or the service is
-    /// already running as many as it admits. The two refusals are different facts and are reported
-    /// as different outcomes: telling a caller its asset is busy when eight unrelated assets are
-    /// the reason would send it looking in the wrong place.
+    /// Starts one remediation run, unless the selected YAML definition is refused, the asset
+    /// already has a run in flight, or the service is already running as many as it admits. The
+    /// refusals are different facts and are reported as different outcomes: telling a caller its
+    /// asset is busy when eight unrelated assets are the reason would send it looking in the
+    /// wrong place.
     /// </summary>
     /// <param name="assetId">The streetlight asset to remediate.</param>
     /// <param name="correlationId">The correlation identifier spanning the run.</param>
-    /// <param name="report">The initial run report when a run was started.</param>
-    /// <returns>Which of the three outcomes occurred.</returns>
-    public RemediationStartOutcome TryStartRun(string assetId, string correlationId, out OperationsAgentWorkflowRunReport report)
+    /// <returns>Whether the run started, with its report or the reason it did not.</returns>
+    public RemediationStartResult TryStartRun(string assetId, string correlationId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(assetId);
         ArgumentException.ThrowIfNullOrWhiteSpace(correlationId);
+
+        // Read once: the run keeps the definition it started with, whatever the switch says later.
+        var mode = _definitionSwitch.Current;
+        RemediationYamlDefinition? yaml = null;
+
+        if (mode == OperationsAgentWorkflowDefinitionMode.Yaml)
+        {
+            try
+            {
+                yaml = LoadYaml();
+            }
+            catch (RemediationDefinitionException rejected)
+            {
+                RemediationWorkflowLog.DefinitionRejected(_logger, assetId, rejected.Definition.FilePath ?? RemediationWorkflowYaml.RelativePath, rejected.Definition.ContentHash ?? "none", rejected.Message, correlationId);
+                return new RemediationStartResult(RemediationStartOutcome.DefinitionRejected, Problem: rejected.Message);
+            }
+        }
 
         lock (_startGate)
         {
             if (_runs.Values.Any(existing => !existing.IsFinished
                 && string.Equals(existing.AssetId, assetId, StringComparison.OrdinalIgnoreCase)))
             {
-                report = null!;
-                return RemediationStartOutcome.AssetAlreadyRunning;
+                return new RemediationStartResult(RemediationStartOutcome.AssetAlreadyRunning);
             }
 
             // Admission is separate from retention: retention prunes finished runs, and cannot
@@ -130,27 +196,30 @@ public sealed partial class RemediationWorkflowService
             if (_runs.Values.Count(existing => !existing.IsFinished) >= MaxConcurrentRuns)
             {
                 RemediationWorkflowLog.AdmissionRefused(_logger, assetId, MaxConcurrentRuns);
-                report = null!;
-                return RemediationStartOutcome.CapacityReached;
+                return new RemediationStartResult(RemediationStartOutcome.CapacityReached);
             }
 
-            report = StartRunCore(assetId, correlationId);
-            return RemediationStartOutcome.Started;
+            return new RemediationStartResult(RemediationStartOutcome.Started, StartRunCore(assetId, correlationId, yaml));
         }
     }
 
-    private OperationsAgentWorkflowRunReport StartRunCore(string assetId, string correlationId)
+    private OperationsAgentWorkflowRunReport StartRunCore(string assetId, string correlationId, RemediationYamlDefinition? yaml)
     {
         var runId = Guid.NewGuid().ToString("N");
-        var state = new RunState(runId, assetId, correlationId);
+        var state = new RunState(
+            runId,
+            new RemediationRunRecord(new RemediationRequest(assetId, correlationId)),
+            yaml?.Source ?? new OperationsAgentWorkflowDefinitionSource(OperationsAgentWorkflowDefinitionMode.Code),
+            yaml?.Topology ?? _codeTopology,
+            yaml);
         _runs[runId] = state;
         _runOrder.Enqueue(runId);
         PruneRuns();
-        RemediationWorkflowLog.RunStarted(_logger, runId, assetId, correlationId);
+        RemediationWorkflowLog.RunStarted(_logger, runId, assetId, state.Source.Mode, state.Source.ContentHash ?? "n/a", correlationId);
 
         _ = Task.Run(async () =>
         {
-            await RunCoreAsync(state, new RemediationRequest(assetId, correlationId));
+            await RunCoreAsync(state);
             // The finished run becomes evictable; sweeping here keeps the tail bounded even when
             // no new run is started for a while.
             PruneRuns();
@@ -204,6 +273,79 @@ public sealed partial class RemediationWorkflowService
         return cancelled;
     }
 
+    /// <summary>
+    /// Builds the code-built remediation graph for inspection. Tests compare the topology derived
+    /// from the YAML definition against this - the very graph that runs - so the two definitions
+    /// cannot drift: same start, nodes, edges, and which edges are conditional.
+    /// </summary>
+    /// <returns>The workflow.</returns>
+    internal Workflow BuildWorkflowForInspection() =>
+        CreateRemediationWorkflow(new RemediationRunRecord(new RemediationRequest("inspection", "inspection")));
+
+    /// <summary>
+    /// Gets the shared step library, for tests that drive the declarative definition directly.
+    /// </summary>
+    internal RemediationSteps Steps => _steps;
+
+    // The file is read and hashed on every call, so an edit is picked up by the very next run; the
+    // expensive part - checking and building it - is repeated only when those bytes changed.
+    private RemediationYamlDefinition LoadYaml()
+    {
+        if (_workflowFile.Path is not { } path)
+        {
+            throw new RemediationDefinitionException(
+                new OperationsAgentWorkflowDefinitionSource(OperationsAgentWorkflowDefinitionMode.Yaml),
+                string.Empty,
+                [$"{RemediationWorkflowYaml.RelativePath} could not be located; the YAML definition runs from the repository."]);
+        }
+
+        var file = RemediationWorkflowYaml.Read(path, _timeProvider);
+
+        lock (_yamlGate)
+        {
+            if (_lastCheckedYaml is { } last && last.Path == path && last.ContentHash == file.Source.ContentHash)
+            {
+                return last.Definition is { } definition
+                    ? definition with { Source = file.Source }
+                    : throw new RemediationDefinitionException(file.Source, file.Content, last.Errors);
+            }
+        }
+
+        try
+        {
+            var definition = RemediationWorkflowYaml.Check(file);
+            Remember(new CheckedYaml(path, file.Source.ContentHash, definition, []));
+            return definition;
+        }
+        catch (RemediationDefinitionException rejected)
+        {
+            Remember(new CheckedYaml(path, file.Source.ContentHash, null, rejected.Errors));
+            throw;
+        }
+
+        void Remember(CheckedYaml checkedYaml)
+        {
+            lock (_yamlGate)
+            {
+                _lastCheckedYaml = checkedYaml;
+            }
+        }
+    }
+
+    private string ReadYamlForDisplay()
+    {
+        try
+        {
+            return _workflowFile.Path is { } path && File.Exists(path)
+                ? File.ReadAllText(path)
+                : $"# {RemediationWorkflowYaml.RelativePath} is available when running from the repository.";
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return $"# {RemediationWorkflowYaml.RelativePath} could not be read: {exception.Message}";
+        }
+    }
+
     private void PruneRuns()
     {
         // A presenter console needs the recent tail, not every run since startup. An entry still
@@ -227,93 +369,275 @@ public sealed partial class RemediationWorkflowService
         }
     }
 
-    private async Task RunCoreAsync(RunState state, RemediationRequest request)
+    private async Task RunCoreAsync(RunState state)
     {
         // The budget bounds an abandoned approval wait; with a debugger attached the presenter
         // may be single-stepping the graph, so the budget is suspended.
         using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(state.CancellationToken);
         timeoutSource.CancelAfter(Debugger.IsAttached ? Timeout.InfiniteTimeSpan : RunBudget);
+        var token = timeoutSource.Token;
 
         try
         {
             #region WORKFLOW
             DemoBreakpoints.Pause(DemoSnippets.Workflow);
 
-            // The remediation graph, exactly as the deck draws it: validate, decide by policy,
-            // gate on a human when an override would be cleared, execute, verify against reality,
-            // raise a maintenance work item when the correction did not hold, and complete.
-            var workflow = CreateRemediationWorkflow();
-
-            await using var run = await InProcessExecution.RunStreamingAsync(
-                workflow, request, state.RunId, timeoutSource.Token);
-
-            await foreach (var workflowEvent in run.WatchStreamAsync(timeoutSource.Token))
+            if (state.Yaml is null)
             {
-                switch (workflowEvent)
-                {
-                    case ExecutorInvokedEvent invoked:
-                        state.AddStep(new OperationsAgentWorkflowStep(invoked.ExecutorId, "Running", _timeProvider.GetUtcNow(), null));
-                        break;
-                    case ExecutorCompletedEvent completed:
-                        state.AddStep(new OperationsAgentWorkflowStep(
-                            completed.ExecutorId,
-                            ResolveStepStatus(completed.ExecutorId, completed.Data),
-                            _timeProvider.GetUtcNow(),
-                            DescribeStepData(completed.ExecutorId, completed.Data)));
-                        break;
-                    case ExecutorFailedEvent failed:
-                        state.AddStep(new OperationsAgentWorkflowStep(failed.ExecutorId, "Failed", _timeProvider.GetUtcNow(), failed.Data?.Message));
-                        break;
-                    case WorkflowOutputEvent output when output.Is<RemediationOutcome>():
-                        var outcome = output.As<RemediationOutcome>()!;
-                        state.Complete(outcome);
-                        break;
-                }
+                // The remediation graph, exactly as the deck draws it: validate, decide by policy,
+                // gate on a human when an override would be cleared, execute, verify against
+                // reality, raise a maintenance work item when the correction did not hold, complete.
+                var workflow = CreateRemediationWorkflow(state.Record);
+
+                await using var run = await InProcessExecution.RunStreamingAsync(workflow, state.Record.Request, state.RunId, token);
+                await FollowCodeRunAsync(state, run, token);
+            }
+            else
+            {
+                // The same remediation declared in YAML, built from the very bytes that were
+                // hashed and checked when the run started. Its steps call the same step library.
+                var workflow = state.Yaml.Build(_loggerFactory);
+
+                await using var run = await InProcessExecution.RunStreamingAsync(workflow, state.AssetId, state.RunId, token);
+                await FollowYamlRunAsync(state, run, token);
             }
             #endregion
 
-            // A cancelled approval surfaces as a failed executor rather than a thrown stream, so
-            // the terminal status is decided by whether the run itself was withdrawn.
+            if (!state.IsFinished)
+            {
+                token.ThrowIfCancellationRequested();
+            }
+
+            // A withdrawn run can end its stream without an exception, so the terminal status is
+            // decided by whether the run itself was withdrawn.
             if (state.CancellationRequested)
             {
-                state.CompleteIfRunning("Cancelled", "The workflow run was cancelled - the demo stage moved back before it finished.");
+                state.CompleteIfRunning("Cancelled", "The workflow run was cancelled - the demo stage moved back before it finished.", Now);
                 RemediationWorkflowLog.RunCancelled(_logger, state.RunId, state.AssetId, state.CorrelationId);
                 return;
             }
 
-            state.CompleteIfRunning("Unresolved", "The workflow ended without yielding an outcome.");
+            state.CompleteIfRunning("Unresolved", "The workflow ended without yielding an outcome.", Now);
             RemediationWorkflowLog.RunCompleted(_logger, state.RunId, state.AssetId, state.Status, state.CorrelationId);
         }
         catch (OperationCanceledException)
         {
-            state.Fail("Cancelled", "The workflow run was cancelled - the approval wait timed out, or the demo stage moved back.");
+            state.Fail("Cancelled", "The workflow run was cancelled - the approval wait timed out, the approval was withdrawn, or the demo stage moved back.", Now);
             RemediationWorkflowLog.RunCancelled(_logger, state.RunId, state.AssetId, state.CorrelationId);
         }
         catch (Exception exception)
         {
-            state.Fail("Failed", $"The workflow run failed: {exception.Message}");
+            state.Fail("Failed", DescribeFailure(null, exception), Now);
             RemediationWorkflowLog.RunFailed(_logger, state.RunId, state.AssetId, state.CorrelationId, exception);
         }
     }
 
-    /// <summary>
-    /// Builds the remediation graph for inspection. Tests compare the displayed declarative YAML
-    /// against this - the very graph that runs - so their <em>topology</em> cannot drift: same
-    /// start, nodes, edges, and which edges are conditional. The SDK does not expose the
-    /// predicates themselves, so the condition expressions in the YAML are documentation.
-    /// </summary>
-    /// <returns>The workflow.</returns>
-    internal Workflow BuildWorkflowForInspection() => CreateRemediationWorkflow();
-
-    private Workflow CreateRemediationWorkflow()
+    // The code-built graph reports its own nodes as executors. The approval port reports its
+    // request and its response as executor events too; the gate's row is driven by the request
+    // (Waiting) and the operator's answer instead, so it appears once.
+    private async Task FollowCodeRunAsync(RunState state, StreamingRun run, CancellationToken cancellationToken)
     {
-        var validate = new ValidateRequestExecutor(_readGateway);
-        var policy = new EvaluatePolicyExecutor();
-        var approval = new OperatorApprovalExecutor(_pendingApprovals);
-        var execute = new ExecuteRestoreExecutor(_commandGateway, _readGateway, _stageGate);
-        var verify = new VerifyStateExecutor(_readGateway);
-        var workItem = new CreateWorkItemExecutor(_workItems);
-        var complete = new CompleteRunExecutor(_loggerFactory.CreateLogger<CompleteRunExecutor>());
+        string? failure = null;
+
+        await foreach (var workflowEvent in run.WatchStreamAsync(cancellationToken))
+        {
+            switch (workflowEvent)
+            {
+                case ExecutorInvokedEvent invoked:
+                    state.StartStep(invoked.ExecutorId, Now);
+                    break;
+                case ExecutorCompletedEvent { Data: ExternalRequest or ExternalResponse }:
+                    break;
+                case ExecutorCompletedEvent completed:
+                    state.FinishStep(completed.ExecutorId, completed.Data, Now);
+                    break;
+                case ExecutorFailedEvent failed when IsWithdrawal(failed.Data, cancellationToken):
+                    throw new OperationCanceledException("The workflow run was withdrawn while a step was running.", failed.Data, cancellationToken);
+                case ExecutorFailedEvent failed:
+                    failure = DescribeFailure(failed.ExecutorId, failed.Data);
+                    state.FailStep(failed.ExecutorId, failure, Now);
+                    break;
+                case WorkflowErrorEvent error:
+                    failure ??= DescribeFailure(null, error.Data as Exception);
+                    break;
+                case RequestInfoEvent request when request.Request.PortInfo.PortId == ApprovalStep:
+                    var approved = await AskOperatorAsync(state, request.Request.RequestId, cancellationToken);
+                    state.FinishStep(ApprovalStep, state.Record.Approval, Now);
+                    await run.SendResponseAsync(request.Request.CreateResponse(approved));
+                    break;
+                case RequestInfoEvent unexpected:
+                    throw new InvalidOperationException($"The workflow asked for input on port '{unexpected.Request.PortInfo.PortId}', which this host does not answer.");
+                case WorkflowOutputEvent output when output.Is<RemediationOutcome>():
+                    state.Complete(output.As<RemediationOutcome>()!);
+                    break;
+            }
+
+            // A failed step ends the run: nothing after it may run on a half-finished record.
+            if (failure is not null)
+            {
+                break;
+            }
+        }
+
+        if (failure is not null)
+        {
+            state.Fail("Failed", failure, Now);
+        }
+    }
+
+    // The YAML runtime reports its actions by id; only the seven logical steps become rows. Each
+    // host function call is answered by running the bound step against the run record, and the
+    // row takes its status from that captured result when the action completes.
+    private async Task FollowYamlRunAsync(RunState state, StreamingRun run, CancellationToken cancellationToken)
+    {
+        string? failure = null;
+
+        await foreach (var workflowEvent in run.WatchStreamAsync(cancellationToken))
+        {
+            switch (workflowEvent)
+            {
+                case DeclarativeActionInvokedEvent invoked:
+                    state.StartStep(invoked.ActionId, Now);
+                    break;
+                case DeclarativeActionCompletedEvent completed:
+                    state.FinishCapturedStep(completed.ActionId, Now);
+                    break;
+                case RequestInfoEvent request when DeclarativeRemediationHost.TryReadFunctionCall(request.Request, out var call, out var stepId):
+                    var (json, stepFailure) = await InvokeStepAsync(state, stepId, call, cancellationToken);
+                    failure = stepFailure;
+
+                    if (json is not null)
+                    {
+                        await DeclarativeRemediationHost.AnswerFunctionCallAsync(run, request.Request, call, json);
+                    }
+
+                    break;
+                case RequestInfoEvent request when DeclarativeRemediationHost.IsApprovalRequest(request.Request):
+                    var approved = await AskOperatorAsync(state, request.Request.RequestId, cancellationToken);
+                    state.Capture(ApprovalStep, state.Record.Approval, note: null);
+                    await DeclarativeRemediationHost.AnswerApprovalAsync(run, request.Request, approved);
+                    break;
+                case RequestInfoEvent unexpected:
+                    throw new InvalidOperationException($"The YAML workflow asked for input on port '{unexpected.Request.PortInfo.PortId}', which this host does not answer.");
+                case ExecutorFailedEvent failed when IsWithdrawal(failed.Data, cancellationToken):
+                    throw new OperationCanceledException("The workflow run was withdrawn while a step was running.", failed.Data, cancellationToken);
+                case ExecutorFailedEvent failed:
+                    failure = DescribeFailure(StepOfExecutor(failed.ExecutorId), failed.Data);
+                    state.FailStep(StepOfExecutor(failed.ExecutorId), failure, Now);
+                    break;
+                case WorkflowErrorEvent error:
+                    failure ??= DescribeFailure(null, error.Data as Exception);
+                    break;
+            }
+
+            // A failed step ends the run: nothing after it may run on a half-finished record.
+            if (failure is not null)
+            {
+                break;
+            }
+        }
+
+        // The outcome is the host's record of the complete step, never text the YAML produced.
+        if (failure is not null)
+        {
+            state.Fail("Failed", failure, Now);
+        }
+        else if (state.Record.Outcome is { } outcome)
+        {
+            state.Complete(outcome);
+        }
+    }
+
+    // A step that throws - or that the host refuses to run because a predecessor's result is
+    // missing - fails its own row and the run; it is never answered, so the YAML cannot continue.
+    private async Task<(string? Json, string? Failure)> InvokeStepAsync(RunState state, string stepId, FunctionCallContent call, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var (result, json) = await DeclarativeRemediationHost.InvokeAsync(_steps, call.Name, state.Record, cancellationToken);
+            state.Capture(stepId, result, IgnoredArguments(call.Arguments));
+            return (json, null);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            var failure = DescribeFailure(stepId, exception);
+            state.FailStep(stepId, failure, Now);
+            return (null, failure);
+        }
+    }
+
+    // The engines wrap a step's exception in their own; the step's own exception is the one that
+    // says what happened.
+    private static Exception? Unwrap(Exception? exception)
+    {
+        while (exception is TargetInvocationException or DeclarativeActionException && exception.InnerException is { } inner)
+        {
+            exception = inner;
+        }
+
+        return exception;
+    }
+
+    private static bool IsWithdrawal(Exception? exception, CancellationToken cancellationToken) =>
+        cancellationToken.IsCancellationRequested || Unwrap(exception) is OperationCanceledException;
+
+    // One wording for a failed step in both definitions.
+    private static string DescribeFailure(string? stepId, Exception? exception)
+    {
+        exception = Unwrap(exception);
+
+        return stepId is null
+            ? $"The workflow failed: {exception?.Message ?? "the engine reported an error."}"
+            : $"The workflow failed at {stepId}: {exception?.Message ?? "the step reported an error."}";
+    }
+
+    // The operator surface is the existing approval panel: the gate's request becomes a pending
+    // approval with the same prompt, control point, capability and arguments as before, and the
+    // answer is recorded by the host - bound to the revision the operator was shown - before the
+    // run resumes. Cancellation (a stage downgrade, the run budget) withdraws the question.
+    private async Task<bool> AskOperatorAsync(RunState state, string requestId, CancellationToken cancellationToken)
+    {
+        var plan = state.Record.Plan
+            ?? throw new InvalidOperationException("The workflow asked for operator approval before policy decided; the host refuses to ask.");
+        var (message, arguments) = RemediationSteps.DescribeApproval(plan);
+
+        state.WaitStep(ApprovalStep, $"Waiting for the operator: restore {plan.Request.AssetId} at state revision {plan.ValidatedStateRevision}?", Now);
+
+        var (_, decision) = _pendingApprovals.Create(
+            message,
+            state.CorrelationId,
+            cancellationToken,
+            OperationsAgentControlPoint.WorkflowGate,
+            OperationsAgentToolNames.RestoreScheduledMode,
+            arguments);
+        var approved = await decision;
+
+        state.Record.RecordApproval(requestId, plan.ValidatedStateRevision, approved);
+        return approved;
+    }
+
+    private static string? IgnoredArguments(IDictionary<string, object?>? arguments) =>
+        arguments is { Count: > 0 }
+            ? $"Ignored the YAML's arguments ({string.Join(", ", arguments.Keys.Order(StringComparer.Ordinal))}): the host binds every step to this run's own record, and approval only to the operator's recorded answer."
+            : null;
+
+    // The runtime's synthetic executors carry their action's id as a prefix (execute_Resume,
+    // approval_Capture); a failure inside one belongs to that step's row.
+    private static string StepOfExecutor(string executorId) =>
+        RemediationTopology.StepIds.FirstOrDefault(step =>
+            executorId == step || executorId.StartsWith(step + "_", StringComparison.Ordinal)) ?? executorId;
+
+    private DateTimeOffset Now => _timeProvider.GetUtcNow();
+
+    private Workflow CreateRemediationWorkflow(RemediationRunRecord run)
+    {
+        var validate = new ValidateRequestExecutor(_steps, run);
+        var policy = new EvaluatePolicyExecutor(_steps, run);
+        var approval = RequestPort.Create<RemediationPlan, bool>("approval");
+        var execute = new ExecuteRestoreExecutor(_steps, run);
+        var verify = new VerifyStateExecutor(_steps, run);
+        var workItem = new CreateWorkItemExecutor(_steps, run);
+        var complete = new CompleteRunExecutor(_steps, run);
 
         return new WorkflowBuilder(validate)
             .WithName("restore-remediation")
@@ -329,52 +653,16 @@ public sealed partial class RemediationWorkflowService
             .Build();
     }
 
-    // A node that ran is not automatically a node that helped: the status carries the semantic
-    // outcome, so a denied gate, a skipped restore, or a still-violating verification never
-    // paints green in the run view.
-    private static string ResolveStepStatus(string executorId, object? data) => data switch
+    private sealed class RunState(
+        string runId,
+        RemediationRunRecord record,
+        OperationsAgentWorkflowDefinitionSource source,
+        RemediationTopology topology,
+        RemediationYamlDefinition? yaml) : IDisposable
     {
-        RemediationPlan plan when executorId == "approval" => plan.OperatorApproved ? "Completed" : "Declined",
-        RemediationExecution execution => execution.Result switch
-        {
-            RemediationExecutionResult.Restored => "Completed",
-            RemediationExecutionResult.CommandFailed => "Failed",
-            _ => "Skipped"
-        },
-        RemediationVerification verification when executorId == "verify" => verification.Resolved ? "Completed" : "Unresolved",
-        RemediationVerification => "Completed",
-        RemediationOutcome outcome => outcome.Status switch
-        {
-            "Succeeded" => "Completed",
-            "Failed" => "Failed",
-            _ => "Unresolved"
-        },
-        _ => "Completed"
-    };
-
-    private static string? DescribeStepData(string executorId, object? data) => data switch
-    {
-        RemediationAssessment assessment =>
-            $"{assessment.Twin.AssetId} is {(assessment.Twin.ReportedIsOn ? "on" : "off")}, effective target {(assessment.Twin.EffectiveTargetIsOn ? "on" : "off")}, manual override {(assessment.Twin.ManualOverride ? "active" : "clear")}.",
-        RemediationPlan plan when executorId == "approval" =>
-            plan.OperatorApproved ? "The operator approved." : "The operator declined.",
-        RemediationPlan plan => plan.Reason,
-        RemediationExecution execution => execution.Summary,
-        RemediationVerification verification when executorId == "workitem" =>
-            $"Maintenance work item {verification.WorkItemId} raised.",
-        RemediationVerification verification => verification.Summary,
-        RemediationOutcome outcome => outcome.Summary,
-        _ => null
-    };
-
-    private sealed class RunState(string runId, string assetId, string correlationId) : IDisposable
-    {
-        public string AssetId { get; } = assetId;
-
-        public string CorrelationId { get; } = correlationId;
-
         private readonly Lock _gate = new();
-        private readonly List<OperationsAgentWorkflowStep> _steps = [];
+        private readonly RemediationRunView _view = new();
+        private readonly Dictionary<string, (object? Result, string? Note)> _captured = new(StringComparer.Ordinal);
         private readonly CancellationTokenSource _cancellation = new();
         private bool _finished;
         private bool _commandExecuted;
@@ -384,6 +672,16 @@ public sealed partial class RemediationWorkflowService
         private string? _workItemId;
 
         public string RunId { get; } = runId;
+
+        public RemediationRunRecord Record { get; } = record;
+
+        public OperationsAgentWorkflowDefinitionSource Source { get; } = source;
+
+        public RemediationYamlDefinition? Yaml { get; } = yaml;
+
+        public string AssetId => Record.Request.AssetId;
+
+        public string CorrelationId => Record.Request.CorrelationId;
 
         public CancellationToken CancellationToken => _cancellation.Token;
 
@@ -422,27 +720,66 @@ public sealed partial class RemediationWorkflowService
             return true;
         }
 
-        public void AddStep(OperationsAgentWorkflowStep step)
+        public void StartStep(string stepId, DateTimeOffset at)
         {
             lock (_gate)
             {
-                // A step's completion replaces its "Running" entry, keeping one row per node.
-                var index = _steps.FindLastIndex(existing => existing.ExecutorId == step.ExecutorId && existing.Status == "Running");
-                if (index >= 0 && step.Status != "Running")
-                {
-                    _steps[index] = step;
-                }
-                else
-                {
-                    _steps.Add(step);
-                }
+                _view.Start(stepId, at);
+            }
+        }
+
+        public void WaitStep(string stepId, string detail, DateTimeOffset at)
+        {
+            lock (_gate)
+            {
+                _view.Wait(stepId, detail, at);
+            }
+        }
+
+        public void FinishStep(string stepId, object? result, DateTimeOffset at, string? note = null)
+        {
+            var (status, detail) = RemediationStepStatus.Describe(stepId, result);
+
+            lock (_gate)
+            {
+                _view.Finish(stepId, status, note is null ? detail : $"{detail} {note}", at);
 
                 // A command that ran is a fact the run keeps even if the run later fails.
-                if (step.ExecutorId == "execute" && step.Status == "Completed")
+                _commandExecuted |= result is RemediationExecution { CommandExecuted: true };
+            }
+        }
+
+        public void FailStep(string stepId, string? detail, DateTimeOffset at)
+        {
+            lock (_gate)
+            {
+                _view.Finish(stepId, RemediationStepStatus.Failed, detail, at);
+            }
+        }
+
+        public void Capture(string stepId, object? result, string? note)
+        {
+            lock (_gate)
+            {
+                _captured[stepId] = (result, note);
+            }
+        }
+
+        // A declarative action completes after its host function returned or the operator
+        // answered; the row takes the status of what the host captured for it.
+        public void FinishCapturedStep(string stepId, DateTimeOffset at)
+        {
+            (object? Result, string? Note) captured;
+
+            lock (_gate)
+            {
+                if (!_captured.TryGetValue(stepId, out captured) || _view.StatusOf(stepId) is null)
                 {
-                    _commandExecuted = true;
+                    return;
                 }
             }
+
+            FinishStep(stepId, captured.Result, at, captured.Note);
         }
 
         public void Complete(RemediationOutcome outcome)
@@ -458,7 +795,7 @@ public sealed partial class RemediationWorkflowService
             }
         }
 
-        public void CompleteIfRunning(string status, string summary)
+        public void CompleteIfRunning(string status, string summary, DateTimeOffset at)
         {
             lock (_gate)
             {
@@ -467,11 +804,12 @@ public sealed partial class RemediationWorkflowService
                     _finished = true;
                     _status = status;
                     _summary = summary;
+                    CloseOpenSteps(status, summary, at);
                 }
             }
         }
 
-        public void Fail(string status, string summary)
+        public void Fail(string status, string summary, DateTimeOffset at)
         {
             lock (_gate)
             {
@@ -483,25 +821,46 @@ public sealed partial class RemediationWorkflowService
                     _resolved = false;
                     _status = status;
                     _summary = summary;
+                    CloseOpenSteps(status, summary, at);
                 }
             }
+        }
+
+        // A finished run has no step still running or waiting: a withdrawn gate is closed as
+        // withdrawn - nothing executed - and a step a failure interrupted as failed.
+        private void CloseOpenSteps(string runStatus, string summary, DateTimeOffset at)
+        {
+            var (status, detail) = runStatus switch
+            {
+                "Failed" => (RemediationStepStatus.Failed, summary),
+                "Cancelled" => (RemediationStepStatus.Skipped, "Withdrawn: the run was cancelled before this step finished; nothing was executed."),
+                _ => (RemediationStepStatus.Skipped, "The workflow ended before this step finished.")
+            };
+
+            _view.CloseOpen(status, detail, at);
         }
 
         public OperationsAgentWorkflowRunReport ToReport()
         {
             lock (_gate)
             {
+                var steps = _view.Snapshot();
+
                 return new OperationsAgentWorkflowRunReport(
                     RunId,
                     AssetId,
                     CorrelationId,
                     _finished,
-                    _commandExecuted,
+                    // The host's record says whether the command landed the moment the step
+                    // returned - even when the run was withdrawn before the engine reported it.
+                    _commandExecuted || Record.Execution is { CommandExecuted: true },
                     _resolved,
                     _status,
                     _summary,
                     _workItemId,
-                    [.. _steps]);
+                    steps,
+                    Source,
+                    topology.Traversed(steps));
             }
         }
 
@@ -509,13 +868,16 @@ public sealed partial class RemediationWorkflowService
     }
 }
 
+// The checked form of one file content, kept so a definition poll does not rebuild unchanged bytes.
+internal sealed record CheckedYaml(string Path, string? ContentHash, RemediationYamlDefinition? Definition, IReadOnlyList<string> Errors);
+
 internal static partial class RemediationWorkflowLog
 {
     [LoggerMessage(
         EventId = 2640,
         Level = LogLevel.Information,
-        Message = "Remediation workflow run {RunId} started for asset {AssetId}. CorrelationId: {CorrelationId}.")]
-    internal static partial void RunStarted(ILogger logger, string runId, string assetId, string correlationId);
+        Message = "Remediation workflow run {RunId} started for asset {AssetId} with the {DefinitionMode} definition (sha {ContentHash}). CorrelationId: {CorrelationId}.")]
+    internal static partial void RunStarted(ILogger logger, string runId, string assetId, OperationsAgentWorkflowDefinitionMode definitionMode, string contentHash, string correlationId);
 
     [LoggerMessage(
         EventId = 2641,
@@ -540,6 +902,12 @@ internal static partial class RemediationWorkflowLog
         Level = LogLevel.Warning,
         Message = "Remediation run for asset {AssetId} was refused: {MaxConcurrentRuns} runs are already in flight.")]
     internal static partial void AdmissionRefused(ILogger logger, string assetId, int maxConcurrentRuns);
+
+    [LoggerMessage(
+        EventId = 2648,
+        Level = LogLevel.Warning,
+        Message = "Remediation run for asset {AssetId} was refused: the YAML definition {FilePath} (sha {ContentHash}) was rejected. {Reason} CorrelationId: {CorrelationId}.")]
+    internal static partial void DefinitionRejected(ILogger logger, string assetId, string filePath, string contentHash, string reason, string correlationId);
 
     [LoggerMessage(
         EventId = 2644,

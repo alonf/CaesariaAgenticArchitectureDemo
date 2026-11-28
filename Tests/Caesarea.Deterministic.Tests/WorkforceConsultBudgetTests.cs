@@ -73,6 +73,8 @@ public sealed class WorkforceConsultBudgetTests
                 workItems,
                 approvals,
                 stageGate,
+                new WorkflowDefinitionSwitch(),
+                new RemediationWorkflowFile(RemediationWorkflowYaml.LocateRepositoryFile()),
                 clock,
                 NullLoggerFactory.Instance,
                 NullLogger<RemediationWorkflowService>.Instance),

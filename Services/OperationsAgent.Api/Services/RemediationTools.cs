@@ -31,14 +31,16 @@ public sealed partial class RemediationTools(
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(assetId);
 
-        var outcome = _workflowService.TryStartRun(assetId, _correlationId, out var report);
+        var started = _workflowService.TryStartRun(assetId, _correlationId);
 
-        if (outcome is not RemediationStartOutcome.Started)
+        if (started is not { Outcome: RemediationStartOutcome.Started, Report: { } report })
         {
-            return outcome switch
+            return started.Outcome switch
             {
                 RemediationStartOutcome.AssetAlreadyRunning =>
                     $"A Restore Lighting Operation is already in progress for {assetId}; it must finish before another can start.",
+                RemediationStartOutcome.DefinitionRejected =>
+                    $"The Restore Lighting Operation did not start: its workflow definition was rejected. {started.Problem}",
                 _ => "The city is already running as many remediation operations as it admits; try again once one finishes."
             };
         }
