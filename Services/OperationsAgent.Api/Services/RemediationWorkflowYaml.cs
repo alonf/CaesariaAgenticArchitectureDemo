@@ -100,7 +100,7 @@ public static partial class RemediationWorkflowYaml
         {
             if (File.Exists(Path.Combine(directory.FullName, "Caesarea.slnx")))
             {
-                return Path.Combine(directory.FullName, RelativePath);
+                return Path.GetFullPath(Path.Combine(directory.FullName, RelativePath));
             }
 
             directory = directory.Parent;

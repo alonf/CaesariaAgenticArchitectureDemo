@@ -184,7 +184,24 @@ internal sealed class OperationsAgentApiClient
         request.Headers.Add(CorrelationHeaderNames.XCorrelationId, CorrelationIds.Create());
         using var response = await _httpClient.SendAsync(request, cancellationToken);
 
-        response.EnsureSuccessStatusCode();
+        if (!response.IsSuccessStatusCode)
+        {
+            // A refusal carries its reason - an asset already running, a rejected YAML definition -
+            // and the panel shows that sentence rather than a status code.
+            string? detail = null;
+
+            try
+            {
+                detail = (await response.Content.ReadFromJsonAsync<ProblemDetails>(SerializerOptions, cancellationToken))?.Detail;
+            }
+            catch (JsonException)
+            {
+                // No problem document: the status code is all there is to say.
+            }
+
+            throw new HttpRequestException(
+                detail ?? $"HTTP {(int)response.StatusCode} {response.ReasonPhrase}".TrimEnd(), null, response.StatusCode);
+        }
 
         return await response.Content.ReadFromJsonAsync<OperationsAgentWorkflowRunReport>(SerializerOptions, cancellationToken)
             ?? throw new InvalidOperationException("Workflow start response was empty.");

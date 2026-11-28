@@ -1834,6 +1834,7 @@ svg {
 .wfrun-tabs {
     margin-top: 8px;
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -1845,6 +1846,7 @@ svg {
     color: var(--cp-text-muted);
     font-size: 0.74rem;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -1916,6 +1918,84 @@ svg {
     stroke-width: 2px !important;
     stroke-dasharray: 6 4 !important;
     fill: transparent !important;
+}
+
+/* The approval gate parked with the operator: amber like running, dashed because nothing moves
+   until a human answers. */
+.wfrun-diagram g.node.wf-waiting rect,
+.wfrun-diagram g.node.wf-waiting polygon,
+.wfrun-diagram g.node.wf-waiting path {
+    stroke: var(--cp-warning) !important;
+    stroke-width: 3px !important;
+    stroke-dasharray: 5 3 !important;
+    fill: rgba(245, 158, 11, 0.12) !important;
+}
+
+/* The path the run took, edge by edge, colored by where each transition led. Edges the run did
+   not take are dimmed while a run is on screen, so the route reads at a glance. */
+.wfrun-diagram path.wfpath-ok {
+    stroke: var(--cp-success) !important;
+    stroke-width: 3px !important;
+}
+
+.wfrun-diagram path.wfpath-bad {
+    stroke: var(--cp-danger) !important;
+    stroke-width: 3px !important;
+}
+
+.wfrun-diagram path.wfpath-skip {
+    stroke: var(--cp-text-muted) !important;
+    stroke-width: 2.5px !important;
+    stroke-dasharray: 6 4 !important;
+}
+
+.wfrun-diagram path.wfpath-active {
+    stroke: var(--cp-warning) !important;
+    stroke-width: 3px !important;
+}
+
+.wfrun-diagram .wfpath-dim {
+    opacity: 0.22;
+}
+
+.wfrun-step.waiting {
+    border-left-color: var(--cp-warning);
+    border-left-style: dashed;
+}
+
+.wfrun-definition-badge {
+    display: inline-block;
+    margin: 6px 0 0;
+    padding: 2px 10px;
+    border: 1px solid var(--cp-border-strong);
+    border-radius: 0.6rem;
+    color: var(--cp-text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: var(--cp-mono, monospace);
+}
+
+.wfrun-definition-badge.yaml {
+    border-color: var(--cp-link);
+    color: var(--cp-link);
+}
+
+.wfrun-definition-error {
+    margin: 10px 0 0;
+    padding: 10px;
+    border: 1px solid var(--cp-danger);
+    border-left-width: 3px;
+    border-radius: 0.5rem;
+    background: var(--cp-surface);
+    color: var(--cp-danger);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+.wfrun-engine-diagram {
+    max-height: 520px;
+    overflow: auto;
 }
 
 .wfrun-yaml {
