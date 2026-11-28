@@ -3148,9 +3148,11 @@ application is the **Foundry Hosted Agent / agent identity / Agent 365** portion
 **Decision (September 2026): the separate "Show code" feature is deliberately dropped.** The demo
 breakpoints (Section 39.6) land VS Code on the exact `#region` line *with live state and
 single-stepping*, which is strictly better than a cold `code --goto` file open, and one mechanism
-across all stages beats two. Artifacts that never execute in a request path do not need an editor
-jump either: the workflow's declarative YAML renders inside the Command Center workflow panel, and
-SKILL.md is opened manually only for the deliberate live-edit beat. The `regions.json` index
+across all stages beats two. Artifacts that are data rather than compiled code do not need an editor
+jump either: the workflow's declarative YAML renders inside the Command Center workflow panel (since
+November 2026 it is a real definition that executes when the Workflow definition switch is set to
+YAML, and it is opened manually only for the live-edit beat), and SKILL.md is opened manually only
+for the deliberate live-edit beat. The `regions.json` index
 remains a concern of the snippet exporter alone (Section 2.3) and is not a UI dependency.
 
 ### 39.6 Demo breakpoints — break and single-step a snippet on demand
