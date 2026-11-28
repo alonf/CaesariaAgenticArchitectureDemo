@@ -7,6 +7,7 @@
 @inject CaseMemoryApiClient CaseMemoryClient
 @inject ToolSourceApiClient ToolSourceClient
 @inject AgentHabitatApiClient AgentHabitatClient
+@inject WorkflowDefinitionApiClient WorkflowDefinitionClient
 @inject SecurityConsultApiClient SecurityConsultClient
 @inject WorkforceRecordsApiClient WorkforceRecordsClient
 @inject DebuggerSelection Debuggers
@@ -271,7 +272,7 @@
 
     <RecoveryPanel Expanded="@(_showRecovery || Recovery.State.SessionId is not null)" />
 
-    @* The four switches the beats flip, side by side: they are steps of the script, so they stay in
+    @* The switches the beats flip, side by side: they are steps of the script, so they stay in
        view. Everything a beat never asks for folds under Advanced. *@
     <div class="switch-panels">
         <section class="panel switchboard-panel">
@@ -305,6 +306,45 @@
                 else if (!string.IsNullOrWhiteSpace(_toolSourceMessage))
                 {
                     <p class="status-error">@_toolSourceMessage</p>
+                }
+            }
+        </section>
+        <section class="panel switchboard-panel">
+            <div class="panel-heading">
+                <h2>Workflow Definition</h2>
+                <span class="stamp">@WorkflowDefinitionStamp</span>
+            </div>
+            @if (_workflowDefinition is null)
+            {
+                <p>@(_workflowDefinitionMessage ?? "Loading workflow definition...")</p>
+            }
+            else
+            {
+                <p class="panel-intro">
+                    Which definition the remediation workflow runs: the graph built in C#, or
+                    workflows/restore-remediation.yaml executed by the declarative runtime, read from
+                    disk on every run. Same steps, same host, same approval rules. A run keeps the
+                    definition it started with. Requires the Workflow stage.
+                </p>
+                <div class="stage-switch-actions">
+                    <button class="button @(_workflowDefinition.Mode == DemoSwitchValues.WorkflowDefinitionCode ? "primary" : "secondary")" @onclick="() => SetWorkflowDefinitionAsync(DemoSwitchValues.WorkflowDefinitionCode)" disabled="@_workflowDefinitionBusy">
+                        CODE-BUILT
+                    </button>
+                    <button class="button @(_workflowDefinition.Mode == DemoSwitchValues.WorkflowDefinitionYaml ? "primary" : "secondary")" @onclick="() => SetWorkflowDefinitionAsync(DemoSwitchValues.WorkflowDefinitionYaml)" disabled="@_workflowDefinitionBusy">
+                        YAML
+                    </button>
+                </div>
+                @if (_workflowDefinitionOffer is { } workflowDefinitionOffer && IsOfferOpen(workflowDefinitionOffer))
+                {
+                    <p class="status-error">@workflowDefinitionOffer.Reason</p>
+                    <div class="stage-switch-actions">
+                        <button class="button primary" @onclick="AcceptWorkflowDefinitionOfferAsync" disabled="@(_workflowDefinitionBusy || _stageOfferBusy)">@(_stageOfferBusy ? "Changing the stage..." : $"Move to {StageDisplayName(workflowDefinitionOffer.Stage)} and select {WorkflowDefinitionLabel(workflowDefinitionOffer.Value)}")</button>
+                        <button class="button secondary" @onclick="() => _workflowDefinitionOffer = null" disabled="@_stageOfferBusy">Not now</button>
+                    </div>
+                }
+                else if (!string.IsNullOrWhiteSpace(_workflowDefinitionMessage))
+                {
+                    <p class="status-error">@_workflowDefinitionMessage</p>
                 }
             }
         </section>
@@ -689,9 +729,13 @@
     private AgentHabitatState? _agentHabitat;
     private bool _agentHabitatBusy;
     private string? _agentHabitatMessage;
+    private WorkflowDefinitionState? _workflowDefinition;
+    private bool _workflowDefinitionBusy;
+    private string? _workflowDefinitionMessage;
     // A switch the stage refused, with the stage it named: the offer to move there and flip.
     private StageOffer? _toolSourceOffer;
     private StageOffer? _agentHabitatOffer;
+    private StageOffer? _workflowDefinitionOffer;
     private bool _stageOfferBusy;
     private SecurityConsultState? _securityConsult;
     private IReadOnlyList<WorkOrderRecord>? _workforceRecords;
@@ -886,6 +930,7 @@
         await LoadSecurityConsultAsync(CancellationToken.None);
         await LoadWorkKnowledgeAsync(CancellationToken.None);
         await LoadAgentHabitatAsync(CancellationToken.None);
+        await LoadWorkflowDefinitionAsync(CancellationToken.None);
 
         // Set after the reloads: a successful load clears the previous notice, and this one is the
         // outcome the presenter is waiting for.
@@ -915,6 +960,9 @@
                 break;
             case { Kind: DemoPrerequisiteKind.Switch, Switch: DemoSwitch.AgentHabitat, RequiredValue: { } habitat }:
                 await SetAgentHabitatAsync(habitat);
+                break;
+            case { Kind: DemoPrerequisiteKind.Switch, Switch: DemoSwitch.WorkflowDefinition, RequiredValue: { } mode }:
+                await SetWorkflowDefinitionAsync(mode);
                 break;
         }
 
@@ -1060,6 +1108,12 @@
         { Habitat: "FoundryHosted" } => "Foundry hosted",
         _ => "Local (Aspire)"
     };
+    private string WorkflowDefinitionStamp => _workflowDefinition switch
+    {
+        null => "Unavailable",
+        { Mode: DemoSwitchValues.WorkflowDefinitionYaml } => "YAML",
+        _ => "Code-built"
+    };
     // Each service is debugged separately, so the panel stamp counts how many are attached rather
     // than claiming a single answer for all of them.
     private string BreakpointStamp => _breakpoints switch
@@ -1113,6 +1167,7 @@
         await LoadCaseMemoryAsync(CancellationToken.None);
         await LoadToolSourceAsync(CancellationToken.None);
         await LoadAgentHabitatAsync(CancellationToken.None);
+        await LoadWorkflowDefinitionAsync(CancellationToken.None);
         await LoadSecurityConsultAsync(CancellationToken.None);
 
         _pollingTokenSource = new CancellationTokenSource();
@@ -1150,6 +1205,12 @@
                     if (!_agentHabitatBusy)
                     {
                         await LoadAgentHabitatAsync(cancellationToken);
+                    }
+
+                    // So does the workflow definition, back to the code-built graph below Workflow.
+                    if (!_workflowDefinitionBusy)
+                    {
+                        await LoadWorkflowDefinitionAsync(cancellationToken);
                     }
 
                     if (!_securityConsultBusy)
@@ -1459,11 +1520,53 @@
         }
     }
 
+    private async Task LoadWorkflowDefinitionAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            _workflowDefinition = await WorkflowDefinitionClient.GetStatusAsync(cancellationToken);
+            _workflowDefinitionMessage = null;
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+        {
+            _workflowDefinition = null;
+            _workflowDefinitionMessage = $"Workflow definition unavailable: {exception.Message}";
+        }
+    }
+
+    private async Task SetWorkflowDefinitionAsync(string mode)
+    {
+        _workflowDefinitionBusy = true;
+        _workflowDefinitionOffer = null;
+
+        try
+        {
+            _workflowDefinition = await WorkflowDefinitionClient.SetModeAsync(mode, CancellationToken.None);
+            _workflowDefinitionMessage = null;
+        }
+        catch (ApiProblemException exception) when (exception.RequiredStage is { } stage)
+        {
+            _workflowDefinitionOffer = new StageOffer(stage, mode, exception.Message);
+            _workflowDefinitionMessage = null;
+        }
+        catch (Exception exception)
+        {
+            _workflowDefinitionMessage = $"Workflow definition change failed: {exception.Message}";
+        }
+        finally
+        {
+            _workflowDefinitionBusy = false;
+        }
+    }
+
     private Task AcceptToolSourceOfferAsync() =>
         AcceptStageOfferAsync(_toolSourceOffer, () => _toolSourceOffer = null, SetToolSourceAsync, message => _toolSourceMessage = message);
 
     private Task AcceptAgentHabitatOfferAsync() =>
         AcceptStageOfferAsync(_agentHabitatOffer, () => _agentHabitatOffer = null, SetAgentHabitatAsync, message => _agentHabitatMessage = message);
+
+    private Task AcceptWorkflowDefinitionOfferAsync() =>
+        AcceptStageOfferAsync(_workflowDefinitionOffer, () => _workflowDefinitionOffer = null, SetWorkflowDefinitionAsync, message => _workflowDefinitionMessage = message);
 
     // The stage the switch asked for, then the switch. The stage alone, not the beat: the presenter
     // asked for the switch, so the beat's starting conditions - its scenario, the switch at LOCAL -
@@ -1517,6 +1620,9 @@
 
     private static string HabitatLabel(string habitat) =>
         string.Equals(habitat, DemoSwitchValues.HabitatFoundryHosted, StringComparison.OrdinalIgnoreCase) ? "FOUNDRY HOSTED" : "LOCAL (Aspire)";
+
+    private static string WorkflowDefinitionLabel(string mode) =>
+        string.Equals(mode, DemoSwitchValues.WorkflowDefinitionYaml, StringComparison.OrdinalIgnoreCase) ? "YAML" : "CODE-BUILT";
 
     // A switch the stage refused: the stage it named, the value asked for, and the service's reason.
     private sealed record StageOffer(DemoStage Stage, string Value, string Reason);

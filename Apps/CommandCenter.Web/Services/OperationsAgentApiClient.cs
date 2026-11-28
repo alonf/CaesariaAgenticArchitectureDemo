@@ -100,6 +100,8 @@ internal sealed class OperationsAgentApiClient
             static payload => payload.GetProperty("evidencePresent").GetBoolean() ? DemoSwitchValues.EvidencePresent : DemoSwitchValues.EvidenceAbsent, values, cancellationToken);
         await TryReadSwitchAsync(DemoSwitch.AgentHabitat, "/api/operations-agent/habitat/",
             static payload => payload.GetProperty("habitat").GetString(), values, cancellationToken);
+        await TryReadSwitchAsync(DemoSwitch.WorkflowDefinition, "/api/operations-agent/workflow-definition/",
+            static payload => payload.GetProperty("mode").GetString(), values, cancellationToken);
         return values;
     }
 

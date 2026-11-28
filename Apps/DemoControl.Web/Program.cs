@@ -84,6 +84,12 @@ builder.Services.AddHttpClient<AgentHabitatApiClient>((serviceProvider, client) 
     client.BaseAddress = new Uri(options.OperationsAgentBaseUri, UriKind.Absolute);
     client.Timeout = operationsAgentTimeout;
 });
+builder.Services.AddHttpClient<WorkflowDefinitionApiClient>((serviceProvider, client) =>
+{
+    var options = serviceProvider.GetRequiredService<IOptions<DemoControlWebOptions>>().Value;
+    client.BaseAddress = new Uri(options.OperationsAgentBaseUri, UriKind.Absolute);
+    client.Timeout = operationsAgentTimeout;
+});
 // The debuggers the presenter can put on a service, in picker order. Each is an adapter over an
 // IDE's own attach mechanism; the services never learn which one is on them.
 builder.Services.AddSingleton<IDebuggerAdapter, VsCodeAttachService>();
