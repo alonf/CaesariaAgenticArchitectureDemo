@@ -118,7 +118,7 @@ public sealed class StageCatalog
                 new(DemoSurface.CommandCenter, "Click Ask agent.", "One tool call over 2 round trips."),
                 new(DemoSurface.CommandCenter, "Click Ask \"Why?\" (same session).", "The session supplies the earlier question and answer. Inspect the trace: the model may reuse that context or request a fresh authoritative read.")
             ],
-            "Conversation continuity is useful context, not evidence about reality: the agent did not re-check the city."),
+            "Conversation continuity is useful context, not evidence about reality: only a fresh Hub read establishes the current state."),
 
         [DemoStage.Knowledge] = new(
             [
