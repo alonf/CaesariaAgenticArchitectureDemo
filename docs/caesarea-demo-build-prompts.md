@@ -796,6 +796,18 @@ Add tests for:
 >
 > **An elicitation solved a single interaction. A workflow solves a process.**
 
+### As built (Stage 8)
+
+The workflow runs under two definitions selected live in Demo Director — the code-built
+`WorkflowBuilder` graph and `workflows/restore-remediation.yaml` executed by the C# declarative
+runtime — over one step library and one host. The approval activity is the framework's
+`RequestPort` (code) or `RequestExternalInput` (YAML), answered through the existing operator
+approval panel; the host, not the definition, decides whether approval is required (from a fresh
+authoritative read) and accepts it only for the exact state revision the operator was shown. The
+YAML is loaded from disk on every run and refused before it runs when the runtime would silently
+skip part of it. Checkpoint/resume (item 9) is proven in-memory by a test and otherwise deferred:
+the service persists no checkpoints. See [Stage 8 — Workflow](prompts/08-workflow.md).
+
 ---
 
 ## 7. Prompt 5 — Event-Driven Agent

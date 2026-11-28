@@ -98,7 +98,7 @@ grows one capability at a time, and each stage maps to a concrete MAF concept:
 | Skills | `AgentSkillsProvider` — progressive disclosure of documented, auditable procedures |
 | McpTools | MCP server (`ModelContextProtocol.AspNetCore`) + runtime tool discovery (`McpClient`) |
 | InteractiveInput | MCP Multi Round-Trip Requests — `InputRequiredException` + elicitation handler |
-| Workflow | `Microsoft.Agents.AI.Workflows` — code-built graph (`WorkflowBuilder`), approval-gate node, self-rendered diagram |
+| Workflow | `Microsoft.Agents.AI.Workflows` — code-built graph (`WorkflowBuilder`) or declarative YAML (`DeclarativeWorkflowBuilder`), `RequestPort` approval gate, self-rendered diagram with the run's path |
 | ToolApproval | `ApprovalRequiredAIFunction` — the model selects a protected capability and the framework intercepts it |
 | MultiAgent | A second agent with its own permission boundary, consulted as a remote capability (`AsAIFunction` over MCP) |
 | A2ADelegation | `Microsoft.Agents.AI.A2A` — a peer agent in another domain, discovered by its agent card and given a task (`A2ACardResolver`, `A2AAgent`) |
@@ -153,13 +153,17 @@ The demo runs as one application with a presenter-controlled `DemoStage`:
   in the records it can access. Stage 10's Security Agent *holds* the secret and must be stopped
   from saying it; this one was never given it. Context minimisation beats output sanitisation
   wherever it is achievable.
-- `DemoStage=Workflow` — remediation becomes an **explicit code-built workflow**: validate,
-  policy, an operator-approval gate when a manual override would be cleared, execute, verify, and
-  a maintenance work item when the correction does not hold. The agent stops writing and starts
-  *requesting* the operation; the command carries the state revision it was decided on, so a
-  picture that moved is refused rather than acted on. The graph renders its own Mermaid diagram
-  (`WorkflowVisualizer`), live steps stream to the Command Center, and the equivalent declarative
-  YAML is displayed beside it.
+- `DemoStage=Workflow` — remediation becomes an **explicit workflow**: validate, policy, an
+  operator-approval gate (a framework `RequestPort`) when a manual override would be cleared,
+  execute, verify, and a maintenance work item when the correction does not hold. The agent stops
+  writing and starts *requesting* the operation; the command carries the state revision it was
+  decided on, so a picture that moved is refused rather than acted on. One step library runs under
+  two definitions, switched live in Demo Director: the code-built graph, or
+  `workflows/restore-remediation.yaml` executed by the C# declarative runtime and read from disk
+  on every run. The host owns the approval and the invariants — deleting the gate from the YAML or
+  forging its arguments cannot authorize a restore, and a file the runtime would partly skip is
+  refused before it runs. Live steps stream to the Command Center and the diagram (generated from
+  the graph, or derived from the YAML) colors the path the run took.
 - `DemoStage=Hosting` — the same Operations Agent, **hosted by Microsoft Foundry**. A switchboard
   toggle (`Habitat: LOCAL / FOUNDRY HOSTED`) routes the Command Center's question to the deployed
   agent: the platform owns the runtime, the endpoint and the agent's Entra identity, the Energy Hub
