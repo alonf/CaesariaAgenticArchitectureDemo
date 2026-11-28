@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Microsoft.Agents.AI.Workflows;
+using Microsoft.Extensions.Logging;
 using OperationsAgent.Api.Services;
 using OperationsAgent.Contracts;
 
@@ -568,6 +569,26 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Fact]
+    public void ARefusedYamlIsLoggedWithItsFileHashReasonAndCorrelation()
+    {
+        // The panel shows the refusal to the presenter; the log keeps it for whoever reads the
+        // service afterwards - which file, which bytes, why, and which request asked.
+        using var yaml = TemporaryYaml.FromRepository(content => ApplyMalformedEdit("kind-if", content));
+        var log = new RecordingLogger<RemediationWorkflowService>();
+        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path, logger: log);
+
+        var started = world.Service.TryStartRun("L-417", "wf-logged-refusal-corr");
+
+        Assert.Equal(RemediationStartOutcome.DefinitionRejected, started.Outcome);
+        var entry = Assert.Single(log.Entries, entry => entry.EventId.Id == 2648);
+        Assert.Equal(LogLevel.Warning, entry.Level);
+        Assert.Contains(yaml.Path, entry.Message, StringComparison.Ordinal);
+        Assert.Contains(world.Service.GetDefinition().Source.ContentHash!, entry.Message, StringComparison.Ordinal);
+        Assert.Contains("kind: If", entry.Message, StringComparison.Ordinal);
+        Assert.Contains("wf-logged-refusal-corr", entry.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task AYamlEditOnDiskIsUsedByTheNextRunWithoutARebuild()
     {
         using var yaml = TemporaryYaml.FromRepository(content => content);
@@ -831,6 +852,24 @@ public sealed class RemediationWorkflowServiceTests
         OperationalContext.None,
         StateRevision: 1);
 
+    private sealed class RecordingLogger<T> : ILogger<T>
+    {
+        public List<(LogLevel Level, EventId EventId, string Message)> Entries { get; } = [];
+
+        public IDisposable? BeginScope<TState>(TState state)
+            where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            lock (Entries)
+            {
+                Entries.Add((logLevel, eventId, formatter(state, exception)));
+            }
+        }
+    }
+
     /// <summary>
     /// A copy of the repository's YAML definition in a temporary file, so a test can edit it the
     /// way a presenter would without touching the file the demo runs.
@@ -877,7 +916,8 @@ public sealed class RemediationWorkflowServiceTests
             OperationsAgentWorkflowDefinitionMode mode,
             EnergyOperationalTwin initialTwin,
             bool applyRestoreToTwin = true,
-            string? yamlPath = null)
+            string? yamlPath = null,
+            ILogger<RemediationWorkflowService>? logger = null)
         {
             Twin = initialTwin;
             _applyRestoreToTwin = applyRestoreToTwin;
@@ -952,7 +992,7 @@ public sealed class RemediationWorkflowServiceTests
                 new RemediationWorkflowFile(YamlPath),
                 TimeProvider.System,
                 NullLoggerFactory.Instance,
-                NullLogger<RemediationWorkflowService>.Instance);
+                logger ?? NullLogger<RemediationWorkflowService>.Instance);
         }
 
         public EnergyOperationalTwin Twin { get; private set; }
