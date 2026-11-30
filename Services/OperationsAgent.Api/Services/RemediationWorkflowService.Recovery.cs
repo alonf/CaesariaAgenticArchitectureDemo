@@ -28,6 +28,13 @@ public sealed partial class RemediationWorkflowService
                     continue;
                 }
 
+                if (state.Deadline is { } deadline && deadline <= Now && !state.CancellationRequested)
+                {
+                    state.Withdraw("Withdrawn: the approval window expired while the service was down; nothing was executed.", Now);
+                    RemediationWorkflowLog.RunExpiredOnResume(_logger, state.RunId, state.AssetId, deadline, state.CorrelationId);
+                    continue;
+                }
+
                 if (WithdrawalReason(state) is { } reason)
                 {
                     state.Withdraw(reason, Now);
@@ -85,12 +92,6 @@ public sealed partial class RemediationWorkflowService
         if (state.CancellationRequested)
         {
             return "Withdrawn: the run was cancelled before it was resumed; nothing was executed.";
-        }
-
-        if (state.Deadline is { } deadline && deadline <= Now)
-        {
-            RemediationWorkflowLog.RunExpiredOnResume(_logger, state.RunId, state.AssetId, deadline, state.CorrelationId);
-            return "Withdrawn: the approval window expired while the service was down; nothing was executed.";
         }
 
         var stage = _stageGate.GetCurrent();
