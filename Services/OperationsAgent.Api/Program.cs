@@ -126,7 +126,20 @@ builder.Services.AddHttpClient(WorkforceDelegation.HttpClientName, (serviceProvi
 // the declarative YAML read from the repository on every run.
 builder.Services.AddSingleton<WorkflowDefinitionSwitch>();
 builder.Services.AddSingleton(new RemediationWorkflowFile(RemediationWorkflowYaml.LocateRepositoryFile()));
+// ...and with the presenter-selected durability: in memory, or checkpointed to a file store
+// (outside the repository unless configured) so a run waiting for approval survives a restart.
+builder.Services.AddSingleton<WorkflowDurabilitySwitch>();
+builder.Services.AddSingleton(serviceProvider =>
+{
+    var options = serviceProvider.GetRequiredService<IOptions<OperationsAgentApiOptions>>().Value;
+    return new RemediationRunStore(string.IsNullOrWhiteSpace(options.WorkflowCheckpointDirectory)
+        ? RemediationRunStore.DefaultRootDirectory
+        : options.WorkflowCheckpointDirectory);
+});
+builder.Services.AddSingleton(serviceProvider => new RemediationWorkflowOptions(TimeSpan.FromSeconds(
+    serviceProvider.GetRequiredService<IOptions<OperationsAgentApiOptions>>().Value.WorkflowRunBudgetSeconds)));
 builder.Services.AddSingleton<RemediationWorkflowService>();
+builder.Services.AddHostedService<RemediationRunRecovery>();
 // The HTTP client the MCP transport rides on; service discovery and the standard resilience
 // pipeline apply like any other outbound client.
 builder.Services.AddHttpClient("energyhub-mcp", (serviceProvider, client) =>
@@ -419,6 +432,38 @@ workflowDefinition.MapPost("/", (HttpContext context, OperationsAgentWorkflowDef
     var correlationId = context.GetCorrelationId();
     OperationsAgentEndpointLog.WorkflowDefinitionSelected(logger, status.Mode, correlationId);
     return Results.Ok(new OperationsAgentWorkflowDefinitionModeStatus(definitionSwitch.Current));
+});
+
+// Presenter toggle: where new remediation runs keep their state - only in memory, or checkpointed
+// to a file store so a run waiting for approval survives a restart. Built like the definition
+// switch: the POST is gated to the Workflow stage, the GET is ungated for the Command Center's
+// badge, and a run reads it once, so a flip never changes a run already in flight.
+var workflowDurability = app.MapGroup("/api/operations-agent/workflow-durability")
+    .WithTags("Workflow Durability");
+
+workflowDurability.MapGet("/", (WorkflowDurabilitySwitch durabilitySwitch) =>
+    TypedResults.Ok(new OperationsAgentWorkflowDurabilityModeStatus(durabilitySwitch.Current)));
+workflowDurability.MapPost("/", (HttpContext context, OperationsAgentWorkflowDurabilityModeStatus status, WorkflowDurabilitySwitch durabilitySwitch, DemoStageGate stageGate, ILoggerFactory loggerFactory) =>
+{
+    if (!Enum.IsDefined(status.Mode))
+    {
+        return Results.Problem(ProblemDetailsFactory.Create(
+            StatusCodes.Status400BadRequest,
+            "Unknown workflow durability",
+            $"'{status.Mode}' is not a defined workflow durability mode.",
+            context.GetCorrelationId()));
+    }
+
+    if (stageGate.GetCurrent().Id < DemoStage.Workflow)
+    {
+        return CreateSwitchStageProblem(context, stageGate, DemoStage.Workflow, "Workflow durability toggle disabled in the current demo stage", "Selecting the workflow durability");
+    }
+
+    durabilitySwitch.Current = status.Mode;
+    var logger = loggerFactory.CreateLogger("OperationsAgent.Api.WorkflowDurabilityEndpoint");
+    var correlationId = context.GetCorrelationId();
+    OperationsAgentEndpointLog.WorkflowDurabilitySelected(logger, status.Mode, correlationId);
+    return Results.Ok(new OperationsAgentWorkflowDurabilityModeStatus(durabilitySwitch.Current));
 });
 
 // Presenter toggle: whether the agent may consult the Security Operations Agent. The same

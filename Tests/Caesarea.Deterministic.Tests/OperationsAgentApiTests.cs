@@ -396,6 +396,46 @@ public sealed class OperationsAgentApiTests
     }
 
     [Fact]
+    public async Task TheWorkflowDurabilityToggleIsRefusedBelowTheWorkflowStageAndReadableAtAnyStage()
+    {
+        await using var world = new ApiWorld(DemoStage.InteractiveInput);
+        using var client = world.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/operations-agent/workflow-durability/",
+            new OperationsAgentWorkflowDurabilityModeStatus(OperationsAgentWorkflowDurabilityMode.Checkpointed),
+            JsonOptions,
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Equal("Workflow", await ReadRequiredStageAsync(response));
+
+        var status = await client.GetFromJsonAsync<OperationsAgentWorkflowDurabilityModeStatus>(
+            "/api/operations-agent/workflow-durability/", JsonOptions, TestContext.Current.CancellationToken);
+        Assert.Equal(OperationsAgentWorkflowDurabilityMode.InMemory, status!.Mode);
+    }
+
+    [Fact]
+    public async Task TheWorkflowDurabilityToggleFlipsAndTheDefinitionCardFollows()
+    {
+        await using var world = new ApiWorld(DemoStage.Workflow);
+        using var client = world.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/operations-agent/workflow-durability/",
+            new OperationsAgentWorkflowDurabilityModeStatus(OperationsAgentWorkflowDurabilityMode.Checkpointed),
+            JsonOptions,
+            TestContext.Current.CancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        var definition = await client.GetFromJsonAsync<OperationsAgentWorkflowDefinition>(
+            "/api/operations-agent/remediation/definition", JsonOptions, TestContext.Current.CancellationToken);
+
+        Assert.Equal(OperationsAgentWorkflowDurabilityMode.Checkpointed, definition!.Durability);
+        Assert.NotNull(definition.ServiceStartedAt);
+    }
+
+    [Fact]
     public async Task TheWorkflowDefinitionToggleFlipsAndTheDefinitionFollows()
     {
         await using var world = new ApiWorld(DemoStage.Workflow);
@@ -527,6 +567,8 @@ public sealed class OperationsAgentApiTests
             _factory = new WebApplicationFactory<FoundryOperationsAgent>().WithWebHostBuilder(builder =>
             {
                 builder.UseEnvironment("Development");
+                // Never the presenter's own checkpoint store: each world gets an empty one.
+                builder.UseSetting("OperationsAgentApi:WorkflowCheckpointDirectory", CheckpointDirectory);
                 builder.ConfigureServices(services =>
                 {
                     services.RemoveAll<IOperationsAgent>();
@@ -558,6 +600,8 @@ public sealed class OperationsAgentApiTests
         }
 
         public FakeOperationsAgent Agent { get; } = new();
+
+        public string CheckpointDirectory { get; } = Path.Combine(Path.GetTempPath(), "caesarea-api-runs-" + Guid.NewGuid().ToString("N"));
 
         public IServiceProvider Services => _factory.Services;
 

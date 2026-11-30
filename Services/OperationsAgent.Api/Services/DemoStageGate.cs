@@ -35,6 +35,12 @@ public sealed class DemoStageGate
     public bool IsAgentEnabled => GetCurrent().Id >= DemoStage.InvestigationAgent;
 
     /// <summary>
+    /// Gets a value indicating whether the gate holds an authoritative stage - pushed by the
+    /// switchboard or reconciled from the Command Center - rather than the startup assumption.
+    /// </summary>
+    public bool IsAuthoritative => GetCurrent().AppliedAt > DateTimeOffset.MinValue;
+
+    /// <summary>
     /// Gets the current demo stage.
     /// </summary>
     /// <returns>The current stage.</returns>

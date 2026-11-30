@@ -28,4 +28,10 @@ internal static partial class OperationsAgentEndpointLog
         Level = LogLevel.Information,
         Message = "Remediation workflow definition set to {DefinitionMode} for subsequent runs. CorrelationId: {CorrelationId}.")]
     internal static partial void WorkflowDefinitionSelected(ILogger logger, OperationsAgentWorkflowDefinitionMode definitionMode, string correlationId);
+
+    [LoggerMessage(
+        EventId = 2688,
+        Level = LogLevel.Information,
+        Message = "Remediation workflow durability set to {Durability} for subsequent runs. CorrelationId: {CorrelationId}.")]
+    internal static partial void WorkflowDurabilitySelected(ILogger logger, OperationsAgentWorkflowDurabilityMode durability, string correlationId);
 }

@@ -262,7 +262,8 @@ public sealed class DemoDirectorTests
             [DemoSwitch.SecurityConsult] = DemoSwitchValues.Off,
             [DemoSwitch.WorkKnowledge] = DemoSwitchValues.EvidencePresent,
             [DemoSwitch.AgentHabitat] = DemoSwitchValues.HabitatLocal,
-            [DemoSwitch.WorkflowDefinition] = DemoSwitchValues.WorkflowDefinitionCode
+            [DemoSwitch.WorkflowDefinition] = DemoSwitchValues.WorkflowDefinitionCode,
+            [DemoSwitch.WorkflowDurability] = DemoSwitchValues.WorkflowDurabilityInMemory
         };
 
         public bool FailReads { get; set; }

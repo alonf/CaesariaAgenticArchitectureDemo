@@ -77,6 +77,20 @@ internal sealed class OperationsAgentApiOptions : IValidatableObject
     [Required]
     public string SkillsDirectory { get; set; } = "skills";
 
+    /// <summary>
+    /// Gets or sets the folder checkpointed remediation runs are stored in, one sub-folder per
+    /// run. Empty selects the default: a folder under the user's local application data, outside
+    /// the repository. Created on demand.
+    /// </summary>
+    public string WorkflowCheckpointDirectory { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the remediation run budget in seconds: a run's absolute deadline is its start
+    /// plus this. Shorten it only to rehearse an approval window expiring while the service is down.
+    /// </summary>
+    [Range(10, 3600)]
+    public int WorkflowRunBudgetSeconds { get; set; } = 300;
+
     /// <inheritdoc />
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

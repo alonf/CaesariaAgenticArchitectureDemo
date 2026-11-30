@@ -161,6 +161,18 @@ public static partial class RemediationWorkflowYaml
     }
 
     /// <summary>
+    /// Hashes YAML text the way a recorded snapshot is checked: a short SHA-256 prefix of its
+    /// UTF-8 bytes.
+    /// </summary>
+    /// <param name="content">The YAML text.</param>
+    /// <returns>The short content hash.</returns>
+    public static string HashText(string content)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(content)))[..12];
+    }
+
+    /// <summary>
     /// Checks a file's text and builds it with the declarative runtime, treating any warning the
     /// builder logs as a refusal. Whatever goes wrong while checking - including a half-edited
     /// file the object model cannot make sense of - is a refusal with its reason, never a crash.

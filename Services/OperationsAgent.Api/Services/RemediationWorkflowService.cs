@@ -1,7 +1,9 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Reflection;
+using System.Text.Json;
 using Microsoft.Agents.AI.Workflows;
+using Microsoft.Agents.AI.Workflows.Checkpointing;
 using Microsoft.Agents.AI.Workflows.Declarative;
 using Microsoft.Extensions.AI;
 
@@ -41,30 +43,40 @@ public sealed record RemediationStartResult(
 /// Hosts the remediation workflow: validate, policy, an operator-approval gate when policy demands
 /// one, execute, verify, a maintenance work item when the correction did not hold, complete. The
 /// same steps run under either of two definitions - the graph built in C#, or the declarative YAML
-/// file - selected at runtime. The host owns everything the definitions must not: the run record,
-/// the operator's approval, the live step view, and the outcome.
+/// file - selected at runtime, and with either of two durabilities - in memory, or checkpointed to
+/// a file store so a run waiting for approval survives a restart. The host owns everything the
+/// definitions must not: the run record, the operator's approval, the live step view, and the outcome.
 /// </summary>
-public sealed partial class RemediationWorkflowService
+public sealed partial class RemediationWorkflowService : IAsyncDisposable
 {
-    private static readonly TimeSpan RunBudget = TimeSpan.FromMinutes(5);
     private const int MaxRetainedRuns = 20;
     private const int MaxConcurrentRuns = 8;
     private const string ApprovalStep = DeclarativeRemediationHost.ApprovalStep;
 
+    // The code-built graph's checkpoints carry the plan and the twin as JSON; the declarative
+    // runtime serializes its own state with its own contract.
+    private static readonly JsonSerializerOptions CodeCheckpointJson = CaesareaJsonDefaults.CreateSerializerOptions();
+
     private readonly RemediationSteps _steps;
     private readonly PendingApprovalStore _pendingApprovals;
+    private readonly DemoStageGate _stageGate;
     private readonly WorkflowDefinitionSwitch _definitionSwitch;
+    private readonly WorkflowDurabilitySwitch _durabilitySwitch;
     private readonly RemediationWorkflowFile _workflowFile;
+    private readonly RemediationRunStore _runStore;
+    private readonly RemediationWorkflowOptions _options;
     private readonly TimeProvider _timeProvider;
     private readonly ILoggerFactory _loggerFactory;
     private readonly ILogger<RemediationWorkflowService> _logger;
-    private readonly ConcurrentDictionary<string, RunState> _runs = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, RemediationRunState> _runs = new(StringComparer.Ordinal);
+    private readonly ConcurrentQueue<RemediationRunState> _awaitingResume = new();
     private readonly ConcurrentQueue<string> _runOrder = new();
     private readonly Lock _startGate = new();
     private readonly string _codeMermaid;
     private readonly RemediationTopology _codeTopology;
     private readonly Lock _yamlGate = new();
     private CheckedYaml? _lastCheckedYaml;
+    private volatile bool _stopping;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="RemediationWorkflowService"/> class. The
@@ -77,8 +89,11 @@ public sealed partial class RemediationWorkflowService
     /// <param name="pendingApprovals">The operator-approval bridge the Command Center answers.</param>
     /// <param name="stageGate">The demo stage gate rechecked immediately before any command.</param>
     /// <param name="definitionSwitch">The presenter's choice of definition for new runs.</param>
+    /// <param name="durabilitySwitch">The presenter's choice of durability for new runs.</param>
     /// <param name="workflowFile">Where the declarative YAML definition lives.</param>
-    /// <param name="timeProvider">The time source for step timestamps.</param>
+    /// <param name="runStore">The file store checkpointed runs live in.</param>
+    /// <param name="options">The run budget.</param>
+    /// <param name="timeProvider">The time source for step timestamps and deadlines.</param>
     /// <param name="loggerFactory">The factory used for step and runtime loggers.</param>
     /// <param name="logger">The service logger.</param>
     public RemediationWorkflowService(
@@ -88,7 +103,10 @@ public sealed partial class RemediationWorkflowService
         PendingApprovalStore pendingApprovals,
         DemoStageGate stageGate,
         WorkflowDefinitionSwitch definitionSwitch,
+        WorkflowDurabilitySwitch durabilitySwitch,
         RemediationWorkflowFile workflowFile,
+        RemediationRunStore runStore,
+        RemediationWorkflowOptions options,
         TimeProvider timeProvider,
         ILoggerFactory loggerFactory,
         ILogger<RemediationWorkflowService> logger)
@@ -96,10 +114,13 @@ public sealed partial class RemediationWorkflowService
         ArgumentNullException.ThrowIfNull(readGateway);
         ArgumentNullException.ThrowIfNull(commandGateway);
         ArgumentNullException.ThrowIfNull(workItems);
-        ArgumentNullException.ThrowIfNull(stageGate);
+        _stageGate = stageGate ?? throw new ArgumentNullException(nameof(stageGate));
         _pendingApprovals = pendingApprovals ?? throw new ArgumentNullException(nameof(pendingApprovals));
         _definitionSwitch = definitionSwitch ?? throw new ArgumentNullException(nameof(definitionSwitch));
+        _durabilitySwitch = durabilitySwitch ?? throw new ArgumentNullException(nameof(durabilitySwitch));
         _workflowFile = workflowFile ?? throw new ArgumentNullException(nameof(workflowFile));
+        _runStore = runStore ?? throw new ArgumentNullException(nameof(runStore));
+        _options = options ?? throw new ArgumentNullException(nameof(options));
         _timeProvider = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
         _loggerFactory = loggerFactory ?? throw new ArgumentNullException(nameof(loggerFactory));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
@@ -108,7 +129,17 @@ public sealed partial class RemediationWorkflowService
         var inspection = CreateRemediationWorkflow(new RemediationRunRecord(new RemediationRequest("inspection", "inspection")));
         _codeMermaid = WorkflowVisualizer.ToMermaidString(inspection);
         _codeTopology = RemediationTopology.FromWorkflow(inspection);
+        ServiceStartedAt = timeProvider.GetUtcNow();
+
+        // Checkpointed runs from an earlier process are known from the first request on, so a
+        // Command Center still following one never sees it vanish while it waits to be resumed.
+        LoadPersistedRuns();
     }
+
+    /// <summary>
+    /// Gets when this service instance started.
+    /// </summary>
+    public DateTimeOffset ServiceStartedAt { get; }
 
     /// <summary>
     /// Gets the definition the next run would execute. For YAML the file is read from disk now,
@@ -123,18 +154,22 @@ public sealed partial class RemediationWorkflowService
                 new OperationsAgentWorkflowDefinitionSource(OperationsAgentWorkflowDefinitionMode.Code),
                 _codeMermaid,
                 _codeTopology.Edges,
-                ReadYamlForDisplay());
+                ReadYamlForDisplay(),
+                Durability: _durabilitySwitch.Current,
+                ServiceStartedAt: ServiceStartedAt);
         }
 
         try
         {
             var yaml = LoadYaml();
             return new OperationsAgentWorkflowDefinition(
-                yaml.Source, yaml.Topology.ToMermaid(), yaml.Topology.Edges, yaml.Content, yaml.EngineMermaid);
+                yaml.Source, yaml.Topology.ToMermaid(), yaml.Topology.Edges, yaml.Content, yaml.EngineMermaid,
+                Durability: _durabilitySwitch.Current, ServiceStartedAt: ServiceStartedAt);
         }
         catch (RemediationDefinitionException rejected)
         {
-            return new OperationsAgentWorkflowDefinition(rejected.Definition, string.Empty, [], rejected.Content, Error: rejected.Message);
+            return new OperationsAgentWorkflowDefinition(rejected.Definition, string.Empty, [], rejected.Content, Error: rejected.Message,
+                Durability: _durabilitySwitch.Current, ServiceStartedAt: ServiceStartedAt);
         }
     }
 
@@ -165,8 +200,10 @@ public sealed partial class RemediationWorkflowService
         ArgumentException.ThrowIfNullOrWhiteSpace(assetId);
         ArgumentException.ThrowIfNullOrWhiteSpace(correlationId);
 
-        // Read once: the run keeps the definition it started with, whatever the switch says later.
+        // Read once: the run keeps the definition and the durability it started with, whatever the
+        // switches say later.
         var mode = _definitionSwitch.Current;
+        var durability = _durabilitySwitch.Current;
         RemediationYamlDefinition? yaml = null;
 
         if (mode == OperationsAgentWorkflowDefinitionMode.Yaml)
@@ -199,34 +236,59 @@ public sealed partial class RemediationWorkflowService
                 return new RemediationStartResult(RemediationStartOutcome.CapacityReached);
             }
 
-            return new RemediationStartResult(RemediationStartOutcome.Started, StartRunCore(assetId, correlationId, yaml));
+            return new RemediationStartResult(RemediationStartOutcome.Started, StartRunCore(assetId, correlationId, yaml, durability));
         }
     }
 
-    private OperationsAgentWorkflowRunReport StartRunCore(string assetId, string correlationId, RemediationYamlDefinition? yaml)
+    private OperationsAgentWorkflowRunReport StartRunCore(
+        string assetId, string correlationId, RemediationYamlDefinition? yaml, OperationsAgentWorkflowDurabilityMode durability)
     {
         var runId = Guid.NewGuid().ToString("N");
-        var state = new RunState(
+        var startedAt = Now;
+        var checkpointed = durability == OperationsAgentWorkflowDurabilityMode.Checkpointed;
+        var state = new RemediationRunState(
             runId,
             new RemediationRunRecord(new RemediationRequest(assetId, correlationId)),
             yaml?.Source ?? new OperationsAgentWorkflowDefinitionSource(OperationsAgentWorkflowDefinitionMode.Code),
             yaml?.Topology ?? _codeTopology,
-            yaml);
+            yaml,
+            durability,
+            startedAt,
+            // An absolute deadline, stored with the run, so a resumed run keeps the one it had.
+            // With a debugger attached the presenter may be single-stepping the graph, so a run
+            // started then has none.
+            Debugger.IsAttached ? null : startedAt + _options.RunBudget,
+            checkpointed ? _runStore : null);
         _runs[runId] = state;
         _runOrder.Enqueue(runId);
         PruneRuns();
-        RemediationWorkflowLog.RunStarted(_logger, runId, assetId, state.Source.Mode, state.Source.ContentHash ?? "n/a", correlationId);
+        RemediationWorkflowLog.RunStarted(_logger, runId, assetId, state.Source.Mode, state.Source.ContentHash ?? "n/a", durability, correlationId);
 
-        _ = Task.Run(async () =>
+        try
+        {
+            // The record comes first: every checkpoint the engine writes belongs to a run the
+            // host already knows about.
+            state.PersistStart();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            state.Fail("Failed", $"The run could not be recorded in the checkpoint store {_runStore.RootDirectory}: {exception.Message} Nothing ran.", Now);
+            RemediationWorkflowLog.RunFailed(_logger, runId, assetId, correlationId, exception);
+            return state.ToReport();
+        }
+
+        Launch(state);
+        return state.ToReport();
+    }
+
+    private void Launch(RemediationRunState state) =>
+        state.Execution = Task.Run(async () =>
         {
             await RunCoreAsync(state);
             // The finished run becomes evictable; sweeping here keeps the tail bounded even when
             // no new run is started for a while.
             PruneRuns();
-        });
-
-        return state.ToReport();
-    }
+        }, CancellationToken.None);
 
     /// <summary>
     /// Gets the live report for one run.
@@ -263,7 +325,22 @@ public sealed partial class RemediationWorkflowService
     /// <returns>The number of runs cancelled.</returns>
     public int CancelActiveRuns()
     {
-        var cancelled = _runs.Values.Count(state => state.Cancel());
+        var cancelled = 0;
+
+        lock (_startGate)
+        {
+            foreach (var state in _runs.Values.Where(state => state.Cancel()))
+            {
+                cancelled++;
+
+                // A run restored from disk and not yet resumed has nothing running to observe the
+                // cancellation; it is withdrawn here, exactly as a running one would be.
+                if (state.Execution is null)
+                {
+                    state.Withdraw("Withdrawn: the demo stage moved back before the run was resumed; nothing was executed.", Now);
+                }
+            }
+        }
 
         if (cancelled > 0)
         {
@@ -351,6 +428,12 @@ public sealed partial class RemediationWorkflowService
         // A presenter console needs the recent tail, not every run since startup. An entry still
         // executing is skipped rather than ending the sweep, so one long-running approval cannot
         // hold the whole history in memory; it is retired on the next sweep after it finishes.
+        // A stopping service retires nothing: a run it abandoned must stay on disk to be resumed.
+        if (_stopping)
+        {
+            return;
+        }
+
         var examined = 0;
         var queued = _runOrder.Count;
 
@@ -364,21 +447,39 @@ public sealed partial class RemediationWorkflowService
 
             if (_runs.TryRemove(oldestRunId, out var removed))
             {
+                if (removed.Durability == OperationsAgentWorkflowDurabilityMode.Checkpointed)
+                {
+                    _runStore.Delete(removed.RunId);
+                }
+
                 removed.Dispose();
             }
         }
     }
 
-    private async Task RunCoreAsync(RunState state)
+    private async Task RunCoreAsync(RemediationRunState state)
     {
-        // The budget bounds an abandoned approval wait; with a debugger attached the presenter
-        // may be single-stepping the graph, so the budget is suspended.
-        using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(state.CancellationToken);
-        timeoutSource.CancelAfter(Debugger.IsAttached ? Timeout.InfiniteTimeSpan : RunBudget);
+        // The budget is the run's absolute deadline, so a run resumed after a restart keeps the
+        // time it had left rather than starting a fresh five minutes.
+        using var deadlineSource = state.Deadline is { } deadline
+            ? new CancellationTokenSource(Max(deadline - Now, TimeSpan.Zero), _timeProvider)
+            : new CancellationTokenSource();
+        using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(state.CancellationToken, deadlineSource.Token);
         var token = timeoutSource.Token;
+        FileSystemJsonCheckpointStore? checkpointStore = null;
 
         try
         {
+            CheckpointManager? checkpoints = null;
+
+            if (state.Durability == OperationsAgentWorkflowDurabilityMode.Checkpointed)
+            {
+                // One file store per run: the framework writes a checkpoint at every superstep.
+                checkpointStore = OpenCheckpoints(state);
+                checkpoints = CheckpointManager.CreateJson(checkpointStore, state.Yaml is null ? CodeCheckpointJson : null);
+                state.ResumeFrom = state.AwaitingResumedGate ? await FindGateCheckpointAsync(state, checkpoints, token) : null;
+            }
+
             #region WORKFLOW
             DemoBreakpoints.Pause(DemoSnippets.Workflow);
 
@@ -389,7 +490,7 @@ public sealed partial class RemediationWorkflowService
                 // reality, raise a maintenance work item when the correction did not hold, complete.
                 var workflow = CreateRemediationWorkflow(state.Record);
 
-                await using var run = await InProcessExecution.RunStreamingAsync(workflow, state.Record.Request, state.RunId, token);
+                await using var run = await OpenRunAsync(workflow, state.Record.Request, state, checkpoints, token);
                 await FollowCodeRunAsync(state, run, token);
             }
             else
@@ -398,7 +499,7 @@ public sealed partial class RemediationWorkflowService
                 // hashed and checked when the run started. Its steps call the same step library.
                 var workflow = state.Yaml.Build(_loggerFactory);
 
-                await using var run = await InProcessExecution.RunStreamingAsync(workflow, state.AssetId, state.RunId, token);
+                await using var run = await OpenRunAsync(workflow, state.AssetId, state, checkpoints, token);
                 await FollowYamlRunAsync(state, run, token);
             }
             #endregion
@@ -420,27 +521,122 @@ public sealed partial class RemediationWorkflowService
             state.CompleteIfRunning("Unresolved", "The workflow ended without yielding an outcome.", Now);
             RemediationWorkflowLog.RunCompleted(_logger, state.RunId, state.AssetId, state.Status, state.CorrelationId);
         }
+        catch (RemediationResumeException refused)
+        {
+            // Fail closed: a run that cannot be resumed exactly where it parked is reported, never executed.
+            state.Unresolve($"Not resumed after the restart: {refused.Message} Nothing was executed.", Now);
+            RemediationWorkflowLog.RunNotResumed(_logger, state.RunId, state.AssetId, refused.Message, state.CorrelationId);
+        }
         catch (OperationCanceledException)
         {
             state.Fail("Cancelled", "The workflow run was cancelled - the approval wait timed out, the approval was withdrawn, or the demo stage moved back.", Now);
             RemediationWorkflowLog.RunCancelled(_logger, state.RunId, state.AssetId, state.CorrelationId);
+        }
+        catch (Exception exception) when (state.AwaitingResumedGate)
+        {
+            // Whatever breaks before a resumed run has re-raised its gate is a checkpoint that
+            // could not be restored - the engine may fail lazily, on the first read of the stream.
+            var reason = $"its checkpoint could not be restored ({Unwrap(exception)?.Message}).";
+            state.Unresolve($"Not resumed after the restart: {reason} Nothing was executed.", Now);
+            RemediationWorkflowLog.RunNotResumed(_logger, state.RunId, state.AssetId, reason, state.CorrelationId);
         }
         catch (Exception exception)
         {
             state.Fail("Failed", DescribeFailure(null, exception), Now);
             RemediationWorkflowLog.RunFailed(_logger, state.RunId, state.AssetId, state.CorrelationId, exception);
         }
+        finally
+        {
+            checkpointStore?.Dispose();
+        }
+    }
+
+    // In memory the run lives in this process only. Checkpointed, the framework writes every
+    // superstep to the run's file store - and a run resumed after a restart continues from the
+    // checkpoint its gate was parked at, with the same pending request.
+    private async ValueTask<StreamingRun> OpenRunAsync<TInput>(
+        Workflow workflow, TInput input, RemediationRunState state, CheckpointManager? checkpoints, CancellationToken cancellationToken)
+        where TInput : notnull
+    {
+        if (checkpoints is null)
+        {
+            return await InProcessExecution.RunStreamingAsync(workflow, input, state.RunId, cancellationToken);
+        }
+
+        if (state.ResumeFrom is not { } checkpoint)
+        {
+            return await InProcessExecution.RunStreamingAsync(workflow, input, checkpoints, state.RunId, cancellationToken);
+        }
+
+        StreamingRun resumed;
+
+        try
+        {
+            resumed = await InProcessExecution.ResumeStreamingAsync(workflow, checkpoint, checkpoints, cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            throw new RemediationResumeException($"its checkpoint {ShortId(checkpoint.CheckpointId)} could not be restored ({exception.Message}).", exception);
+        }
+
+        state.MarkResumed(new OperationsAgentWorkflowResume(checkpoint.CheckpointId, Now, CurrentYamlHash(state)));
+        RemediationWorkflowLog.RunResumed(_logger, state.RunId, state.AssetId, checkpoint.CheckpointId, state.ParkedGate?.RequestId ?? "none", state.CorrelationId);
+        return resumed;
+    }
+
+    private FileSystemJsonCheckpointStore OpenCheckpoints(RemediationRunState state)
+    {
+        try
+        {
+            return _runStore.OpenCheckpoints(state.RunId);
+        }
+        catch (Exception exception) when (state.AwaitingResumedGate && exception is InvalidOperationException or IOException or UnauthorizedAccessException)
+        {
+            throw new RemediationResumeException($"its checkpoint store could not be read ({exception.Message}).", exception);
+        }
+    }
+
+    // A record that says "waiting" names the checkpoint its gate parked at; the latest checkpoint
+    // on disk must be exactly that one. Anything else - none at all, or a later one - means the
+    // engine's state and the host's record disagree, and a run is never continued on a guess.
+    private static async Task<CheckpointInfo> FindGateCheckpointAsync(
+        RemediationRunState state, CheckpointManager checkpoints, CancellationToken cancellationToken)
+    {
+        var gate = state.ParkedGate ?? throw new RemediationResumeException("its record names no approval gate.");
+        CheckpointInfo? latest;
+
+        try
+        {
+            latest = await checkpoints.GetLatestCheckpointAsync(state.RunId, cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            throw new RemediationResumeException($"its checkpoint index could not be read ({exception.Message}).", exception);
+        }
+
+        return latest switch
+        {
+            null => throw new RemediationResumeException("no checkpoint was found for it."),
+            _ when latest.CheckpointId != gate.CheckpointId => throw new RemediationResumeException(
+                $"its latest checkpoint {ShortId(latest.CheckpointId)} is not the one its gate parked at ({ShortId(gate.CheckpointId)})."),
+            _ => latest
+        };
     }
 
     // The code-built graph reports its own nodes as executors. The approval port reports its
     // request and its response as executor events too; the gate's row is driven by the request
-    // (Waiting) and the operator's answer instead, so it appears once.
-    private async Task FollowCodeRunAsync(RunState state, StreamingRun run, CancellationToken cancellationToken)
+    // (Waiting) and the operator's answer instead, so it appears once. The operator is asked once
+    // the superstep that raised the request has completed - for a checkpointed run, that is when
+    // the gate's checkpoint is on disk.
+    private async Task FollowCodeRunAsync(RemediationRunState state, StreamingRun run, CancellationToken cancellationToken)
     {
         string? failure = null;
+        ExternalRequest? raisedGate = null;
 
         await foreach (var workflowEvent in run.WatchStreamAsync(cancellationToken))
         {
+            GuardResume(state, workflowEvent, request => request.PortInfo.PortId == ApprovalStep);
+
             switch (workflowEvent)
             {
                 case ExecutorInvokedEvent invoked:
@@ -460,13 +656,26 @@ public sealed partial class RemediationWorkflowService
                 case WorkflowErrorEvent error:
                     failure ??= DescribeFailure(null, error.Data as Exception);
                     break;
+                case RequestInfoEvent request when request.Request.PortInfo.PortId == ApprovalStep && state.AwaitingResumedGate:
+                    // The resumed gate: its checkpoint is the one the run was restored from.
+                    state.AwaitingResumedGate = false;
+                    await AnswerCodeGateAsync(state, run, request.Request, state.ParkedGate!.CheckpointId, cancellationToken);
+                    break;
                 case RequestInfoEvent request when request.Request.PortInfo.PortId == ApprovalStep:
-                    var approved = await AskOperatorAsync(state, request.Request.RequestId, cancellationToken);
-                    state.FinishStep(ApprovalStep, state.Record.Approval, Now);
-                    await run.SendResponseAsync(request.Request.CreateResponse(approved));
+                    raisedGate = request.Request;
                     break;
                 case RequestInfoEvent unexpected:
                     throw new InvalidOperationException($"The workflow asked for input on port '{unexpected.Request.PortInfo.PortId}', which this host does not answer.");
+                case SuperStepCompletedEvent completed:
+                    var checkpointId = NoteCheckpoint(state, completed);
+
+                    if (raisedGate is { } gate)
+                    {
+                        raisedGate = null;
+                        await AnswerCodeGateAsync(state, run, gate, checkpointId, cancellationToken);
+                    }
+
+                    break;
                 case WorkflowOutputEvent output when output.Is<RemediationOutcome>():
                     state.Complete(output.As<RemediationOutcome>()!);
                     break;
@@ -485,15 +694,26 @@ public sealed partial class RemediationWorkflowService
         }
     }
 
+    private async Task AnswerCodeGateAsync(
+        RemediationRunState state, StreamingRun run, ExternalRequest request, string? checkpointId, CancellationToken cancellationToken)
+    {
+        var approved = await AskOperatorAsync(state, request.RequestId, checkpointId, cancellationToken);
+        state.FinishStep(ApprovalStep, state.Record.Approval, Now);
+        await run.SendResponseAsync(request.CreateResponse(approved));
+    }
+
     // The YAML runtime reports its actions by id; only the seven logical steps become rows. Each
     // host function call is answered by running the bound step against the run record, and the
     // row takes its status from that captured result when the action completes.
-    private async Task FollowYamlRunAsync(RunState state, StreamingRun run, CancellationToken cancellationToken)
+    private async Task FollowYamlRunAsync(RemediationRunState state, StreamingRun run, CancellationToken cancellationToken)
     {
         string? failure = null;
+        ExternalRequest? raisedGate = null;
 
         await foreach (var workflowEvent in run.WatchStreamAsync(cancellationToken))
         {
+            GuardResume(state, workflowEvent, DeclarativeRemediationHost.IsApprovalRequest);
+
             switch (workflowEvent)
             {
                 case DeclarativeActionInvokedEvent invoked:
@@ -512,13 +732,26 @@ public sealed partial class RemediationWorkflowService
                     }
 
                     break;
+                case RequestInfoEvent request when DeclarativeRemediationHost.IsApprovalRequest(request.Request) && state.AwaitingResumedGate:
+                    // The resumed gate: its checkpoint is the one the run was restored from.
+                    state.AwaitingResumedGate = false;
+                    await AnswerYamlGateAsync(state, run, request.Request, state.ParkedGate!.CheckpointId, cancellationToken);
+                    break;
                 case RequestInfoEvent request when DeclarativeRemediationHost.IsApprovalRequest(request.Request):
-                    var approved = await AskOperatorAsync(state, request.Request.RequestId, cancellationToken);
-                    state.Capture(ApprovalStep, state.Record.Approval, note: null);
-                    await DeclarativeRemediationHost.AnswerApprovalAsync(run, request.Request, approved);
+                    raisedGate = request.Request;
                     break;
                 case RequestInfoEvent unexpected:
                     throw new InvalidOperationException($"The YAML workflow asked for input on port '{unexpected.Request.PortInfo.PortId}', which this host does not answer.");
+                case SuperStepCompletedEvent completed:
+                    var checkpointId = NoteCheckpoint(state, completed);
+
+                    if (raisedGate is { } gate)
+                    {
+                        raisedGate = null;
+                        await AnswerYamlGateAsync(state, run, gate, checkpointId, cancellationToken);
+                    }
+
+                    break;
                 case ExecutorFailedEvent failed when IsWithdrawal(failed.Data, cancellationToken):
                     throw new OperationCanceledException("The workflow run was withdrawn while a step was running.", failed.Data, cancellationToken);
                 case ExecutorFailedEvent failed:
@@ -548,9 +781,57 @@ public sealed partial class RemediationWorkflowService
         }
     }
 
+    private async Task AnswerYamlGateAsync(
+        RemediationRunState state, StreamingRun run, ExternalRequest request, string? checkpointId, CancellationToken cancellationToken)
+    {
+        var approved = await AskOperatorAsync(state, request.RequestId, checkpointId, cancellationToken);
+        state.Capture(ApprovalStep, state.Record.Approval, note: null);
+        await DeclarativeRemediationHost.AnswerApprovalAsync(run, request, approved);
+    }
+
+    // A resumed run must first re-raise the gate it parked at, with the request id its record
+    // names. Anything else from the engine before that means the checkpoint was not the gate's,
+    // and nothing may continue from it.
+    private static void GuardResume(RemediationRunState state, WorkflowEvent workflowEvent, Func<ExternalRequest, bool> isGate)
+    {
+        if (!state.AwaitingResumedGate)
+        {
+            return;
+        }
+
+        var expected = state.ParkedGate?.RequestId ?? "none";
+        var unexpected = workflowEvent switch
+        {
+            RequestInfoEvent request when isGate(request.Request) && request.Request.RequestId == expected => null,
+            RequestInfoEvent request when isGate(request.Request) => $"its gate raised request {ShortId(request.Request.RequestId)}, not the recorded {ShortId(expected)}",
+            RequestInfoEvent request => $"it asked for input on '{request.Request.PortInfo.PortId}' instead of re-raising its approval gate",
+            ExecutorInvokedEvent invoked => $"it started '{invoked.ExecutorId}' instead of re-raising its approval gate",
+            WorkflowOutputEvent => "it produced an output instead of re-raising its approval gate",
+            _ => null
+        };
+
+        if (unexpected is not null)
+        {
+            throw new RemediationResumeException($"the checkpoint did not resume at the recorded gate: {unexpected}.");
+        }
+    }
+
+    // Every superstep of a checkpointed run is written to its file store; the id is what the
+    // record names when the run parks at its gate.
+    private string? NoteCheckpoint(RemediationRunState state, SuperStepCompletedEvent completed)
+    {
+        if (completed.CompletionInfo?.Checkpoint is not { } checkpoint)
+        {
+            return null;
+        }
+
+        RemediationWorkflowLog.CheckpointWritten(_logger, state.RunId, checkpoint.CheckpointId, completed.StepNumber, state.CorrelationId);
+        return checkpoint.CheckpointId;
+    }
+
     // A step that throws - or that the host refuses to run because a predecessor's result is
     // missing - fails its own row and the run; it is never answered, so the YAML cannot continue.
-    private async Task<(string? Json, string? Failure)> InvokeStepAsync(RunState state, string stepId, FunctionCallContent call, CancellationToken cancellationToken)
+    private async Task<(string? Json, string? Failure)> InvokeStepAsync(RemediationRunState state, string stepId, FunctionCallContent call, CancellationToken cancellationToken)
     {
         try
         {
@@ -594,26 +875,64 @@ public sealed partial class RemediationWorkflowService
     // The operator surface is the existing approval panel: the gate's request becomes a pending
     // approval with the same prompt, control point, capability and arguments as before, and the
     // answer is recorded by the host - bound to the revision the operator was shown - before the
-    // run resumes. Cancellation (a stage downgrade, the run budget) withdraws the question.
-    private async Task<bool> AskOperatorAsync(RunState state, string requestId, CancellationToken cancellationToken)
+    // run resumes. Cancellation (a stage downgrade, the run budget) withdraws the question. A gate
+    // resumed after a restart asks the same question again, under the same approval id.
+    private async Task<bool> AskOperatorAsync(RemediationRunState state, string requestId, string? checkpointId, CancellationToken cancellationToken)
     {
         var plan = state.Record.Plan
             ?? throw new InvalidOperationException("The workflow asked for operator approval before policy decided; the host refuses to ask.");
-        var (message, arguments) = RemediationSteps.DescribeApproval(plan);
 
-        state.WaitStep(ApprovalStep, $"Waiting for the operator: restore {plan.Request.AssetId} at state revision {plan.ValidatedStateRevision}?", Now);
+        if (state.Durability == OperationsAgentWorkflowDurabilityMode.Checkpointed && checkpointId is null)
+        {
+            throw new InvalidOperationException("The approval gate was raised without a checkpoint; a checkpointed run does not ask a question it could not resume.");
+        }
+
+        var gate = state.ParkedGate is { } parked && parked.RequestId == requestId
+            ? parked
+            : CreateGate(plan, requestId, checkpointId);
+
+        // The record trails the engine here: it is written after the checkpoint that holds the
+        // pending request, and before the operator is asked.
+        state.Park(gate, $"Waiting for the operator: restore {plan.Request.AssetId} at state revision {plan.ValidatedStateRevision}?", Now);
+
+        if (state.Durability == OperationsAgentWorkflowDurabilityMode.Checkpointed)
+        {
+            RemediationWorkflowLog.RunParked(_logger, state.RunId, state.AssetId, gate.CheckpointId, requestId, state.CorrelationId);
+        }
 
         var (_, decision) = _pendingApprovals.Create(
-            message,
+            gate.Message,
             state.CorrelationId,
             cancellationToken,
             OperationsAgentControlPoint.WorkflowGate,
             OperationsAgentToolNames.RestoreScheduledMode,
-            arguments);
+            gate.Arguments,
+            gate.ApprovalId,
+            gate.RequestedAt);
         var approved = await decision;
 
         state.Record.RecordApproval(requestId, plan.ValidatedStateRevision, approved);
+
+        // The record leads here: the answer is on disk before the run hears it - or the run does
+        // not hear it at all. A crash between the two leaves an answer with no run behind it,
+        // which a restarted service reports and never executes.
+        if (!state.RecordDecision())
+        {
+            throw new OperationCanceledException("The service is stopping; the operator's answer was not recorded, so it is not delivered.");
+        }
+
+        if (state.Durability == OperationsAgentWorkflowDurabilityMode.Checkpointed)
+        {
+            RemediationWorkflowLog.DecisionRecorded(_logger, state.RunId, approved, plan.ValidatedStateRevision, state.CorrelationId);
+        }
+
         return approved;
+
+        RemediationGateRecord CreateGate(RemediationPlan forPlan, string forRequest, string? atCheckpoint)
+        {
+            var (message, arguments) = RemediationSteps.DescribeApproval(forPlan);
+            return new RemediationGateRecord(forRequest, Guid.NewGuid().ToString("N"), message, arguments, Now, atCheckpoint ?? string.Empty);
+        }
     }
 
     private static string? IgnoredArguments(IDictionary<string, object?>? arguments) =>
@@ -628,6 +947,28 @@ public sealed partial class RemediationWorkflowService
             executorId == step || executorId.StartsWith(step + "_", StringComparison.Ordinal)) ?? executorId;
 
     private DateTimeOffset Now => _timeProvider.GetUtcNow();
+
+    private static TimeSpan Max(TimeSpan left, TimeSpan right) => left > right ? left : right;
+
+    private static string ShortId(string id) => id.Length > 8 ? id[..8] : id;
+
+    // A resumed YAML run keeps its snapshot; the file's current hash says whether it changed.
+    private string? CurrentYamlHash(RemediationRunState state)
+    {
+        if (state.Yaml is null || _workflowFile.Path is not { } path)
+        {
+            return null;
+        }
+
+        try
+        {
+            return RemediationWorkflowYaml.Read(path, _timeProvider).Source.ContentHash;
+        }
+        catch (RemediationDefinitionException)
+        {
+            return null;
+        }
+    }
 
     private Workflow CreateRemediationWorkflow(RemediationRunRecord run)
     {
@@ -652,220 +993,6 @@ public sealed partial class RemediationWorkflowService
             .WithOutputFrom(complete)
             .Build();
     }
-
-    private sealed class RunState(
-        string runId,
-        RemediationRunRecord record,
-        OperationsAgentWorkflowDefinitionSource source,
-        RemediationTopology topology,
-        RemediationYamlDefinition? yaml) : IDisposable
-    {
-        private readonly Lock _gate = new();
-        private readonly RemediationRunView _view = new();
-        private readonly Dictionary<string, (object? Result, string? Note)> _captured = new(StringComparer.Ordinal);
-        private readonly CancellationTokenSource _cancellation = new();
-        private bool _finished;
-        private bool _commandExecuted;
-        private bool _resolved;
-        private string _status = "Running";
-        private string _summary = "The workflow is running.";
-        private string? _workItemId;
-
-        public string RunId { get; } = runId;
-
-        public RemediationRunRecord Record { get; } = record;
-
-        public OperationsAgentWorkflowDefinitionSource Source { get; } = source;
-
-        public RemediationYamlDefinition? Yaml { get; } = yaml;
-
-        public string AssetId => Record.Request.AssetId;
-
-        public string CorrelationId => Record.Request.CorrelationId;
-
-        public CancellationToken CancellationToken => _cancellation.Token;
-
-        public bool CancellationRequested => _cancellation.IsCancellationRequested;
-
-        public bool IsFinished
-        {
-            get
-            {
-                lock (_gate)
-                {
-                    return _finished;
-                }
-            }
-        }
-
-        public string Status
-        {
-            get
-            {
-                lock (_gate)
-                {
-                    return _status;
-                }
-            }
-        }
-
-        public bool Cancel()
-        {
-            if (IsFinished || _cancellation.IsCancellationRequested)
-            {
-                return false;
-            }
-
-            _cancellation.Cancel();
-            return true;
-        }
-
-        public void StartStep(string stepId, DateTimeOffset at)
-        {
-            lock (_gate)
-            {
-                _view.Start(stepId, at);
-            }
-        }
-
-        public void WaitStep(string stepId, string detail, DateTimeOffset at)
-        {
-            lock (_gate)
-            {
-                _view.Wait(stepId, detail, at);
-            }
-        }
-
-        public void FinishStep(string stepId, object? result, DateTimeOffset at, string? note = null)
-        {
-            var (status, detail) = RemediationStepStatus.Describe(stepId, result);
-
-            lock (_gate)
-            {
-                _view.Finish(stepId, status, note is null ? detail : $"{detail} {note}", at);
-
-                // A command that ran is a fact the run keeps even if the run later fails.
-                _commandExecuted |= result is RemediationExecution { CommandExecuted: true };
-            }
-        }
-
-        public void FailStep(string stepId, string? detail, DateTimeOffset at)
-        {
-            lock (_gate)
-            {
-                _view.Finish(stepId, RemediationStepStatus.Failed, detail, at);
-            }
-        }
-
-        public void Capture(string stepId, object? result, string? note)
-        {
-            lock (_gate)
-            {
-                _captured[stepId] = (result, note);
-            }
-        }
-
-        // A declarative action completes after its host function returned or the operator
-        // answered; the row takes the status of what the host captured for it.
-        public void FinishCapturedStep(string stepId, DateTimeOffset at)
-        {
-            (object? Result, string? Note) captured;
-
-            lock (_gate)
-            {
-                if (!_captured.TryGetValue(stepId, out captured) || _view.StatusOf(stepId) is null)
-                {
-                    return;
-                }
-            }
-
-            FinishStep(stepId, captured.Result, at, captured.Note);
-        }
-
-        public void Complete(RemediationOutcome outcome)
-        {
-            lock (_gate)
-            {
-                _finished = true;
-                _commandExecuted |= outcome.CommandExecuted;
-                _resolved = outcome.Resolved;
-                _status = outcome.Status;
-                _summary = outcome.Summary;
-                _workItemId = outcome.WorkItemId;
-            }
-        }
-
-        public void CompleteIfRunning(string status, string summary, DateTimeOffset at)
-        {
-            lock (_gate)
-            {
-                if (!_finished)
-                {
-                    _finished = true;
-                    _status = status;
-                    _summary = summary;
-                    CloseOpenSteps(status, summary, at);
-                }
-            }
-        }
-
-        public void Fail(string status, string summary, DateTimeOffset at)
-        {
-            lock (_gate)
-            {
-                if (!_finished)
-                {
-                    // _commandExecuted is deliberately preserved: a run that failed after the
-                    // command landed must not report that nothing happened.
-                    _finished = true;
-                    _resolved = false;
-                    _status = status;
-                    _summary = summary;
-                    CloseOpenSteps(status, summary, at);
-                }
-            }
-        }
-
-        // A finished run has no step still running or waiting: a withdrawn gate is closed as
-        // withdrawn - nothing executed - and a step a failure interrupted as failed.
-        private void CloseOpenSteps(string runStatus, string summary, DateTimeOffset at)
-        {
-            var (status, detail) = runStatus switch
-            {
-                "Failed" => (RemediationStepStatus.Failed, summary),
-                "Cancelled" => (RemediationStepStatus.Skipped, "Withdrawn: the run was cancelled before this step finished; nothing was executed."),
-                _ => (RemediationStepStatus.Skipped, "The workflow ended before this step finished.")
-            };
-
-            _view.CloseOpen(status, detail, at);
-        }
-
-        public OperationsAgentWorkflowRunReport ToReport()
-        {
-            lock (_gate)
-            {
-                var steps = _view.Snapshot();
-
-                return new OperationsAgentWorkflowRunReport(
-                    RunId,
-                    AssetId,
-                    CorrelationId,
-                    _finished,
-                    // The host's record says whether the command landed the moment the step
-                    // returned - even when the run was withdrawn before the engine reported it.
-                    _commandExecuted || Record.Execution is { CommandExecuted: true },
-                    _resolved,
-                    _status,
-                    _summary,
-                    _workItemId,
-                    steps,
-                    Source,
-                    topology.Traversed(steps));
-            }
-        }
-
-        public void Dispose() => _cancellation.Dispose();
-    }
 }
 
 // The checked form of one file content, kept so a definition poll does not rebuild unchanged bytes.
@@ -876,8 +1003,56 @@ internal static partial class RemediationWorkflowLog
     [LoggerMessage(
         EventId = 2640,
         Level = LogLevel.Information,
-        Message = "Remediation workflow run {RunId} started for asset {AssetId} with the {DefinitionMode} definition (sha {ContentHash}). CorrelationId: {CorrelationId}.")]
-    internal static partial void RunStarted(ILogger logger, string runId, string assetId, OperationsAgentWorkflowDefinitionMode definitionMode, string contentHash, string correlationId);
+        Message = "Remediation workflow run {RunId} started for asset {AssetId} with the {DefinitionMode} definition (sha {ContentHash}), durability {Durability}. CorrelationId: {CorrelationId}.")]
+    internal static partial void RunStarted(ILogger logger, string runId, string assetId, OperationsAgentWorkflowDefinitionMode definitionMode, string contentHash, OperationsAgentWorkflowDurabilityMode durability, string correlationId);
+
+    [LoggerMessage(
+        EventId = 2680,
+        Level = LogLevel.Debug,
+        Message = "Remediation workflow run {RunId} wrote checkpoint {CheckpointId} at superstep {StepNumber}. CorrelationId: {CorrelationId}.")]
+    internal static partial void CheckpointWritten(ILogger logger, string runId, string checkpointId, int stepNumber, string correlationId);
+
+    [LoggerMessage(
+        EventId = 2681,
+        Level = LogLevel.Information,
+        Message = "Remediation workflow run {RunId} for asset {AssetId} is parked at its approval gate: checkpoint {CheckpointId} holds request {RequestId}, and the run record is written. CorrelationId: {CorrelationId}.")]
+    internal static partial void RunParked(ILogger logger, string runId, string assetId, string checkpointId, string requestId, string correlationId);
+
+    [LoggerMessage(
+        EventId = 2682,
+        Level = LogLevel.Information,
+        Message = "Remediation workflow run {RunId} recorded the operator's answer (approved {Approved}, state revision {StateRevision}) before the run continues. CorrelationId: {CorrelationId}.")]
+    internal static partial void DecisionRecorded(ILogger logger, string runId, bool approved, long stateRevision, string correlationId);
+
+    [LoggerMessage(
+        EventId = 2683,
+        Level = LogLevel.Information,
+        Message = "Remediation workflow run {RunId} for asset {AssetId} resumed after a restart from checkpoint {CheckpointId}; request {RequestId} is waiting for the operator again. CorrelationId: {CorrelationId}.")]
+    internal static partial void RunResumed(ILogger logger, string runId, string assetId, string checkpointId, string requestId, string correlationId);
+
+    [LoggerMessage(
+        EventId = 2684,
+        Level = LogLevel.Warning,
+        Message = "Remediation workflow run {RunId} for asset {AssetId} was not resumed: its approval window closed at {Deadline} while the service was down. It is withdrawn; nothing was executed. CorrelationId: {CorrelationId}.")]
+    internal static partial void RunExpiredOnResume(ILogger logger, string runId, string assetId, DateTimeOffset deadline, string correlationId);
+
+    [LoggerMessage(
+        EventId = 2685,
+        Level = LogLevel.Warning,
+        Message = "Remediation workflow run {RunId} for asset {AssetId} was not resumed: {Reason} It is reported as Unresolved; nothing was executed. CorrelationId: {CorrelationId}.")]
+    internal static partial void RunNotResumed(ILogger logger, string runId, string assetId, string reason, string correlationId);
+
+    [LoggerMessage(
+        EventId = 2686,
+        Level = LogLevel.Information,
+        Message = "Found {RunCount} checkpointed remediation run(s) in {Directory}; {WaitingCount} waiting at their approval gate will be resumed.")]
+    internal static partial void PersistedRunsFound(ILogger logger, int runCount, string directory, int waitingCount);
+
+    [LoggerMessage(
+        EventId = 2687,
+        Level = LogLevel.Warning,
+        Message = "Remediation workflow run {RunId} for asset {AssetId} was withdrawn instead of resumed: {Reason} CorrelationId: {CorrelationId}.")]
+    internal static partial void RunWithdrawnOnResume(ILogger logger, string runId, string assetId, string reason, string correlationId);
 
     [LoggerMessage(
         EventId = 2641,

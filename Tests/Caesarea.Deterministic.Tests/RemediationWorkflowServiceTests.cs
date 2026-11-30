@@ -10,19 +10,28 @@ namespace Caesarea.Deterministic.Tests;
 /// Drives the real remediation workflow through the real workflow engines - the code-built graph
 /// and the declarative YAML file - with only the Energy Hub gateways faked. Every branch the
 /// lecture demonstrates, including the ones that must refuse to act, is pinned for both
-/// definitions with the same assertions: the definitions differ in how they sequence the steps,
-/// never in what the steps decide.
+/// definitions - and for both durabilities, in memory and checkpointed - with the same assertions:
+/// the definitions differ in how they sequence the steps, the durabilities in where the state is
+/// kept, never in what the steps decide.
 /// </summary>
-public sealed class RemediationWorkflowServiceTests
+public sealed partial class RemediationWorkflowServiceTests
 {
     public static TheoryData<OperationsAgentWorkflowDefinitionMode> BothDefinitions =>
         [OperationsAgentWorkflowDefinitionMode.Code, OperationsAgentWorkflowDefinitionMode.Yaml];
 
-    [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task OverrideAnomalyPausesForApprovalAndExecutesOnApprove(OperationsAgentWorkflowDefinitionMode mode)
+    public static TheoryData<OperationsAgentWorkflowDefinitionMode, OperationsAgentWorkflowDurabilityMode> AllRunModes => new()
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        { OperationsAgentWorkflowDefinitionMode.Code, OperationsAgentWorkflowDurabilityMode.InMemory },
+        { OperationsAgentWorkflowDefinitionMode.Yaml, OperationsAgentWorkflowDurabilityMode.InMemory },
+        { OperationsAgentWorkflowDefinitionMode.Code, OperationsAgentWorkflowDurabilityMode.Checkpointed },
+        { OperationsAgentWorkflowDefinitionMode.Yaml, OperationsAgentWorkflowDurabilityMode.Checkpointed }
+    };
+
+    [Theory]
+    [MemberData(nameof(AllRunModes))]
+    public async Task OverrideAnomalyPausesForApprovalAndExecutesOnApprove(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
+    {
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-approve-corr");
         var approvalId = await world.WaitForApprovalAsync();
@@ -50,10 +59,10 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task DenialLeavesTheAssetUntouchedAndRaisesNoWorkItem(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task DenialLeavesTheAssetUntouchedAndRaisesNoWorkItem(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-deny-corr");
         var approvalId = await world.WaitForApprovalAsync();
@@ -77,10 +86,10 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task AnomalyWithoutOverrideExecutesWithoutApproval(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task AnomalyWithoutOverrideExecutesWithoutApproval(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false));
 
         var report = world.Service.StartRun("L-417", "wf-auto-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -95,10 +104,10 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task StateAlreadyInScheduleIsANoOp(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task StateAlreadyInScheduleIsANoOp(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: false, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: false, manualOverride: false));
 
         var report = world.Service.StartRun("L-417", "wf-noop-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -111,13 +120,13 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task RequiredSecurityLightingIsNeverRemediated(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task RequiredSecurityLightingIsNeverRemediated(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // The lamp is deliberately on for a security operation while the daylight schedule says
         // off. Judging that against the raw schedule would switch the lights off under the
         // operation; the effective target says it is exactly where it should be.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false) with
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false) with
         {
             OperationContext = new OperationalContext(true, "An external operational directive requires lighting in this area.")
         });
@@ -134,13 +143,13 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task OverrideAppearingAfterAnAutomaticDecisionIsNotClearedWithoutApproval(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task OverrideAppearingAfterAnAutomaticDecisionIsNotClearedWithoutApproval(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // The reviewer's hazard: the automatic branch validated a state with no manual override,
         // and an operator adds one before the command lands. The stale command must be refused,
         // and the re-validated policy now demands an approval nobody gave.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.MutateOnNextCommand(twin => twin with { ManualOverride = true });
 
         var report = world.Service.StartRun("L-417", "wf-race-corr");
@@ -155,13 +164,13 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task ApprovalDoesNotCarryOverToAStateThatStillNeedsApproval(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task ApprovalDoesNotCarryOverToAStateThatStillNeedsApproval(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // The operator approved clearing the override they were shown, and the picture moved
         // while they decided. The twin cannot tell "the same override" from "a new one asserted
         // since", so the approval must not carry over: fail closed and ask again.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: true));
         world.MutateOnNextCommand(twin => twin with { LastReportedAt = twin.LastReportedAt.AddMinutes(1) });
 
         var report = world.Service.StartRun("L-417", "wf-stale-approval-corr");
@@ -178,13 +187,13 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task AnApprovalForAnEarlierRevisionIsNotAcceptedAtExecute(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task AnApprovalForAnEarlierRevisionIsNotAcceptedAtExecute(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // The state moved while the operator was reading the prompt - before any command was sent.
         // The fresh read at execute sees a revision the approval was not given for, so not even
         // one command goes out on the strength of it.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-moved-before-execute-corr");
         var approvalId = await world.WaitForApprovalAsync();
@@ -198,12 +207,12 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task StateChangeThatNoLongerNeedsApprovalRetriesOnceAgainstTheFreshRevision(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task StateChangeThatNoLongerNeedsApprovalRetriesOnceAgainstTheFreshRevision(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // Harmless movement on the automatic branch: policy still says act, still without an
         // approval, so one bounded retry executes - against the new revision, never the stale one.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.MutateOnNextCommand(twin => twin with { LastReportedAt = twin.LastReportedAt.AddMinutes(1) });
 
         var report = world.Service.StartRun("L-417", "wf-retry-corr");
@@ -216,10 +225,10 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task UnreachableEnergyHubRaisesAWorkItemInsteadOfCrashingTheRun(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task UnreachableEnergyHubRaisesAWorkItemInsteadOfCrashingTheRun(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.CommandGateway.OnRestoreScheduledModeAsync = (_, _, _, _) =>
             throw new HttpRequestException("Energy Hub is unreachable.");
 
@@ -233,12 +242,12 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task UnverifiableStateAfterACommandRaisesAWorkItem(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task UnverifiableStateAfterACommandRaisesAWorkItem(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // The command landed and the verification read timed out. Unverifiable is not resolved,
         // and a change we cannot confirm is exactly what maintenance needs to look at.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.FailReadsAfterTheCommand(new TimeoutException("The Energy Hub read timed out."));
 
         var report = world.Service.StartRun("L-417", "wf-verify-timeout-corr");
@@ -252,10 +261,10 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task StageDowngradeBeforeExecutionWithdrawsTheCommand(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task StageDowngradeBeforeExecutionWithdrawsTheCommand(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-stage-corr");
         var approvalId = await world.WaitForApprovalAsync();
@@ -270,10 +279,10 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task FailedCommandRaisesAMaintenanceWorkItem(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task FailedCommandRaisesAMaintenanceWorkItem(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.CommandGateway.OnRestoreScheduledModeAsync = (_, _, _, _) =>
             Task.FromResult(new EnergyCommandOutcome(CommandExecutionStatus.Failed, "SmartPole did not confirm.", PreconditionFailed: false));
 
@@ -294,12 +303,12 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task CommandThatRunsButDoesNotResolveStillRaisesAWorkItem(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task CommandThatRunsButDoesNotResolveStillRaisesAWorkItem(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // The command reports success and the lamp stays wrong: "executed" is not "fixed", and
         // the run must say so rather than reporting a green success.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false), applyRestoreToTwin: false);
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false), applyRestoreToTwin: false);
 
         var report = world.Service.StartRun("L-417", "wf-ineffective-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -312,10 +321,10 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task CancellingActiveRunsStopsAnUnansweredRun(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task CancellingActiveRunsStopsAnUnansweredRun(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-cancel-corr");
         await world.WaitForApprovalAsync();
@@ -335,12 +344,12 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task ACommandThatLandedIsReportedEvenWhenTheRunIsWithdrawnRightAfter(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task ACommandThatLandedIsReportedEvenWhenTheRunIsWithdrawnRightAfter(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // The stage moves back the instant the restore lands: the run is cancelled before the
         // engine reports the execute step. The city did change, and the report must say so.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.BeforeNextCommand(() => world.Service.CancelActiveRuns());
 
         var report = world.Service.StartRun("L-417", "wf-withdrawn-after-command-corr");
@@ -354,12 +363,12 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task AStepThatThrowsFailsTheRunWithItsReasonInBothDefinitions(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task AStepThatThrowsFailsTheRunWithItsReasonInBothDefinitions(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // Not a downstream failure the steps carry as data: a defect. Both definitions stop at the
         // step, mark it Failed and say why - neither reports a quiet "Unresolved".
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: false));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: false));
         world.ReadGateway.OnGetStateAsync = (_, _, _) => throw new ArgumentException("The twin payload was malformed.");
 
         var report = world.Service.StartRun("L-417", "wf-defect-corr");
@@ -373,11 +382,11 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task AnAgentStartedRunIsFoundByCorrelationAndAnswerableInTheSamePanel(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task AnAgentStartedRunIsFoundByCorrelationAndAnswerableInTheSamePanel(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
         // The agent requests the operation; the Command Center holds only the ask's correlation.
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: true));
         var tools = new RemediationTools(world.Service, "agent-ask-corr", NullLogger<RemediationTools>.Instance);
 
         Assert.StartsWith("Started Restore Lighting Operation", tools.StartRestoreLightingOperation("L-417"), StringComparison.Ordinal);
@@ -399,10 +408,10 @@ public sealed class RemediationWorkflowServiceTests
     }
 
     [Theory]
-    [MemberData(nameof(BothDefinitions))]
-    public async Task OneAssetGetsOneActiveRun(OperationsAgentWorkflowDefinitionMode mode)
+    [MemberData(nameof(AllRunModes))]
+    public async Task OneAssetGetsOneActiveRun(OperationsAgentWorkflowDefinitionMode mode, OperationsAgentWorkflowDurabilityMode durability)
     {
-        var world = new WorkflowWorld(mode, CreateTwin(reportedIsOn: true, manualOverride: true));
+        await using var world = new WorkflowWorld(mode, durability, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-single-corr");
         await world.WaitForApprovalAsync();
@@ -426,7 +435,7 @@ public sealed class RemediationWorkflowServiceTests
     [Fact]
     public async Task FlippingTheDefinitionNeverChangesARunInFlight()
     {
-        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true));
+        await using var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true));
 
         var report = world.Service.StartRun("L-417", "wf-flip-corr");
         var approvalId = await world.WaitForApprovalAsync();
@@ -447,7 +456,7 @@ public sealed class RemediationWorkflowServiceTests
         // The presenter deletes the approval gate on stage. The file is still a valid workflow,
         // so it runs - and execute, re-deriving approval from a fresh read, refuses on its own.
         using var yaml = TemporaryYaml.FromRepository(RemoveGate);
-        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
+        await using var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
 
         var report = world.Service.StartRun("L-417", "wf-gate-removed-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -470,7 +479,7 @@ public sealed class RemediationWorkflowServiceTests
         // Worse than deleting the gate: deleting it and telling execute that approval was not
         // needed and was given. The host never reads those arguments.
         using var yaml = TemporaryYaml.FromRepository(content => ForgeExecuteArguments(RemoveGate(content)));
-        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
+        await using var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
 
         var report = world.Service.StartRun("L-417", "wf-forged-corr");
         var finished = await world.WaitForCompletionAsync(report.RunId);
@@ -592,7 +601,7 @@ public sealed class RemediationWorkflowServiceTests
     public async Task AYamlEditOnDiskIsUsedByTheNextRunWithoutARebuild()
     {
         using var yaml = TemporaryYaml.FromRepository(content => content);
-        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
+        await using var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true), yamlPath: yaml.Path);
 
         var first = world.Service.StartRun("L-417", "wf-edit-first-corr");
         Assert.True(world.Approvals.TryRespond(await world.WaitForApprovalAsync(), approved: false));
@@ -616,10 +625,10 @@ public sealed class RemediationWorkflowServiceTests
     [Fact]
     public async Task AnInMemoryCheckpointWithTheApprovalPendingResumesOnAFreshlyBuiltWorkflow()
     {
-        // The service does not checkpoint its runs; this pins what the YAML definition and the
-        // host's steps support when it does: park at the gate, discard the run, rebuild the
-        // workflow from the same file, resume, answer the same request.
-        var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true));
+        // The engine-level property the checkpointed durability builds on, with nothing of the
+        // host around it: park at the gate, discard the run, rebuild the workflow from the same
+        // file, resume, answer the same request.
+        await using var world = new WorkflowWorld(OperationsAgentWorkflowDefinitionMode.Yaml, CreateTwin(reportedIsOn: true, manualOverride: true));
         var definition = RemediationWorkflowYaml.Load(world.YamlPath, TimeProvider.System);
         var record = new RemediationRunRecord(new RemediationRequest("L-417", "wf-checkpoint-corr"));
         var checkpoints = CheckpointManager.CreateInMemory();
@@ -903,10 +912,14 @@ public sealed class RemediationWorkflowServiceTests
     /// <summary>
     /// The little world one run lives in: an authoritative twin with a state revision that every
     /// mutation bumps, a command gateway that honors the revision precondition, the shared
-    /// approval store, the work-management emulator, the demo stage gate, and the definition switch.
+    /// approval store, the work-management emulator, the demo stage gate, the definition and
+    /// durability switches, and a checkpoint store of its own. The Operations Agent can be
+    /// restarted over the same store; the Energy Hub and the work-item emulator are other services
+    /// and survive it.
     /// </summary>
-    private sealed class WorkflowWorld
+    private sealed class WorkflowWorld : IAsyncDisposable
     {
+        private readonly ILogger<RemediationWorkflowService>? _logger;
         private readonly bool _applyRestoreToTwin;
         private Func<EnergyOperationalTwin, EnergyOperationalTwin>? _mutateOnNextCommand;
         private Action? _beforeNextCommand;
@@ -918,7 +931,19 @@ public sealed class RemediationWorkflowServiceTests
             bool applyRestoreToTwin = true,
             string? yamlPath = null,
             ILogger<RemediationWorkflowService>? logger = null)
+            : this(mode, OperationsAgentWorkflowDurabilityMode.InMemory, initialTwin, applyRestoreToTwin, yamlPath, logger)
         {
+        }
+
+        public WorkflowWorld(
+            OperationsAgentWorkflowDefinitionMode mode,
+            OperationsAgentWorkflowDurabilityMode durability,
+            EnergyOperationalTwin initialTwin,
+            bool applyRestoreToTwin = true,
+            string? yamlPath = null,
+            ILogger<RemediationWorkflowService>? logger = null)
+        {
+            _logger = logger;
             Twin = initialTwin;
             _applyRestoreToTwin = applyRestoreToTwin;
             StageGate = new DemoStageGate(DemoStage.Workflow);
@@ -980,20 +1005,81 @@ public sealed class RemediationWorkflowServiceTests
             Approvals = new PendingApprovalStore(new TestTimeProvider(), NullLogger<PendingApprovalStore>.Instance);
             WorkItems = new FakeWorkItemGateway();
             DefinitionSwitch = new WorkflowDefinitionSwitch { Current = mode };
+            DurabilitySwitch = new WorkflowDurabilitySwitch { Current = durability };
             YamlPath = yamlPath ?? RemediationWorkflowYaml.LocateRepositoryFile()
                 ?? throw new InvalidOperationException("The repository YAML definition could not be located.");
-            Service = new RemediationWorkflowService(
-                ReadGateway,
-                CommandGateway,
-                WorkItems,
-                Approvals,
-                StageGate,
-                DefinitionSwitch,
-                new RemediationWorkflowFile(YamlPath),
-                TimeProvider.System,
-                NullLoggerFactory.Instance,
-                logger ?? NullLogger<RemediationWorkflowService>.Instance);
+            Service = CreateService();
         }
+
+        // Each world has a store of its own, so worlds never see each other's runs.
+        public string StoreRoot { get; } = Path.Combine(Path.GetTempPath(), "caesarea-wf-runs-" + Guid.NewGuid().ToString("N"));
+
+        public TimeProvider Clock { get; private set; } = TimeProvider.System;
+
+        public WorkflowDurabilitySwitch DurabilitySwitch { get; private set; }
+
+        /// <summary>Reads the run records on disk, as the next process would find them.</summary>
+        public IReadOnlyList<StoredRemediationRun> StoredRuns() => new RemediationRunStore(StoreRoot).LoadAll();
+
+        /// <summary>
+        /// Stops the Operations Agent the way a crash would leave it: nothing it holds in memory
+        /// survives, and nothing is written on the way down.
+        /// </summary>
+        public ValueTask StopAsync() => Service.DisposeAsync();
+
+        /// <summary>
+        /// Starts a new Operations Agent over the same store: new approval store, new stage gate,
+        /// switches at their defaults - and resumes what the store holds, once the stage is known.
+        /// </summary>
+        public void Start(TimeProvider? clock = null, DemoStage stage = DemoStage.Workflow)
+        {
+            Clock = clock ?? Clock;
+            Approvals = new PendingApprovalStore(new TestTimeProvider(), NullLogger<PendingApprovalStore>.Instance);
+            StageGate = new DemoStageGate(DemoStage.Deterministic);
+            MoveStageTo(stage);
+            DefinitionSwitch = new WorkflowDefinitionSwitch();
+            DurabilitySwitch = new WorkflowDurabilitySwitch();
+            Service = CreateService();
+            Service.ResumePersistedRuns();
+        }
+
+        public async Task RestartAsync(TimeProvider? clock = null, DemoStage stage = DemoStage.Workflow)
+        {
+            await StopAsync();
+            Start(clock, stage);
+        }
+
+        public async ValueTask DisposeAsync()
+        {
+            await Service.DisposeAsync();
+
+            try
+            {
+                if (Directory.Exists(StoreRoot))
+                {
+                    Directory.Delete(StoreRoot, recursive: true);
+                }
+            }
+            catch (IOException)
+            {
+                // A temporary folder left behind is harmless.
+            }
+        }
+
+        private RemediationWorkflowService CreateService() => new(
+            ReadGateway,
+            CommandGateway,
+            WorkItems,
+            Approvals,
+            StageGate,
+            DefinitionSwitch,
+            DurabilitySwitch,
+            new RemediationWorkflowFile(YamlPath),
+            new RemediationRunStore(StoreRoot),
+            RemediationWorkflowOptions.Default,
+            Clock,
+            NullLoggerFactory.Instance,
+            _logger ?? NullLogger<RemediationWorkflowService>.Instance);
 
         public EnergyOperationalTwin Twin { get; private set; }
 
@@ -1003,17 +1089,17 @@ public sealed class RemediationWorkflowServiceTests
 
         public FakeEnergyCommandGateway CommandGateway { get; }
 
-        public PendingApprovalStore Approvals { get; }
+        public PendingApprovalStore Approvals { get; private set; }
 
         public FakeWorkItemGateway WorkItems { get; }
 
-        public DemoStageGate StageGate { get; }
+        public DemoStageGate StageGate { get; private set; }
 
-        public WorkflowDefinitionSwitch DefinitionSwitch { get; }
+        public WorkflowDefinitionSwitch DefinitionSwitch { get; private set; }
 
         public string YamlPath { get; }
 
-        public RemediationWorkflowService Service { get; }
+        public RemediationWorkflowService Service { get; private set; }
 
         public void Mutate(Func<EnergyOperationalTwin, EnergyOperationalTwin> mutate) =>
             Twin = mutate(Twin) with { StateRevision = Twin.StateRevision + 1 };

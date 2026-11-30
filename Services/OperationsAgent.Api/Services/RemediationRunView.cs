@@ -200,9 +200,10 @@ public static class RemediationStepStatus
 /// twice - a request port's request and response, a condition group completing twice - never
 /// produces a second row, and a finished row never regresses.
 /// </summary>
-internal sealed class RemediationRunView
+internal sealed class RemediationRunView(IEnumerable<OperationsAgentWorkflowStep>? steps = null)
 {
-    private readonly List<OperationsAgentWorkflowStep> _steps = [];
+    // A run restored from its durable record starts from the rows the operator last saw.
+    private readonly List<OperationsAgentWorkflowStep> _steps = [.. steps ?? []];
 
     /// <summary>Marks a step as running, unless it already has a row.</summary>
     public void Start(string stepId, DateTimeOffset at)
