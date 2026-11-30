@@ -112,6 +112,54 @@ public sealed class AgentTraceProjectionTests
     }
 
     [Fact]
+    public async Task AStructuredContentResultIsReadFromItsStructuredContent()
+    {
+        // The Security Agent publishes MCP structured content, so the MCP client hands the model
+        // the whole CallToolResult: the text block and structuredContent side by side. The row is
+        // read from structuredContent, the published contract - not from the text block.
+        var payload = """
+            {"content":[{"type":"text","text":"{\"area\":\"North Promenade\"}"}],
+             "structuredContent":{"area":"North Promenade","requiresLighting":true,
+               "untilUtc":"2026-09-02T00:42:57+00:00",
+               "reasonCode":"ActiveOperationRequiresLighting",
+               "recommendation":"ContactSecurityDesk",
+               "reason":"An active security operation requires this area to remain lit until 2026-09-02 00:42:57Z. Operational details are withheld.",
+               "detailsWithheld":true,"assessedBy":"Caesarea Security Operations Agent"},
+             "isError":false}
+            """;
+        var recorder = await RecordAsync(
+            [Call("call-1", OperationsAgentToolNames.AssessLightingRequirement)],
+            [Result("call-1", payload)]);
+
+        var delegation = Assert.Single(
+            AgentTraceProjection.DescribeDelegations(recorder, new Dictionary<string, bool>(), SpecialistName));
+
+        Assert.Equal(OperationsAgentToolCallStatus.Completed, delegation.Status);
+        Assert.Equal("Caesarea Security Operations Agent", delegation.AssessedBy);
+        Assert.Equal("North Promenade", delegation.Area);
+        Assert.True(delegation.RequiresLighting);
+        Assert.Equal("ContactSecurityDesk", delegation.Recommendation);
+        Assert.True(delegation.DetailsWithheld);
+        Assert.NotNull(delegation.UntilUtc);
+    }
+
+    [Fact]
+    public async Task AnMcpErrorResultIsReportedWithoutAJudgment()
+    {
+        // A tool that threw comes back as isError with no structuredContent: no judgment crossed.
+        var recorder = await RecordAsync(
+            [Call("call-1", OperationsAgentToolNames.AssessLightingRequirement, area: "North Promenade")],
+            [Result("call-1", """{"content":[{"type":"text","text":"An error occurred invoking 'assess_lighting_requirement'."}],"isError":true}""")]);
+
+        var delegation = Assert.Single(
+            AgentTraceProjection.DescribeDelegations(recorder, new Dictionary<string, bool>(), SpecialistName));
+
+        Assert.Equal(OperationsAgentToolCallStatus.Failed, delegation.Status);
+        Assert.Equal(string.Empty, delegation.ReasonCode);
+        Assert.Equal("North Promenade", delegation.Area);
+    }
+
+    [Fact]
     public async Task AConsultationThatNeverFinishedIsShownWithoutAJudgment()
     {
         var recorder = await RecordAsync(
