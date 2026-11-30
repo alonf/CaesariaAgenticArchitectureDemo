@@ -1737,7 +1737,9 @@
             || (latest.Source.Mode == current.Source.Mode
                 && latest.Source.ContentHash == current.Source.ContentHash
                 && latest.Error == current.Error
-                && latest.Yaml == current.Yaml))
+                && latest.Yaml == current.Yaml
+                && latest.Durability == current.Durability
+                && latest.ServiceStartedAt == current.ServiceStartedAt))
         {
             return;
         }
@@ -1907,11 +1909,10 @@
 
                 if (latest is null)
                 {
-                    // The service answered and does not know the run: it restarted, and the run
-                    // lived only in its memory. Nothing of it survives, so nothing of it is shown.
-                    _workflowMessage = _workflowRun.Durability == OperationsAgentWorkflowDurabilityMode.InMemory
-                        ? $"No workflow runs survived the restart (durability: In memory). Run {ShortRunId(report.RunId)} existed only in the Operations Agent's memory; its approval is gone and nothing was executed."
-                        : $"The Operations Agent no longer knows run {ShortRunId(report.RunId)}.";
+                    // The service answered and does not know the run. Nothing of it is shown any
+                    // more; the panel says why only when the facts say so: the service started
+                    // after the run did, and the run lived only in its memory.
+                    _workflowMessage = await DescribeLostRunAsync(_workflowRun);
                     _workflowRun = null;
                     _pendingApprovals = [];
                 }
@@ -1935,6 +1936,27 @@
     }
 
     private static string ShortRunId(string runId) => runId.Length > 8 ? runId[..8] : runId;
+
+    private async Task<string> DescribeLostRunAsync(OperationsAgentWorkflowRunReport lost)
+    {
+        DateTimeOffset? serviceStartedAt = null;
+
+        try
+        {
+            serviceStartedAt = (await OperationsAgentClient.GetWorkflowDefinitionAsync(CancellationToken.None)).ServiceStartedAt;
+        }
+        catch (Exception)
+        {
+            // Without the service's start time the panel cannot claim a restart.
+        }
+
+        var runStartedAt = lost.Steps.Count > 0 ? lost.Steps.Min(step => step.At) : (DateTimeOffset?)null;
+        var restarted = serviceStartedAt is { } started && (runStartedAt is null || started > runStartedAt);
+
+        return restarted && lost.Durability == OperationsAgentWorkflowDurabilityMode.InMemory
+            ? $"No workflow runs survived the restart (durability: In memory). The Operations Agent restarted at {serviceStartedAt!.Value.ToLocalTime().ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)}; run {ShortRunId(lost.RunId)} existed only in its memory, so its approval is gone and nothing was executed."
+            : $"The Operations Agent no longer knows run {ShortRunId(lost.RunId)}.";
+    }
 
     // At the Workflow stage the agent answers by *starting* an operation, so the answer arrives
     // long before the run does. Adopt the run it started - found by this request's correlation -

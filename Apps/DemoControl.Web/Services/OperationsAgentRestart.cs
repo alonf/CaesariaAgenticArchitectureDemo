@@ -173,7 +173,7 @@ internal sealed partial class OperationsAgentRestart(
             Report($"Restarted: process {processId} was killed at {killedAt:HH:mm:ss}; the AppHost started process {after.ProcessId} at {timeProvider.GetLocalNow():HH:mm:ss}, on the same addresses.");
             return true;
         }
-        catch (Exception exception) when (exception is InvalidOperationException or TimeoutException or IOException
+        catch (Exception exception) when (exception is InvalidOperationException or ArgumentException or TimeoutException or IOException
             or System.ComponentModel.Win32Exception or JsonException or ManagementException or HttpRequestException)
         {
             RestartLog.RestartFailed(logger, exception.Message, correlationId);
