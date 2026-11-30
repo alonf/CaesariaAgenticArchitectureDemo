@@ -100,7 +100,7 @@ grows one capability at a time, and each stage maps to a concrete MAF concept:
 | InteractiveInput | MCP Multi Round-Trip Requests — `InputRequiredException` + elicitation handler |
 | Workflow | `Microsoft.Agents.AI.Workflows` — code-built graph (`WorkflowBuilder`) or declarative YAML (`DeclarativeWorkflowBuilder`), `RequestPort` approval gate, self-rendered diagram with the run's path, in-memory or checkpointed durability (`FileSystemJsonCheckpointStore`) |
 | ToolApproval | `ApprovalRequiredAIFunction` — the model selects a protected capability and the framework intercepts it |
-| MultiAgent | A second agent with its own permission boundary, consulted as a remote capability over MCP (a hand-written `[McpServerTool]` runs the agent and returns a sanitized, typed assessment) |
+| MultiAgent | A second agent with its own permission boundary, consulted as a remote capability over MCP (a hand-written `[McpServerTool]` runs the agent, which classifies through `RunAsync<T>` structured output, and returns a sanitized, typed assessment as MCP structured content with an advertised output schema) |
 | A2ADelegation | `Microsoft.Agents.AI.A2A` — a peer agent in another domain, discovered by its agent card and given a task (`A2ACardResolver`, `A2AAgent`) |
 | Hosting | The Foundry hosted runtime (`AgentHost`, `AddFoundryResponses`) + `AddFoundryToolboxes` — the same agent code, platform-owned runtime and identity, with Work IQ reading the presenter's own Microsoft 365 |
 

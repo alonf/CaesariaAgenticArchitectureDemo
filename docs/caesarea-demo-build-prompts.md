@@ -945,6 +945,12 @@ Add tests/evals for:
 >
 > **Agent as Tool means consultation. Handoff means responsibility moves.**
 
+Implementation note: use the frameworks' typed paths at both ends of the consult rather than
+JSON-in-prose. The specialist obtains its closed-set classification with Agent Framework
+structured output (`RunAsync<T>`, which sends the type's JSON schema as the response format), and
+the MCP tool returns its sanitized result with `UseStructuredContent = true`. Neither replaces the
+sanitizer: an unreadable or out-of-set reply falls back to what the records support.
+
 ---
 
 ## 9. Prompt 7 — Middleware / Deterministic Runtime Governance
