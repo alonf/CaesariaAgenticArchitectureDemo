@@ -218,6 +218,9 @@ public sealed partial class RemediationWorkflowServiceTests
 
         Assert.Equal("Unresolved", finished.Status);
         Assert.StartsWith("Not resumed after the restart: its checkpoint store could not be read", finished.Summary, StringComparison.Ordinal);
+        // Never resumed, so never marked as resumed; and the store's path is not shown.
+        Assert.Null(finished.Resume);
+        Assert.DoesNotContain(world.StoreRoot, finished.Summary, StringComparison.OrdinalIgnoreCase);
         Assert.Empty(world.Approvals.GetAll());
         Assert.Equal(0, world.CommandGateway.RestoreCalls);
         Assert.Equal("Unresolved", finished.Steps.Single(step => step.ExecutorId == "approval").Status);
@@ -244,6 +247,8 @@ public sealed partial class RemediationWorkflowServiceTests
 
         Assert.Equal("Unresolved", finished.Status);
         Assert.Contains("could not be restored", finished.Summary, StringComparison.Ordinal);
+        Assert.Null(finished.Resume);
+        Assert.DoesNotContain(world.StoreRoot, finished.Summary, StringComparison.OrdinalIgnoreCase);
         Assert.Equal(0, world.CommandGateway.RestoreCalls);
         Assert.Empty(world.Approvals.GetAll());
     }
@@ -313,6 +318,9 @@ public sealed partial class RemediationWorkflowServiceTests
 
         Assert.Equal("Unresolved", finished.Status);
         Assert.Contains("An answer is never carried into a new process", finished.Summary, StringComparison.Ordinal);
+        // An approved answer may have reached execute before the crash: the panel says to look.
+        Assert.Contains("whether its command reached the Energy Hub is not recorded", finished.Summary, StringComparison.Ordinal);
+        Assert.DoesNotContain("Nothing more was executed", finished.Summary, StringComparison.Ordinal);
         Assert.Empty(world.Approvals.GetAll());
         Assert.Equal(1, world.CommandGateway.RestoreCalls);
     }
@@ -385,6 +393,230 @@ public sealed partial class RemediationWorkflowServiceTests
 
         Assert.Equal(OperationsAgentWorkflowDurabilityMode.Checkpointed, finished.Durability);
         Assert.Equal(RemediationRunPhase.Finished, ParkedRecord(world, report.RunId).Phase);
+    }
+
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task AResumedRunSurvivesASecondCrash(OperationsAgentWorkflowDefinitionMode mode)
+    {
+        await using var world = new WorkflowWorld(mode, OperationsAgentWorkflowDurabilityMode.Checkpointed, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var report = world.Service.StartRun("L-417", "wf-durable-twice-corr");
+        var approvalId = await world.WaitForApprovalAsync();
+        var gate = ParkedRecord(world, report.RunId).Gate!;
+
+        await world.RestartAsync();
+        Assert.Equal(approvalId, await world.WaitForApprovalAsync());
+        await world.RestartAsync();
+        Assert.Equal(approvalId, await world.WaitForApprovalAsync());
+
+        // Still the gate's own checkpoint and request: a resume adds no checkpoint of its own.
+        var again = ParkedRecord(world, report.RunId).Gate!;
+        Assert.Equal((gate.RequestId, gate.CheckpointId), (again.RequestId, again.CheckpointId));
+        Assert.True(world.Approvals.TryRespond(approvalId, approved: true));
+        var finished = await world.WaitForCompletionAsync(report.RunId);
+
+        Assert.Equal("Succeeded", finished.Status);
+        Assert.Equal(1, world.CommandGateway.RestoreCalls);
+    }
+
+    public static TheoryData<OperationsAgentWorkflowDefinitionMode, string> TornFiles => new()
+    {
+        { OperationsAgentWorkflowDefinitionMode.Code, "checkpoint" },
+        { OperationsAgentWorkflowDefinitionMode.Yaml, "checkpoint" },
+        { OperationsAgentWorkflowDefinitionMode.Code, "index" },
+        { OperationsAgentWorkflowDefinitionMode.Yaml, "index" }
+    };
+
+    [Theory]
+    [MemberData(nameof(TornFiles))]
+    public async Task ATornCheckpointOrIndexIsReportedAsUnresolvedAndNeverExecuted(OperationsAgentWorkflowDefinitionMode mode, string torn)
+    {
+        await using var world = new WorkflowWorld(mode, OperationsAgentWorkflowDurabilityMode.Checkpointed, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var report = world.Service.StartRun("L-417", $"wf-durable-torn-{torn}-corr");
+        await world.WaitForApprovalAsync();
+        var gate = ParkedRecord(world, report.RunId).Gate!;
+
+        await world.StopAsync();
+        // A write cut short: the file holds only its first half.
+        var checkpoints = Path.Combine(world.StoreRoot, report.RunId, "checkpoints");
+        var file = torn == "index"
+            ? Path.Combine(checkpoints, "index.jsonl")
+            : Directory.GetFiles(checkpoints, $"*{gate.CheckpointId}*").Single();
+        var bytes = await File.ReadAllBytesAsync(file, TestContext.Current.CancellationToken);
+        await File.WriteAllBytesAsync(file, bytes[..(bytes.Length / 2)], TestContext.Current.CancellationToken);
+        world.Start();
+        var finished = await world.WaitForCompletionAsync(report.RunId);
+
+        Assert.Equal("Unresolved", finished.Status);
+        Assert.StartsWith("Not resumed after the restart", finished.Summary, StringComparison.Ordinal);
+        Assert.Null(finished.Resume);
+        Assert.Empty(world.Approvals.GetAll());
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
+    }
+
+    [Theory]
+    [MemberData(nameof(BothDefinitions))]
+    public async Task ADeadlineOnDiskIsNeverTrustedBeyondTheBudget(OperationsAgentWorkflowDefinitionMode mode)
+    {
+        await using var world = new WorkflowWorld(mode, OperationsAgentWorkflowDurabilityMode.Checkpointed, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var report = world.Service.StartRun("L-417", "wf-durable-unbounded-corr");
+        await world.WaitForApprovalAsync();
+
+        // No deadline (a run started under a debugger), then one a century away (an edited record):
+        // six minutes after the start, both are past the five-minute budget.
+        foreach (var deadline in new JsonNode?[] { null, JsonValue.Create(DateTimeOffset.UtcNow.AddYears(100)) })
+        {
+            await world.StopAsync();
+            EditRecord(world, report.RunId, record => record["deadline"] = deadline?.DeepClone());
+            world.Start(new TestTimeProvider(DateTimeOffset.UtcNow.AddMinutes(6)), resume: false);
+            Assert.False(world.Service.GetRun(report.RunId)!.Completed);
+            world.MoveStageTo(DemoStage.Workflow);
+            world.Service.ResumePersistedRuns();
+            var finished = world.Service.GetRun(report.RunId)!;
+
+            Assert.Equal("Cancelled", finished.Status);
+            Assert.StartsWith("Withdrawn: the approval window expired while the service was down", finished.Steps.Single(step => step.ExecutorId == "approval").Detail, StringComparison.Ordinal);
+            Assert.Empty(world.Approvals.GetAll());
+
+            // Put the run back to waiting for the second round.
+            await world.StopAsync();
+            EditRecord(world, report.RunId, record =>
+            {
+                record["phase"] = nameof(RemediationRunPhase.Waiting);
+                record["outcome"] = null;
+            });
+            world.Start(resume: false);
+        }
+
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
+    }
+
+    public static TheoryData<string> IncompleteRecords =>
+    [
+        "definition-null",
+        "definition-mode-missing",
+        "asset-null",
+        "steps-null",
+        "finished-without-outcome",
+        "waiting-without-gate",
+        "decided-without-decision",
+        "not-an-object"
+    ];
+
+    [Theory]
+    [MemberData(nameof(IncompleteRecords))]
+    public async Task AnIncompleteRecordIsReportedAndNeverStopsTheServiceFromStarting(string edit)
+    {
+        await using var world = new WorkflowWorld(
+            OperationsAgentWorkflowDefinitionMode.Code, OperationsAgentWorkflowDurabilityMode.Checkpointed, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var broken = world.Service.StartRun("L-417", "wf-durable-incomplete-corr");
+        await world.WaitForApprovalAsync();
+        var healthy = world.Service.StartRun("L-418", "wf-durable-healthy-corr");
+        await WaitForApprovalsAsync(world, 2);
+
+        await world.StopAsync();
+        var path = Path.Combine(world.StoreRoot, broken.RunId, "run.json");
+
+        if (edit == "not-an-object")
+        {
+            await File.WriteAllTextAsync(path, "[1, 2, 3]", TestContext.Current.CancellationToken);
+        }
+        else
+        {
+            EditRecord(world, broken.RunId, record =>
+            {
+                switch (edit)
+                {
+                    case "definition-null": record["definition"] = null; break;
+                    case "definition-mode-missing": record["definition"]!.AsObject().Remove("mode"); break;
+                    case "asset-null": record["assetId"] = null; break;
+                    case "steps-null": record["steps"] = null; break;
+                    case "finished-without-outcome": record["phase"] = nameof(RemediationRunPhase.Finished); record["outcome"] = null; break;
+                    case "waiting-without-gate": record["gate"] = null; break;
+                    case "decided-without-decision": record["phase"] = nameof(RemediationRunPhase.Decided); record["decision"] = null; break;
+                }
+            });
+        }
+
+        // The service starts, reports the broken run, and resumes the healthy one.
+        world.Start();
+        var reported = world.Service.GetRun(broken.RunId)!;
+
+        Assert.True(reported.Completed);
+        Assert.Equal("Unresolved", reported.Status);
+        Assert.StartsWith("Not resumed after the restart", reported.Summary, StringComparison.Ordinal);
+        var pending = Assert.Single(await WaitForApprovalsAsync(world, 1));
+        Assert.Equal("wf-durable-healthy-corr", pending.CorrelationId);
+        Assert.False(world.Service.GetRun(healthy.RunId)!.Completed);
+        Assert.Equal(0, world.CommandGateway.RestoreCalls);
+    }
+
+    [Fact]
+    public async Task ASecondServiceOnTheSameStoreNeitherLoadsNorOverwritesTheFirstServicesRuns()
+    {
+        await using var world = new WorkflowWorld(
+            OperationsAgentWorkflowDefinitionMode.Code, OperationsAgentWorkflowDurabilityMode.Checkpointed, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var report = world.Service.StartRun("L-417", "wf-durable-first-corr");
+        var approvalId = await world.WaitForApprovalAsync();
+        var before = await File.ReadAllTextAsync(Path.Combine(world.StoreRoot, report.RunId, "run.json"), TestContext.Current.CancellationToken);
+
+        await using (var second = world.CreateCompetingService(OperationsAgentWorkflowDurabilityMode.Checkpointed))
+        {
+            // It does not take the first service's runs as its own...
+            Assert.Null(second.GetRun(report.RunId));
+            second.ResumePersistedRuns();
+
+            // ...and its own checkpointed run is refused, plainly, without naming the folder.
+            var refused = second.StartRun("L-418", "wf-durable-second-corr");
+            Assert.True(refused.Completed);
+            Assert.Equal("Failed", refused.Status);
+            Assert.Contains("another Operations Agent process is using the same checkpoint store", refused.Summary, StringComparison.Ordinal);
+            Assert.DoesNotContain(world.StoreRoot, refused.Summary, StringComparison.OrdinalIgnoreCase);
+        }
+
+        Assert.Equal(before, await File.ReadAllTextAsync(Path.Combine(world.StoreRoot, report.RunId, "run.json"), TestContext.Current.CancellationToken));
+        Assert.True(Directory.Exists(Path.Combine(world.StoreRoot, report.RunId)));
+        Assert.True(world.Approvals.TryRespond(approvalId, approved: true));
+        Assert.Equal("Succeeded", (await world.WaitForCompletionAsync(report.RunId)).Status);
+    }
+
+    [Fact]
+    public async Task RecoveryWaitsForAnAuthoritativeStageBeforeResuming()
+    {
+        await using var world = new WorkflowWorld(
+            OperationsAgentWorkflowDefinitionMode.Code, OperationsAgentWorkflowDurabilityMode.Checkpointed, CreateTwin(reportedIsOn: true, manualOverride: true));
+        var report = world.Service.StartRun("L-417", "wf-durable-recovery-corr");
+        await world.WaitForApprovalAsync();
+
+        await world.StopAsync();
+        world.Start(resume: false);
+        using var recovery = new RemediationRunRecovery(world.Service, world.StageGate);
+        await recovery.StartAsync(TestContext.Current.CancellationToken);
+
+        // The gate holds only the startup assumption: nothing is resumed or withdrawn yet.
+        await Task.Delay(700, TestContext.Current.CancellationToken);
+        Assert.Empty(world.Approvals.GetAll());
+        Assert.False(world.Service.GetRun(report.RunId)!.Completed);
+
+        world.MoveStageTo(DemoStage.Workflow);
+        await world.WaitForApprovalAsync();
+        Assert.NotNull(world.Service.GetRun(report.RunId)!.Resume);
+        await recovery.StopAsync(TestContext.Current.CancellationToken);
+    }
+
+    private static async Task<IReadOnlyList<OperationsAgentPendingApproval>> WaitForApprovalsAsync(WorkflowWorld world, int count)
+    {
+        for (var attempt = 0; attempt < 200; attempt++)
+        {
+            if (world.Approvals.GetAll() is { } pending && pending.Count >= count)
+            {
+                return pending;
+            }
+
+            await Task.Delay(50, TestContext.Current.CancellationToken);
+        }
+
+        throw new TimeoutException($"Fewer than {count} approvals were raised.");
     }
 
     private static DurableRemediationRun ParkedRecord(WorkflowWorld world, string runId) =>

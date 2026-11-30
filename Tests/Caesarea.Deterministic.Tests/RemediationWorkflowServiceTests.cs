@@ -1031,17 +1031,42 @@ public sealed partial class RemediationWorkflowServiceTests
         /// Starts a new Operations Agent over the same store: new approval store, new stage gate,
         /// switches at their defaults - and resumes what the store holds, once the stage is known.
         /// </summary>
-        public void Start(TimeProvider? clock = null, DemoStage stage = DemoStage.Workflow)
+        public void Start(TimeProvider? clock = null, DemoStage stage = DemoStage.Workflow, bool resume = true)
         {
             Clock = clock ?? Clock;
             Approvals = new PendingApprovalStore(new TestTimeProvider(), NullLogger<PendingApprovalStore>.Instance);
-            StageGate = new DemoStageGate(DemoStage.Deterministic);
-            MoveStageTo(stage);
+            // Until resume is asked for, the gate holds only the startup assumption, as a real
+            // process does before its first reconciliation.
+            StageGate = new DemoStageGate(resume ? DemoStage.Deterministic : stage);
             DefinitionSwitch = new WorkflowDefinitionSwitch();
             DurabilitySwitch = new WorkflowDurabilitySwitch();
             Service = CreateService();
-            Service.ResumePersistedRuns();
+
+            if (resume)
+            {
+                MoveStageTo(stage);
+                Service.ResumePersistedRuns();
+            }
         }
+
+        /// <summary>
+        /// A second Operations Agent pointed at the same store while this one is running: its own
+        /// approvals, stage and switches, the same city.
+        /// </summary>
+        public RemediationWorkflowService CreateCompetingService(OperationsAgentWorkflowDurabilityMode durability) => new(
+            ReadGateway,
+            CommandGateway,
+            WorkItems,
+            new PendingApprovalStore(new TestTimeProvider(), NullLogger<PendingApprovalStore>.Instance),
+            StageGate,
+            new WorkflowDefinitionSwitch(),
+            new WorkflowDurabilitySwitch { Current = durability },
+            new RemediationWorkflowFile(YamlPath),
+            new RemediationRunStore(StoreRoot),
+            RemediationWorkflowOptions.Default,
+            TimeProvider.System,
+            NullLoggerFactory.Instance,
+            NullLogger<RemediationWorkflowService>.Instance);
 
         public async Task RestartAsync(TimeProvider? clock = null, DemoStage stage = DemoStage.Workflow)
         {

@@ -103,9 +103,35 @@ public sealed partial class RemediationWorkflowService
 
     // Every run folder becomes a run the Command Center can see: history for a finished one, a run
     // waiting to be resumed for one parked at its gate, and an unresolved report for anything else.
+    // Nothing found on disk may stop the service from starting - not even in memory: a store held
+    // by another process, a folder that cannot be listed, or one bad run folder is logged and
+    // reported, and the service starts.
     private void LoadPersistedRuns()
     {
-        var stored = _runStore.LoadAll();
+        RemediationWorkflowLog.CheckpointStoreLocation(_logger, _runStore.RootDirectory);
+
+        if (!_runStore.Exists)
+        {
+            return;
+        }
+
+        IReadOnlyList<StoredRemediationRun> stored;
+
+        if (_runStore.TryAcquire() is { } unavailable)
+        {
+            RemediationWorkflowLog.CheckpointStoreUnavailable(_logger, unavailable);
+            return;
+        }
+
+        try
+        {
+            stored = _runStore.LoadAll();
+        }
+        catch (IOException exception)
+        {
+            RemediationWorkflowLog.CheckpointStoreUnavailable(_logger, Redact(exception.Message));
+            return;
+        }
 
         if (stored.Count == 0)
         {
@@ -116,7 +142,7 @@ public sealed partial class RemediationWorkflowService
 
         foreach (var found in stored.OrderBy(run => run.Run?.StartedAt ?? DateTimeOffset.MinValue))
         {
-            var state = Restore(found);
+            var state = RestoreOrReport(found);
             _runs[state.RunId] = state;
             _runOrder.Enqueue(state.RunId);
 
@@ -127,8 +153,24 @@ public sealed partial class RemediationWorkflowService
             }
         }
 
-        RemediationWorkflowLog.PersistedRunsFound(_logger, stored.Count, _runStore.RootDirectory, waiting);
+        RemediationWorkflowLog.PersistedRunsFound(_logger, stored.Count, waiting);
         PruneRuns();
+    }
+
+    private RemediationRunState RestoreOrReport(StoredRemediationRun found)
+    {
+        try
+        {
+            return Restore(found);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            // A record that passed every check and still cannot become a run is reported like
+            // an unreadable one: one folder must never keep the service from starting.
+            var problem = $"The run's record could not be restored ({exception.GetType().Name}).";
+            RemediationWorkflowLog.RunNotResumed(_logger, found.RunId, "(unreadable)", problem, "(unreadable)");
+            return RemediationRunState.Unreadable(found.RunId, _codeTopology, problem);
+        }
     }
 
     private RemediationRunState Restore(StoredRemediationRun found)
@@ -146,31 +188,42 @@ public sealed partial class RemediationWorkflowService
             return RemediationRunState.Restore(durable, _codeTopology, yaml: null, _runStore);
         }
 
+        // The deadline on disk is never trusted beyond the budget: a run started with a debugger
+        // attached has none, and an edited record could claim any. A resumed run gets at most the
+        // budget from when it started.
+        var bound = durable.StartedAt + _options.RunBudget;
+        durable = durable with { Deadline = durable.Deadline is { } recorded && recorded < bound ? recorded : bound };
+
         var (yaml, yamlProblem) = durable.Definition.Mode == OperationsAgentWorkflowDefinitionMode.Yaml
             ? RestoreYaml(durable)
             : (null, null);
         var state = RemediationRunState.Restore(durable, yaml?.Topology ?? _codeTopology, yaml, _runStore);
         var (phase, runningStep, commandExecuted, decision) = state.DescribeInterruption();
 
+        var approved = decision is { Approved: true };
         var reason = (phase, yamlProblem) switch
         {
             (_, { } problem) => problem,
             (RemediationRunPhase.Waiting, _) when durable.Gate is not null => null,
             (RemediationRunPhase.Decided, _) =>
-                $"the service stopped after the operator {(decision is { Approved: true } ? "approved" : "declined")} and before the run finished. An answer is never carried into a new process, so the run was not continued.",
+                $"the service stopped after the operator {(approved ? "approved" : "declined")} and before the run finished. An answer is never carried into a new process, so the run was not continued.",
             _ => $"the service stopped while {(runningStep is null ? "the run" : $"'{runningStep}'")} was running, before the run reached its approval gate or finished. A run is resumed only from its gate."
         };
 
         if (reason is not null)
         {
-            var command = (commandExecuted, runningStep) switch
+            // Whether a command reached the Hub is known only when the record says one landed. An
+            // approval that was recorded, or an execute step that had started, may have sent one
+            // the record never saw - so the operator is told to look, never that nothing happened.
+            var mayHaveCommanded = (phase == RemediationRunPhase.Decided && approved) || runningStep == "execute";
+            var command = (commandExecuted, mayHaveCommanded) switch
             {
                 (true, _) => " A command had already changed the asset; check it at the Energy Hub.",
-                (false, "execute") => " The execute step was interrupted, so whether its command reached the Energy Hub is not recorded; check the asset there.",
+                (false, true) => " The run may have reached its execute step, so whether its command reached the Energy Hub is not recorded; check the asset there.",
                 _ => string.Empty
             };
 
-            state.Unresolve($"Not resumed after the restart: {reason}{command} Nothing more was executed.", Now);
+            state.Unresolve($"Not resumed after the restart: {reason}{command} Nothing was executed after the restart.", Now);
             RemediationWorkflowLog.RunNotResumed(_logger, state.RunId, state.AssetId, reason, state.CorrelationId);
         }
 

@@ -130,13 +130,19 @@ internal sealed record StoredRemediationRun(string RunId, DurableRemediationRun?
 /// The file store checkpointed remediation runs live in: one folder per run, holding the host's
 /// record (<c>run.json</c>) and the framework's own <see cref="FileSystemJsonCheckpointStore"/>
 /// (<c>checkpoints/</c>). One checkpoint store per run, because that store holds its index
-/// exclusively and is not safe to share between concurrent runs.
+/// exclusively and is not safe to share between concurrent runs. One process per store: the
+/// first process to write takes an exclusive lock on the folder, so a second Operations Agent
+/// pointed at the same folder can neither overwrite a live run's record nor retire its folder.
 /// </summary>
-public sealed class RemediationRunStore
+public sealed class RemediationRunStore : IDisposable
 {
     private const string RecordFileName = "run.json";
     private const string CheckpointFolderName = "checkpoints";
+    private const string LockFileName = ".store.lock";
+    private const int MoveAttempts = 5;
     private static readonly JsonSerializerOptions RecordJson = CreateRecordJson();
+    private readonly Lock _gate = new();
+    private FileStream? _lock;
     private volatile bool _closed;
 
     /// <summary>
@@ -169,6 +175,7 @@ public sealed class RemediationRunStore
     /// </summary>
     /// <param name="run">The record to write.</param>
     /// <returns><see langword="false"/> when the store was closed because the service is stopping.</returns>
+    /// <exception cref="IOException">The store is held by another process, or the write failed.</exception>
     internal bool TrySave(DurableRemediationRun run)
     {
         ArgumentNullException.ThrowIfNull(run);
@@ -178,6 +185,7 @@ public sealed class RemediationRunStore
             return false;
         }
 
+        EnsureAcquired();
         var directory = Directory.CreateDirectory(RunDirectory(run.RunId));
         var path = Path.Combine(directory.FullName, RecordFileName);
         var temporary = path + ".tmp";
@@ -188,15 +196,57 @@ public sealed class RemediationRunStore
             stream.Flush(flushToDisk: true);
         }
 
-        File.Move(temporary, path, overwrite: true);
+        Replace(temporary, path);
         return true;
     }
+
+    /// <summary>
+    /// Takes the store for this process, creating the folder if needed. Only the process that holds
+    /// the store writes to it, resumes from it, or retires folders in it.
+    /// </summary>
+    /// <returns><see langword="null"/> when the store is held by this process; otherwise why it is not.</returns>
+    internal string? TryAcquire()
+    {
+        lock (_gate)
+        {
+            if (_lock is not null)
+            {
+                return null;
+            }
+
+            if (_closed)
+            {
+                return "the service is stopping.";
+            }
+
+            try
+            {
+                Directory.CreateDirectory(RootDirectory);
+                _lock = new FileStream(Path.Combine(RootDirectory, LockFileName), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+                return null;
+            }
+            catch (IOException)
+            {
+                return "another Operations Agent process is using the same checkpoint store.";
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return "the checkpoint store's folder cannot be written.";
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the store's folder exists - there may be runs to resume.
+    /// </summary>
+    internal bool Exists => Directory.Exists(RootDirectory);
 
     /// <summary>
     /// Reads every run folder in the store. A folder whose record cannot be read is reported with
     /// the reason rather than skipped, so the panel can say so.
     /// </summary>
     /// <returns>The runs found, oldest folder first.</returns>
+    /// <exception cref="IOException">The store's folder could not be listed.</exception>
     internal IReadOnlyList<StoredRemediationRun> LoadAll()
     {
         if (!Directory.Exists(RootDirectory))
@@ -205,8 +255,18 @@ public sealed class RemediationRunStore
         }
 
         List<StoredRemediationRun> runs = [];
+        DirectoryInfo[] directories;
 
-        foreach (var directory in new DirectoryInfo(RootDirectory).GetDirectories().OrderBy(folder => folder.CreationTimeUtc))
+        try
+        {
+            directories = new DirectoryInfo(RootDirectory).GetDirectories();
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            throw new IOException("The checkpoint store's folder could not be listed.", exception);
+        }
+
+        foreach (var directory in directories.OrderBy(folder => folder.CreationTimeUtc))
         {
             if (!IsRunId(directory.Name))
             {
@@ -224,8 +284,11 @@ public sealed class RemediationRunStore
     /// </summary>
     /// <param name="runId">The run identifier.</param>
     /// <returns>The run's checkpoint store.</returns>
-    internal FileSystemJsonCheckpointStore OpenCheckpoints(string runId) =>
-        new(new DirectoryInfo(Path.Combine(RunDirectory(runId), CheckpointFolderName)));
+    internal FileSystemJsonCheckpointStore OpenCheckpoints(string runId)
+    {
+        EnsureAcquired();
+        return new(new DirectoryInfo(Path.Combine(RunDirectory(runId), CheckpointFolderName)));
+    }
 
     /// <summary>
     /// Deletes a run's folder - its record and its checkpoints - once it is no longer retained.
@@ -233,7 +296,8 @@ public sealed class RemediationRunStore
     /// <param name="runId">The run identifier.</param>
     internal void Delete(string runId)
     {
-        if (_closed)
+        // Only the process holding the store retires folders in it.
+        if (_closed || _lock is null)
         {
             return;
         }
@@ -257,7 +321,47 @@ public sealed class RemediationRunStore
     /// Stops every further write. The service is stopping - gracefully or not - and whatever is on
     /// disk now is exactly what the next process will find, as it would be after a crash.
     /// </summary>
-    internal void Close() => _closed = true;
+    internal void Close()
+    {
+        lock (_gate)
+        {
+            _closed = true;
+            _lock?.Dispose();
+            _lock = null;
+        }
+    }
+
+    private void EnsureAcquired()
+    {
+        if (TryAcquire() is { } reason)
+        {
+            throw new IOException($"The checkpoint store is not available: {reason}");
+        }
+    }
+
+    // The move that replaces the record is atomic, but an indexer or a virus scanner may hold the
+    // old record for a moment; a short retry rides that out before the write fails closed.
+    private static void Replace(string temporary, string path)
+    {
+        for (var attempt = 1; attempt < MoveAttempts; attempt++)
+        {
+            try
+            {
+                File.Move(temporary, path, overwrite: true);
+                return;
+            }
+            catch (Exception exception) when (exception is IOException and not FileNotFoundException or UnauthorizedAccessException)
+            {
+                Thread.Sleep(20 * attempt);
+            }
+        }
+
+        // The last attempt fails the write: the caller fails closed.
+        File.Move(temporary, path, overwrite: true);
+    }
+
+    /// <inheritdoc />
+    public void Dispose() => Close();
 
     private string RunDirectory(string runId) =>
         IsRunId(runId)
@@ -279,21 +383,56 @@ public sealed class RemediationRunStore
                 return new StoredRemediationRun(directory.Name, null, "The run's record (run.json) is missing.");
             }
 
-            var run = JsonSerializer.Deserialize<DurableRemediationRun>(File.ReadAllText(path), RecordJson);
-
-            return run switch
+            var text = File.ReadAllText(path);
+            var run = JsonSerializer.Deserialize<DurableRemediationRun>(text, RecordJson);
+            var problem = run switch
             {
-                null => new StoredRemediationRun(directory.Name, null, "The run's record (run.json) is empty."),
-                { Version: not DurableRemediationRun.CurrentVersion } => new StoredRemediationRun(directory.Name, null, $"The run's record has format version {run.Version}; this service reads version {DurableRemediationRun.CurrentVersion}."),
-                _ when run.RunId != directory.Name => new StoredRemediationRun(directory.Name, null, $"The run's record names run {run.RunId}, not the folder it is in."),
-                _ => new StoredRemediationRun(directory.Name, run, null)
+                null => "The run's record (run.json) is empty.",
+                { Version: not DurableRemediationRun.CurrentVersion } => $"The run's record has format version {run.Version}; this service reads version {DurableRemediationRun.CurrentVersion}.",
+                _ when run.RunId != directory.Name => "The run's record names another run than the folder it is in.",
+                _ => Incomplete(run, text)
             };
+
+            return new StoredRemediationRun(directory.Name, problem is null ? run : null, problem);
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException or NotSupportedException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException or NotSupportedException or InvalidOperationException)
         {
-            return new StoredRemediationRun(directory.Name, null, $"The run's record (run.json) could not be read: {exception.Message}");
+            return new StoredRemediationRun(directory.Name, null, $"The run's record (run.json) could not be read ({exception.GetType().Name}).");
         }
     }
+
+    // A record that parses but lacks what a run needs is as unreadable as one that does not parse:
+    // it is reported, never guessed into a run. The definition mode is checked in the raw text,
+    // because a missing mode would otherwise read as the code-built default.
+    private static string? Incomplete(DurableRemediationRun run, string text)
+    {
+        using var document = JsonDocument.Parse(text);
+        var hasMode = document.RootElement.TryGetProperty("definition", out var definition)
+            && definition.ValueKind == JsonValueKind.Object
+            && definition.TryGetProperty("mode", out var mode)
+            && mode.ValueKind == JsonValueKind.String;
+
+        return run switch
+        {
+            _ when string.IsNullOrWhiteSpace(run.AssetId) || string.IsNullOrWhiteSpace(run.CorrelationId) => "The run's record names no asset or correlation.",
+            _ when run.Definition is null || !hasMode || !Enum.IsDefined(run.Definition.Mode) => "The run's record names no definition.",
+            _ when !Enum.IsDefined(run.Phase) => "The run's record names no phase this service knows.",
+            _ when run.StartedAt == default => "The run's record has no start time.",
+            _ when run.Steps is null || run.Steps.Any(step => step is null || string.IsNullOrWhiteSpace(step.ExecutorId) || string.IsNullOrWhiteSpace(step.Status)) => "The run's record has unreadable step rows.",
+            _ when run.Plan is { Request: null } || run.Assessment is { Request: null } or { Twin: null } => "The run's record has an incomplete plan or assessment.",
+            _ when run.Phase == RemediationRunPhase.Finished && run.Outcome is not { Status: not null, Summary: not null } => "The run's record says it finished but records no outcome.",
+            _ when run.Phase == RemediationRunPhase.Waiting && (run.Plan is null || !IsComplete(run.Gate)) => "The run's record says it is waiting but records no complete gate.",
+            _ when run.Phase == RemediationRunPhase.Decided && (run.Decision is null || string.IsNullOrWhiteSpace(run.Decision.RequestId)) => "The run's record says it was answered but records no answer.",
+            _ => null
+        };
+    }
+
+    private static bool IsComplete(RemediationGateRecord? gate) =>
+        gate is { Arguments: not null }
+        && !string.IsNullOrWhiteSpace(gate.RequestId)
+        && !string.IsNullOrWhiteSpace(gate.ApprovalId)
+        && !string.IsNullOrWhiteSpace(gate.Message)
+        && !string.IsNullOrWhiteSpace(gate.CheckpointId);
 
     private static JsonSerializerOptions CreateRecordJson()
     {

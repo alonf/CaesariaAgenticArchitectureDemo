@@ -272,7 +272,7 @@ public sealed partial class RemediationWorkflowService : IAsyncDisposable
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            state.Fail("Failed", $"The run could not be recorded in the checkpoint store {_runStore.RootDirectory}: {exception.Message} Nothing ran.", Now);
+            state.Fail("Failed", $"The run could not be recorded in the local checkpoint store: {Redact(exception.Message)} Nothing ran.", Now);
             RemediationWorkflowLog.RunFailed(_logger, runId, assetId, correlationId, exception);
             return state.ToReport();
         }
@@ -536,7 +536,7 @@ public sealed partial class RemediationWorkflowService : IAsyncDisposable
         {
             // Whatever breaks before a resumed run has re-raised its gate is a checkpoint that
             // could not be restored - the engine may fail lazily, on the first read of the stream.
-            var reason = $"its checkpoint could not be restored ({Unwrap(exception)?.Message}).";
+            var reason = $"its checkpoint could not be restored ({Redact(Unwrap(exception)?.Message)}).";
             state.Unresolve($"Not resumed after the restart: {reason} Nothing was executed.", Now);
             RemediationWorkflowLog.RunNotResumed(_logger, state.RunId, state.AssetId, reason, state.CorrelationId);
         }
@@ -568,21 +568,30 @@ public sealed partial class RemediationWorkflowService : IAsyncDisposable
             return await InProcessExecution.RunStreamingAsync(workflow, input, checkpoints, state.RunId, cancellationToken);
         }
 
-        StreamingRun resumed;
-
         try
         {
-            resumed = await InProcessExecution.ResumeStreamingAsync(workflow, checkpoint, checkpoints, cancellationToken);
+            return await InProcessExecution.ResumeStreamingAsync(workflow, checkpoint, checkpoints, cancellationToken);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            throw new RemediationResumeException($"its checkpoint {ShortId(checkpoint.CheckpointId)} could not be restored ({exception.Message}).", exception);
+            throw new RemediationResumeException($"its checkpoint {ShortId(checkpoint.CheckpointId)} could not be restored ({Redact(exception.Message)}).", exception);
         }
-
-        state.MarkResumed(new OperationsAgentWorkflowResume(checkpoint.CheckpointId, Now, CurrentYamlHash(state)));
-        RemediationWorkflowLog.RunResumed(_logger, state.RunId, state.AssetId, checkpoint.CheckpointId, state.ParkedGate?.RequestId ?? "none", state.CorrelationId);
-        return resumed;
     }
+
+    // The engine re-raised exactly the gate the record names: only now is the run resumed, and
+    // only now does it say so. A run that fails before this point never shows a resume marker.
+    private void ReestablishResumedGate(RemediationRunState state)
+    {
+        state.AwaitingResumedGate = false;
+        var checkpointId = state.ParkedGate!.CheckpointId;
+        state.MarkResumed(new OperationsAgentWorkflowResume(checkpointId, Now, CurrentYamlHash(state)));
+        RemediationWorkflowLog.RunResumed(_logger, state.RunId, state.AssetId, checkpointId, state.ParkedGate.RequestId, state.CorrelationId);
+    }
+
+    // The store's location is a path under the presenter's profile; it belongs in a debug log,
+    // never in a summary the Command Center shows.
+    private string Redact(string? message) =>
+        (message ?? "no detail").Replace(_runStore.RootDirectory, "the local checkpoint store", StringComparison.OrdinalIgnoreCase);
 
     private FileSystemJsonCheckpointStore OpenCheckpoints(RemediationRunState state)
     {
@@ -592,14 +601,14 @@ public sealed partial class RemediationWorkflowService : IAsyncDisposable
         }
         catch (Exception exception) when (state.AwaitingResumedGate && exception is InvalidOperationException or IOException or UnauthorizedAccessException)
         {
-            throw new RemediationResumeException($"its checkpoint store could not be read ({exception.Message}).", exception);
+            throw new RemediationResumeException($"its checkpoint store could not be read ({Redact(exception.Message)}).", exception);
         }
     }
 
     // A record that says "waiting" names the checkpoint its gate parked at; the latest checkpoint
     // on disk must be exactly that one. Anything else - none at all, or a later one - means the
     // engine's state and the host's record disagree, and a run is never continued on a guess.
-    private static async Task<CheckpointInfo> FindGateCheckpointAsync(
+    private async Task<CheckpointInfo> FindGateCheckpointAsync(
         RemediationRunState state, CheckpointManager checkpoints, CancellationToken cancellationToken)
     {
         var gate = state.ParkedGate ?? throw new RemediationResumeException("its record names no approval gate.");
@@ -611,7 +620,7 @@ public sealed partial class RemediationWorkflowService : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            throw new RemediationResumeException($"its checkpoint index could not be read ({exception.Message}).", exception);
+            throw new RemediationResumeException($"its checkpoint index could not be read ({Redact(exception.Message)}).", exception);
         }
 
         return latest switch
@@ -658,7 +667,7 @@ public sealed partial class RemediationWorkflowService : IAsyncDisposable
                     break;
                 case RequestInfoEvent request when request.Request.PortInfo.PortId == ApprovalStep && state.AwaitingResumedGate:
                     // The resumed gate: its checkpoint is the one the run was restored from.
-                    state.AwaitingResumedGate = false;
+                    ReestablishResumedGate(state);
                     await AnswerCodeGateAsync(state, run, request.Request, state.ParkedGate!.CheckpointId, cancellationToken);
                     break;
                 case RequestInfoEvent request when request.Request.PortInfo.PortId == ApprovalStep:
@@ -734,7 +743,7 @@ public sealed partial class RemediationWorkflowService : IAsyncDisposable
                     break;
                 case RequestInfoEvent request when DeclarativeRemediationHost.IsApprovalRequest(request.Request) && state.AwaitingResumedGate:
                     // The resumed gate: its checkpoint is the one the run was restored from.
-                    state.AwaitingResumedGate = false;
+                    ReestablishResumedGate(state);
                     await AnswerYamlGateAsync(state, run, request.Request, state.ParkedGate!.CheckpointId, cancellationToken);
                     break;
                 case RequestInfoEvent request when DeclarativeRemediationHost.IsApprovalRequest(request.Request):
@@ -1045,8 +1054,20 @@ internal static partial class RemediationWorkflowLog
     [LoggerMessage(
         EventId = 2686,
         Level = LogLevel.Information,
-        Message = "Found {RunCount} checkpointed remediation run(s) in {Directory}; {WaitingCount} waiting at their approval gate will be resumed.")]
-    internal static partial void PersistedRunsFound(ILogger logger, int runCount, string directory, int waitingCount);
+        Message = "Found {RunCount} checkpointed remediation run(s) in the local checkpoint store; {WaitingCount} waiting at their approval gate will be resumed.")]
+    internal static partial void PersistedRunsFound(ILogger logger, int runCount, int waitingCount);
+
+    [LoggerMessage(
+        EventId = 2689,
+        Level = LogLevel.Debug,
+        Message = "The local checkpoint store is {Directory}.")]
+    internal static partial void CheckpointStoreLocation(ILogger logger, string directory);
+
+    [LoggerMessage(
+        EventId = 2690,
+        Level = LogLevel.Warning,
+        Message = "The local checkpoint store is not available to this process: {Reason} Checkpointed runs from it are not loaded, and new checkpointed runs are refused.")]
+    internal static partial void CheckpointStoreUnavailable(ILogger logger, string reason);
 
     [LoggerMessage(
         EventId = 2687,
