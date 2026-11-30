@@ -9,9 +9,10 @@ namespace DemoControl.Web.Services;
 /// <summary>
 /// Where the Director finds the Aspire AppHost that owns the Operations Agent. The AppHost tells
 /// the Director its own project path; without it the stack is not running under Aspire, and there
-/// is no orchestrator to start the service again after it is killed.
+/// is no orchestrator to start the service again after it is killed. The control is for a local
+/// presenter only: it is off outside Development, and the Director itself has no authentication.
 /// </summary>
-internal sealed class OperationsAgentRestartSettings(IHostEnvironment environment)
+internal sealed class OperationsAgentRestartSettings
 {
     /// <summary>The variable the AppHost sets on the Director to its own project file.</summary>
     public const string AppHostProjectVariable = "CAESAREA_APPHOST_PROJECT";
@@ -19,23 +20,37 @@ internal sealed class OperationsAgentRestartSettings(IHostEnvironment environmen
     /// <summary>The AppHost resource the control restarts - and the only one it touches.</summary>
     public const string ResourceName = "operationsagent-api";
 
-    public string? AppHostProject { get; } = Environment.GetEnvironmentVariable(AppHostProjectVariable);
+    private readonly bool _isDevelopment;
 
-    public string? AspireCli { get; } = FindAspireCli();
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OperationsAgentRestartSettings"/> class from the
+    /// host and the environment the AppHost set.
+    /// </summary>
+    /// <param name="environment">The Director's host environment.</param>
+    public OperationsAgentRestartSettings(IHostEnvironment environment)
+        : this(environment.IsDevelopment(), Environment.GetEnvironmentVariable(AppHostProjectVariable), FindAspireCli())
+    {
+    }
+
+    internal OperationsAgentRestartSettings(bool isDevelopment, string? appHostProject, string? aspireCli)
+    {
+        _isDevelopment = isDevelopment;
+        AppHostProject = appHostProject;
+        AspireCli = aspireCli;
+    }
+
+    public string? AppHostProject { get; }
+
+    public string? AspireCli { get; }
 
     /// <summary>Gets why the control is unavailable, or <see langword="null"/> when it can run.</summary>
     public string? DisabledReason
     {
         get
         {
-            if (!environment.IsDevelopment())
+            if (!_isDevelopment)
             {
                 return "Available only in local Development.";
-            }
-
-            if (!OperatingSystem.IsWindows())
-            {
-                return "Available on Windows only: the process is resolved from its Win32_Process command line.";
             }
 
             if (AppHostProject is not { } project || !File.Exists(project))
@@ -46,6 +61,9 @@ internal sealed class OperationsAgentRestartSettings(IHostEnvironment environmen
             return AspireCli is null ? "The Aspire CLI was found neither on PATH nor in the NuGet cache." : null;
         }
     }
+
+    /// <summary>Gets the command that starts the resource by hand, for a status line after a failed start.</summary>
+    public string ManualStartCommand => $"aspire resource {ResourceName} start --apphost \"{AppHostProject}\"";
 
     // The CLI is not always on PATH: the AppHost's `dotnet run` fetches it into the NuGet cache.
     private static string? FindAspireCli()
@@ -79,15 +97,197 @@ internal sealed class OperationsAgentRestartSettings(IHostEnvironment environmen
 }
 
 /// <summary>
+/// Runs the Aspire CLI against the AppHost that owns the Operations Agent.
+/// </summary>
+internal interface IAspireCli
+{
+    /// <summary>
+    /// Runs one CLI command and returns its standard output.
+    /// </summary>
+    /// <param name="arguments">The command and its arguments; the AppHost is added.</param>
+    /// <param name="timeout">How long the command may take before it is killed.</param>
+    /// <param name="cancellationToken">Cancels the command.</param>
+    /// <returns>The command's standard output.</returns>
+    /// <exception cref="TimeoutException">The command did not finish in time and was killed.</exception>
+    /// <exception cref="InvalidOperationException">The command failed.</exception>
+    public Task<string> RunAsync(IReadOnlyList<string> arguments, TimeSpan timeout, CancellationToken cancellationToken);
+}
+
+/// <summary>
+/// Opens a running process by id, with what identifies it.
+/// </summary>
+internal interface IResourceProcesses
+{
+    /// <summary>Gets why processes cannot be inspected here, or <see langword="null"/> when they can.</summary>
+    public string? UnavailableReason { get; }
+
+    /// <summary>
+    /// Opens the process with this id, or <see langword="null"/> when none is running.
+    /// </summary>
+    /// <param name="processId">The process id.</param>
+    /// <returns>The opened process; the caller disposes it.</returns>
+    public IResourceProcess? Open(int processId);
+}
+
+/// <summary>
+/// One opened process. Everything here describes the process behind this handle, so a process id
+/// reused between the check and the kill cannot redirect the kill.
+/// </summary>
+internal interface IResourceProcess : IDisposable
+{
+    /// <summary>Gets the process id.</summary>
+    public int Id { get; }
+
+    /// <summary>Gets when the process behind this handle started.</summary>
+    public DateTimeOffset StartTime { get; }
+
+    /// <summary>Gets the command line of the process behind this handle, or <see langword="null"/> when it cannot be confirmed.</summary>
+    public string? CommandLine { get; }
+
+    /// <summary>Force-terminates the process behind this handle.</summary>
+    public void Kill();
+
+    /// <summary>Waits until the process behind this handle has exited.</summary>
+    /// <param name="cancellationToken">Cancels the wait.</param>
+    /// <returns>A task that completes when the process has exited.</returns>
+    public Task WaitForExitAsync(CancellationToken cancellationToken);
+}
+
+/// <summary>
+/// The Aspire CLI as a child process, killed with its process tree when it overruns its timeout.
+/// </summary>
+internal sealed class AspireCli(OperationsAgentRestartSettings settings) : IAspireCli
+{
+    /// <inheritdoc />
+    public async Task<string> RunAsync(IReadOnlyList<string> arguments, TimeSpan timeout, CancellationToken cancellationToken)
+    {
+        var start = new ProcessStartInfo(settings.AspireCli ?? throw new InvalidOperationException("The Aspire CLI was not found."))
+        {
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+
+        foreach (var argument in arguments.Concat(["--apphost", settings.AppHostProject!, "--non-interactive", "--nologo"]))
+        {
+            start.ArgumentList.Add(argument);
+        }
+
+        // The CLI writes no colour codes when it knows nobody is looking.
+        start.Environment["NO_COLOR"] = "1";
+
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        budget.CancelAfter(timeout);
+        using var process = Process.Start(start) ?? throw new InvalidOperationException("The Aspire CLI could not be started.");
+
+        try
+        {
+            var output = process.StandardOutput.ReadToEndAsync(budget.Token);
+            var error = process.StandardError.ReadToEndAsync(budget.Token);
+            await process.WaitForExitAsync(budget.Token);
+            await Task.WhenAll(output, error);
+
+            return process.ExitCode == 0
+                ? await output
+                : throw new InvalidOperationException($"aspire {arguments[0]} failed with exit code {process.ExitCode}: {(await error).Trim()} {(await output).Trim()}".Trim());
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            process.Kill(entireProcessTree: true);
+            throw new TimeoutException($"aspire {arguments[0]} did not finish within {timeout.TotalSeconds:0} seconds and was stopped.");
+        }
+    }
+}
+
+/// <summary>
+/// Opens processes on Windows: the handle comes first, and the command line is read from
+/// Win32_Process only for the process whose creation time matches that handle.
+/// </summary>
+internal sealed class ResourceProcesses : IResourceProcesses
+{
+    /// <inheritdoc />
+    public string? UnavailableReason =>
+        OperatingSystem.IsWindows() ? null : "Available on Windows only: the process is resolved from its Win32_Process command line.";
+
+    /// <inheritdoc />
+    public IResourceProcess? Open(int processId)
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return null;
+        }
+
+        Process process;
+
+        try
+        {
+            process = Process.GetProcessById(processId);
+        }
+        catch (ArgumentException)
+        {
+            return null;
+        }
+
+        try
+        {
+            var startTime = new DateTimeOffset(process.StartTime);
+            return new WindowsResourceProcess(process, startTime, ReadCommandLine(processId, startTime));
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or System.ComponentModel.Win32Exception or ManagementException)
+        {
+            process.Dispose();
+            return null;
+        }
+    }
+
+    [SupportedOSPlatform("windows")]
+    private static string? ReadCommandLine(int processId, DateTimeOffset startTime)
+    {
+        using var searcher = new ManagementObjectSearcher(
+            $"SELECT CommandLine, CreationDate FROM Win32_Process WHERE ProcessId = {processId.ToString(CultureInfo.InvariantCulture)}");
+        using var results = searcher.Get();
+        using var result = results.Cast<ManagementBaseObject>().FirstOrDefault();
+
+        if (result?["CreationDate"] is not string created)
+        {
+            return null;
+        }
+
+        // The same id with a different creation time is a different process.
+        var creation = new DateTimeOffset(ManagementDateTimeConverter.ToDateTime(created));
+        return (creation - startTime).Duration() <= TimeSpan.FromSeconds(1) ? result["CommandLine"] as string : null;
+    }
+
+    private sealed class WindowsResourceProcess(Process process, DateTimeOffset startTime, string? commandLine) : IResourceProcess
+    {
+        public int Id => process.Id;
+
+        public DateTimeOffset StartTime => startTime;
+
+        public string? CommandLine => commandLine;
+
+        // The resource is one process; its tree is not this control's to end.
+        public void Kill() => process.Kill(entireProcessTree: false);
+
+        public Task WaitForExitAsync(CancellationToken cancellationToken) => process.WaitForExitAsync(cancellationToken);
+
+        public void Dispose() => process.Dispose();
+    }
+}
+
+/// <summary>
 /// The Workflow beat's crash control: force-terminates the Operations Agent - no graceful
 /// shutdown, so nothing in the service gets to tidy up - and asks the Aspire AppHost to start the
-/// same resource again. The process is the one the AppHost reports for that resource, and it is
-/// killed only after its own command line is confirmed to run that resource's executable. Service
-/// discovery is untouched: the AppHost keeps the resource's endpoints and proxies them to the new
-/// process.
+/// same resource again. The process is the one the AppHost reports for that resource; it is opened
+/// first, and killed through that handle only after the command line of the process behind the
+/// handle - matched by its start time - is confirmed to run the resource's own project. Service discovery is
+/// untouched: the AppHost keeps the resource's endpoints and proxies them to the new process.
 /// </summary>
 internal sealed partial class OperationsAgentRestart(
     OperationsAgentRestartSettings settings,
+    IAspireCli cli,
+    IResourceProcesses processes,
     IHttpClientFactory httpClients,
     TimeProvider timeProvider,
     ILogger<OperationsAgentRestart> logger) : IDisposable
@@ -95,12 +295,14 @@ internal sealed partial class OperationsAgentRestart(
     /// <summary>The named client that probes the restarted service's health endpoint.</summary>
     public const string HealthClientName = "operationsagent-restart-health";
 
+    private static readonly TimeSpan DescribeTimeout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan StartTimeout = TimeSpan.FromSeconds(60);
     private static readonly JsonSerializerOptions DescribeJson = new(JsonSerializerDefaults.Web);
     private readonly SemaphoreSlim _gate = new(1, 1);
     private volatile string? _message;
 
     /// <summary>Gets why the control is unavailable, or <see langword="null"/> when it can run.</summary>
-    public string? DisabledReason => settings.DisabledReason;
+    public string? DisabledReason => settings.DisabledReason ?? processes.UnavailableReason;
 
     public bool Busy { get; private set; }
 
@@ -113,7 +315,8 @@ internal sealed partial class OperationsAgentRestart(
 
     /// <summary>
     /// Kills the Operations Agent process and starts it again through the AppHost. Every step is
-    /// reported on the status line; a failure stops the sequence and says where.
+    /// reported on the status line; a failure stops the sequence and says where - and, once the
+    /// process is dead, that the service is down and how to start it.
     /// </summary>
     /// <param name="cancellationToken">Cancels the wait, not a kill that already happened.</param>
     /// <returns><see langword="true"/> when the service is running again and answering.</returns>
@@ -131,6 +334,7 @@ internal sealed partial class OperationsAgentRestart(
         }
 
         var correlationId = CorrelationIds.Create();
+        var killed = false;
         Busy = true;
 
         try
@@ -143,21 +347,22 @@ internal sealed partial class OperationsAgentRestart(
                 throw new InvalidOperationException($"The AppHost reports the Operations Agent as {before?.State ?? "missing"}, not running; nothing was killed.");
             }
 
-            var commandLine = ReadCommandLine(processId)
-                ?? throw new InvalidOperationException($"Process {processId} is no longer running; nothing was killed.");
-
-            if (!RunsResource(commandLine, before))
+            using (var process = processes.Open(processId)
+                ?? throw new InvalidOperationException($"Process {processId} is no longer running; nothing was killed."))
             {
-                throw new InvalidOperationException($"Process {processId}'s command line does not run {before.ExecutablePath}; nothing was killed.");
-            }
+                if (Mismatch(process, before) is { } mismatch)
+                {
+                    throw new InvalidOperationException($"Process {processId} {mismatch}; nothing was killed.");
+                }
 
-            RestartLog.ForcedRestartRequested(logger, processId, before.ExecutablePath ?? "unknown", correlationId);
+                RestartLog.ForcedRestartRequested(logger, processId, before.TargetPath ?? "unknown", correlationId);
 
-            using (var process = Process.GetProcessById(processId))
-            {
-                // A forced termination: the service gets no shutdown, exactly like a crash.
-                process.Kill(entireProcessTree: true);
-                await process.WaitForExitAsync(cancellationToken);
+                // A forced termination through the handle that was checked: no shutdown, like a crash.
+                process.Kill();
+                killed = true;
+                using var exitBudget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                exitBudget.CancelAfter(TimeSpan.FromSeconds(15));
+                await process.WaitForExitAsync(exitBudget.Token);
             }
 
             var killedAt = timeProvider.GetLocalNow();
@@ -165,7 +370,7 @@ internal sealed partial class OperationsAgentRestart(
             await WaitForAsync(resource => resource.State is not "Running" || resource.ProcessId != processId, TimeSpan.FromSeconds(30), cancellationToken);
 
             Report("Starting the Operations Agent again through the AppHost (aspire resource start)...");
-            await RunCliAsync(["resource", OperationsAgentRestartSettings.ResourceName, "start"], cancellationToken);
+            await cli.RunAsync(["resource", OperationsAgentRestartSettings.ResourceName, "start"], StartTimeout, cancellationToken);
             var after = await WaitForAsync(resource => resource is { State: "Running", ProcessId: { } started } && started != processId, TimeSpan.FromSeconds(90), cancellationToken);
 
             await WaitForHealthAsync(cancellationToken);
@@ -173,11 +378,14 @@ internal sealed partial class OperationsAgentRestart(
             Report($"Restarted: process {processId} was killed at {killedAt:HH:mm:ss}; the AppHost started process {after.ProcessId} at {timeProvider.GetLocalNow():HH:mm:ss}, on the same addresses.");
             return true;
         }
-        catch (Exception exception) when (exception is InvalidOperationException or ArgumentException or TimeoutException or IOException
-            or System.ComponentModel.Win32Exception or JsonException or ManagementException or HttpRequestException)
+        catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            RestartLog.RestartFailed(logger, exception.Message, correlationId);
-            Report($"Kill and restart stopped: {exception.Message}", error: true);
+            var failure = exception is OperationCanceledException ? "the wait was cancelled." : exception.Message;
+            RestartLog.RestartFailed(logger, failure, correlationId);
+            Report(killed
+                ? $"The Operations Agent was killed and is DOWN: {failure} Start it from the Aspire dashboard (operationsagent-api, Start) or run: {settings.ManualStartCommand}"
+                : $"Kill and restart stopped: {failure}",
+                error: true);
             return false;
         }
         finally
@@ -201,31 +409,30 @@ internal sealed partial class OperationsAgentRestart(
         Changed?.Invoke();
     }
 
-    // The executable the AppHost launched, or the assembly a `dotnet` host runs: either way the
-    // command line names it, which is how this control tells the resource from any other process.
-    private static bool RunsResource(string commandLine, AspireResource resource) =>
-        (resource.ExecutablePath is { Length: > 0 } executable && commandLine.Contains(executable, StringComparison.OrdinalIgnoreCase))
-        || (resource.TargetPath is { Length: > 0 } assembly && commandLine.Contains(assembly, StringComparison.OrdinalIgnoreCase));
-
-    private static string? ReadCommandLine(int processId)
+    // The resource's own project must be what the process runs: its assembly under a `dotnet`
+    // host, or its own apphost executable. A host executable alone (dotnet.exe) proves nothing.
+    // The command line is the one of the process behind the opened handle (matched by its start
+    // time), so the process that is killed is the process that was checked.
+    internal static string? Mismatch(IResourceProcess process, AspireResource resource)
     {
-        if (!OperatingSystem.IsWindows())
+        if (resource.TargetPath is not { Length: > 0 } assembly)
         {
-            return null;
+            return "cannot be matched: the AppHost reports no project target for the resource";
         }
 
-        return ReadWindowsCommandLine(processId);
-    }
+        if (process.CommandLine is not { } commandLine)
+        {
+            return "has no command line that can be confirmed for this process";
+        }
 
-    [SupportedOSPlatform("windows")]
-    private static string? ReadWindowsCommandLine(int processId)
-    {
-        using var searcher = new ManagementObjectSearcher(
-            $"SELECT CommandLine FROM Win32_Process WHERE ProcessId = {processId.ToString(CultureInfo.InvariantCulture)}");
-        using var results = searcher.Get();
-        using var result = results.Cast<ManagementBaseObject>().FirstOrDefault();
+        var ownExecutable = Path.ChangeExtension(assembly, OperatingSystem.IsWindows() ? ".exe" : null);
+        var runsAssembly = commandLine.Contains(assembly, StringComparison.OrdinalIgnoreCase);
+        var runsOwnExecutable = string.Equals(resource.ExecutablePath, ownExecutable, StringComparison.OrdinalIgnoreCase)
+            && commandLine.Contains(ownExecutable, StringComparison.OrdinalIgnoreCase);
 
-        return result?["CommandLine"] as string;
+        return runsAssembly || runsOwnExecutable
+            ? null
+            : $"does not run the resource's own project ({Path.GetFileName(assembly)})";
     }
 
     private async Task<AspireResource> WaitForAsync(Func<AspireResource, bool> condition, TimeSpan budget, CancellationToken cancellationToken)
@@ -276,7 +483,7 @@ internal sealed partial class OperationsAgentRestart(
 
     private async Task<AspireResource?> DescribeAsync(CancellationToken cancellationToken)
     {
-        var output = await RunCliAsync(["describe", OperationsAgentRestartSettings.ResourceName, "--format", "json"], cancellationToken);
+        var output = await cli.RunAsync(["describe", OperationsAgentRestartSettings.ResourceName, "--format", "json"], DescribeTimeout, cancellationToken);
         var start = output.IndexOf('{', StringComparison.Ordinal);
 
         if (start < 0)
@@ -294,42 +501,15 @@ internal sealed partial class OperationsAgentRestart(
 
         int? processId = resource.Properties?.TryGetValue("executable.pid", out var pid) == true
             && pid.ValueKind == JsonValueKind.Number && pid.TryGetInt32(out var value) ? value : null;
-        return new AspireResource(resource.State ?? "Unknown", processId, Property(resource, "executable.path"), Property(resource, "project.targetPath"));
+        return new AspireResource(
+            resource.State ?? "Unknown", processId, Property(resource, "executable.path"), Property(resource, "project.targetPath"));
     }
 
     private static string? Property(AspireDescribedResource resource, string name) =>
         resource.Properties?.TryGetValue(name, out var value) == true && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
 
-    private async Task<string> RunCliAsync(IReadOnlyList<string> arguments, CancellationToken cancellationToken)
-    {
-        var start = new ProcessStartInfo(settings.AspireCli!)
-        {
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true
-        };
-
-        foreach (var argument in arguments.Concat(["--apphost", settings.AppHostProject!, "--non-interactive", "--nologo"]))
-        {
-            start.ArgumentList.Add(argument);
-        }
-
-        // The CLI writes no colour codes when it knows nobody is looking.
-        start.Environment["NO_COLOR"] = "1";
-
-        using var process = Process.Start(start) ?? throw new InvalidOperationException("The Aspire CLI could not be started.");
-        var output = process.StandardOutput.ReadToEndAsync(cancellationToken);
-        var error = process.StandardError.ReadToEndAsync(cancellationToken);
-        await process.WaitForExitAsync(cancellationToken);
-        await Task.WhenAll(output, error);
-
-        return process.ExitCode == 0
-            ? await output
-            : throw new InvalidOperationException($"aspire {arguments[0]} failed with exit code {process.ExitCode}: {(await error).Trim()} {(await output).Trim()}".Trim());
-    }
-
-    private sealed record AspireResource(string State, int? ProcessId, string? ExecutablePath, string? TargetPath);
+    /// <summary>What the AppHost reports for the resource.</summary>
+    internal sealed record AspireResource(string State, int? ProcessId, string? ExecutablePath, string? TargetPath);
 
     private sealed record AspireDescription(IReadOnlyList<AspireDescribedResource>? Resources);
 
@@ -337,8 +517,8 @@ internal sealed partial class OperationsAgentRestart(
 
     private static partial class RestartLog
     {
-        [LoggerMessage(2530, LogLevel.Warning, "Forced restart of the Operations Agent requested: killing process {ProcessId} ({ExecutablePath}) without a shutdown, then starting the resource through the AppHost. CorrelationId: {CorrelationId}")]
-        public static partial void ForcedRestartRequested(ILogger logger, int processId, string executablePath, string correlationId);
+        [LoggerMessage(2530, LogLevel.Warning, "Forced restart of the Operations Agent requested: killing process {ProcessId} ({Target}) without a shutdown, then starting the resource through the AppHost. CorrelationId: {CorrelationId}")]
+        public static partial void ForcedRestartRequested(ILogger logger, int processId, string target, string correlationId);
 
         [LoggerMessage(2531, LogLevel.Information, "Operations Agent restarted: process {KilledProcessId} was killed, the AppHost started process {StartedProcessId}. CorrelationId: {CorrelationId}")]
         public static partial void Restarted(ILogger logger, int killedProcessId, int startedProcessId, string correlationId);

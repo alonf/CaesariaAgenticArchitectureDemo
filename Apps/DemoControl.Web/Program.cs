@@ -99,6 +99,8 @@ builder.Services.AddHttpClient<WorkflowDurabilityApiClient>((serviceProvider, cl
 // The Workflow beat's crash control: kill the Operations Agent, have the AppHost start it again,
 // and probe its health endpoint - through service discovery, as every other caller reaches it.
 builder.Services.AddSingleton<OperationsAgentRestartSettings>();
+builder.Services.AddSingleton<IAspireCli, AspireCli>();
+builder.Services.AddSingleton<IResourceProcesses, ResourceProcesses>();
 builder.Services.AddSingleton<OperationsAgentRestart>();
 #pragma warning disable EXTEXP0001 // A probe of a process that is still starting must fail fast, not be retried for it.
 builder.Services.AddHttpClient(OperationsAgentRestart.HealthClientName, (serviceProvider, client) =>
