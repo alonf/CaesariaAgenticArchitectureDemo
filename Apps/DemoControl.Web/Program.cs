@@ -90,6 +90,25 @@ builder.Services.AddHttpClient<WorkflowDefinitionApiClient>((serviceProvider, cl
     client.BaseAddress = new Uri(options.OperationsAgentBaseUri, UriKind.Absolute);
     client.Timeout = operationsAgentTimeout;
 });
+builder.Services.AddHttpClient<WorkflowDurabilityApiClient>((serviceProvider, client) =>
+{
+    var options = serviceProvider.GetRequiredService<IOptions<DemoControlWebOptions>>().Value;
+    client.BaseAddress = new Uri(options.OperationsAgentBaseUri, UriKind.Absolute);
+    client.Timeout = operationsAgentTimeout;
+});
+// The Workflow beat's crash control: kill the Operations Agent, have the AppHost start it again,
+// and probe its health endpoint - through service discovery, as every other caller reaches it.
+builder.Services.AddSingleton<OperationsAgentRestartSettings>();
+builder.Services.AddSingleton<OperationsAgentRestart>();
+#pragma warning disable EXTEXP0001 // A probe of a process that is still starting must fail fast, not be retried for it.
+builder.Services.AddHttpClient(OperationsAgentRestart.HealthClientName, (serviceProvider, client) =>
+    {
+        var options = serviceProvider.GetRequiredService<IOptions<DemoControlWebOptions>>().Value;
+        client.BaseAddress = new Uri(options.OperationsAgentBaseUri, UriKind.Absolute);
+        client.Timeout = TimeSpan.FromSeconds(2);
+    })
+    .RemoveAllResilienceHandlers();
+#pragma warning restore EXTEXP0001
 // The debuggers the presenter can put on a service, in picker order. Each is an adapter over an
 // IDE's own attach mechanism; the services never learn which one is on them.
 builder.Services.AddSingleton<IDebuggerAdapter, VsCodeAttachService>();

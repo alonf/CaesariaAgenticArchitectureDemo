@@ -8,6 +8,8 @@
 @inject ToolSourceApiClient ToolSourceClient
 @inject AgentHabitatApiClient AgentHabitatClient
 @inject WorkflowDefinitionApiClient WorkflowDefinitionClient
+@inject WorkflowDurabilityApiClient WorkflowDurabilityClient
+@inject OperationsAgentRestart AgentRestart
 @inject SecurityConsultApiClient SecurityConsultClient
 @inject WorkforceRecordsApiClient WorkforceRecordsClient
 @inject DebuggerSelection Debuggers
@@ -346,6 +348,74 @@
                 {
                     <p class="status-error">@_workflowDefinitionMessage</p>
                 }
+            }
+        </section>
+        <section class="panel switchboard-panel">
+            <div class="panel-heading">
+                <h2>Workflow Durability</h2>
+                <span class="stamp">@WorkflowDurabilityStamp</span>
+            </div>
+            @if (_workflowDurability is null)
+            {
+                <p>@(_workflowDurabilityMessage ?? "Loading workflow durability...")</p>
+            }
+            else
+            {
+                <p class="panel-intro">
+                    Where a remediation run keeps its state. IN MEMORY: the run lives in the
+                    Operations Agent process, and a crash loses it. CHECKPOINTED: every superstep is
+                    written to a file store beside the host's own record, and a run waiting for
+                    approval is resumed at the same gate after a restart. A run keeps the durability
+                    it started with. Requires the Workflow stage.
+                </p>
+                <div class="stage-switch-actions">
+                    <button class="button @(_workflowDurability.Mode == DemoSwitchValues.WorkflowDurabilityInMemory ? "primary" : "secondary")" @onclick="() => SetWorkflowDurabilityAsync(DemoSwitchValues.WorkflowDurabilityInMemory)" disabled="@_workflowDurabilityBusy">
+                        IN MEMORY
+                    </button>
+                    <button class="button @(_workflowDurability.Mode == DemoSwitchValues.WorkflowDurabilityCheckpointed ? "primary" : "secondary")" @onclick="() => SetWorkflowDurabilityAsync(DemoSwitchValues.WorkflowDurabilityCheckpointed)" disabled="@_workflowDurabilityBusy">
+                        CHECKPOINTED
+                    </button>
+                </div>
+                @if (_workflowDurabilityOffer is { } workflowDurabilityOffer && IsOfferOpen(workflowDurabilityOffer))
+                {
+                    <p class="status-error">@workflowDurabilityOffer.Reason</p>
+                    <div class="stage-switch-actions">
+                        <button class="button primary" @onclick="AcceptWorkflowDurabilityOfferAsync" disabled="@(_workflowDurabilityBusy || _stageOfferBusy)">@(_stageOfferBusy ? "Changing the stage..." : $"Move to {StageDisplayName(workflowDurabilityOffer.Stage)} and select {WorkflowDurabilityLabel(workflowDurabilityOffer.Value)}")</button>
+                        <button class="button secondary" @onclick="() => _workflowDurabilityOffer = null" disabled="@_stageOfferBusy">Not now</button>
+                    </div>
+                }
+                else if (!string.IsNullOrWhiteSpace(_workflowDurabilityMessage))
+                {
+                    <p class="status-error">@_workflowDurabilityMessage</p>
+                }
+            }
+            <small class="section-label">Crash the service</small>
+            <p class="switchboard-note">
+                Kills the Operations Agent process - a forced termination, no shutdown - and has the
+                Aspire AppHost start it again on the same addresses. The definition and durability
+                switches it holds in memory are set back afterwards; its runs are not.
+            </p>
+            @if (_restartConfirming)
+            {
+                <p class="status-error">Kill the Operations Agent now? A run held in memory is lost; a checkpointed run waiting for approval is resumed.</p>
+                <div class="stage-switch-actions">
+                    <button class="button primary" @onclick="KillAndRestartAgentAsync" disabled="@AgentRestart.Busy">Kill and restart</button>
+                    <button class="button secondary" @onclick="() => _restartConfirming = false" disabled="@AgentRestart.Busy">Cancel</button>
+                </div>
+            }
+            else
+            {
+                <div class="stage-switch-actions">
+                    <button class="button secondary" @onclick="BeginKillAndRestartAsync" disabled="@(AgentRestart.Busy || AgentRestart.DisabledReason is not null)">@(AgentRestart.Busy ? "Restarting..." : "Kill and restart Operations Agent")</button>
+                </div>
+            }
+            @if (AgentRestart.DisabledReason is { } restartUnavailable)
+            {
+                <p class="switchboard-note">Unavailable: @restartUnavailable</p>
+            }
+            @if (AgentRestart.Message is { } restartStatus)
+            {
+                <p class="prepare-status @(AgentRestart.Error ? "status-error" : string.Empty)" role="status">@(AgentRestart.Busy ? "Working... " : string.Empty)@restartStatus</p>
             }
         </section>
         <section class="panel switchboard-panel">
@@ -732,10 +802,15 @@
     private WorkflowDefinitionState? _workflowDefinition;
     private bool _workflowDefinitionBusy;
     private string? _workflowDefinitionMessage;
+    private WorkflowDurabilityState? _workflowDurability;
+    private bool _workflowDurabilityBusy;
+    private string? _workflowDurabilityMessage;
+    private bool _restartConfirming;
     // A switch the stage refused, with the stage it named: the offer to move there and flip.
     private StageOffer? _toolSourceOffer;
     private StageOffer? _agentHabitatOffer;
     private StageOffer? _workflowDefinitionOffer;
+    private StageOffer? _workflowDurabilityOffer;
     private bool _stageOfferBusy;
     private SecurityConsultState? _securityConsult;
     private IReadOnlyList<WorkOrderRecord>? _workforceRecords;
@@ -964,6 +1039,9 @@
             case { Kind: DemoPrerequisiteKind.Switch, Switch: DemoSwitch.WorkflowDefinition, RequiredValue: { } mode }:
                 await SetWorkflowDefinitionAsync(mode);
                 break;
+            case { Kind: DemoPrerequisiteKind.Switch, Switch: DemoSwitch.WorkflowDurability, RequiredValue: { } durability }:
+                await SetWorkflowDurabilityAsync(durability);
+                break;
         }
 
         await LoadReadinessAsync(CancellationToken.None);
@@ -1114,6 +1192,12 @@
         { Mode: DemoSwitchValues.WorkflowDefinitionYaml } => "YAML",
         _ => "Code-built"
     };
+    private string WorkflowDurabilityStamp => _workflowDurability switch
+    {
+        null => "Unavailable",
+        { Mode: DemoSwitchValues.WorkflowDurabilityCheckpointed } => "Checkpointed",
+        _ => "In memory"
+    };
     // Each service is debugged separately, so the panel stamp counts how many are attached rather
     // than claiming a single answer for all of them.
     private string BreakpointStamp => _breakpoints switch
@@ -1168,7 +1252,9 @@
         await LoadToolSourceAsync(CancellationToken.None);
         await LoadAgentHabitatAsync(CancellationToken.None);
         await LoadWorkflowDefinitionAsync(CancellationToken.None);
+        await LoadWorkflowDurabilityAsync(CancellationToken.None);
         await LoadSecurityConsultAsync(CancellationToken.None);
+        AgentRestart.Changed += OnAgentRestartChanged;
 
         _pollingTokenSource = new CancellationTokenSource();
         _pollingTask = PollCatalogAsync(_pollingTokenSource.Token);
@@ -1211,6 +1297,12 @@
                     if (!_workflowDefinitionBusy)
                     {
                         await LoadWorkflowDefinitionAsync(cancellationToken);
+                    }
+
+                    // And the durability, back to in memory - and both reset when the service restarts.
+                    if (!_workflowDurabilityBusy && !AgentRestart.Busy)
+                    {
+                        await LoadWorkflowDurabilityAsync(cancellationToken);
                     }
 
                     if (!_securityConsultBusy)
@@ -1568,6 +1660,113 @@
     private Task AcceptWorkflowDefinitionOfferAsync() =>
         AcceptStageOfferAsync(_workflowDefinitionOffer, () => _workflowDefinitionOffer = null, SetWorkflowDefinitionAsync, message => _workflowDefinitionMessage = message);
 
+    private Task AcceptWorkflowDurabilityOfferAsync() =>
+        AcceptStageOfferAsync(_workflowDurabilityOffer, () => _workflowDurabilityOffer = null, SetWorkflowDurabilityAsync, message => _workflowDurabilityMessage = message);
+
+    private async Task LoadWorkflowDurabilityAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            _workflowDurability = await WorkflowDurabilityClient.GetStatusAsync(cancellationToken);
+            _workflowDurabilityMessage = null;
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+        {
+            _workflowDurability = null;
+            _workflowDurabilityMessage = $"Workflow durability unavailable: {exception.Message}";
+        }
+    }
+
+    private async Task SetWorkflowDurabilityAsync(string mode)
+    {
+        _workflowDurabilityBusy = true;
+        _workflowDurabilityOffer = null;
+
+        try
+        {
+            _workflowDurability = await WorkflowDurabilityClient.SetModeAsync(mode, CancellationToken.None);
+            _workflowDurabilityMessage = null;
+        }
+        catch (ApiProblemException exception) when (exception.RequiredStage is { } stage)
+        {
+            _workflowDurabilityOffer = new StageOffer(stage, mode, exception.Message);
+            _workflowDurabilityMessage = null;
+        }
+        catch (Exception exception)
+        {
+            _workflowDurabilityMessage = $"Workflow durability change failed: {exception.Message}";
+        }
+        finally
+        {
+            _workflowDurabilityBusy = false;
+        }
+    }
+
+    // The crash control asks first - unless the presenter is rehearsing without confirmations.
+    private async Task BeginKillAndRestartAsync()
+    {
+        if (_rehearsal)
+        {
+            await KillAndRestartAgentAsync();
+            return;
+        }
+
+        _restartConfirming = true;
+    }
+
+    // The switches live in the service's memory, so a restart resets them; the Director sets the
+    // presenter's choice back once the new process answers. Runs are not the Director's to restore:
+    // only what the service itself persisted comes back.
+    private async Task KillAndRestartAgentAsync()
+    {
+        _restartConfirming = false;
+        var definition = _workflowDefinition?.Mode;
+        var durability = _workflowDurability?.Mode;
+
+        if (!await AgentRestart.KillAndRestartAsync(CancellationToken.None))
+        {
+            return;
+        }
+
+        var restored = await RestoreWorkflowSwitchesAsync(definition, durability);
+        AgentRestart.Report(restored is null
+            ? $"{AgentRestart.Message} Switches could not be set back yet; set them again above."
+            : $"{AgentRestart.Message} {restored}");
+        await LoadWorkflowDefinitionAsync(CancellationToken.None);
+        await LoadWorkflowDurabilityAsync(CancellationToken.None);
+    }
+
+    private async Task<string?> RestoreWorkflowSwitchesAsync(string? definition, string? durability)
+    {
+        // The new process learns the stage from the Command Center within a few seconds; until
+        // then it refuses the Workflow switches, so the set is retried for a while.
+        for (var attempt = 0; attempt < 30; attempt++)
+        {
+            try
+            {
+                if (definition is not null && definition != DemoSwitchValues.WorkflowDefinitionCode)
+                {
+                    await WorkflowDefinitionClient.SetModeAsync(definition, CancellationToken.None);
+                }
+
+                if (durability is not null && durability != DemoSwitchValues.WorkflowDurabilityInMemory)
+                {
+                    await WorkflowDurabilityClient.SetModeAsync(durability, CancellationToken.None);
+                }
+
+                return $"Switches set back: definition {WorkflowDefinitionLabel(definition ?? DemoSwitchValues.WorkflowDefinitionCode)}, durability {WorkflowDurabilityLabel(durability ?? DemoSwitchValues.WorkflowDurabilityInMemory)}.";
+            }
+            catch (Exception exception) when (exception is ApiProblemException or HttpRequestException or TaskCanceledException)
+            {
+                await Task.Delay(TimeSpan.FromMilliseconds(500));
+            }
+        }
+
+        return null;
+    }
+
+    private void OnAgentRestartChanged() => _ = InvokeAsync(StateHasChanged);
+
     // The stage the switch asked for, then the switch. The stage alone, not the beat: the presenter
     // asked for the switch, so the beat's starting conditions - its scenario, the switch at LOCAL -
     // are not applied over it.
@@ -1623,6 +1822,9 @@
 
     private static string WorkflowDefinitionLabel(string mode) =>
         string.Equals(mode, DemoSwitchValues.WorkflowDefinitionYaml, StringComparison.OrdinalIgnoreCase) ? "YAML" : "CODE-BUILT";
+
+    private static string WorkflowDurabilityLabel(string mode) =>
+        string.Equals(mode, DemoSwitchValues.WorkflowDurabilityCheckpointed, StringComparison.OrdinalIgnoreCase) ? "CHECKPOINTED" : "IN MEMORY";
 
     // A switch the stage refused: the stage it named, the value asked for, and the service's reason.
     private sealed record StageOffer(DemoStage Stage, string Value, string Reason);
@@ -1901,6 +2103,8 @@
 
     public async ValueTask DisposeAsync()
     {
+        AgentRestart.Changed -= OnAgentRestartChanged;
+
         if (_pollingTokenSource is null)
         {
             return;

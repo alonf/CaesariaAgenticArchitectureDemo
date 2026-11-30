@@ -61,6 +61,9 @@ var demoControlWeb = builder.AddDotnetProject("democontrol-web", "../Apps/DemoCo
     .WithReference(workforceAgentApi)
     .WithReference(workforceHub)
     .WaitFor(demoScenarioApi)
+    // The Workflow beat's crash control kills the Operations Agent and asks this AppHost to start
+    // it again; it needs to know which AppHost owns the resource.
+    .WithEnvironment("CAESAREA_APPHOST_PROJECT", Path.Combine(builder.AppHostDirectory, "Caesarea.AppHost.csproj"))
     .WithExternalHttpEndpoints();
 
 builder.AddDotnetProject("commandcenter-web", "../Apps/CommandCenter.Web/CommandCenter.Web.csproj")
