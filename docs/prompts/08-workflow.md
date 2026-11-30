@@ -156,11 +156,23 @@ stage window — InteractiveInput up to Workflow — and is withdrawn here.
   question reappears in the approval panel under the same approval id. Everything else becomes
   **Unresolved** with the reason and never executes: a record or checkpoint that cannot be read, a
   checkpoint that is not the gate's, a run interrupted mid-step (a command may or may not have
-  landed - the panel says to check the Hub), an answer recorded but not delivered. A run whose
-  deadline (start + the five-minute budget, `OperationsAgentApi:WorkflowRunBudgetSeconds`) passed
-  while the service was down is not resumed: its gate closes Skipped "Withdrawn: the approval window
-  expired while the service was down" - no work item, no command. A stage below Workflow after the
-  restart withdraws it the same way.
+  landed - the panel says to check the Hub), an answer recorded but not delivered (an approved one
+  may have reached execute, so the panel says to check the Hub there too). A record that parses but
+  lacks what a run needs (no definition or definition mode, no asset, no gate while waiting, no
+  outcome while finished, no answer while answered) is reported the same way, and no run folder -
+  nor a store that cannot be listed - can stop the service from starting. A run whose deadline
+  (start + the five-minute budget, `OperationsAgentApi:WorkflowRunBudgetSeconds`) passed while the
+  service was down is not resumed: its gate closes Skipped "Withdrawn: the approval window expired
+  while the service was down" - no work item, no command. The deadline on disk is never trusted
+  beyond start + budget: a run started under a debugger (no deadline) or an edited record resumes
+  with at most that. A stage below Workflow after the restart withdraws it the same way. The resume
+  marker appears only once the engine has re-raised the recorded gate, so a run that fails to
+  resume never shows it.
+- **One process per store** — the first process to write takes an exclusive lock file on the store
+  folder; a second Operations Agent pointed at the same folder neither loads nor resumes its runs,
+  cannot overwrite their records or retire their folders, and refuses its own checkpointed runs
+  with a plain reason (in-memory runs are unaffected). The store's path stays out of everything the
+  Command Center shows ("the local checkpoint store"); it is logged at Debug only.
 - **An answer on disk is history, never authority** — a restarted service never loads a recorded
   answer into a run: a resumed gate is always asked again, so a forged or replayed decision in
   `run.json` authorizes nothing. Every execute rule holds after a resume unchanged: approval only
@@ -175,14 +187,23 @@ stage window — InteractiveInput up to Workflow — and is withdrawn here.
 - **The crash control** — Demo Director's **Kill and restart Operations Agent** (Workflow Durability
   panel, with a confirmation and a status line): it asks the Aspire CLI for the resource's process
   (`aspire describe operationsagent-api --format json`), confirms that process's Win32 command line
-  runs the resource's executable, force-terminates it (no shutdown), and starts the same resource
-  again with `aspire resource operationsagent-api start`. The AppHost keeps the resource's
-  endpoints and proxies them to the new process, so service discovery and every other service carry
-  on. Disabled, with the reason, when the stack is not running under the AppHost (the AppHost sets
-  `CAESAREA_APPHOST_PROJECT` on the Director).
+  runs the resource's own project (its assembly under a `dotnet` host, or its own apphost
+  executable - a host executable alone proves nothing), reading that command line for the process
+  behind the opened handle (matched by start time, so a reused process id cannot redirect the kill),
+  force-terminates that process through the same handle (no shutdown, not its tree), and starts the
+  same resource again with `aspire resource operationsagent-api start`. Every CLI call has a timeout
+  that kills the CLI; if the start fails after the kill, the status line says the Operations Agent
+  is down and gives the command that starts it. The AppHost keeps the resource's endpoints and
+  proxies them to the new process, so service discovery and every other service carry on. Disabled,
+  with the reason, outside Development or when the stack is not running under the AppHost (the
+  AppHost sets `CAESAREA_APPHOST_PROJECT` on the Director). The Director has no authentication of
+  its own: this control is for a local presenter's Development stack only.
 - **After a restart in memory** — the Command Center following a run that the service no longer
-  knows clears it and says "No workflow runs survived the restart (durability: In memory)"; while
-  the service does not answer, the panel says the state shown is the last one reported. A resumed
+  knows clears it. It says the run "did not survive the restart (durability: In memory)" only when
+  the service reports it started after the run did, and that nothing was executed only when the
+  run's last report showed it parked at its gate with no execute step and no command; otherwise
+  what the run did is unknown and the panel sends the operator to the Energy Hub. While the
+  service does not answer, the panel says the state shown is the last one reported. A resumed
   run shows the steps completed before the crash, the gate Waiting, and "Resumed after restart
   from checkpoint <short id> at <time>".
 - **Definition endpoint and Command Center panel** — `GET /api/operations-agent/remediation/definition`
@@ -222,8 +243,8 @@ stage window — InteractiveInput up to Workflow — and is withdrawn here.
    same panel, so its gate is answerable there.
 8. Durability, the same crash twice. Re-apply the scenario, run, and leave the gate waiting. In Demo
    Director click **Kill and restart Operations Agent**: the process is force-terminated and the
-   AppHost starts it again. "Durability: In memory" — the panel says no workflow runs survived the
-   restart; the approval is gone and nothing executed.
+   AppHost starts it again. "Durability: In memory" — the panel says the run did not survive the
+   restart; it was waiting at its gate, so the approval is gone and nothing executed.
 9. Flip **Workflow Durability** to CHECKPOINTED, run again, leave the gate waiting, kill and restart
    again. The same run comes back: the steps that completed before the crash, the gate dashed amber,
    "Resumed after restart from checkpoint … at …", the same question in the approval panel. Approve:
@@ -283,5 +304,5 @@ stage window — InteractiveInput up to Workflow — and is withdrawn here.
   commanded the city needs an idempotency guarantee the demo does not claim. Trigger: a step that
   can take long enough for a crash to land inside it in practice.
 - **Shared or remote checkpoint storage** (blob, database) and several service instances resuming
-  each other's runs: the file store is process-exclusive per run. Trigger: running more than one
+  each other's runs: the file store belongs to one process at a time. Trigger: running more than one
   Operations Agent instance.
