@@ -585,6 +585,21 @@
                                        Demo Director or an edit on disk never changes a run in flight. *@
                                     <p class="wfrun-definition-badge @DefinitionBadgeClass(runDefinition)" title="@DefinitionTitle(runDefinition)">@DefinitionBadge(runDefinition)</p>
                                 }
+                                <p class="wfrun-definition-badge wfrun-durability-badge @DurabilityBadgeClass(workflowRun.Durability)" title="@DurabilityTitle(workflowRun.Durability)">@DurabilityBadge(workflowRun.Durability)</p>
+                                @if (workflowRun.Resume is { } resume)
+                                {
+                                    @* The run outlived the process: the restarted service resumed it from the
+                                       checkpoint its gate parked at, with the same pending request. *@
+                                    <p class="wfrun-resume-marker">@ResumeMarker(resume)</p>
+                                    @if (ResumeSnapshotNote(workflowRun, resume) is { } snapshotNote)
+                                    {
+                                        <p class="wfrun-step-detail">@snapshotNote</p>
+                                    }
+                                }
+                                @if (_workflowRunUnreachable)
+                                {
+                                    <p class="wfrun-step-detail">The Operations Agent is not answering. This is the last state it reported; the run is not known to exist until it answers again.</p>
+                                }
                                 <ol class="wfrun-steps">
                                     @foreach (var step in workflowRun.Steps)
                                     {
@@ -630,6 +645,7 @@
                             <div class="agent-summary wfrun-definition">
                                 <small>Workflow definition</small>
                                 <p class="wfrun-definition-badge @DefinitionBadgeClass(_workflowDefinition.Source)" title="@DefinitionTitle(_workflowDefinition.Source)">@DefinitionBadge(_workflowDefinition.Source)</p>
+                                <p class="wfrun-definition-badge wfrun-durability-badge @DurabilityBadgeClass(_workflowDefinition.Durability)" title="@DurabilityTitle(_workflowDefinition.Durability)">@DurabilityBadge(_workflowDefinition.Durability)</p>
                                 <div class="wfrun-tabs">
                                     <button class="wfrun-tab @(_workflowTab == "diagram" ? "active" : string.Empty)" @onclick='() => SelectWorkflowTab("diagram")'>@(yamlDefinition ? "Graph (derived)" : "Graph (generated)")</button>
                                     <button class="wfrun-tab @(_workflowTab == "yaml" ? "active" : string.Empty)" @onclick='() => SelectWorkflowTab("yaml")'>Declarative YAML</button>
@@ -761,6 +777,7 @@
     private bool _approvalBusy;
     private bool _workflowBusy;
     private OperationsAgentWorkflowRunReport? _workflowRun;
+    private bool _workflowRunUnreachable;
     private string? _workflowMessage;
     private OperationsAgentWorkflowDefinition? _workflowDefinition;
     private bool _workflowDefinitionLoading;
@@ -1752,6 +1769,27 @@
     private static string DefinitionBadgeClass(OperationsAgentWorkflowDefinitionSource source) =>
         source.Mode == OperationsAgentWorkflowDefinitionMode.Yaml ? "yaml" : "code";
 
+    private static string DurabilityBadge(OperationsAgentWorkflowDurabilityMode durability) =>
+        durability == OperationsAgentWorkflowDurabilityMode.Checkpointed ? "Durability: Checkpointed" : "Durability: In memory";
+
+    private static string DurabilityBadgeClass(OperationsAgentWorkflowDurabilityMode durability) =>
+        durability == OperationsAgentWorkflowDurabilityMode.Checkpointed ? "checkpointed" : "inmemory";
+
+    private static string DurabilityTitle(OperationsAgentWorkflowDurabilityMode durability) =>
+        durability == OperationsAgentWorkflowDurabilityMode.Checkpointed
+            ? "Every superstep is checkpointed to a file store beside the host's record; a run waiting for approval survives a restart"
+            : "The run lives only in the Operations Agent's memory; a restart loses it";
+
+    private static string ResumeMarker(OperationsAgentWorkflowResume resume) =>
+        $"Resumed after restart from checkpoint {(resume.CheckpointId.Length > 8 ? resume.CheckpointId[..8] : resume.CheckpointId)} at {resume.ResumedAt.ToLocalTime().ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)}";
+
+    // A resumed YAML run keeps the text it started with; say so when the file changed meanwhile.
+    private static string? ResumeSnapshotNote(OperationsAgentWorkflowRunReport run, OperationsAgentWorkflowResume resume) =>
+        run.Definition is { Mode: OperationsAgentWorkflowDefinitionMode.Yaml, ContentHash: { } snapshot }
+        && resume.CurrentFileHash is { } current && current != snapshot
+            ? $"The YAML file changed while the service was down (now sha {current}); this run kept the snapshot it started with (sha {snapshot})."
+            : null;
+
     private static string DefinitionTitle(OperationsAgentWorkflowDefinitionSource source) =>
         source.Mode == OperationsAgentWorkflowDefinitionMode.Yaml
             ? $"{source.FilePath} - last written {source.LastWriteTimeUtc?.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) ?? "unknown"}"
@@ -1852,6 +1890,7 @@
     private async Task MonitorWorkflowRunAsync(OperationsAgentWorkflowRunReport report)
     {
         _workflowRun = report;
+        _workflowRunUnreachable = false;
         StateHasChanged();
         await ApplyDiagramHighlightAsync();
 
@@ -1863,17 +1902,39 @@
         {
             try
             {
-                _workflowRun = await OperationsAgentClient.GetWorkflowRunAsync(report.RunId, CancellationToken.None);
+                var latest = await OperationsAgentClient.GetWorkflowRunAsync(report.RunId, CancellationToken.None);
+                _workflowRunUnreachable = false;
+
+                if (latest is null)
+                {
+                    // The service answered and does not know the run: it restarted, and the run
+                    // lived only in its memory. Nothing of it survives, so nothing of it is shown.
+                    _workflowMessage = _workflowRun.Durability == OperationsAgentWorkflowDurabilityMode.InMemory
+                        ? $"No workflow runs survived the restart (durability: In memory). Run {ShortRunId(report.RunId)} existed only in the Operations Agent's memory; its approval is gone and nothing was executed."
+                        : $"The Operations Agent no longer knows run {ShortRunId(report.RunId)}.";
+                    _workflowRun = null;
+                    _pendingApprovals = [];
+                }
+                else
+                {
+                    _workflowRun = latest;
+                }
             }
             catch (Exception)
             {
-                // One failed poll must not end the timeline; the next tick tries again.
+                // One failed poll must not end the timeline; the next tick tries again. While the
+                // service does not answer, the panel says the state shown is the last one reported.
+                _workflowRunUnreachable = true;
             }
 
             StateHasChanged();
             await ApplyDiagramHighlightAsync();
         }
+
+        _workflowRunUnreachable = false;
     }
+
+    private static string ShortRunId(string runId) => runId.Length > 8 ? runId[..8] : runId;
 
     // At the Workflow stage the agent answers by *starting* an operation, so the answer arrives
     // long before the run does. Adopt the run it started - found by this request's correlation -

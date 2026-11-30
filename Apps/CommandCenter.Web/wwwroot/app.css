@@ -1980,6 +1980,29 @@ svg {
     color: var(--cp-link);
 }
 
+/* The durability badge sits beside the definition badge: a checkpointed run is marked by the
+   colour of something kept, an in-memory one stays neutral. */
+.wfrun-durability-badge {
+    margin-left: 6px;
+}
+
+.wfrun-durability-badge.checkpointed {
+    border-color: var(--cp-success);
+    color: var(--cp-success);
+}
+
+.wfrun-resume-marker {
+    margin: 8px 0 0;
+    padding: 6px 10px;
+    border: 1px solid var(--cp-success);
+    border-left-width: 3px;
+    border-radius: 0.5rem;
+    background: var(--cp-surface);
+    color: var(--cp-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
 .wfrun-definition-error {
     margin: 10px 0 0;
     padding: 10px;
