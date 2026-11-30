@@ -1,0 +1,13 @@
+{
+ "note": "Lab 09 (workflow v3) captures, night of 2026-11-28/29: clean Playwright Chromium, one window per page, CDP screencast of the page surface only at 3840x2160. No browser chrome, history, account or desktop. The editor and terminal are VS Code for the Web served locally into the same clean browser (prompt 'PS caesarea>', no profile, no history). Review: every distinct frame of all seven recordings (5 fps frame-difference sweep; the editor recording with a lower threshold so that typing is caught) was looked at on 4x4 contact sheets to confirm that only the Demo Director, the Command Center, the Hub JSON and the editor/terminal appear; the text of each page was then read at full resolution (Director column top to bottom, Command Center, editor title bar, panel header, status bar, terminal). Visible identifiers are fixture data, correlation ids, the repository folder name and the git branch name. No mask or cut is needed.",
+ "sources": {
+  "production-batch/assets/workflow-v3-code-director.mp4": [],
+  "production-batch/assets/workflow-v3-code-command-center.mp4": [],
+  "production-batch/assets/workflow-v3-code-hub-read.mp4": [],
+  "production-batch/assets/workflow-v3-yaml-director.mp4": [],
+  "production-batch/assets/workflow-v3-yaml-command-center.mp4": [],
+  "production-batch/assets/workflow-v3-edit-editor-terminal.mp4": [],
+  "production-batch/assets/workflow-v3-edit-command-center.mp4": []
+ },
+ "cuts": {}
+}

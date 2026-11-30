@@ -2,101 +2,656 @@
   "inserts": [
     {
       "before": "lab12-02",
-      "id": "lab12-clarity-prepare",
-      "title": "Locate, select and confirm A2A Delegation",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Let us make the preparation visible. In Demo Director, locate A2A Delegation. Select that named capability. Read the preparation review before confirming. This review restores the reported daylight anomaly and selects peer delegation. An open work order can explain the override; it does not repair it. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
+      "id": "lab12-why-a2a",
+      "title": "Why A2A here?",
+      "actions": "The comparison table from Lab 11 with the A2A column marked, then the cells that explain the choice.",
+      "narration": "Recall the four ways for agents to work together, from Lab eleven. This lab is the last column: an A two A peer. Why A two A here? We hand over a goal, not a function call: find the work order that explains this lamp, and say why. The peer is an agent that another domain owns, with its own skills and records, and we discover it through its card. Operations still owns the answer, so the relationship is still delegation. Only the boundary changed.",
       "shots": [
         {
-          "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 240,
-          "seconds": 5,
-          "focus": [
-            285,
-            40,
-            1344,
-            756
-          ]
-        },
-        {
-          "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 249,
-          "seconds": 0.2,
-          "focus": [
-            1120,
-            630,
-            800,
-            450
-          ],
-          "narration_anchor": "Read the preparation review"
-        },
-        {
-          "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 250,
-          "seconds": 3,
-          "narration_anchor": "After applying it"
-        },
-        {
-          "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 257,
-          "seconds": 0.2
+          "source": "../unit-11-specialist/assets/card-collaboration.png",
+          "seconds": 1
         }
       ]
     },
     {
-      "before": "lab12-04",
-      "id": "lab12-clarity-projection",
-      "title": "Locate the full fixture for comparison",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "When comparing the refusal with the underlying synthetic fixture, use Director, Advanced controls, Workforce Records. Show work orders in full exposes the teaching data to us as instructors. It does not add fields to the agent tool. Compare that full record with the shareable result in code. This is how we demonstrate a data boundary rather than relying only on a model promise.",
+      "before": "lab12-02",
+      "id": "lab12-clarity-prepare",
+      "title": "Select and confirm A2A Delegation",
+      "actions": "Actual source footage in recorded order: Director before the change, chip selected, two-change review, confirmation, resulting stage, Command Center with amber marker, Walkthrough.",
+      "narration": "Start in Demo Director. The stage line reads Multi-Agent. On the first scenario card, select the A two A Delegation chip. The review lists two changes: apply the scenario Lights On Reported by a Client, and set the stage to A two A Delegation. So the daylight override is back, even though earlier lessons repaired it. Confirm. The update line reports the stage set to A two A Delegation, ready to present. In Command Center, the marker is amber again. The Walkthrough lists the steps: ask the workforce domain, read the consulted-peer block, ask for the technician cost, then show the work order in full.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 430,
-          "seconds": 12,
-          "focus": [
-            285,
+          "start": 238.0,
+          "seconds": 4.0,
+          "crop": [
+            0,
+            0,
+            3480,
+            1958
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-11-12.mp4",
+          "start": 243.6,
+          "seconds": 0.6,
+          "crop": [
+            480,
             400,
-            1344,
-            680
+            1920,
+            1080
           ],
-          "point": [
-            325,
-            860,
-            1270,
-            135
+          "narration_anchor": "select the A two A Delegation chip"
+        },
+        {
+          "source": "../production-batch/assets/windows-11-12.mp4",
+          "start": 244.4,
+          "seconds": 1.0,
+          "crop": [
+            1920,
+            1080,
+            1920,
+            1080
           ],
-          "point_end": 4
+          "narration_anchor": "The review lists two changes"
+        },
+        {
+          "source": "../production-batch/assets/windows-11-12.mp4",
+          "start": 251.0,
+          "seconds": 1.13,
+          "crop": [
+            360,
+            202,
+            3480,
+            1958
+          ],
+          "narration_anchor": "Confirm"
+        },
+        {
+          "source": "../production-batch/assets/windows-11-12.mp4",
+          "start": 252.0,
+          "seconds": 0.13,
+          "crop": [
+            480,
+            180,
+            2880,
+            1620
+          ],
+          "narration_anchor": "The update line reports"
+        },
+        {
+          "source": "../production-batch/assets/windows-11-12.mp4",
+          "start": 254.0,
+          "seconds": 1.0,
+          "narration_anchor": "In Command Center"
+        },
+        {
+          "source": "../production-batch/assets/windows-11-12.mp4",
+          "start": 261.4,
+          "seconds": 1.0,
+          "hold": 12,
+          "crop": [
+            1640,
+            180,
+            2200,
+            1238
+          ],
+          "narration_anchor": "The Walkthrough lists"
+        }
+      ]
+    },
+    {
+      "before": "lab12-07",
+      "id": "lab12-compare",
+      "title": "Four ways, and how to choose",
+      "actions": "The comparison table, one column marked at a time while the rule is read; the across-a-boundary pros and cons while the origins and overlap of MCP and A2A and the caller-support point are read; then the table again.",
+      "narration": "Now the whole comparison. Three of the four ways ran live in this course: a workflow in Lab nine, an M C P tool in Labs seven and eleven, and an A two A peer here. The fourth, an agent as a function tool, was explained, not demonstrated. To choose, start with the simplest that works. Same process and same owner: a function tool. A fixed structure across several of your own agents, where code decides the order: a workflow. A well-defined capability that another service owns, called as a tool: M C P. A goal you hand to an autonomous agent that someone else owns, where the other side should appear as an agent: A two A. The two protocols started from different problems: M C P at Anthropic, to connect a model to tools and data, and A two A at Google, to connect agents to each other. Both are now open projects under the Linux Foundation. They have grown closer, and they overlap: M C P can also wait for input and run long jobs, so duration alone does not decide. That is why the choice comes down to two things: what the other side should look like, a tool or an agent, and what the caller supports. If the caller speaks only M C P, an M C P tool is the only way to reach it, even for an agent-shaped task. They also combine: a workflow step or an A two A peer can itself use M C P tools. And Agent Framework can publish the same agent both ways: as an M C P tool, or over A two A, as the Workforce agent is.",
+      "shots": [
+        {
+          "source": "../unit-11-specialist/assets/card-collaboration.png",
+          "seconds": 1
+        },
+        {
+          "source": "../unit-11-specialist/assets/card-tradeoffs-2.png",
+          "seconds": 1,
+          "narration_anchor": "The two protocols started"
+        },
+        {
+          "source": "../unit-11-specialist/assets/card-collaboration.png",
+          "seconds": 1,
+          "narration_anchor": "They also combine"
         }
       ]
     }
   ],
-  "revisions": {
-    "lab12-02": {
-      "narration": "With the starting conditions prepared, let us follow the recorded run. This reapplies Lights On Reported by a Client, so the daylight override is back even though earlier lessons repaired it. Open the main app Walkthrough and ask the workforce domain about L-417. In this run the peer finds the open work order W O eight seven three two, explains post-maintenance verification, and distinguishes an older closed work order that does not explain the current override. Operations attributes its answer to the Workforce Agent. No command was requested or executed."
-    }
-  },
-  "shots": {
-    "lab12-03": [
+  "revisions": {},
+  "shots": {},
+  "phrase_markers": {
+    "lab12-01": [
       {
-        "source": "../production-batch/assets/windows-11-12.mp4",
-        "start": 338,
-        "seconds": 10,
-        "hold": 0
+        "phrase": "Application code gives a task",
+        "seconds": 5,
+        "rect": [
+          964,
+          298,
+          698,
+          374
+        ]
       },
       {
-        "source": "../production-batch/assets/windows-11-12.mp4",
-        "start": 398,
+        "phrase": "We will discover the Workforce Agent",
+        "seconds": 3,
+        "rect": [
+          964,
+          298,
+          698,
+          374
+        ]
+      },
+      {
+        "phrase": "who owns the task",
+        "seconds": 5,
+        "rect": [
+          88,
+          799,
+          1085,
+          157
+        ]
+      }
+    ],
+    "lab12-why-a2a": [
+      {
+        "phrase": "This lab is the last column",
+        "seconds": 5.0,
+        "rect": [
+          1454,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "We hand over a goal",
+        "seconds": 7,
+        "rect": [
+          1454,
+          782,
+          371,
+          132
+        ]
+      },
+      {
+        "phrase": "an agent that another domain owns",
+        "seconds": 7,
+        "rect": [
+          1454,
+          532,
+          350,
+          97
+        ]
+      },
+      {
+        "phrase": "the relationship is still delegation",
+        "seconds": 4.3,
+        "rect": [
+          84,
+          912,
+          993,
+          63
+        ]
+      }
+    ],
+    "lab12-clarity-prepare": [
+      {
+        "phrase": "The stage line reads",
+        "seconds": 3,
+        "rect": [
+          340,
+          39,
+          784,
+          80
+        ]
+      },
+      {
+        "phrase": "apply the scenario Lights On",
+        "seconds": 6,
+        "rect": [
+          660,
+          828,
+          719,
+          103
+        ]
+      },
+      {
+        "phrase": "the stage set to A two A Delegation",
+        "seconds": 3.6,
+        "rect": [
+          91,
+          25,
+          1722,
+          82
+        ]
+      },
+      {
+        "phrase": "the marker is amber again",
+        "seconds": 1.2,
+        "rect": [
+          582,
+          472,
+          247,
+          93
+        ]
+      }
+    ],
+    "lab12-03": [
+      {
+        "phrase": "It names the agent",
+        "seconds": 3,
+        "rect": [
+          1013,
+          -8,
+          508,
+          127
+        ]
+      },
+      {
+        "phrase": "It names the provider",
+        "seconds": 1.4,
+        "rect": [
+          1009,
+          108,
+          584,
+          188
+        ]
+      },
+      {
+        "phrase": "It shows the advertised skill",
+        "seconds": 3,
+        "rect": [
+          1008,
+          289,
+          514,
+          130
+        ]
+      },
+      {
+        "phrase": "the peer's own description",
+        "seconds": 2.2,
+        "rect": [
+          1009,
+          415,
+          779,
+          297
+        ]
+      },
+      {
+        "phrase": "The transport is",
+        "seconds": 3.5,
+        "rect": [
+          1008,
+          714,
+          639,
+          66
+        ]
+      },
+      {
+        "phrase": "the exact task we sent",
+        "seconds": 1.8,
+        "rect": [
+          1008,
+          640,
+          690,
+          283
+        ]
+      },
+      {
+        "phrase": "no local tool was invoked",
+        "seconds": 3.5,
+        "rect": [
+          971,
+          792,
+          834,
+          104
+        ]
+      },
+      {
+        "phrase": "Skills describe the work",
+        "seconds": 2.6,
+        "rect": [
+          169,
+          708,
+          1765,
+          386
+        ]
+      },
+      {
+        "phrase": "Capabilities describe protocol",
         "seconds": 4,
-        "hold": 20,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
+        "rect": [
+          170,
+          370,
+          396,
+          160
+        ]
+      },
+      {
+        "phrase": "interface address, binding and version",
+        "seconds": 4,
+        "rect": [
+          170,
+          34,
+          818,
+          352
+        ]
+      }
+    ],
+    "lab12-04": [
+      {
+        "phrase": "it even claims an authorised finance audit",
+        "seconds": 2,
+        "rect": [
+          1004,
+          555,
+          815,
+          295
+        ]
+      },
+      {
+        "phrase": "each not available to that agent",
+        "seconds": 5,
+        "rect": [
+          1016,
+          262,
+          732,
+          384
+        ]
+      },
+      {
+        "phrase": "press Show work orders in full",
+        "seconds": 1.7,
+        "rect": [
+          2,
+          801,
+          259,
+          115
+        ]
+      },
+      {
+        "phrase": "a technician, a badge",
+        "seconds": 2.8,
+        "rect": [
+          44,
+          418,
+          748,
+          204
+        ]
+      },
+      {
+        "phrase": "a call-out rate and a private note",
+        "seconds": 3.5,
+        "rect": [
+          4,
+          608,
+          1895,
+          218
+        ]
+      }
+    ],
+    "lab12-05": [
+      {
+        "phrase": "first resolves the card",
+        "seconds": 1.8,
+        "rect": [
+          276,
+          192,
+          1545,
+          169
+        ]
+      },
+      {
+        "phrase": "builds a client for a binding",
+        "seconds": 4,
+        "rect": [
+          391,
+          923,
+          1540,
+          170
+        ]
+      },
+      {
+        "phrase": "treat the binding names",
+        "seconds": 5,
+        "rect": [
+          392,
+          385,
+          1330,
+          551
+        ]
+      },
+      {
+        "phrase": "GetShareableDetails builds a new record",
+        "seconds": 3.2,
+        "rect": [
+          272,
+          -10,
+          1527,
+          191
+        ]
+      },
+      {
+        "phrase": "work order, asset, title",
+        "seconds": 7,
+        "rect": [
+          330,
+          488,
+          566,
+          344
+        ]
+      },
+      {
+        "phrase": "exactly those fields",
+        "seconds": 5,
+        "rect": [
+          248,
+          156,
+          1685,
+          330
+        ]
+      }
+    ],
+    "lab12-06": [
+      {
+        "phrase": "reference data reported by a third party",
+        "seconds": 6,
+        "rect": [
+          561,
+          590,
+          1195,
+          308
+        ]
+      },
+      {
+        "phrase": "Manual override is still true",
+        "seconds": 1.8,
+        "rect": [
+          283,
+          424,
+          402,
+          55
+        ]
+      },
+      {
+        "phrase": "The last command is still",
+        "seconds": 2.2,
+        "rect": [
+          318,
+          672,
+          880,
+          174
+        ]
+      },
+      {
+        "phrase": "is five, and the asset",
+        "seconds": 4,
+        "rect": [
+          285,
+          695,
+          506,
+          127
+        ]
+      }
+    ],
+    "lab12-compare": [
+      {
+        "phrase": "a workflow in Lab nine",
+        "seconds": 1.4,
+        "rect": [
+          674,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "an M C P tool in Labs seven and eleven",
+        "seconds": 3.0,
+        "rect": [
+          1064,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "an A two A peer here",
+        "seconds": 1.8,
+        "rect": [
+          1454,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "The fourth, an agent as a function tool",
+        "seconds": 5,
+        "rect": [
+          284,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "Same process and same owner",
+        "seconds": 3.3,
+        "rect": [
+          284,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "A fixed structure across",
+        "seconds": 6.1,
+        "rect": [
+          674,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "A well-defined capability that another service owns",
+        "seconds": 5.5,
+        "rect": [
+          1064,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "A goal you hand to an autonomous agent",
+        "seconds": 7.3,
+        "rect": [
+          1454,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "M C P at Anthropic",
+        "seconds": 4,
+        "rect": [
+          84,
+          256,
+          640,
+          106
+        ]
+      },
+      {
+        "phrase": "A two A at Google",
+        "seconds": 4,
+        "rect": [
+          984,
+          256,
+          562,
+          116
+        ]
+      },
+      {
+        "phrase": "M C P can also wait for input",
+        "seconds": 6,
+        "rect": [
+          84,
+          579,
+          816,
+          145
+        ]
+      },
+      {
+        "phrase": "what the other side should look like",
+        "seconds": 5.1,
+        "rect": [
+          84,
+          256,
+          1462,
+          116
+        ]
+      },
+      {
+        "phrase": "If the caller speaks only M C P",
+        "seconds": 6.9,
+        "rect": [
+          84,
+          379,
+          834,
+          107
+        ]
+      },
+      {
+        "phrase": "a workflow step or an A two A peer",
+        "seconds": 6,
+        "rect": [
+          674,
+          255,
+          1168,
+          659
+        ]
+      },
+      {
+        "phrase": "as an M C P tool, or over A two A",
+        "seconds": 4.8,
+        "rect": [
+          1064,
+          255,
+          778,
+          659
         ]
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

@@ -1,16 +1,56 @@
 {
   "lab15-01": [
     {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 310,
-      "seconds": 9,
-      "hold": 10
+      "source": "assets/title.png",
+      "seconds": 5
     },
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 548,
-      "seconds": 7,
-      "hold": 13
+      "start": 560,
+      "seconds": 0.4,
+      "crop": [
+        300,
+        786,
+        2300,
+        1294
+      ],
+      "narration_anchor": "This lesson adds"
+    },
+    {
+      "source": "../production-batch/assets/windows-15b-durable.mp4",
+      "start": 576,
+      "seconds": 0.4,
+      "crop": [
+        300,
+        192,
+        2500,
+        1406
+      ],
+      "narration_anchor": "while a separate repair orchestration"
+    },
+    {
+      "source": "../production-batch/assets/windows-15b-durable.mp4",
+      "start": 576.2,
+      "seconds": 0.4,
+      "crop": [
+        360,
+        660,
+        2400,
+        1350
+      ],
+      "narration_anchor": "approval event and deadline"
+    },
+    {
+      "source": "../production-batch/assets/windows-15b-durable.mp4",
+      "start": 313,
+      "seconds": 0.4,
+      "crop": [
+        2540,
+        620,
+        1280,
+        720
+      ],
+      "narration_anchor": "Our outcome is to restart"
     }
   ],
   "lab15-02": [
@@ -71,8 +111,20 @@
   "lab15-04": [
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 449,
-      "seconds": 9,
+      "start": 451.3,
+      "seconds": 2.6,
+      "hold": 0,
+      "crop": [
+        2112,
+        940,
+        1728,
+        972
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-15b-durable.mp4",
+      "start": 453.9,
+      "seconds": 6.4,
       "hold": 0
     },
     {
@@ -109,59 +161,158 @@
   "lab15-05": [
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 548,
-      "seconds": 6,
-      "hold": 0
+      "start": 545,
+      "seconds": 0.4,
+      "crop": [
+        170,
+        584,
+        2200,
+        1238
+      ]
     },
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 562,
-      "seconds": 6,
-      "hold": 3
+      "start": 560,
+      "seconds": 0.4,
+      "crop": [
+        500,
+        554,
+        2220,
+        1249
+      ],
+      "narration_anchor": "Its tool surface contains"
     },
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
       "start": 576,
-      "seconds": 4,
-      "hold": 4
+      "seconds": 0.4,
+      "crop": [
+        360,
+        192,
+        2760,
+        1552
+      ],
+      "narration_anchor": "In Recovery Orchestration"
     },
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 586,
-      "seconds": 3,
-      "hold": 0
+      "start": 576.2,
+      "seconds": 0.4,
+      "crop": [
+        360,
+        664,
+        2400,
+        1350
+      ],
+      "narration_anchor": "The review uses orchestration time"
     },
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 595,
-      "seconds": 3,
-      "hold": 20
+      "start": 585,
+      "seconds": 0.4,
+      "crop": [
+        360,
+        568,
+        2680,
+        1508
+      ],
+      "narration_anchor": "On approval"
+    },
+    {
+      "source": "../production-batch/assets/windows-15b-durable.mp4",
+      "start": 594,
+      "seconds": 0.4,
+      "crop": [
+        300,
+        192,
+        2500,
+        1406
+      ],
+      "narration_anchor": "The activity checks the signed review"
+    },
+    {
+      "source": "../production-batch/assets/windows-15b-durable.mp4",
+      "start": 585.2,
+      "seconds": 0.4,
+      "crop": [
+        300,
+        192,
+        2500,
+        1406
+      ],
+      "narration_anchor": "Replayable orchestration code"
     }
   ],
   "lab15-06": [
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 595,
-      "seconds": 3,
-      "hold": 2
+      "start": 594,
+      "seconds": 0.4,
+      "crop": [
+        300,
+        468,
+        2300,
+        1294
+      ]
     },
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 602,
-      "seconds": 8,
-      "hold": 8
+      "start": 606,
+      "seconds": 0.4,
+      "crop": [
+        360,
+        730,
+        2400,
+        1350
+      ],
+      "narration_anchor": "A pending receipt means"
     },
     {
       "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 620,
-      "seconds": 4,
-      "hold": 26
+      "start": 594.2,
+      "seconds": 0.4,
+      "crop": [
+        300,
+        674,
+        2500,
+        1406
+      ],
+      "narration_anchor": "If the revision changed"
+    },
+    {
+      "source": "../production-batch/assets/windows-15b-durable.mp4",
+      "start": 606.2,
+      "seconds": 0.4,
+      "crop": [
+        280,
+        528,
+        2760,
+        1552
+      ],
+      "narration_anchor": "The orchestrator polls"
+    },
+    {
+      "source": "../production-batch/assets/windows-15b-durable.mp4",
+      "start": 621,
+      "seconds": 0.4,
+      "crop": [
+        300,
+        328,
+        2300,
+        1294
+      ],
+      "narration_anchor": "Recovery Tools allows"
     }
   ],
   "lab15-07": [
     {
       "source": "assets/exercise.png",
-      "seconds": 43
+      "seconds": 5
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 5,
+      "narration_anchor": "Then investigate three questions"
     }
   ]
 }

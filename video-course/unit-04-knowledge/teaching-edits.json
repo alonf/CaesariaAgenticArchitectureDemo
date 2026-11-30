@@ -4,42 +4,91 @@
       "before": "lab04-02",
       "id": "lab04-clarity-prepare",
       "title": "Locate, select and confirm Knowledge",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
+      "actions": "Actual source footage in recorded order: chip, review dialog, Confirm, ready banner, Command Center.",
       "narration": "Let us make the preparation visible. In Demo Director, locate Knowledge. Select that named capability. Read the preparation review before confirming. Here the review lists both the daylight scenario and the Knowledge stage. Confirming prepares those prerequisites; it does not ask the agent a question. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 378,
-          "seconds": 5,
+          "start": 245.4,
+          "seconds": 1.4,
           "focus": [
-            285,
-            40,
-            1344,
-            756
+            300,
+            60,
+            960,
+            540
+          ],
+          "point": [
+            398,
+            364,
+            84,
+            28
           ]
         },
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 390,
-          "seconds": 0.2,
+          "start": 246.9,
+          "seconds": 0.6,
+          "narration_anchor": "Select that named capability",
           "focus": [
-            1120,
-            630,
-            800,
-            450
+            300,
+            60,
+            960,
+            540
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-03-06.mp4",
+          "start": 380,
+          "seconds": 1,
+          "narration_anchor": "Read the preparation review",
+          "focus": [
+            1216,
+            684,
+            704,
+            396
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-03-06.mp4",
+          "start": 381,
+          "seconds": 1,
+          "narration_anchor": "Here the review lists",
+          "focus": [
+            1216,
+            684,
+            704,
+            396
           ],
-          "narration_anchor": "Read the preparation review"
+          "point": [
+            1290,
+            955,
+            370,
+            52
+          ]
         },
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 391,
-          "seconds": 3,
-          "narration_anchor": "After applying it"
+          "start": 394.1,
+          "seconds": 0.6,
+          "narration_anchor": "After applying it",
+          "focus": [
+            300,
+            10,
+            1296,
+            729
+          ],
+          "point": [
+            320,
+            114,
+            1267,
+            42
+          ]
         },
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 398,
-          "seconds": 0.2
+          "start": 396,
+          "seconds": 2,
+          "narration_anchor": "then return to Command Center"
         }
       ]
     },
@@ -47,132 +96,152 @@
       "before": "lab04-04",
       "id": "lab04-clarity-learn-rag",
       "title": "Connect retrieval modes to KnowledgeCapability",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
+      "actions": "Microsoft Learn RAG page (still), with a zoom on the two retrieval patterns.",
       "narration": "Microsoft Learn describes two retrieval patterns here. Context can be supplied before a model invocation, or a search tool can let the model request evidence when needed. Our KnowledgeCapability uses the second pattern with TextSearchProvider. The callback searches the seeded work records and returns evidence with identifiers. This local demonstration does not require Azure AI Search. Now return to the C sharp composition and identify the on-demand setting, the callback, and the evidence that reaches the trace.",
       "shots": [
         {
           "source": "../production-batch/assets/clarity/learn-rag-mechanism.png",
-          "seconds": 45
+          "seconds": 4
+        },
+        {
+          "source": "../production-batch/assets/clarity/learn-rag-mechanism.png",
+          "seconds": 8,
+          "narration_anchor": "Context can be supplied",
+          "focus": [
+            420,
+            200,
+            1056,
+            594
+          ]
+        },
+        {
+          "source": "../production-batch/assets/clarity/learn-rag-mechanism.png",
+          "seconds": 8,
+          "narration_anchor": "This local demonstration"
         }
       ]
     },
     {
       "before": "lab04-05",
       "id": "lab04-clarity-withhold",
-      "title": "Show the evidence switch before the empty search",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Return to Director and find Work Knowledge, beside Agent Habitat. Watch the Seeded evidence checkbox change from checked to unchecked. The panel reports no evidence. This switch changes the synthetic retrieval source; it does not clear a previous conversation. Back in Command Center, start a new Ask, then use Why in that new session. Otherwise previously retrieved notes could still be part of the context and spoil the comparison.",
+      "title": "Withhold the evidence in Director",
+      "actions": "Actual source footage: Work Knowledge panel, checkbox checked then unchecked, No evidence label.",
+      "narration": "Now test the limit. Return to Director and find Work Knowledge, beside Agent Habitat. Watch the Seeded evidence checkbox change from checked to unchecked. The panel now reports no evidence. This switch changes the synthetic retrieval source. It does not change the lamp, and it does not clear a previous conversation.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
           "start": 526,
-          "seconds": 1,
+          "seconds": 3,
           "focus": [
             900,
-            420,
-            960,
-            540
+            545,
+            768,
+            432
           ],
           "point": [
-            960,
-            605,
-            650,
-            100
+            972,
+            643,
+            545,
+            34
           ]
         },
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 533,
-          "seconds": 1.5,
+          "start": 533.6,
+          "seconds": 0.9,
+          "narration_anchor": "Watch the Seeded evidence",
           "focus": [
             900,
-            400,
-            960,
-            540
+            545,
+            768,
+            432
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-03-06.mp4",
+          "start": 534.3,
+          "seconds": 0.2,
+          "narration_anchor": "The panel now reports",
+          "focus": [
+            900,
+            545,
+            768,
+            432
           ],
-          "narration_anchor": "Watch the Seeded evidence checkbox"
+          "point": [
+            1485,
+            613,
+            95,
+            32
+          ]
         }
       ]
     }
   ],
   "revisions": {
     "lab04-02": {
-      "narration": "With the starting conditions prepared, let us follow the recorded run. Check that the daylight anomaly and work evidence are both present. Return to the Command Center and read the top-right Walkthrough. First ask whether L-417 is on. That narrow question needs only a Hub read in this run. Then ask Why in the same session. Now the trace adds search work knowledge alongside the fresh streetlight read. Two tools ran over two model round trips in this recording. The exact count is not the lesson; the new evidence boundary is."
+      "narration": "With the starting conditions prepared, let us follow the recorded run. Open the top-right Walkthrough and read the steps. Close it, and first ask whether L-417 is on. That narrow question needs only a Hub read in this run. Then ask Why in the same session. Now the trace adds a second tool, search work knowledge, alongside the fresh streetlight read. Two tools ran over two model round trips in this recording. The exact count is not the lesson. The new evidence boundary is."
+    },
+    "lab04-05": {
+      "title": "Start a fresh conversation",
+      "narration": "Back in the Command Center, start a fresh conversation: ask whether L-417 is on, then ask Why in that new session. A fresh session matters. Otherwise the previous record could still be in conversational history, even when the search source is empty. The operational fixture remains on, with an override. We changed the availability of explanatory evidence, not the lamp. This comparison shows whether the answer respects the difference between a known state and an unknown maintenance explanation."
+    },
+    "lab04-07": {
+      "narration": "Pause and reproduce both paths. With evidence present, ask Why, open the technician note, and find the sentence that supports the explanation. Then withhold the evidence, start a new conversation, and ask again. Inspect the empty retrieval result and save the correlation identifiers. Verify that the Hub state did not change, and restore the evidence switch before continuing. Then investigate in the code. How does a query naming another asset avoid receiving L-417's work order? How does the interface award the cited-in-answer badge? And why is that badge weaker than validating the answer? We now have current facts and organizational evidence. Next, we reuse a past conclusion as a lead, without confusing memory with proof."
     }
   },
-  "shots": {
-    "lab04-03": [
-      {
-        "source": "../production-batch/assets/windows-03-06.mp4",
-        "start": 486,
-        "seconds": 5,
-        "hold": 0
-      },
-      {
-        "source": "../production-batch/assets/windows-03-06.mp4",
-        "start": 496,
-        "seconds": 6,
-        "hold": 27,
-        "focus": [
-          1056,
-          486,
-          864,
-          486
-        ],
-        "point": [
-          1550,
-          740,
-          350,
-          250
-        ]
-      }
-    ],
+  "phrase_markers": {
     "lab04-04": [
       {
-        "source": "../production-batch/assets/windows-03-06.mp4",
-        "start": 612,
-        "seconds": 6,
-        "hold": 7,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
-        ]
+        "phrase": "receives a callback",
+        "rect": [
+          240,
+          530,
+          1600,
+          158
+        ],
+        "seconds": 4.5
       },
       {
-        "source": "../production-batch/assets/windows-03-06.mp4",
-        "start": 621,
-        "seconds": 15,
-        "hold": 8,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
-        ]
-      }
-    ],
-    "lab04-06": [
-      {
-        "source": "../production-batch/assets/windows-03-06.mp4",
-        "start": 587,
-        "seconds": 9,
-        "hold": 0
+        "phrase": "The callback preserves",
+        "rect": [
+          415,
+          782,
+          1045,
+          84
+        ],
+        "seconds": 5.5
       },
       {
-        "source": "../production-batch/assets/windows-03-06.mp4",
-        "start": 596,
-        "seconds": 14,
-        "hold": 10,
-        "focus": [
-          1056,
-          486,
-          864,
-          486
-        ]
+        "phrase": "The options select",
+        "rect": [
+          340,
+          262,
+          1525,
+          154
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "Adding the provider",
+        "rect": [
+          232,
+          502,
+          690,
+          50
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "Retrieval results are also collected",
+        "rect": [
+          175,
+          741,
+          1650,
+          182
+        ],
+        "seconds": 4
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

@@ -1,114 +1,1279 @@
 {
-  "inserts": [
-    {
-      "before": "lab09-02",
-      "id": "lab09-clarity-prepare",
-      "title": "Locate, select and confirm Workflow",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Let us make the preparation visible. In Demo Director, locate Workflow. Select that named capability. Read the preparation review before confirming. This review reapplies the daylight anomaly as well as changing the stage. That reset is necessary because the previous lesson repaired the lamp. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
-      "shots": [
-        {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 22,
-          "seconds": 5,
-          "focus": [
-            285,
-            40,
-            1344,
-            756
-          ]
-        },
-        {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 30,
-          "seconds": 0.2,
-          "focus": [
-            1120,
-            630,
-            800,
-            450
-          ],
-          "narration_anchor": "Read the preparation review"
-        },
-        {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 33,
-          "seconds": 3,
-          "narration_anchor": "After applying it"
-        },
-        {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 40,
-          "seconds": 0.2
-        }
-      ]
-    },
-    {
-      "before": "lab09-04",
-      "id": "lab09-clarity-learn-workflow",
-      "title": "Locate the owner of the workflow wait",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Microsoft Learn places this human interaction in workflow request and response handling. An executor requests input and the application supplies the response. The graph decides where that wait belongs. In our recorded workflow, the pending operator decision lives in the running process; we have not configured restart recovery for that gate. Now return to the actual graph and its approval executor. Later, the durable lesson will demonstrate a different persistence boundary.",
-      "shots": [
-        {
-          "source": "../production-batch/assets/clarity/learn-workflow.png",
-          "seconds": 45
-        }
-      ]
-    },
-    {
-      "before": "lab09-03",
-      "id": "lab09-clarity-stale",
-      "title": "Change the fixture while the old review remains open",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "For the stale-state experiment, leave the second approval unanswered in Command Center. In Director, watch Apply again on the daylight scenario. Reapplying the fixture advances the authoritative revision even when the visible situation looks similar. Return to the original review instead of requesting a new one. The following approval still refers to the old state, so the command must be refused.",
-      "shots": [
-        {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 125,
-          "seconds": 9.5,
-          "focus": [
-            285,
-            40,
-            1344,
-            756
-          ],
-          "point": [
-            325,
-            460,
-            235,
-            100
-          ]
-        }
-      ]
-    }
-  ],
-  "revisions": {
-    "lab09-02": {
-      "narration": "With the starting conditions prepared, let us follow the recorded run. This reapplies the daylight anomaly after our previous repair. In the main application read the Walkthrough and inspect the workflow definition. The diagram is generated from the code-built graph. The equivalent YAML is displayed for comparison; it is not the definition executing this run. Start remediation and wait for the approval node. Notice the asset and state revision in the request. Deny first. The timeline marks the gate declined and execution skipped. Verification remains unresolved, and refusal itself does not create a maintenance work item."
-    }
-  },
-  "shots": {
-    "lab09-06": [
+  "inserts": [],
+  "revisions": {},
+  "shots": {},
+  "phrase_markers": {
+    "lab09-01": [
       {
-        "source": "../production-batch/assets/windows-09-10.mp4",
-        "start": 690,
+        "phrase": "It decided which tool to call",
         "seconds": 9,
-        "hold": 1
+        "rect": [
+          82,
+          258,
+          828,
+          458
+        ]
       },
       {
-        "source": "../production-batch/assets/windows-09-10.mp4",
-        "start": 728,
+        "phrase": "organised, repeatable",
+        "seconds": 4.65,
+        "rect": [
+          86,
+          752,
+          1740,
+          126
+        ]
+      },
+      {
+        "phrase": "It is a graph of steps and edges",
+        "seconds": 4.48,
+        "rect": [
+          960,
+          258,
+          880,
+          458
+        ]
+      },
+      {
+        "phrase": "The model can still work inside a step",
+        "seconds": 6,
+        "rect": [
+          90,
+          920,
+          1300,
+          66
+        ]
+      }
+    ],
+    "lab09-02": [
+      {
+        "phrase": "a model-driven agent",
+        "seconds": 8.73,
+        "rect": [
+          382,
+          300,
+          470,
+          506
+        ]
+      },
+      {
+        "phrase": "an agent inside a workflow",
+        "seconds": 7.53,
+        "rect": [
+          882,
+          300,
+          470,
+          506
+        ]
+      },
+      {
+        "phrase": "a deterministic graph",
+        "seconds": 12,
+        "rect": [
+          1382,
+          300,
+          470,
+          506
+        ]
+      },
+      {
+        "phrase": "It should follow a planned path",
         "seconds": 8,
-        "hold": 19,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
+        "rect": [
+          90,
+          842,
+          1090,
+          132
+        ]
+      }
+    ],
+    "lab09-03": [
+      {
+        "phrase": "This is the list on Microsoft Learn",
+        "seconds": 6.41,
+        "rect": [
+          262,
+          508,
+          1396,
+          478
+        ]
+      },
+      {
+        "phrase": "Use sequential",
+        "seconds": 4.25,
+        "rect": [
+          92,
+          298,
+          1756,
+          96
+        ]
+      },
+      {
+        "phrase": "Use concurrent",
+        "seconds": 4.65,
+        "rect": [
+          92,
+          396,
+          1756,
+          96
+        ]
+      },
+      {
+        "phrase": "Use handoff",
+        "seconds": 6.88,
+        "rect": [
+          92,
+          494,
+          1756,
+          96
+        ]
+      },
+      {
+        "phrase": "Use group chat",
+        "seconds": 4.49,
+        "rect": [
+          92,
+          592,
+          1756,
+          96
+        ]
+      },
+      {
+        "phrase": "use magentic",
+        "seconds": 8,
+        "rect": [
+          92,
+          690,
+          1756,
+          96
+        ]
+      },
+      {
+        "phrase": "A custom graph is one you design",
+        "seconds": 5.13,
+        "rect": [
+          92,
+          788,
+          1756,
+          96
+        ]
+      },
+      {
+        "phrase": "That is the one this demo implements",
+        "seconds": 6,
+        "rect": [
+          90,
+          920,
+          1300,
+          66
+        ]
+      }
+    ],
+    "lab09-04": [
+      {
+        "phrase": "Each step is an executor object",
+        "seconds": 7,
+        "rect": [
+          158,
+          356,
+          983,
+          207
+        ]
+      },
+      {
+        "phrase": "It is a request port",
+        "seconds": 2.73,
+        "rect": [
+          158,
+          412,
+          983,
+          32
+        ]
+      },
+      {
+        "phrase": "Workflow Builder starts at validate",
+        "seconds": 3.21,
+        "rect": [
+          158,
+          573,
+          554,
+          39
+        ]
+      },
+      {
+        "phrase": "Validate always goes to policy",
+        "seconds": 2.6,
+        "rect": [
+          158,
+          636,
+          476,
+          32
+        ]
+      },
+      {
+        "phrase": "two conditional edges",
+        "seconds": 6.76,
+        "rect": [
+          158,
+          664,
+          1308,
+          60
+        ]
+      },
+      {
+        "phrase": "After verify there are two more",
+        "seconds": 7,
+        "rect": [
+          158,
+          776,
+          1451,
+          60
+        ]
+      },
+      {
+        "phrase": "A step is reached only through an edge",
+        "seconds": 4,
+        "rect": [
+          96,
+          978,
+          1330,
+          70
+        ]
+      }
+    ],
+    "lab09-05": [
+      {
+        "phrase": "Declarative Workflow Builder loads this file",
+        "seconds": 4,
+        "rect": [
+          158,
+          296,
+          412,
+          172
+        ]
+      },
+      {
+        "phrase": "Invoke Function Tool action",
+        "seconds": 5.29,
+        "rect": [
+          158,
+          712,
+          524,
+          106
+        ]
+      },
+      {
+        "phrase": "A branch is a Condition Group",
+        "seconds": 2.61,
+        "rect": [
+          1026,
+          296,
+          412,
+          138
+        ]
+      },
+      {
+        "phrase": "a line of Power F x text",
+        "seconds": 3,
+        "rect": [
+          1026,
+          430,
+          664,
+          35
+        ]
+      },
+      {
+        "phrase": "Request External Input action",
+        "seconds": 2.39,
+        "rect": [
+          1026,
+          491,
+          580,
+          108
+        ]
+      },
+      {
+        "phrase": "the compiler, the debugger",
+        "seconds": 2.77,
+        "rect": [
+          86,
+          390,
+          830,
+          60
+        ]
+      },
+      {
+        "phrase": "typed messages on every edge",
+        "seconds": 2.5,
+        "rect": [
+          86,
+          460,
+          830,
+          60
+        ]
+      },
+      {
+        "phrase": "every change is a build and a deploy",
+        "seconds": 3.5,
+        "rect": [
+          86,
+          530,
+          830,
+          60
+        ]
+      },
+      {
+        "phrase": "You can change the order",
+        "seconds": 4.81,
+        "rect": [
+          986,
+          382,
+          830,
+          102
+        ]
+      },
+      {
+        "phrase": "The file can be reviewed as data",
+        "seconds": 5,
+        "rect": [
+          986,
+          504,
+          830,
+          60
+        ]
+      },
+      {
+        "phrase": "There is no compiler",
+        "seconds": 7.09,
+        "rect": [
+          986,
+          566,
+          830,
+          102
+        ]
+      },
+      {
+        "phrase": "And the conditions are text",
+        "seconds": 2.5,
+        "rect": [
+          986,
+          688,
+          830,
+          60
+        ]
+      },
+      {
+        "phrase": "The flow can be data",
+        "seconds": 6,
+        "rect": [
+          90,
+          898,
+          1180,
+          70
+        ]
+      }
+    ],
+    "lab09-06": [
+      {
+        "phrase": "The approval node is a request port",
+        "seconds": 3.45,
+        "rect": [
+          96,
+          290,
+          1500,
+          68
+        ]
+      },
+      {
+        "phrase": "the run emits a request event",
+        "seconds": 6.41,
+        "rect": [
+          96,
+          378,
+          1500,
+          68
+        ]
+      },
+      {
+        "phrase": "The application asks the operator",
+        "seconds": 1.77,
+        "rect": [
+          96,
+          466,
+          1500,
+          68
+        ]
+      },
+      {
+        "phrase": "records the answer together",
+        "seconds": 2.97,
+        "rect": [
+          96,
+          554,
+          1500,
+          68
+        ]
+      },
+      {
+        "phrase": "and sends the response",
+        "seconds": 4.5,
+        "rect": [
+          96,
+          642,
+          1500,
+          68
+        ]
+      },
+      {
+        "phrase": "the same gate is the Request External Input",
+        "seconds": 3.13,
+        "rect": [
+          96,
+          736,
+          1300,
+          62
+        ]
+      },
+      {
+        "phrase": "request and response handling",
+        "seconds": 2.01,
+        "rect": [
+          440,
+          832,
+          1040,
+          222
+        ]
+      },
+      {
+        "phrase": "On the request info event",
+        "seconds": 4,
+        "rect": [
+          158,
+          294,
+          1364,
+          71
+        ]
+      },
+      {
+        "phrase": "marks the step as waiting",
+        "seconds": 1.53,
+        "rect": [
+          158,
+          537,
+          1658,
+          43
+        ]
+      },
+      {
+        "phrase": "creates the pending approval",
+        "seconds": 2.6,
+        "rect": [
+          158,
+          597,
+          734,
+          218
+        ]
+      },
+      {
+        "phrase": "awaits the decision",
+        "seconds": 1.35,
+        "rect": [
+          158,
+          810,
+          454,
+          40
+        ]
+      },
+      {
+        "phrase": "It records the approval",
+        "seconds": 3.5,
+        "rect": [
+          158,
+          867,
+          1126,
+          38
+        ]
+      },
+      {
+        "phrase": "Send Response Async resumes",
+        "seconds": 2.65,
+        "rect": [
+          158,
+          390,
+          1070,
+          35
+        ]
+      },
+      {
+        "phrase": "This run lives in the memory",
+        "seconds": 9,
+        "rect": [
+          96,
+          870,
+          1350,
+          110
+        ]
+      }
+    ],
+    "lab09-07": [
+      {
+        "phrase": "In Lab eight",
+        "seconds": 4.01,
+        "rect": [
+          384,
+          250,
+          470,
+          690
+        ]
+      },
+      {
+        "phrase": "In Lab ten",
+        "seconds": 4.57,
+        "rect": [
+          1384,
+          250,
+          470,
+          690
+        ]
+      },
+      {
+        "phrase": "Here, the workflow graph asks",
+        "seconds": 8,
+        "rect": [
+          884,
+          250,
+          476,
+          690
+        ]
+      },
+      {
+        "phrase": "None of them survives",
+        "seconds": 3,
+        "rect": [
+          84,
+          862,
+          1758,
+          60
+        ]
+      }
+    ],
+    "lab09-08": [
+      {
+        "phrase": "The stage line reads",
+        "seconds": 3,
+        "rect": [
+          847,
+          116,
+          267,
+          43
+        ]
+      },
+      {
+        "phrase": "apply the scenario Lights On",
+        "seconds": 4.65,
+        "rect": [
+          628,
+          817,
+          856,
+          100
+        ]
+      },
+      {
+        "phrase": "the forgotten override applied",
+        "seconds": 3.69,
+        "rect": [
+          4,
+          169,
+          1912,
+          77
+        ]
+      },
+      {
+        "phrase": "Code-built and YAML",
+        "seconds": 2.01,
+        "rect": [
+          328,
+          621,
+          476,
+          108
+        ]
+      },
+      {
+        "phrase": "it starts on Code-built",
+        "seconds": 3,
+        "rect": [
+          1382,
+          345,
+          216,
+          84
+        ]
+      }
+    ],
+    "lab09-09": [
+      {
+        "phrase": "the lamp marker is amber",
+        "seconds": 3,
+        "rect": [
+          455,
+          460,
+          240,
+          90
+        ]
+      },
+      {
+        "phrase": "Its badge reads",
+        "seconds": 3.2,
+        "rect": [
+          1317,
+          17,
+          275,
+          51
+        ]
+      },
+      {
+        "phrase": "validate, policy",
+        "seconds": 1.6,
+        "rect": [
+          1199,
+          131,
+          228,
+          214
+        ]
+      },
+      {
+        "phrase": "the conditional branch through approval",
+        "seconds": 1.85,
+        "rect": [
+          1314,
+          423,
+          169,
+          84
+        ]
+      },
+      {
+        "phrase": "execute, verify",
+        "seconds": 1.6,
+        "rect": [
+          1231,
+          553,
+          163,
+          214
+        ]
+      },
+      {
+        "phrase": "the work item branch before complete",
+        "seconds": 2.15,
+        "rect": [
+          1165,
+          845,
+          325,
+          214
+        ]
+      },
+      {
+        "phrase": "The second tab shows",
+        "seconds": 2.5,
+        "rect": [
+          980,
+          100,
+          284,
+          80
+        ]
+      }
+    ],
+    "lab09-10": [
+      {
+        "phrase": "names the capability",
+        "seconds": 2.45,
+        "rect": [
+          730,
+          200,
+          594,
+          124
+        ]
+      },
+      {
+        "phrase": "state revision under review",
+        "seconds": 2.77,
+        "rect": [
+          730,
+          285,
+          305,
+          39
+        ]
+      },
+      {
+        "phrase": "The approval step reads Waiting",
+        "seconds": 2.09,
+        "rect": [
+          736,
+          898,
+          1136,
+          128
+        ]
+      },
+      {
+        "phrase": "in the diagram that node",
+        "seconds": 2.73,
+        "rect": [
+          960,
+          526,
+          260,
+          124
+        ]
+      },
+      {
+        "phrase": "Approval: declined",
+        "seconds": 1.8,
+        "rect": [
+          736,
+          389,
+          1136,
+          128
+        ]
+      },
+      {
+        "phrase": "Execute: skipped",
+        "seconds": 5,
+        "rect": [
+          736,
+          518,
+          1136,
+          128
+        ]
+      },
+      {
+        "phrase": "Verify and complete are unresolved",
+        "seconds": 3.77,
+        "rect": [
+          736,
+          645,
+          1136,
+          340
+        ]
+      },
+      {
+        "phrase": "Green into validate and policy",
+        "seconds": 2.4,
+        "rect": [
+          776,
+          62,
+          354,
+          332
+        ]
+      },
+      {
+        "phrase": "Red into approval",
+        "seconds": 1.45,
+        "rect": [
+          960,
+          526,
+          260,
+          124
+        ]
+      },
+      {
+        "phrase": "Dashed grey into execute",
+        "seconds": 2.97,
+        "rect": [
+          828,
+          734,
+          250,
+          124
+        ]
+      },
+      {
+        "phrase": "Then red through verify to complete",
+        "seconds": 2.0,
+        "rect": [
+          844,
+          402,
+          218,
+          124
+        ]
+      },
+      {
+        "phrase": "look at the work item node",
+        "seconds": 8,
+        "rect": [
+          956,
+          658,
+          272,
+          124
+        ]
+      }
+    ],
+    "lab09-11": [
+      {
+        "phrase": "It names state revision",
+        "seconds": 3,
+        "rect": [
+          730,
+          285,
+          305,
+          39
+        ]
+      },
+      {
+        "phrase": "The applied time changes",
+        "seconds": 3,
+        "rect": [
+          428,
+          692,
+          316,
+          64
+        ]
+      },
+      {
+        "phrase": "the open review still says",
+        "seconds": 2.17,
+        "rect": [
+          90,
+          330,
+          800,
+          240
+        ]
+      },
+      {
+        "phrase": "the Hub now says",
+        "seconds": 1.77,
+        "rect": [
+          986,
+          330,
+          800,
+          240
+        ]
+      },
+      {
+        "phrase": "the old review is still open",
+        "seconds": 1.57,
+        "rect": [
+          730,
+          285,
+          305,
+          39
+        ]
+      },
+      {
+        "phrase": "The approval step records the decision",
+        "seconds": 3.37,
+        "rect": [
+          736,
+          96,
+          1136,
+          128
+        ]
+      },
+      {
+        "phrase": "But execute is skipped",
+        "seconds": 13,
+        "rect": [
+          736,
+          225,
+          1136,
+          257
+        ]
+      },
+      {
+        "phrase": "the path is green as far as approval",
+        "seconds": 1.77,
+        "rect": [
+          1165,
+          131,
+          325,
+          375
+        ]
+      },
+      {
+        "phrase": "and execute is skipped",
+        "seconds": 3,
+        "rect": [
+          1231,
+          553,
+          163,
+          84
+        ]
+      }
+    ],
+    "lab09-12": [
+      {
+        "phrase": "The fresh review names",
+        "seconds": 2.49,
+        "rect": [
+          730,
+          285,
+          305,
+          39
+        ]
+      },
+      {
+        "phrase": "Execute restored the scheduled mode",
+        "seconds": 3.13,
+        "rect": [
+          736,
+          518,
+          1136,
+          128
+        ]
+      },
+      {
+        "phrase": "verify read the state again",
+        "seconds": 5,
+        "rect": [
+          736,
+          645,
+          1136,
+          170
+        ]
+      },
+      {
+        "phrase": "The outcome is Succeeded",
+        "seconds": 1.85,
+        "rect": [
+          730,
+          969,
+          1142,
+          105
+        ]
+      },
+      {
+        "phrase": "green from validate to complete",
+        "seconds": 1.89,
+        "rect": [
+          1165,
+          131,
+          325,
+          928
+        ]
+      },
+      {
+        "phrase": "the work item branch stays untouched",
+        "seconds": 2.13,
+        "rect": [
+          1312,
+          845,
+          177,
+          84
+        ]
+      },
+      {
+        "phrase": "the marker is green",
+        "seconds": 3,
+        "rect": [
+          462,
+          460,
+          221,
+          90
+        ]
+      },
+      {
+        "phrase": "Reported is on",
+        "seconds": 1.81,
+        "rect": [
+          13,
+          92,
+          346,
+          38
+        ]
+      },
+      {
+        "phrase": "Manual override",
+        "seconds": 2.09,
+        "rect": [
+          13,
+          216,
+          366,
+          38
+        ]
+      },
+      {
+        "phrase": "The last command is Restore scheduled mode",
+        "seconds": 4.5,
+        "rect": [
+          13,
+          374,
+          606,
+          128
+        ]
+      },
+      {
+        "phrase": "the state revision is thirty-six",
+        "seconds": 3.5,
+        "rect": [
+          13,
+          898,
+          346,
+          38
+        ]
+      }
+    ],
+    "lab09-13": [
+      {
+        "phrase": "The badge changes to Definition",
+        "seconds": 5.61,
+        "rect": [
+          692,
+          895,
+          934,
+          71
+        ]
+      },
+      {
+        "phrase": "The graph is now derived from the file",
+        "seconds": 2.01,
+        "rect": [
+          1146,
+          59,
+          166,
+          54
+        ]
+      },
+      {
+        "phrase": "A third tab shows",
+        "seconds": 0.81,
+        "rect": [
+          1226,
+          148,
+          236,
+          76
+        ]
+      },
+      {
+        "phrase": "the graph that the declarative engine",
+        "seconds": 2.43,
+        "rect": [
+          692,
+          210,
+          1178,
+          866
+        ]
+      },
+      {
+        "phrase": "The same steps",
+        "seconds": 2.01,
+        "rect": [
+          791,
+          130,
+          1083,
+          852
+        ]
+      },
+      {
+        "phrase": "the same green path",
+        "seconds": 2.73,
+        "rect": [
+          1164,
+          129,
+          324,
+          928
+        ]
+      },
+      {
+        "phrase": "Approval declined",
+        "seconds": 1.21,
+        "rect": [
+          791,
+          415,
+          1083,
+          123
+        ]
+      },
+      {
+        "phrase": "execute skipped",
+        "seconds": 1.13,
+        "rect": [
+          791,
+          538,
+          1083,
+          123
+        ]
+      },
+      {
+        "phrase": "unresolved, and no work item",
+        "seconds": 2.09,
+        "rect": [
+          785,
+          968,
+          1089,
+          99
+        ]
+      },
+      {
+        "phrase": "they sequence the same steps",
+        "seconds": 3,
+        "rect": [
+          1167,
+          842,
+          177,
+          84
+        ]
+      }
+    ],
+    "lab09-14": [
+      {
+        "phrase": "and save the file",
+        "seconds": 1.1,
+        "rect": [
+          8,
+          46,
+          302,
+          50
+        ]
+      },
+      {
+        "phrase": "the fingerprint has changed",
+        "seconds": 3,
+        "rect": [
+          692,
+          64,
+          934,
+          70
+        ]
+      },
+      {
+        "phrase": "Policy now leads straight to execute",
+        "seconds": 2.17,
+        "rect": [
+          876,
+          452,
+          250,
+          332
+        ]
+      },
+      {
+        "phrase": "execute refuses",
+        "seconds": 8.57,
+        "rect": [
+          791,
+          415,
+          1083,
+          163
+        ]
+      },
+      {
+        "phrase": "We could not change the rule",
+        "seconds": 3,
+        "rect": [
+          1262,
+          403,
+          163,
+          84
+        ]
+      }
+    ],
+    "lab09-15": [
+      {
+        "phrase": "decides again whether approval is required",
+        "seconds": 3.5,
+        "rect": [
+          158,
+          293,
+          1406,
+          41
+        ]
+      },
+      {
+        "phrase": "the host's own record of an approved answer",
+        "seconds": 3.6,
+        "rect": [
+          158,
+          653,
+          818,
+          41
+        ]
+      },
+      {
+        "phrase": "it returns a refusal",
+        "seconds": 4,
+        "rect": [
+          158,
+          780,
+          1658,
+          64
+        ]
+      },
+      {
+        "phrase": "exactly the revision now in force",
+        "seconds": 2.65,
+        "rect": [
+          158,
+          897,
+          1406,
+          43
+        ]
+      },
+      {
+        "phrase": "Nothing written in the YAML file",
+        "seconds": 4,
+        "rect": [
+          96,
+          978,
+          1330,
+          70
+        ]
+      }
+    ],
+    "lab09-16": [
+      {
+        "phrase": "shows the reason instead of a diagram",
+        "seconds": 2.25,
+        "rect": [
+          736,
+          557,
+          1136,
+          229
+        ]
+      },
+      {
+        "phrase": "The workflow could not be run",
+        "seconds": 3.12,
+        "rect": [
+          660,
+          415,
+          1236,
+          160
+        ]
+      },
+      {
+        "phrase": "the file as modified",
+        "seconds": 1.49,
+        "rect": [
+          28,
+          158,
+          805,
+          57
+        ]
+      },
+      {
+        "phrase": "Git restore with the path",
+        "seconds": 3.2,
+        "rect": [
+          28,
+          211,
+          1296,
+          64
+        ]
+      },
+      {
+        "phrase": "nothing to commit",
+        "seconds": 2.49,
+        "rect": [
+          28,
+          519,
+          805,
+          56
+        ]
+      },
+      {
+        "phrase": "The card is back on the first fingerprint",
+        "seconds": 2.09,
+        "rect": [
+          1146,
+          43,
+          592,
+          50
         ]
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

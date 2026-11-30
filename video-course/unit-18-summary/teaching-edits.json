@@ -1,0 +1,78 @@
+{
+  "phrase_markers": {
+    "lab18-03": [
+      {
+        "phrase": "The model can request a tool",
+        "rect": [
+          1274,
+          444,
+          276,
+          106
+        ],
+        "seconds": 3.5
+      },
+      {
+        "phrase": "and the result becomes input",
+        "rect": [
+          700,
+          727,
+          1050,
+          88
+        ],
+        "seconds": 3
+      }
+    ],
+    "lab18-09": [
+      {
+        "phrase": "Use deterministic code",
+        "rect": [
+          165,
+          426,
+          330,
+          315
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "Consider a bounded model",
+        "rect": [
+          525,
+          426,
+          360,
+          315
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "Use an agent when",
+        "rect": [
+          906,
+          426,
+          360,
+          315
+        ],
+        "seconds": 4.5
+      },
+      {
+        "phrase": "Introduce an explicit workflow",
+        "rect": [
+          165,
+          801,
+          1494,
+          159
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "and additional agents",
+        "rect": [
+          1290,
+          426,
+          369,
+          315
+        ],
+        "seconds": 4
+      }
+    ]
+  }
+}

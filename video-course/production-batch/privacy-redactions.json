@@ -57,7 +57,7 @@
         "reason": "Local shell user and machine name; command and result remain visible"
       },
       {
-        "start": 24,
+        "start": 41.2,
         "end": 56,
         "rect": [
           380,
@@ -109,7 +109,7 @@
           20
         ],
         "start": 90,
-        "end": 100000,
+        "end": 114.9,
         "reason": "Personal shell account and machine identifier"
       },
       {
@@ -120,7 +120,7 @@
           22
         ],
         "start": 90,
-        "end": 100000,
+        "end": 114.9,
         "reason": "Personal shell account and machine identifier"
       }
     ],
@@ -740,6 +740,45 @@
     "unit-12-a2a/output/agentic-csharp-lab-12-rough-cut.mp4": [],
     "unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4": [],
     "unit-14-evaluation/output/agentic-csharp-lab-14-rough-cut.mp4": [],
-    "unit-02-agent-tool/output/agentic-csharp-lab-02-rough-cut.mp4": []
+    "unit-02-agent-tool/output/agentic-csharp-lab-02-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-00-agentic-csharp/output/agentic-csharp-unit-00-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-04-knowledge/output/agentic-csharp-lab-04-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-10-tool-approval/output/agentic-csharp-lab-10-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-11-specialist/output/agentic-csharp-lab-11-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-12-a2a/output/agentic-csharp-lab-12-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-14-evaluation/output/agentic-csharp-lab-14-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-02-agent-tool/output/agentic-csharp-lab-02-rough-cut.mp4": []
+  },
+  "cuts": {
+    "production-batch/assets/windows-02-03.mp4": [
+      {
+        "start": 420.3,
+        "end": 422.7,
+        "reason": "Browser address-bar dropdown"
+      }
+    ],
+    ".build/director-live.mp4": [
+      {
+        "start": 68.8,
+        "end": 70.2,
+        "reason": "Browser address-bar dropdown"
+      }
+    ],
+    "production-batch/assets/windows-11-12.mp4": [
+      {
+        "start": 23.5,
+        "end": 25.4,
+        "reason": "Browser address-bar dropdown"
+      }
+    ],
+    "unit-01-deterministic-foundation/assets/mac-reset.mp4": [
+      {
+        "start": 30.0,
+        "end": 34.7,
+        "reason": "Browser address-bar dropdown"
+      }
+    ]
   }
 }

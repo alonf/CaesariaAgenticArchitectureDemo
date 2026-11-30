@@ -2,32 +2,38 @@
 
 Real local Windows execution; OFF baseline `843e0d0`; ON/code baseline `59017d7`. Synthetic review narration. Holds are labelled.
 
-## 01 — When does a second agent earn its place?
-**Picture:** Context engineering, then the intentional-lighting fixture.
+Scenes that are not numbered here are inserts in `teaching-edits.json` (text, pictures and highlights), played in this order:
+01, **How do two agents connect?**, **Four ways for agents to work together**, **Pros and cons of each way**,
+**This lab: delegation over MCP**, the prepare sequence, 02, the consult switch, 03, 04,
+**Agent Framework can publish an agent as an MCP tool**, 05, 06. The rendered order and text are in `output/timed-shooting-script.md`.
+The four concept scenes use cards built by `build-cards.py`; the comparison and pros-and-cons cards are shared with Lab 12.
 
-**Narration:** A second service does not automatically need a second agent. Start with a tool or a deterministic projection when that is enough. A specialist becomes useful when it owns a separate reasoning responsibility, context and domain boundary. Here the Energy Hub knows that lighting is required, while Security owns the reasons. We will compare the same question with consultation off and on, inspect exactly what crosses the boundary, and verify that no repair was attempted. This is delegation: Operations retains ownership of the answer.
+## 01 — When does a second agent earn its place?
+**Picture:** Lab title card, then the plan card: same question with consultation off and on, and the Hub check.
+
+**Narration:** Lab eleven. Consult across a reasoning boundary. A second service does not automatically need a second agent. Start with a tool or a deterministic projection when that is enough. A specialist becomes useful when it owns a separate reasoning responsibility, context and domain boundary. Here the Energy Hub knows that lighting is required, while Security owns the reasons. We will ask the same question with consultation off and then on, inspect exactly what crosses the boundary, and verify that no repair was attempted. This is delegation: Operations retains ownership of the answer.
 
 ## 02 — A correct answer can be deliberately incomplete
-**Picture:** Main application Walkthrough and earlier consult-OFF answer.
+**Picture:** Walkthrough; fixture values; the question with consultation off; answer zoomed; trace summary with three calls.
 
-**Narration:** Prepare Multi-Agent in Director. This resets the city to Security Operation and starts with consultation off. Read the main application Walkthrough. The lamp is on in daylight, yet its effective target is also on. There is no anomaly. In the earlier recorded off run, Operations correctly reports an external directive without claiming to know the private reason. That limited answer is useful. Do not confuse a missing explanation with a broken deterministic system, and do not restore the schedule just because daylight normally means off.
+**Narration:** Read the Walkthrough, then close it. The lamp is on in daylight, yet its effective target is also on. There is no anomaly. With consultation off, choose Why is L-417 on during daylight, new session. Operations answers from its own evidence: an external operational directive currently requires lighting in North Promenade, and this is not an anomaly. It does not claim to know the private reason. The trace shows three calls: the skill, the live read and the knowledge search. No specialist was consulted. That limited answer is useful. Do not confuse a missing explanation with a broken deterministic system, and do not restore the schedule just because daylight normally means off.
 
 ## 03 — Consult the specialist, inspect the returned verdict
-**Picture:** Enable consultation, new request, completed answer and specialist block.
+**Picture:** New request with consultation on; answer zoomed; specialist block zoomed with each field marked as it is read.
 
-**Narration:** Turn Security Consult on and ask the same daylight question in a new session. This successful take follows a transport-timeout correction documented in the lab. The trace shows assess lighting requirement ran. The consulted specialist is named, the verdict is lighting required, the classification is an active operation requiring lighting, and the recommendation is to leave it lit until the window ends. Operational details are withheld. The outer trace counts four tools and four model round trips; it does not count the specialist internal model calls as outer calls.
+**Narration:** Ask the same daylight question in a new session. The answer now says the lamp is on intentionally, because North Promenade has an active security lighting requirement. Now the trace. Assess lighting requirement ran. The consulted specialist is named: Caesarea Security Operations Agent. The verdict is lighting required. The classification is an active operation that requires lighting. The recommendation is to leave it lit until the window ends. Operational details are withheld, and the block says so. The outer trace counts four tools and four model round trips. It does not count the model calls inside the specialist.
 
 ## 04 — Two contexts, one narrow result
-**Picture:** SecurityConsultCapability and specialist construction.
+**Picture:** SecurityConsultCapability; SecurityAssessmentAgent construction; session, run and sanitize call.
 
-**Narration:** In SecurityConsultCapability, the Operations Agent discovers one named MCP capability and propagates correlation. The model may select that tool. On the other side, SecurityAssessmentAgent reads a single authoritative snapshot, creates its own Agent Framework agent with its own instructions and snapshot-bound tool, and runs its own context loop. Its model answer does not cross the boundary directly. The service sanitizes it first. A remote tool can therefore contain a second agent, but MCP alone does not make every remote tool an agent.
+**Narration:** In SecurityConsultCapability, the capability is available only at the Multi-Agent stage with the switch on. The Operations Agent propagates the correlation header, discovers the Security Agent's M C P tools, and adopts one named tool. The model may select it. On the other side, SecurityAssessmentAgent builds a tool that is bound to one authoritative snapshot, then creates its own Agent Framework agent with its own instructions. It runs its own session, its own context loop. The model's answer does not cross the boundary directly: the service sanitizes it first. A remote tool can therefore contain a second agent, but M C P alone does not make every remote tool an agent.
 
 ## 05 — The safety rule belongs to code
-**Picture:** Sanitizer implementation and independently fetched Hub JSON.
+**Picture:** Sanitizer implementation; saved Hub JSON after the consultation; card comparing the saved before and after snapshots.
 
-**Narration:** Look at SecurityAssessmentSanitizer. Requires lighting and the deadline come from records, not model prose. Only recognized reason and recommendation codes are considered, and an incompatible recommendation cannot lower the lighting requirement. Public wording is rendered by deterministic code. Now inspect the Hub response: reported on, effective target on, requires lighting true, and anomalous false. The revision and scenario command receipt match the before snapshot. Consultation explained the situation without changing it. The local caller header demonstrates a policy seam; it is not production authentication.
+**Narration:** Look at SecurityAssessmentSanitizer. Requires lighting and the deadline come from records, not from model prose. Only a recognized reason code is kept. And the comment states the rule for the recommendation: it may not contradict the records, so it cannot switch a light off under an active operation. Now inspect the Hub response saved after the consultation. Reported on: true. The operation context requires lighting. Effective target on, and anomalous false. The snapshot saved before the question has the same revision, three, and the same scenario receipt. Consultation explained the situation without changing it. One more caution from the lab notes: the Security Hub accepts a local caller header in this demo. That is a policy seam, not production authentication.
 
 ## 06 — Pause and test the boundary
-**Picture:** Exercise card.
+**Picture:** Exercise card with the three steps and the three spoken questions.
 
-**Narration:** Pause and compare consultation off and on. Save the Hub before and after, and identify which fact was already available to Operations and which judgment came from Security. Investigate where the area is bound, where arbitrary model text is discarded, and whether a deterministic projection could satisfy a simpler version of this requirement. If consultation fails, inspect correlated logs and the specialist budget rather than inventing a missing result. Do not repair the lamp. Reapply the scenario to reset the fixture. We added a separate reasoning context while keeping operational authority in the Hub.
+**Narration:** Pause and compare consultation off and on. Save the Hub before and after. Identify which fact Operations already had, and which judgment came from Security. If the consultation fails, inspect the correlated logs and the specialist budget; do not invent a missing result, and do not repair the lamp. Three questions. Where is the area bound? Where is arbitrary model text discarded? And could a deterministic projection satisfy a simpler version of this requirement? Reapply the scenario to reset the fixture.

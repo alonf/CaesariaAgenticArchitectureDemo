@@ -4,7 +4,7 @@ New synthetic review narration over explicitly retrospective course excerpts. No
 
 ## 01 — Course summary: look how far you have come
 
-**Picture:** Open on architecture slide 12 (previously shown around 00:42) and introduce the purpose of the course summary. Hold the complete picture throughout the introduction. At “We began”, return to the earlier Lab 01 daylight anomaly, then the branded journey map.
+**Picture:** Open on the chapter title card, then architecture slide 12 (previously shown around 00:42) to introduce the purpose of the course summary. Hold the complete picture throughout the introduction. At “We began”, return to the earlier Lab 01 daylight anomaly, then the branded journey map.
 
 **Narration:** Welcome to the course summary. Before we finish, let us step back and look at the complete picture. Throughout Agentic C sharp, we have explored how to architect, design and implement agentic systems using Microsoft Agent Framework and Microsoft Foundry. In this final chapter, we will connect the lessons, revisit the decisions behind the code, and turn what you have learned into a practical next step for your own system. We began with a light that was on during daylight. By the end, you could explain far more than whether it was on. You could identify the service that owns the facts, inspect the evidence behind an explanation, locate the decision that permits an action, and prove what actually happened. Let us retrace that journey using excerpts from our earlier labs. These are separate recorded experiments, with their own starting fixtures, not one uninterrupted run. The smart city gave us a concrete example. The skills you have developed apply to the C sharp systems you already own, and to the systems you will build next.
 
@@ -28,13 +28,13 @@ New synthetic review narration over explicitly retrospective course excerpts. No
 
 ## 05 — Put authority at an explicit boundary
 
-**Picture:** Three control owners on a branded card, then the recorded protected-tool review and denial. The excerpt is a separate Controller Fault experiment.
+**Picture:** Three control owners on a branded card, then one excerpt per control point: the Lab 08 MCP input request, the Lab 09 workflow gate, the Lab 10 protected-tool review and its denial, and the Lab 09 stale-approval refusal. Each excerpt is a separate recorded experiment.
 
 **Narration:** As soon as an operation has consequences, choosing an action and authorizing it become separate responsibilities. We demonstrated three control points. An MCP tool requested input while it was running. A workflow paused at a gate we deliberately placed in its graph. A protected function requested approval after the model selected that tool. The visible protected-call review named the capability and proposed arguments. Denial meant the invocation did not execute. For the physical repair workflow, approval also had to match the state being changed. A stale decision was refused. The lesson is to place enforcement at the boundary that can actually prevent the side effect, and verify both the permitted and denied paths.
 
 ## 06 — Collaborate only when a boundary earns its place
 
-**Picture:** Earlier specialist verdict and workforce peer card. End on the decision questions, not a feature list.
+**Picture:** Earlier MCP-remote capability trace (Lab 08), specialist verdict and workforce peer card. End on the decision questions, not a feature list.
 
 **Narration:** The next advance was knowing when another capability or agent adds value. MCP moved a focused capability across a service boundary. The security specialist contributed a bounded judgment from its own domain. The workforce peer exposed a shareable view of work, while private fields stayed outside the accessible tool result. These examples teach a design question: what knowledge, responsibility or execution boundary justifies this separation? Another agent introduces more communication, latency and failure paths. Use one when the responsibility deserves it. Keep discovery, identity, permission and the data projection explicit. A protocol connection does not by itself grant access to everything behind the endpoint.
 

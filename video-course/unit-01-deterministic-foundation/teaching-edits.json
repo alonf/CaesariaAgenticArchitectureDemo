@@ -16,24 +16,25 @@
             35,
             1344,
             756
-          ],
-          "hold": 12
+          ]
         },
         {
           "source": "assets/mac-reset.mp4",
           "start": 22,
-          "seconds": 11,
+          "seconds": 7.8,
           "focus": [
             285,
             35,
             1344,
             756
-          ]
+          ],
+          "narration_anchor": "Apply again resets"
         },
         {
           "source": "assets/mac-reset.mp4",
-          "start": 40,
-          "seconds": 6
+          "start": 36,
+          "seconds": 6,
+          "narration_anchor": "Then return to Command Center"
         }
       ]
     },
@@ -42,7 +43,7 @@
       "id": "lab01-clarity-failure-controls",
       "title": "Locate the failure fixture and the owning debugger row",
       "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Before the failure experiment, locate two controls in Director. Controller Fault is the third scenario card. Apply Scenario prepares it; the button reads Apply again when that fixture is already selected, as it is in this recorded view. This changes the operational fixture while our stage remains Deterministic. For debugging, expand Advanced controls and find the Energy Hub row. The attach buttons belong to that service. Choose Visual Studio 2026 on Windows, or VS Code on either platform. The next sequence shows the attachment and the confirmation guard. Preparing a fault and attaching a debugger are separate actions; neither requests the repair.",
+      "narration": "Before the failure experiment, locate two controls in Director. Controller Fault is the third scenario card. Apply Scenario prepares it; the button reads Apply again when that fixture is already selected, as it is in this recorded view. This changes the operational fixture while our stage remains Deterministic. For debugging, expand Advanced controls and find the Energy Hub row. The attach buttons belong to that service. Choose Visual Studio 2026 on Windows, or VS Code on either platform. The next sequence shows the attachment, then the breakpoint at the confirmation guard. Preparing a fault and attaching a debugger are separate actions; neither requests the repair.",
       "shots": [
         {
           "source": "assets/windows-screen.mp4",
@@ -63,8 +64,8 @@
         },
         {
           "source": "assets/windows-orientation.mp4",
-          "start": 32,
-          "seconds": 4,
+          "start": 30,
+          "seconds": 3,
           "focus": [
             310,
             70,
@@ -84,5 +85,126 @@
   ],
   "revisions": {},
   "shots": {},
-  "phrase_markers": {}
+  "phrase_markers": {
+    "lab01-05": [
+      {
+        "phrase": "Hub read provides",
+        "rect": [
+          70,
+          100,
+          470,
+          192
+        ],
+        "seconds": 8
+      }
+    ],
+    "lab01-07": [
+      {
+        "phrase": "Desired is off",
+        "rect": [
+          70,
+          124,
+          330,
+          28
+        ],
+        "seconds": 3
+      },
+      {
+        "phrase": "Reported is off",
+        "rect": [
+          70,
+          100,
+          330,
+          28
+        ],
+        "seconds": 3.6
+      },
+      {
+        "phrase": "Manual override is cleared",
+        "rect": [
+          70,
+          194,
+          330,
+          28
+        ],
+        "seconds": 1.5
+      },
+      {
+        "phrase": "the latest command receipt",
+        "rect": [
+          110,
+          380,
+          660,
+          52
+        ],
+        "seconds": 2.2
+      },
+      {
+        "phrase": "its correlation identifier",
+        "rect": [
+          110,
+          256,
+          660,
+          28
+        ],
+        "seconds": 8
+      }
+    ],
+    "lab01-09": [
+      {
+        "phrase": "Status is Failed",
+        "rect": [
+          48,
+          384,
+          1606,
+          234
+        ],
+        "seconds": 5.5
+      },
+      {
+        "phrase": "reported is still on",
+        "rect": [
+          140,
+          158,
+          720,
+          83
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "the new receipt says",
+        "rect": [
+          140,
+          634,
+          1050,
+          86
+        ],
+        "seconds": 8
+      }
+    ],
+    "lab01-10": [
+      {
+        "phrase": "that the controller is healthy",
+        "rect": [
+          140,
+          158,
+          1010,
+          363
+        ],
+        "seconds": 8
+      }
+    ],
+    "lab01-06": [
+      {
+        "phrase": "reported state changes to off",
+        "rect": [
+          4,
+          810,
+          285,
+          114
+        ],
+        "seconds": 3.3
+      }
+    ]
+  }
 }

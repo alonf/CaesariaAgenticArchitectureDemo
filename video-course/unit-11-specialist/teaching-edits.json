@@ -2,118 +2,1020 @@
   "inserts": [
     {
       "before": "lab11-02",
-      "id": "lab11-clarity-prepare",
-      "title": "Locate, select and confirm Multi-Agent under Security Operation",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Let us make the preparation visible. In Demo Director, locate Multi-Agent under Security Operation. Select that named capability. Read the preparation review before confirming. The review selects Security Operation. Intentional lighting is a different fixture from a forgotten override. Start with Security Consult off. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
+      "id": "lab11-connect-choices",
+      "title": "How do two agents connect?",
+      "actions": "Concept card: the relationship (who owns the answer) and the boundary (how the call travels) as two separate choices.",
+      "narration": "The second agent has earned its place. How do the two connect? That is two separate choices. The relationship: who owns the answer. And the boundary: how the call travels. This lab and the next both use delegation. They differ in the boundary.",
       "shots": [
         {
-          "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 14,
-          "seconds": 5,
-          "focus": [
-            285,
-            40,
-            1344,
-            756
+          "source": "assets/card-choices.png",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "before": "lab11-02",
+      "id": "lab11-connect-options",
+      "title": "Four ways for agents to work together",
+      "actions": "Shared comparison table (also used in Lab 12), one column marked at a time. For the first option, the Microsoft Learn snippet for an agent as a function tool, labelled as documentation, not repository code.",
+      "narration": "There are four ways to connect them. One: an agent as a function tool. This snippet is from the documentation, not from our repository. As A I Function wraps one agent, and it goes into another agent's tool list, in the same process. Two: a workflow, as in Lab nine. The graph decides which agent runs. Three: an M C P tool, as in Lab seven: a tool call across a service boundary, and the tool may hide a whole agent. Four: an A two A peer, in Lab twelve: an agent with an identity, a card and skills. From left to right, separation grows.",
+      "shots": [
+        {
+          "source": "assets/card-collaboration.png",
+          "seconds": 1
+        },
+        {
+          "source": "assets/learn-function-tool-labelled.png",
+          "seconds": 1,
+          "narration_anchor": "This snippet is from"
+        },
+        {
+          "source": "assets/card-collaboration.png",
+          "seconds": 1,
+          "narration_anchor": "Two: a workflow"
+        }
+      ]
+    },
+    {
+      "before": "lab11-02",
+      "id": "lab11-connect-tradeoffs",
+      "title": "Pros and cons of each way",
+      "actions": "Two pros-and-cons cards: inside your own runtime (function tool, workflow), then across a boundary (MCP tool, A2A peer). The pluses and minuses of each option are marked as they are read.",
+      "narration": "Now the pros and cons. The function tool is the simplest: no network, no protocol, easy to debug, and the specialist still gets its own instructions and context. But there is no security or ownership boundary, other applications cannot reuse it, and the result is free text. A workflow gives a predictable, inspectable, testable path, with gates, approvals and typed messages. But only the planned paths exist, and a change to the flow is a deployment, or a YAML edit. Across a boundary, an M C P tool has the widest caller support. A schema goes in and a structured result comes out, so code can validate and sanitize it. And M C P is not limited to quick calls: a tool can ask for input in the middle of a call, as in Lab eight, and the tasks extension, which this course does not demonstrate, lets a long job return a handle. So duration is not what separates the two. But to the caller it is still a tool: it sees no agent identity, no skills, and not the agent's model calls or cost. With A two A, the agent itself is the unit. Discovery through a card and skills, a task lifecycle, and multi-turn conversation are in the core protocol; streaming is a capability that the card declares. Any framework or vendor can be behind it. But there are more moving parts, and fewer callers support it than M C P. Its free-form reply is third-party text: data, not instructions. And authentication and authorization are still yours to build.",
+      "shots": [
+        {
+          "source": "assets/card-tradeoffs-1.png",
+          "seconds": 1
+        },
+        {
+          "source": "assets/card-tradeoffs-2.png",
+          "seconds": 1,
+          "narration_anchor": "Across a boundary"
+        }
+      ]
+    },
+    {
+      "before": "lab11-02",
+      "id": "lab11-connect-mcp",
+      "title": "This lab: delegation over MCP",
+      "actions": "Path card: Operations Agent as MCP client, Security Agent service as MCP server, the tool call and the typed result, and why MCP here. Then the comparison table while the rule for choosing is read.",
+      "narration": "Which one does this lab use? Delegation, over M C P. The Security Agent service hosts an M C P server with one tool. The Operations Agent is its client, exactly as in Lab seven. But behind this tool is a second agent, with its own instructions, context and data. Why M C P? The question is narrow: does this area need lighting? The answer must be a typed verdict that code can sanitize. And any M C P caller can reuse it; many hosts and agents can call only M C P tools. As a rule, start with the simplest that works. Same process, same owner: a function tool. Code decides the order: a workflow. A well-defined capability that another service owns, called as a tool: M C P. A goal you hand to an autonomous agent that someone else owns, where the other side should appear as an agent: A two A. The last two overlap. When both would work, two things decide: what the caller supports, and whether you need a tool or an agent on the other side. They also combine: a workflow step can call an M C P tool. This course runs three of the four live; the function tool is explained, not demonstrated.",
+      "shots": [
+        {
+          "source": "assets/card-path.png",
+          "seconds": 1
+        },
+        {
+          "source": "assets/card-collaboration.png",
+          "seconds": 1,
+          "narration_anchor": "As a rule, start with"
+        }
+      ]
+    },
+    {
+      "before": "lab11-02",
+      "id": "lab11-clarity-prepare",
+      "title": "Select and confirm Multi-Agent under Security Operation",
+      "actions": "Actual source footage in recorded order: Director before the change, chip selected, two-change review, confirmation, resulting stage and ready list, Command Center with the green marker.",
+      "narration": "Start in Demo Director. The stage line reads Tool Approval. On the second scenario card, Security Operation, select the Multi-Agent chip. The review lists two changes: apply the scenario Security Operation, and set the stage to Multi-Agent. Intentional lighting is a different fixture from a forgotten override. Confirm. The update line reports Security Operation applied, and the stage set to Multi-Agent. The ready list ends with Security consult: off to start. In Command Center, the marker is green, even though the lamp is on in daylight.",
+      "shots": [
+        {
+          "source": "../production-batch/assets/windows-10b-11.mp4",
+          "start": 263.0,
+          "seconds": 4.0,
+          "crop": [
+            0,
+            0,
+            3480,
+            1958
           ]
         },
         {
-          "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 22,
-          "seconds": 0.2,
-          "focus": [
-            1120,
-            630,
+          "source": "../production-batch/assets/windows-10b-11.mp4",
+          "start": 269.0,
+          "seconds": 0.8,
+          "crop": [
             800,
-            450
+            400,
+            1920,
+            1080
           ],
-          "narration_anchor": "Read the preparation review"
+          "narration_anchor": "select the Multi-Agent chip"
         },
         {
-          "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 23,
-          "seconds": 3,
-          "narration_anchor": "After applying it"
+          "source": "../production-batch/assets/windows-10b-11.mp4",
+          "start": 270.0,
+          "seconds": 1.0,
+          "crop": [
+            1920,
+            1000,
+            1920,
+            1080
+          ],
+          "narration_anchor": "The review lists two changes"
         },
         {
-          "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 30,
-          "seconds": 0.2
+          "source": "../production-batch/assets/windows-10b-11.mp4",
+          "start": 285.6,
+          "seconds": 1.0,
+          "crop": [
+            360,
+            122,
+            3480,
+            1958
+          ],
+          "narration_anchor": "Confirm"
+        },
+        {
+          "source": "../production-batch/assets/windows-10b-11.mp4",
+          "start": 286.8,
+          "seconds": 0.4,
+          "crop": [
+            480,
+            180,
+            2880,
+            1620
+          ],
+          "narration_anchor": "The update line reports"
+        },
+        {
+          "source": "../production-batch/assets/windows-10b-11.mp4",
+          "start": 291.0,
+          "seconds": 1.0,
+          "hold": 8,
+          "narration_anchor": "In Command Center"
         }
       ]
     },
     {
       "before": "lab11-03",
       "id": "lab11-clarity-consult",
-      "title": "Locate Security Consult before changing it",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "The comparison has one explicit switch. In Director, find Security Consult beside Tool Source. Consult Off leaves Operations with its own evidence. Select Consult On before a new daylight question to make the specialist available. The following trace must name the consulted specialist and its bounded result. A changed button alone is not proof that the model used the capability.",
+      "title": "Turn Security Consult on",
+      "actions": "Separate take after a restart: Director ready list, switchboard, Consult OFF selected, Consult ON selected (button and label change).",
+      "narration": "The comparison has one explicit switch. This take was recorded after a restart, with the same fixture reapplied. In Director, the ready list still says Security consult: off to start. Scroll down to the switchboard and find Security Consult. Consult Off is selected, and the label reads single agent. Now select Consult On. The button changes, and the label reads consulting Security. A changed button alone is not proof that the model used the capability; the trace must show it.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 56,
-          "seconds": 1,
-          "focus": [
-            900,
-            460,
-            960,
-            540
-          ],
-          "point": [
-            970,
-            630,
-            300,
-            65
+          "start": 46.4,
+          "seconds": 2.0,
+          "crop": [
+            480,
+            180,
+            2880,
+            1620
           ]
         },
         {
           "source": "../production-batch/assets/windows-11-12.mp4",
-          "start": 60,
-          "seconds": 0.8,
-          "focus": [
-            900,
-            460,
-            960,
-            540
+          "start": 57.0,
+          "seconds": 1.0,
+          "crop": [
+            480,
+            400,
+            2880,
+            1620
           ],
-          "point": [
-            970,
-            630,
-            300,
-            65
+          "narration_anchor": "Scroll down to the switchboard"
+        },
+        {
+          "source": "../production-batch/assets/windows-11-12.mp4",
+          "start": 59.0,
+          "seconds": 0.5,
+          "crop": [
+            1280,
+            840,
+            1920,
+            1080
           ],
-          "narration_anchor": "Select Consult On"
+          "narration_anchor": "Consult Off is selected"
+        },
+        {
+          "source": "../production-batch/assets/windows-11-12.mp4",
+          "start": 59.6,
+          "seconds": 0.93,
+          "hold": 14,
+          "crop": [
+            1280,
+            840,
+            1920,
+            1080
+          ],
+          "narration_anchor": "Now select Consult On"
+        }
+      ]
+    },
+    {
+      "before": "lab11-05",
+      "id": "lab11-export",
+      "title": "Agent Framework can publish an agent as an MCP tool",
+      "actions": "Microsoft Learn, Using MCP Tools, section Exposing an Agent as an MCP Server (C#): the section, then the code with the McpServerTool.Create(agent.AsAIFunction()) statement and the server registration marked. Then a code card of SecurityMcpTools.cs from the repository.",
+      "narration": "Agent Framework can also publish an agent as an M C P tool, in one line. Here it is on Microsoft Learn. The agent's name and description become the server's metadata. As A I Function turns the agent into a function tool. Used directly, that is the in-process option from our table. Wrap it with M C P Server Tool dot Create, register it on an M C P server, and the same agent crosses a boundary. That is the quick path, and it is how you reach a caller that speaks only M C P. Our demo does not use it. Security M C P Tools is written by hand: one method runs the Security agent, and returns Security Lighting Assessment. That is a typed record that code has sanitized, not the agent's own prose.",
+      "shots": [
+        {
+          "source": "../production-batch/assets/clarity/learn-agent-mcp-server.png",
+          "seconds": 1,
+          "crop": [
+            648,
+            28,
+            2592,
+            1458
+          ]
+        },
+        {
+          "source": "../production-batch/assets/clarity/learn-agent-mcp-server.png",
+          "seconds": 1,
+          "crop": [
+            816,
+            480,
+            2208,
+            1242
+          ],
+          "narration_anchor": "As A I Function turns"
+        },
+        {
+          "source": "assets/code-tool.png",
+          "seconds": 1,
+          "narration_anchor": "Our demo does not use it"
         }
       ]
     }
   ],
-  "revisions": {
-    "lab11-02": {
-      "narration": "With the starting conditions prepared, let us follow the recorded run. This resets the city to Security Operation and starts with consultation off. Read the main application Walkthrough. The lamp is on in daylight, yet its effective target is also on. There is no anomaly. In the earlier recorded off run, Operations correctly reports an external directive without claiming to know the private reason. That limited answer is useful. Do not confuse a missing explanation with a broken deterministic system, and do not restore the schedule just because daylight normally means off."
-    }
-  },
-  "shots": {
-    "lab11-05": [
+  "revisions": {},
+  "shots": {},
+  "phrase_markers": {
+    "lab11-01": [
       {
-        "source": "../production-batch/assets/windows-11-12.mp4",
-        "start": 187,
+        "phrase": "lighting is required, while Security owns",
         "seconds": 4,
-        "hold": 12
+        "rect": [
+          90,
+          388,
+          1547,
+          133
+        ]
       },
       {
-        "source": "../production-batch/assets/windows-11-12.mp4",
-        "start": 209,
+        "phrase": "consultation off and then on",
+        "seconds": 3.5,
+        "rect": [
+          90,
+          388,
+          1709,
+          294
+        ]
+      },
+      {
+        "phrase": "verify that no repair",
+        "seconds": 4,
+        "rect": [
+          88,
+          710,
+          1442,
+          133
+        ]
+      }
+    ],
+    "lab11-connect-choices": [
+      {
+        "phrase": "The relationship: who owns",
+        "seconds": 2.5,
+        "rect": [
+          84,
+          262,
+          592,
+          532
+        ]
+      },
+      {
+        "phrase": "And the boundary: how",
+        "seconds": 2.5,
+        "rect": [
+          984,
+          263,
+          606,
+          531
+        ]
+      },
+      {
+        "phrase": "This lab and the next",
+        "seconds": 4.6,
+        "rect": [
+          84,
+          854,
+          1157,
+          142
+        ]
+      }
+    ],
+    "lab11-connect-options": [
+      {
+        "phrase": "One: an agent as a function tool",
+        "seconds": 2.2,
+        "rect": [
+          284,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "As A I Function wraps one agent",
+        "seconds": 5.3,
+        "rect": [
+          436,
+          734,
+          844,
+          254
+        ]
+      },
+      {
+        "phrase": "a workflow, as in Lab nine",
+        "seconds": 4.0,
+        "rect": [
+          674,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "Three: an M C P tool",
+        "seconds": 7.9,
+        "rect": [
+          1064,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "Four: an A two A peer",
+        "seconds": 7,
+        "rect": [
+          1454,
+          255,
+          388,
+          659
+        ]
+      }
+    ],
+    "lab11-connect-tradeoffs": [
+      {
+        "phrase": "The function tool is the simplest",
+        "seconds": 8,
+        "rect": [
+          84,
+          379,
+          835,
+          184
+        ]
+      },
+      {
+        "phrase": "But there is no security",
+        "seconds": 6.4,
+        "rect": [
+          84,
+          572,
+          827,
+          218
+        ]
+      },
+      {
+        "phrase": "A workflow gives a predictable",
+        "seconds": 6,
+        "rect": [
+          984,
+          379,
+          717,
+          177
+        ]
+      },
+      {
+        "phrase": "But only the planned paths",
+        "seconds": 5.4,
+        "rect": [
+          984,
+          572,
+          807,
+          217
+        ]
+      },
+      {
+        "phrase": "an M C P tool has the widest",
+        "seconds": 8.3,
+        "rect": [
+          84,
+          379,
+          834,
+          407
+        ]
+      },
+      {
+        "phrase": "And M C P is not limited to quick calls",
+        "seconds": 12,
+        "rect": [
+          84,
+          579,
+          816,
+          145
+        ]
+      },
+      {
+        "phrase": "to the caller it is still a tool",
+        "seconds": 8,
+        "rect": [
+          84,
+          795,
+          831,
+          207
+        ]
+      },
+      {
+        "phrase": "With A two A, the agent itself",
+        "seconds": 16,
+        "rect": [
+          984,
+          379,
+          848,
+          266
+        ]
+      },
+      {
+        "phrase": "But there are more moving parts",
+        "seconds": 12.6,
+        "rect": [
+          984,
+          654,
+          817,
+          299
+        ]
+      }
+    ],
+    "lab11-connect-mcp": [
+      {
+        "phrase": "hosts an M C P server",
+        "seconds": 2.6,
+        "rect": [
+          994,
+          274,
+          862,
+          302
+        ]
+      },
+      {
+        "phrase": "The Operations Agent is its client",
+        "seconds": 3.8,
+        "rect": [
+          84,
+          274,
+          532,
+          302
+        ]
+      },
+      {
+        "phrase": "behind this tool is a second agent",
+        "seconds": 5,
+        "rect": [
+          994,
+          582,
+          839,
+          56
+        ]
+      },
+      {
+        "phrase": "The question is narrow",
+        "seconds": 3.0,
+        "rect": [
+          84,
+          748,
+          913,
+          67
+        ]
+      },
+      {
+        "phrase": "The answer must be a typed verdict",
+        "seconds": 3.4,
+        "rect": [
+          84,
+          814,
+          1003,
+          67
+        ]
+      },
+      {
+        "phrase": "any M C P caller can reuse it",
+        "seconds": 5.7,
+        "rect": [
+          84,
+          880,
+          1093,
+          67
+        ]
+      },
+      {
+        "phrase": "Same process, same owner",
+        "seconds": 2.6,
+        "rect": [
+          284,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "Code decides the order",
+        "seconds": 2.1,
+        "rect": [
+          674,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "A well-defined capability that another service owns",
+        "seconds": 5,
+        "rect": [
+          1064,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "A goal you hand to an autonomous agent",
+        "seconds": 7.0,
+        "rect": [
+          1454,
+          255,
+          388,
+          659
+        ]
+      },
+      {
+        "phrase": "The last two overlap",
         "seconds": 9,
-        "hold": 18,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
+        "rect": [
+          1064,
+          255,
+          778,
+          659
+        ]
+      },
+      {
+        "phrase": "a workflow step can call",
+        "seconds": 2.7,
+        "rect": [
+          674,
+          255,
+          778,
+          659
+        ]
+      },
+      {
+        "phrase": "This course runs three",
+        "seconds": 2.2,
+        "rect": [
+          674,
+          255,
+          1168,
+          97
+        ]
+      },
+      {
+        "phrase": "the function tool is explained",
+        "seconds": 3.5,
+        "rect": [
+          284,
+          255,
+          388,
+          97
+        ]
+      }
+    ],
+    "lab11-clarity-prepare": [
+      {
+        "phrase": "The stage line reads",
+        "seconds": 3,
+        "rect": [
+          340,
+          39,
+          799,
+          80
+        ]
+      },
+      {
+        "phrase": "apply the scenario Security Operation",
+        "seconds": 5,
+        "rect": [
+          660,
+          908,
+          562,
+          103
+        ]
+      },
+      {
+        "phrase": "Security Operation applied",
+        "seconds": 3,
+        "rect": [
+          91,
+          17,
+          1722,
+          87
+        ]
+      },
+      {
+        "phrase": "Security consult: off to start",
+        "seconds": 1.6,
+        "rect": [
+          137,
+          894,
+          313,
+          85
+        ]
+      },
+      {
+        "phrase": "the marker is green",
+        "seconds": 3,
+        "rect": [
+          591,
+          475,
+          228,
+          92
+        ]
+      }
+    ],
+    "lab11-02": [
+      {
+        "phrase": "its effective target is also on",
+        "seconds": 3,
+        "rect": [
+          4,
+          732,
+          272,
+          112
+        ]
+      },
+      {
+        "phrase": "an external operational directive",
+        "seconds": 6,
+        "rect": [
+          1002,
+          357,
+          785,
+          445
+        ]
+      },
+      {
+        "phrase": "three calls: the skill",
+        "seconds": 4.1,
+        "rect": [
+          1002,
+          151,
+          790,
+          535
+        ]
+      },
+      {
+        "phrase": "No specialist was consulted",
+        "seconds": 3,
+        "rect": [
+          971,
+          920,
+          688,
+          104
+        ]
+      }
+    ],
+    "lab11-clarity-consult": [
+      {
+        "phrase": "the ready list still says",
+        "seconds": 3,
+        "rect": [
+          137,
+          820,
+          313,
+          84
+        ]
+      },
+      {
+        "phrase": "Off is selected",
+        "seconds": 1.2,
+        "rect": [
+          663,
+          435,
+          265,
+          102
+        ]
+      },
+      {
+        "phrase": "the label reads single agent",
+        "seconds": 1.9,
+        "rect": [
+          1703,
+          228,
+          173,
+          56
+        ]
+      },
+      {
+        "phrase": "The button changes",
+        "seconds": 1.2,
+        "rect": [
+          922,
+          435,
+          251,
+          102
+        ]
+      },
+      {
+        "phrase": "the label reads consulting Security",
+        "seconds": 4,
+        "rect": [
+          1624,
+          228,
+          252,
+          56
+        ]
+      }
+    ],
+    "lab11-03": [
+      {
+        "phrase": "lamp is on intentionally",
+        "seconds": 4.8,
+        "rect": [
+          1002,
+          248,
+          785,
+          435
+        ]
+      },
+      {
+        "phrase": "Assess lighting requirement ran",
+        "seconds": 1.8,
+        "rect": [
+          1203,
+          1,
+          618,
+          139
+        ]
+      },
+      {
+        "phrase": "The consulted specialist is named",
+        "seconds": 3.5,
+        "rect": [
+          1213,
+          208,
+          531,
+          100
+        ]
+      },
+      {
+        "phrase": "The verdict is",
+        "seconds": 2.0,
+        "rect": [
+          1208,
+          342,
+          488,
+          61
+        ]
+      },
+      {
+        "phrase": "The classification is",
+        "seconds": 3.5,
+        "rect": [
+          1208,
+          389,
+          468,
+          114
+        ]
+      },
+      {
+        "phrase": "The recommendation is",
+        "seconds": 3.0,
+        "rect": [
+          1210,
+          490,
+          372,
+          108
+        ]
+      },
+      {
+        "phrase": "Operational details are withheld",
+        "seconds": 3.1,
+        "rect": [
+          1208,
+          825,
+          603,
+          154
+        ]
+      },
+      {
+        "phrase": "trace counts four tools",
+        "seconds": 5,
+        "rect": [
+          1181,
+          863,
+          541,
+          91
+        ]
+      }
+    ],
+    "lab11-04": [
+      {
+        "phrase": "available only at the Multi-Agent stage",
+        "seconds": 4,
+        "rect": [
+          275,
+          138,
+          1619,
+          48
+        ]
+      },
+      {
+        "phrase": "propagates the correlation header",
+        "seconds": 2.5,
+        "rect": [
+          272,
+          205,
+          1658,
+          195
+        ]
+      },
+      {
+        "phrase": "adopts one named tool",
+        "seconds": 2.8,
+        "rect": [
+          329,
+          633,
+          1601,
+          460
+        ]
+      },
+      {
+        "phrase": "bound to one authoritative snapshot",
+        "seconds": 2.6,
+        "rect": [
+          330,
+          382,
+          1600,
+          163
+        ]
+      },
+      {
+        "phrase": "creates its own Agent Framework agent",
+        "seconds": 2.6,
+        "rect": [
+          328,
+          560,
+          654,
+          339
+        ]
+      },
+      {
+        "phrase": "its own session",
+        "seconds": 3,
+        "rect": [
+          329,
+          847,
+          1601,
+          128
+        ]
+      },
+      {
+        "phrase": "the service sanitizes it first",
+        "seconds": 4,
+        "rect": [
+          329,
+          990,
+          1601,
+          89
+        ]
+      }
+    ],
+    "lab11-export": [
+      {
+        "phrase": "The agent's name and description",
+        "seconds": 3.5,
+        "rect": [
+          417,
+          85,
+          1054,
+          159
+        ]
+      },
+      {
+        "phrase": "Function turns the agent",
+        "seconds": 8,
+        "rect": [
+          368,
+          669,
+          888,
+          95
+        ]
+      },
+      {
+        "phrase": "register it on an M C P server",
+        "seconds": 4,
+        "rect": [
+          368,
+          768,
+          1173,
+          227
+        ]
+      },
+      {
+        "phrase": "Security M C P Tools is written by hand",
+        "seconds": 2.8,
+        "rect": [
+          96,
+          302,
+          1704,
+          101
+        ]
+      },
+      {
+        "phrase": "one method runs the Security agent",
+        "seconds": 2.1,
+        "rect": [
+          96,
+          807,
+          1228,
+          56
+        ]
+      },
+      {
+        "phrase": "returns Security Lighting Assessment",
+        "seconds": 2.4,
+        "rect": [
+          96,
+          623,
+          1172,
+          56
+        ]
+      },
+      {
+        "phrase": "a typed record that code has sanitized",
+        "seconds": 4.5,
+        "rect": [
+          94,
+          909,
+          1134,
+          114
+        ]
+      }
+    ],
+    "lab11-05": [
+      {
+        "phrase": "Requires lighting and the deadline",
+        "seconds": 3.8,
+        "rect": [
+          330,
+          525,
+          1600,
+          235
+        ]
+      },
+      {
+        "phrase": "Only a recognized reason code",
+        "seconds": 2.5,
+        "rect": [
+          329,
+          776,
+          1601,
+          56
+        ]
+      },
+      {
+        "phrase": "Reported on: true",
+        "seconds": 1.4,
+        "rect": [
+          285,
+          263,
+          365,
+          50
+        ]
+      },
+      {
+        "phrase": "context requires lighting",
+        "seconds": 1.4,
+        "rect": [
+          318,
+          572,
+          431,
+          52
+        ]
+      },
+      {
+        "phrase": "Effective target on",
+        "seconds": 2,
+        "rect": [
+          283,
+          733,
+          485,
+          91
         ]
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

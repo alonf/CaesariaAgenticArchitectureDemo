@@ -1,11 +1,11 @@
 # Lab 15 — preserve a pending process across worker loss
 
-Real local Windows execution; baseline `4e5a6d3`. Synthetic review narration. Holds are labelled.
+Real local Windows execution; baseline `4e5a6d3`. Synthetic review narration. Holds are labelled. Scene 01 opens on the title card and code, not on a prepared stage.
 
 ## 01 — Conversation and process are different state
 **Picture:** Main app walkthrough, then registration.
 
-**Narration:** Earlier, our planned workflow gate lived in the Operations Agent process. Killing that process would not preserve its in-memory approval. This lesson adds an actual Agent Framework agent hosted in Durable Functions. Conversation history lives in a durable entity, while a separate repair orchestration persists its execution history, approval event and deadline. Our outcome is to restart the worker, continue the same conversation, approve the original review, and prove the repair at the Hub. This does not convert the earlier workflow graph into a durable graph.
+**Narration:** Welcome to Lab fifteen: durable recovery. Earlier, our planned workflow gate lived in the Operations Agent process. Killing that process would not preserve its in-memory approval. This lesson adds an actual Agent Framework agent hosted in Durable Functions. Conversation history lives in a durable entity, while a separate repair orchestration persists its execution history, approval event and deadline. Our outcome is to restart the worker, continue the same conversation, approve the original review, and prove the repair at the Hub. This does not convert the earlier workflow graph into a durable graph.
 
 ## 02 — Prepare, ask and wait for a real review
 **Picture:** Director foundation and main application request.
@@ -33,6 +33,6 @@ Real local Windows execution; baseline `4e5a6d3`. Synthetic review narration. Ho
 **Narration:** The difficult case is losing the response after dispatch. Recovery Activities first looks for the matching Hub receipt. A pending receipt means reconcile without resending. If the revision changed but no matching receipt is available, the outcome is also uncertain; it does not become command executed false. The orchestrator polls with a bounded deadline and can report outcome unknown. Recovery Tools allows an explicit fresh attempt only for a failed operation with a trustworthy pre-dispatch phase, with fresh approval and a three-attempt limit. The recording demonstrates worker loss during approval, not these additional fault cases; their model-free tests provide separate evidence.
 
 ## 07 — Pause, reproduce and define the boundary
-**Picture:** Exercise card.
+**Picture:** Exercise card, then the questions card with the three spoken questions.
 
-**Narration:** Pause and repeat the worker restart. Check Awaiting Approval before the crash, then compare the original revision and expiry after continuing. Try declining a fresh request and verify no new command receipt. If an approval expires, let the operation reach a terminal result before preparing again. Never use the scheduler Terminate action as a worker restart. Keep the scheduler and city services running, and inspect an unknown outcome before any new command. This local rehearsal proves the demonstrated recovery boundary. Azure identity, cloud operations, scale and end-to-end availability need their own deployment and verification.
+**Narration:** Pause and repeat the worker restart. Check Awaiting Approval before the crash, then compare the original revision and expiry after continuing. Try declining a fresh request, and verify that no new command receipt appears. Never use the scheduler Terminate action as a worker restart. Then investigate three questions. Where does the conversation history live, and where does the approval wait? What proves the repair: the completed orchestration, or the Hub receipt? What would you inspect before retrying after an unknown outcome? This local rehearsal proves the demonstrated recovery boundary. Azure identity, scale and availability need their own deployment and verification.

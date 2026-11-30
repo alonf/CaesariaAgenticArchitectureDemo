@@ -6,6 +6,54 @@ Outcome: explain intentional daylight lighting without exposing the Security dom
 
 OFF footage: `843e0d0`, correlation `018d185af432`. ON footage: `59017d7`, correlation `37dcf6567f6840ac933f3283b8ae1148`. The app was restarted and the fixture reapplied between takes. These are separate requests, not one continuous request. The new baseline corrects agent transport budgets; 471 automated tests passed, four opt-in live debugger tests skipped.
 
+## How the two agents talk
+
+The consult in this lab travels over **MCP**. `Services/SecurityAgent.Api/Program.cs` hosts an MCP server (`AddMcpServer().WithHttpTransport().WithTools<SecurityMcpTools>()`, mapped at `/mcp`) with one tool, `assess_lighting_requirement`. The Operations Agent is its MCP client (`SecurityConsultCapability.cs`), exactly as in Lab 07. The difference is what sits behind the tool: a second Agent Framework agent (`SecurityAssessmentAgent`) with its own instructions, context and data. The tool returns a typed, sanitized `SecurityLightingAssessment`; the agent's own prose does not cross the boundary.
+
+Why MCP here: the question is narrow (does this area need lighting?), the answer must be a typed verdict that code can sanitize, and any MCP caller can reuse it. A tool is the right shape for that; it is not a statement about how long an MCP call may run.
+
+This demo writes the tool by hand (`SecurityMcpTools.cs`). Agent Framework's one-line export, `McpServerTool.Create(agent.AsAIFunction())`, is the quick path, and the way to reach a caller that speaks only MCP; it would return the agent's free text instead of a typed record, which is why the demo does not use it.
+
+### Four ways for agents to work together
+
+Two choices are separate. The **relationship** says who owns the answer (delegation, handoff, group chat). The **boundary** says how the call travels (in process, MCP, A2A). Lab 11 is delegation over MCP; Lab 12 is delegation over A2A.
+
+| | Agent as a function tool (in process) | Workflow orchestration (Lab 09) | MCP tool (Labs 07, 11) | A2A peer (Lab 12) |
+|---|---|---|---|---|
+| Where | The same process and deployment; no boundary | One runtime; you own every agent | Across a service boundary | Across a service or organisation boundary |
+| Who decides to call | The calling model selects it, like any tool | The graph or the orchestration pattern | The calling model selects it, like any tool | Application code or an agent delegates a task |
+| What the other side looks like | Another agent you built, wrapped with `agent.AsAIFunction()`; it shares your identity and permissions | Executors and agents you composed | A tool with a name and a schema; it may hide a function or a whole agent | An agent with an identity, a discovery card and skills |
+| What comes back | The sub-agent's text answer | Typed messages between steps | A structured result. A tool can ask for input mid-call (Multi Round-Trip Requests, Lab 08), and a long job can return a task handle (Tasks extension) | A message, or a task with artifacts. A task lifecycle and multi-turn conversation are part of the core protocol |
+| Use when | You only want a focused specialist (its own instructions, context and perhaps a cheaper model) and nothing needs to be isolated, owned separately or reused by others | The collaboration structure itself is the design, and the agents ship together | A well-defined capability with a schema that many callers reuse | The other side is an autonomous agent owned by someone else; you delegate a goal, not a function call |
+
+The course runs three of the four live: a workflow in Lab 09, an MCP tool in Labs 07 and 11, an A2A peer in Lab 12. The in-process agent tool is explained, not demonstrated; no code in this repository calls `AsAIFunction`.
+
+### Pros and cons
+
+| Option | Pros | Cons |
+|---|---|---|
+| Agent as a function tool | The simplest: no network or protocol. Easy to debug. The specialist gets its own instructions and context. | No security or ownership boundary: same identity, permissions and deployment. Other applications cannot reuse it. The result is free text. |
+| Workflow | A predictable, repeatable, inspectable path. Gates, approvals and typed messages. Testable. | Only the planned paths exist. More design work. A change to the flow is a deployment (or a YAML edit). |
+| MCP tool | A standard protocol across a service boundary. The widest caller support: many hosts speak only MCP. A schema in and a structured result out, so code can validate and sanitize. It can ask for input mid-call (MRTR, Lab 08) and run long jobs (Tasks extension; not demonstrated in this course). The owning team ships and versions it. | Still a tool call: the caller sees no agent identity, no skill discovery, and not the agent's inner model calls or cost. Tasks is an opt-in extension: caller and server must both support it. |
+| A2A peer | Agent-level discovery: a card and skills. A task lifecycle and multi-turn conversation are part of the core protocol; streaming is a capability the card declares. Any framework or vendor behind it. Natural-language delegation. | More moving parts. A free-form reply is third-party text that must be treated as data, not instructions. Fewer callers support it than MCP. Authentication and authorization are still yours to build. |
+
+### How to choose
+
+Start with the simplest that works.
+
+- Same process and same owner: an agent as a function tool.
+- A fixed structure across several of your own agents, where code decides the order: a workflow.
+- A well-defined capability that another service owns, called as a tool: an MCP tool.
+- A goal you hand to an autonomous agent that someone else owns, where the other side should appear as an agent: A2A.
+
+They combine: a workflow step or an A2A peer can itself use MCP tools.
+
+MCP and A2A overlap. The two protocols started from different problems: MCP at Anthropic, to connect a model to tools and data; A2A at Google, to connect agents to each other. Both are now open projects under the Linux Foundation (MCP within its Agentic AI Foundation), and they have grown closer. Duration is not what separates them: in MCP revision 2026-07-28 a tool can ask for input mid-call (Multi Round-Trip Requests, as in Lab 08), and the opt-in Tasks extension (`io.modelcontextprotocol/tasks`; C# package `ModelContextProtocol.Extensions.Tasks`) lets a long job return a task handle. Tasks is not demonstrated in this course. The choice comes down to what the other side should look like (a tool that the caller's model drives, or an agent you hand a goal to) and what the caller supports.
+
+The caller limits the choice. Many hosts and agents can call only MCP tools. If the agent that will call yours speaks only MCP, publishing your agent as an MCP tool is the only way to reach it, even when the task is agent-shaped.
+
+Agent Framework can publish the same agent both ways. As an MCP tool: `McpServerTool.Create(agent.AsAIFunction())`, registered with `AddMcpServer()` and `WithTools([tool])` (Microsoft Learn, *Using MCP Tools*, section "Exposing an Agent as an MCP Server", C#). Over A2A: `AddA2AServer` and `MapA2AHttpJson`, as `Services/WorkforceAgent.Api/Program.cs` does. The same `AsAIFunction()` call, added to another agent's `tools`, is the in-process agent tool (Microsoft Learn, *Tools Overview*, section "Using an Agent as a Function Tool"). A workflow can be published as an agent too (`AsAIAgent` in `Microsoft.Agents.AI.Workflows`). API names checked against Microsoft.Agents.AI 1.28.0 and ModelContextProtocol 2.4.0.
+
 ## Walkthrough
 
 1. Director → **Multi-Agent** under **Security Operation** → confirm. Keep local habitat and **Consult OFF**.
@@ -39,5 +87,7 @@ If no specialist result arrives, preserve the limited authoritative explanation,
 - Where does model judgment stop and deterministic policy begin?
 - Can a model request a different area from the snapshot-bound tool?
 - Why is a second agent justified here, and when would a deterministic projection be sufficient?
+- Which of the four ways would you choose if Security were a library in the same process? If another city owned it?
+- What would the Operations Agent receive if `SecurityMcpTools` were replaced by `McpServerTool.Create(agent.AsAIFunction())`?
 - Why does the outer trace not measure all model calls inside the specialist?
 - What authentication and service authorization would replace the local header in a deployed system?

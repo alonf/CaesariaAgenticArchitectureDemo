@@ -3,133 +3,637 @@
     {
       "before": "lab02-03",
       "id": "lab02-clarity-prepare",
-      "title": "Locate, select and confirm Investigation Agent",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Let us make the preparation visible. In Demo Director, locate Investigation Agent. Select that named capability. Read the preparation review before confirming. The review changes the capability stage. The daylight fixture is already applied in this take. If your lamp was repaired in Lab one, apply that fixture again first. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
+      "title": "Configure the model and prepare Investigation Agent",
+      "actions": "Actual source footage with close-ups; cards are labeled as cards.",
+      "narration": "Start the lab exactly as in Lab one, and keep Aspire running. From this lab on, the agent calls a model. So before you start Aspire, set your Foundry project endpoint and model deployment, and sign in with the Azure C L I. The setup section of the companion lab lists the settings. Then open Demo Director from the Aspire links. Locate Investigation Agent and select it. The chip is now a pending choice, and a preparation review appears. Read it: it changes the capability stage and nothing else. The daylight fixture, Lights On Reported by a Client, is already applied in this take. The API calls it Forgotten Override. If your lamp was repaired in Lab one, apply that fixture again first. Now confirm. The update line and Now playing both name Investigation Agent, and the readiness check lists the scenario. Return to Command Center.",
       "shots": [
         {
-          "source": "../production-batch/assets/windows-02-03.mp4",
-          "start": 12,
-          "seconds": 5,
-          "focus": [
-            285,
-            40,
-            1344,
-            756
-          ]
+          "source": "assets/setup-card.png",
+          "seconds": 5
         },
         {
           "source": "../production-batch/assets/windows-02-03.mp4",
-          "start": 20,
-          "seconds": 0.2,
-          "focus": [
-            1120,
-            630,
-            800,
-            450
+          "start": 12.4,
+          "seconds": 1,
+          "crop": [
+            440,
+            196,
+            3300,
+            1856
           ],
-          "narration_anchor": "Read the preparation review"
+          "narration_anchor": "Then open Demo Director"
         },
         {
           "source": "../production-batch/assets/windows-02-03.mp4",
-          "start": 21,
+          "start": 13.4,
+          "seconds": 4,
+          "crop": [
+            640,
+            1120,
+            1600,
+            900
+          ],
+          "narration_anchor": "Locate Investigation Agent"
+        },
+        {
+          "source": "../production-batch/assets/windows-02-03.mp4",
+          "start": 18,
+          "seconds": 2,
+          "crop": [
+            2220,
+            1170,
+            1600,
+            900
+          ],
+          "narration_anchor": "and a preparation review appears"
+        },
+        {
+          "source": "../production-batch/assets/windows-02-03.mp4",
+          "start": 22.0,
+          "seconds": 0.95,
+          "crop": [
+            2220,
+            1170,
+            1600,
+            900
+          ],
+          "narration_anchor": "Now confirm"
+        },
+        {
+          "source": "../production-batch/assets/windows-02-03.mp4",
+          "start": 23.6,
           "seconds": 3,
-          "narration_anchor": "After applying it"
-        },
-        {
-          "source": "../production-batch/assets/windows-02-03.mp4",
-          "start": 31,
-          "seconds": 0.2
+          "crop": [
+            630,
+            344,
+            2560,
+            1440
+          ],
+          "narration_anchor": "The update line"
         }
       ]
     },
     {
       "before": "lab02-08",
       "id": "lab02-clarity-detach",
-      "title": "Show the service remaining after detach",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Here is the detach action at a readable size. In the Operations Agent section, the button initially says Detach VS Code. Watch it return to Attach VS Code and the status become debugger not attached. Detaching leaves the existing service available. This is different from stopping the AppHost or launching a second service under a debugger. Clear any temporary snippet selections before the next exercise.",
+      "title": "Detach and leave the service running",
+      "actions": "Actual source footage with close-ups; cards are labeled as cards.",
+      "narration": "Finally, detach. In Demo Director, the Operations Agent row shows Detach VS Code and debugger attached. Select it. The button returns to Attach VS Code, and the status reads debugger not attached. Detaching leaves the service running. This is different from stopping the AppHost, or launching a second service under a debugger. Notice that Function Tool is no longer checked; arm it again when you need another pause.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-02-03.mp4",
-          "start": 865,
-          "seconds": 1,
-          "focus": [
-            310,
-            440,
-            1320,
-            600
-          ],
-          "hold": 7
+          "start": 862,
+          "seconds": 3,
+          "crop": [
+            640,
+            672,
+            2500,
+            1406
+          ]
         },
         {
           "source": "../production-batch/assets/windows-02-03.mp4",
-          "start": 866,
-          "seconds": 13,
-          "focus": [
-            310,
-            440,
-            1320,
-            600
-          ]
+          "start": 866.8,
+          "seconds": 5,
+          "crop": [
+            640,
+            672,
+            2500,
+            1406
+          ],
+          "narration_anchor": "Select it"
         }
       ]
     }
   ],
   "revisions": {},
-  "shots": {
+  "shots": {},
+  "phrase_markers": {
+    "lab02-02": [
+      {
+        "phrase": "supplies instructions",
+        "rect": [
+          34,
+          157,
+          394,
+          102
+        ],
+        "seconds": 0.8
+      },
+      {
+        "phrase": "and a tool description",
+        "rect": [
+          569,
+          504,
+          290,
+          58
+        ],
+        "seconds": 2.02
+      },
+      {
+        "phrase": "a request to call that tool",
+        "rect": [
+          1262,
+          436,
+          290,
+          122
+        ],
+        "seconds": 2.78
+      },
+      {
+        "phrase": "The framework invokes",
+        "rect": [
+          1606,
+          282,
+          284,
+          412
+        ],
+        "seconds": 2.02
+      },
+      {
+        "phrase": "and sends its result",
+        "rect": [
+          904,
+          723,
+          673,
+          99
+        ],
+        "seconds": 2.82
+      },
+      {
+        "phrase": "Only then does the answer",
+        "rect": [
+          1262,
+          330,
+          290,
+          104
+        ],
+        "seconds": 2.5
+      },
+      {
+        "phrase": "the caller can express",
+        "rect": [
+          34,
+          256,
+          394,
+          102
+        ],
+        "seconds": 2.14
+      },
+      {
+        "phrase": "while a focused deterministic boundary",
+        "rect": [
+          1606,
+          282,
+          284,
+          412
+        ],
+        "seconds": 3.85
+      }
+    ],
+    "lab02-clarity-prepare": [
+      {
+        "phrase": "The chip is now a pending choice",
+        "rect": [
+          354,
+          780,
+          720,
+          106
+        ],
+        "seconds": 1.39
+      },
+      {
+        "phrase": "Read it",
+        "rect": [
+          414,
+          822,
+          804,
+          79
+        ],
+        "seconds": 3.62
+      },
+      {
+        "phrase": "line",
+        "rect": [
+          16,
+          48,
+          852,
+          57
+        ],
+        "seconds": 0.8
+      },
+      {
+        "phrase": "and Now playing",
+        "rect": [
+          24,
+          819,
+          477,
+          63
+        ],
+        "seconds": 2.3
+      },
+      {
+        "phrase": "and the readiness check",
+        "rect": [
+          46,
+          1023,
+          477,
+          51
+        ],
+        "seconds": 4.01
+      }
+    ],
+    "lab02-03": [
+      {
+        "phrase": "ask one question",
+        "rect": [
+          954,
+          401,
+          905,
+          149
+        ],
+        "seconds": 2.9
+      },
+      {
+        "phrase": "read the code",
+        "rect": [
+          954,
+          545,
+          905,
+          236
+        ],
+        "seconds": 0.8
+      },
+      {
+        "phrase": "and check that the deterministic",
+        "rect": [
+          954,
+          780,
+          905,
+          110
+        ],
+        "seconds": 2.63
+      },
+      {
+        "phrase": "L four seventeen is reported on",
+        "rect": [
+          17,
+          703,
+          430,
+          46
+        ],
+        "seconds": 2.18
+      },
+      {
+        "phrase": "the schedule expects off",
+        "rect": [
+          17,
+          744,
+          430,
+          43
+        ],
+        "seconds": 1.14
+      },
+      {
+        "phrase": "the controller is healthy",
+        "rect": [
+          17,
+          824,
+          430,
+          46
+        ],
+        "seconds": 1.06
+      },
+      {
+        "phrase": "and the report says",
+        "rect": [
+          474,
+          944,
+          709,
+          126
+        ],
+        "seconds": 1.63
+      },
+      {
+        "phrase": "question is already",
+        "rect": [
+          1026,
+          345,
+          817,
+          172
+        ],
+        "seconds": 3.71
+      },
+      {
+        "phrase": "The status changes to working",
+        "rect": [
+          1011,
+          105,
+          255,
+          89
+        ],
+        "seconds": 2.91
+      },
+      {
+        "phrase": "answer says",
+        "rect": [
+          1026,
+          740,
+          817,
+          218
+        ],
+        "seconds": 2.39
+      },
+      {
+        "phrase": "get streetlight state",
+        "rect": [
+          1037,
+          726,
+          786,
+          114
+        ],
+        "seconds": 2.9
+      },
+      {
+        "phrase": "and the outcome marked ran",
+        "rect": [
+          1088,
+          822,
+          131,
+          69
+        ],
+        "seconds": 1.46
+      },
+      {
+        "phrase": "The summary line",
+        "rect": [
+          1006,
+          933,
+          874,
+          105
+        ],
+        "seconds": 3.38
+      }
+    ],
     "lab02-04": [
       {
-        "source": "../production-batch/assets/windows-02-03.mp4",
-        "start": 469,
-        "seconds": 12,
-        "hold": 6,
-        "focus": [
-          285,
-          170,
-          1344,
-          756
-        ]
+        "phrase": "arm Function Tool",
+        "rect": [
+          52,
+          857,
+          565,
+          62
+        ],
+        "seconds": 0.91
       },
       {
-        "source": "../production-batch/assets/windows-02-03.mp4",
-        "start": 509,
-        "seconds": 5,
-        "hold": 0
+        "phrase": "Attach VS Code",
+        "rect": [
+          37,
+          768,
+          575,
+          82
+        ],
+        "seconds": 1.3
       },
       {
-        "source": "../production-batch/assets/windows-02-03.mp4",
-        "start": 531,
-        "seconds": 18,
-        "hold": 0
+        "phrase": "reads",
+        "rect": [
+          1655,
+          334,
+          256,
+          52
+        ],
+        "seconds": 1.46
+      },
+      {
+        "phrase": "We can inspect the asset identifier",
+        "rect": [
+          55,
+          100,
+          332,
+          43
+        ],
+        "seconds": 1.7
+      },
+      {
+        "phrase": "and follow the narrow Hub gateway",
+        "rect": [
+          807,
+          648,
+          1113,
+          45
+        ],
+        "seconds": 1.7
       }
     ],
     "lab02-05": [
       {
-        "source": "../production-batch/assets/windows-02-03.mp4",
-        "start": 562,
-        "seconds": 10,
-        "hold": 17,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
-        ]
+        "phrase": "at the Description attributes",
+        "rect": [
+          762,
+          258,
+          1051,
+          37
+        ],
+        "seconds": 1.58
       },
       {
-        "source": "../production-batch/assets/windows-02-03.mp4",
-        "start": 585,
-        "seconds": 7,
-        "hold": 12,
-        "focus": [
-          30,
+        "phrase": "and on its asset identifier parameter",
+        "rect": [
+          811,
+          345,
+          877,
+          37
+        ],
+        "seconds": 6.19
+      },
+      {
+        "phrase": "entries",
+        "rect": [
+          108,
+          378,
+          1392,
+          258
+        ],
+        "seconds": 8.47
+      },
+      {
+        "phrase": "AI Function Factory dot Create",
+        "rect": [
+          172,
+          630,
+          1112,
+          171
+        ],
+        "seconds": 7.67
+      },
+      {
+        "phrase": "It builds one focused GET",
+        "rect": [
+          282,
+          735,
+          1504,
+          45
+        ],
+        "seconds": 2.66
+      },
+      {
+        "phrase": "passes the correlation identifier",
+        "rect": [
+          1190,
+          486,
+          322,
+          50
+        ],
+        "seconds": 2.02
+      },
+      {
+        "phrase": "and checks the HTTP result",
+        "rect": [
+          282,
+          775,
+          1622,
+          292
+        ],
+        "seconds": 1.71
+      }
+    ],
+    "lab02-06": [
+      {
+        "phrase": "question and response dot Text",
+        "rect": [
+          108,
+          378,
+          1392,
+          174
+        ],
+        "seconds": 5.47
+      },
+      {
+        "phrase": "There are two",
+        "rect": [
+          67,
+          453,
+          826,
+          68
+        ],
+        "seconds": 0.9
+      },
+      {
+        "phrase": "The first one ends",
+        "rect": [
           55,
-          1568,
-          882
-        ]
+          515,
+          1863,
+          68
+        ],
+        "seconds": 2.83
+      },
+      {
+        "phrase": "Exchange zero received",
+        "rect": [
+          0,
+          536,
+          1462,
+          77
+        ],
+        "seconds": 7.09
+      },
+      {
+        "phrase": "Exchange one sent",
+        "rect": [
+          0,
+          608,
+          1918,
+          360
+        ],
+        "seconds": 13.14
+      },
+      {
+        "phrase": "Exchange one received",
+        "rect": [
+          0,
+          962,
+          1018,
+          83
+        ],
+        "seconds": 3.25
+      }
+    ],
+    "lab02-07": [
+      {
+        "phrase": "In this recorded take",
+        "rect": [
+          1011,
+          655,
+          864,
+          172
+        ],
+        "seconds": 12.02
+      },
+      {
+        "phrase": "with one tool call",
+        "rect": [
+          1006,
+          933,
+          874,
+          105
+        ],
+        "seconds": 2.63
+      }
+    ],
+    "lab02-clarity-detach": [
+      {
+        "phrase": "the Operations Agent row shows",
+        "rect": [
+          32,
+          995,
+          252,
+          73
+        ],
+        "seconds": 2.82
+      },
+      {
+        "phrase": "and debugger attached",
+        "rect": [
+          1668,
+          552,
+          250,
+          52
+        ],
+        "seconds": 1.23
+      },
+      {
+        "phrase": "The button returns",
+        "rect": [
+          32,
+          995,
+          242,
+          73
+        ],
+        "seconds": 2.1
+      },
+      {
+        "phrase": "and the status reads debugger not attached",
+        "rect": [
+          1668,
+          552,
+          250,
+          52
+        ],
+        "seconds": 2.9
+      },
+      {
+        "phrase": "Notice that Function Tool",
+        "rect": [
+          40,
+          792,
+          450,
+          43
+        ],
+        "seconds": 5.04
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

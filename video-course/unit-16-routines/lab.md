@@ -1,35 +1,51 @@
-# Optional Lab 16 — prepare a one-shot investigation
+# Optional Lab 16 — Routines: activation is not authority
 
-This is a **local preparation lab**, not a successful cloud dispatch recording. Outcome: inspect the activation boundary, reproduce WhatIf and local validation failure, and specify the evidence needed for a future run. Allow 15 minutes. Code `4e5a6d3`; no cloud settings are changed.
+This is a **preparation lab**. On 2026-11-27 no routine was created, enabled or dispatched: the first cloud step stopped at an expired multi-factor sign-in (details below). Outcome: read the activation boundary, reproduce the WhatIf check and the local validation failure, and specify the evidence a real run must produce. Allow 15 minutes. Code `4e5a6d3`; no cloud setting was changed.
+
+Foundry Routines are a **preview** feature. The commands come from the azd extension `azure.ai.routines` (installed here: `1.0.0-beta.4`, with azd 1.31.2):
+
+```powershell
+azd extension install azure.ai.routines
+azd ai routine --help
+```
 
 ## Copyable local check
 
-Run PowerShell 7 from the repository root on Windows or macOS. Keep `-WhatIf` and the placeholder endpoint. No network request or deployment occurs on this path.
+Run PowerShell 7 from the repository root. Keep `-WhatIf`. No network request is made on this path.
 
 ```powershell
 ./scripts/Manage-InvestigationRoutine.ps1 -Operation Create -ProjectEndpoint 'https://example.services.ai.azure.com/api/projects/example' -AgentName 'read-only-investigator' -AtUtc ([DateTimeOffset]::UtcNow.AddMinutes(10)) -WhatIf
 ```
 
-Expected: `What if: Performing the operation "Create disabled routine"...`. This proves argument validation and the ShouldProcess boundary, not service readiness. Change AtUtc to `'2000-01-01T00:00:00Z'`; expected local exception: Create requires AgentName and a future AtUtc. Recover by restoring a future time and retaining WhatIf. There is no cloud fixture to reset.
+Expected: `What if: Performing the operation "Create disabled routine" on target "caesarea-lighting-investigation at …"`. Change AtUtc to `'2000-01-01T00:00:00Z'`; expected local exception: "Create requires AgentName and a future AtUtc. The routine is created disabled." Real output of both: `evidence/03-whatif-and-past-time.txt`.
 
 ## Read the code
 
-- `deployment/routines/lighting-investigation.json`: one-shot timer, placeholder target, read-only investigation prompt.
-- `scripts/Manage-InvestigationRoutine.ps1:25`: endpoint validation; `:42` returns on WhatIf; `:49` disabled creation; `:51` run listing. WhatIf does not build or validate the remote manifest.
-- `Services/OperationsAgent.Hosted/Program.cs:200`: actual hosted tool composition; conditional Work IQ registration elsewhere in the file. A prompt is not authorization.
+- `deployment/routines/lighting-investigation.json`: one-shot `timer` trigger, `invoke_agent_responses_api` action, placeholder target, read-only investigation prompt.
+- `scripts/Manage-InvestigationRoutine.ps1:42` returns on WhatIf; `:45–46` fills agent and time; `:49` always passes `--enabled=false`; `:51–52` run list and show.
+- `Services/OperationsAgent.Hosted/Program.cs:208–214`: the hosted tool list (one state read). A prompt is not authorization.
 
-The real read-only inventory attempt returned `AzureDeveloperCLICredential: please run "azd auth login"...`. It did not return a routine inventory. No Create, Enable or Dispatch was performed. Fresh cloud execution remains a pickup requiring working sign-in, a verified existing read-only target and authorization for that run.
+## What happened on 2026-11-27 (real output in `evidence/`)
 
-Microsoft documents agent identity as the default and an explicit creator-identity option for delegated tools. Our wrapper does not implement that identity-selection option; review the target's assumptions rather than inferring delegated access. Supported activation and run-inspection details are in [the official Routines guide](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-routines). This repository example uses a one-shot timer; it does not implement a city Service Bus event integration.
+1. `./scripts/Manage-InvestigationRoutine.ps1 -Operation Show` failed: `ERROR: get_routine: HTTP request failed: AzureDeveloperCLICredential: please run "azd auth login"…` (`04-show-blocked.txt`). `-Operation Runs` and `azd ai routine list` failed the same way.
+2. `azd auth token --scope https://ai.azure.com/.default` gave the reason: `AADSTS50078` — the multi-factor authentication for the azd sign-in has expired and a fresh interactive sign-in is required (`05-azd-token.txt`). `azd auth login --check-status` still reports "Logged in", so that check alone is not enough.
+3. Nothing was done to get around the prompt. No Create, Enable or Dispatch was performed. The error is not evidence that the project has no routines.
+4. Second finding: the script header requires a target with `WORKIQ_TOOLBOX` unset for unattended runs; the deployed agent `caesarea-operations` (version 13) has `WORKIQ_TOOLBOX=caesarea-workiq` (`06-target-agent.txt`). The owner must choose the target and review the routine's identity before creating one.
+
+## To finish the lab for real (owner)
+
+```powershell
+azd auth login --scope https://ai.azure.com/.default   # interactive, with MFA
+```
+
+Then follow `docs/runbooks/routines-and-insights.md` lines 22–34: Create (disabled) → Show → Dispatch → Runs → read the Hub again → optional Enable/Disable. Microsoft documents agent identity as the default and an explicit creator-identity option for delegated tools; this wrapper does not implement identity selection. See [the official Routines guide](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-routines). This repository example is a one-shot timer, not a Service Bus event integration.
 
 ## Pause and investigate
 
-Write a proposed acceptance record containing exact target/version, effective invocation identity, trigger time, terminal run status, response/tool evidence and Hub before/after state. Do not fill missing fields with guesses.
+Write an acceptance record: exact target and version, effective invocation identity, trigger time, run identifier, terminal run status, response/tool evidence, Hub state before and after. Leave missing fields empty.
 
 1. Why does a timer not authorize a repair?
-2. Why is acceptance different from completion?
+2. Why is dispatch acceptance different from completion?
 3. What would establish that the intended Hub was read?
-4. Which identity accesses tools when no operator is present?
-5. Does disabling future activation cancel an already-running invocation? Verify the current service contract before relying on it.
-
-For a later authorized cloud rehearsal, inspect Show/Runs and explicitly disable/remove disposable routines using the current supported commands. Removing a local manifest is not proof that a remote resource was removed. This lesson creates none.
+4. Which identity reaches the tools when no operator is present?
+5. Does disabling a routine cancel a run that already started? Verify the current service contract.

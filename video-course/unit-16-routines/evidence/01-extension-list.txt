@@ -1,0 +1,14 @@
+PS> azd extension list --installed
+ID                     NAME                         STATUS         INSTALLED       LATEST         SOURCE
+────────────────────────────────────────────────────────────────────────────────────────────────────────
+azure.ai.agents        Foundry agents               Incompatible   1.0.0-beta.11   1.2.0          azd
+azure.ai.connections   Foundry Connections          Incompatible   1.0.0-beta.4    1.0.1          azd
+azure.ai.evaluations   Foundry evaluations (Beta)   Incompatible   1.0.0-beta.1    1.0.0-beta.2   azd
+azure.ai.inspector     Foundry Agent Inspector      Incompatible   1.0.0-beta.4    1.0.0          azd
+azure.ai.projects      Foundry Projects             Incompatible   1.0.0-beta.6    1.1.1          azd
+azure.ai.routines      Foundry Routines             Incompatible   1.0.0-beta.4    1.0.0          azd
+azure.ai.skills        Foundry skills               Incompatible   1.0.0-beta.4    1.0.0          azd
+azure.ai.toolboxes     Foundry Toolboxes            Incompatible   1.0.0-beta.5    1.1.0          azd
+microsoft.foundry      Microsoft Foundry            Incompatible   1.0.0-beta.2    1.2.0          azd
+
+[exit code: 0]

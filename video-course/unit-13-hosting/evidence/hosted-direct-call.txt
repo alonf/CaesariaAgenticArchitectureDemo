@@ -1,0 +1,21 @@
+PS> $r = Invoke-RestMethod -Method Post "$endpoint/agents/caesarea-operations/endpoint/protocols/openai/responses?api-version=v1" -Headers $bearer -Body $question
+PS> # output items of the response, in order
+status: completed   agent: caesarea-operations version 13   total tokens: 3044
+
+reasoning
+function_call          load_skill {"skillName":"streetlight-investigation"}
+function_call          get_streetlight_state {"assetId":"L-417"}
+function_call_output   --- name: streetlight-investigation description: Documente ...
+function_call_output   { "assetId": "L-417", "area": "North Promenade", "reported ...
+reasoning
+message                (the answer text)
+
+PS> # get_streetlight_state output: the CLOUD Energy Hub (selected fields)
+{
+  "assetId": "L-417",
+  "reportedIsOn": false,
+  "expectedScheduledState": false,
+  "manualOverride": false,
+  "isAnomalous": false,
+  "stateRevision": 0
+}

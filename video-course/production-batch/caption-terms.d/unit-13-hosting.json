@@ -1,0 +1,12 @@
+[
+ ["\\bLab thirteen\\b", "Lab 13"],
+ ["\\bbeat thirteen\\b", "beat 13"],
+ ["\\b[Vv]ersion thirteen\\b", "version 13"],
+ ["\\bAdd Foundry Responses\\b", "AddFoundryResponses"],
+ ["\\bRegister Protocol\\b", "RegisterProtocol"],
+ ["\\bget streetlight state\\b", "get_streetlight_state"],
+ ["\\bsearch work knowledge\\b", "search_work_knowledge"],
+ ["\\bload skill\\b", "load_skill"],
+ ["\\btools list call\\b", "tools/list call"],
+ ["\\bone CPU and two gigabytes\\b", "1 CPU and 2 GiB"]
+]

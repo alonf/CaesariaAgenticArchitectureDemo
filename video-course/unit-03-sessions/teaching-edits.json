@@ -4,42 +4,79 @@
       "before": "lab03-02",
       "id": "lab03-clarity-prepare",
       "title": "Locate, select and confirm Session",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
+      "actions": "Actual source footage in recorded order: chip, review dialog, Confirm, ready banner, Command Center.",
       "narration": "Let us make the preparation visible. In Demo Director, locate Session. Select that named capability. Read the preparation review before confirming. This review changes the capability stage. It does not by itself prove that the daylight fixture was reset. Check L-417 separately before asking. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 12,
-          "seconds": 5,
+          "start": 8,
+          "seconds": 3,
           "focus": [
-            285,
-            40,
-            1344,
-            756
+            300,
+            180,
+            960,
+            540
+          ],
+          "point": [
+            330,
+            446,
+            72,
+            34
           ]
         },
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 17,
-          "seconds": 0.2,
+          "start": 14.4,
+          "seconds": 1.6,
+          "narration_anchor": "Select that named capability",
+          "focus": [
+            240,
+            95,
+            1680,
+            945
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-03-06.mp4",
+          "start": 16.5,
+          "seconds": 1,
+          "narration_anchor": "Read the preparation review",
           "focus": [
             1120,
             630,
             800,
             450
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-03-06.mp4",
+          "start": 20.9,
+          "seconds": 0.75,
+          "narration_anchor": "After applying it",
+          "focus": [
+            300,
+            70,
+            1296,
+            729
           ],
-          "narration_anchor": "Read the preparation review"
+          "point": [
+            320,
+            185,
+            1267,
+            42
+          ]
         },
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 18,
-          "seconds": 3,
-          "narration_anchor": "After applying it"
-        },
-        {
-          "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 25,
-          "seconds": 0.2
+          "start": 21.75,
+          "seconds": 2,
+          "narration_anchor": "then return to Command Center",
+          "focus": [
+            204,
+            75,
+            1716,
+            965
+          ]
         }
       ]
     },
@@ -47,12 +84,28 @@
       "before": "lab03-05",
       "id": "lab03-clarity-learn-session",
       "title": "Connect Microsoft Learn sessions to our store",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
+      "actions": "Microsoft Learn Session page (still), with a zoom on the definition.",
       "narration": "Before reading our store, here is the Session page on Microsoft Learn. A session carries conversational state between runs. How that state is kept and restored depends on the agent and the storage we provide. In this lab, the application serializes a session and saves it in an in-memory store. That is continuity within the running service, not durable recovery after a restart. Next, follow that choice into AgentSessionStore and the restoration code.",
       "shots": [
         {
           "source": "../production-batch/assets/clarity/learn-session.png",
-          "seconds": 45
+          "seconds": 5
+        },
+        {
+          "source": "../production-batch/assets/clarity/learn-session.png",
+          "seconds": 8,
+          "narration_anchor": "A session carries",
+          "focus": [
+            440,
+            280,
+            1120,
+            630
+          ]
+        },
+        {
+          "source": "../production-batch/assets/clarity/learn-session.png",
+          "seconds": 8,
+          "narration_anchor": "In this lab"
         }
       ]
     },
@@ -60,13 +113,13 @@
       "before": "lab03-04",
       "id": "lab03-clarity-restore",
       "title": "Locate the deterministic restore before the follow-up",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Look at the operator workflow column. Restore Scheduled Mode is the deterministic action, separate from Ask Why in the agent column. The recorded click clears the override and the map changes. Keep the same conversation for the next Why question. The comparison is between remembered context and a new authoritative read; the conversation itself did not operate the light.",
+      "actions": "Actual source footage before the Restore click: operator column, current asset state, same-session Why button.",
+      "narration": "Look at the operator workflow column. Restore Scheduled Mode is the deterministic action, separate from Ask Why in the agent column. Before using it, read the current state at the bottom of the map: observed on, schedule off, override yes. Keep the same conversation for the next Why question. The comparison will be between remembered context and a new authoritative read; the conversation itself does not operate the light.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
-          "start": 117,
-          "seconds": 9,
+          "start": 106,
+          "seconds": 1,
           "focus": [
             1056,
             230,
@@ -74,10 +127,46 @@
             486
           ],
           "point": [
-            1190,
-            600,
-            370,
-            65
+            1195,
+            605,
+            350,
+            44
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-03-06.mp4",
+          "start": 108,
+          "seconds": 1,
+          "narration_anchor": "Before using it",
+          "focus": [
+            0,
+            165,
+            1556,
+            875
+          ],
+          "point": [
+            770,
+            968,
+            405,
+            52
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-03-06.mp4",
+          "start": 110,
+          "seconds": 1,
+          "narration_anchor": "Keep the same conversation",
+          "focus": [
+            1056,
+            230,
+            864,
+            486
+          ],
+          "point": [
+            1570,
+            260,
+            308,
+            38
           ]
         }
       ]
@@ -85,30 +174,86 @@
   ],
   "revisions": {
     "lab03-02": {
-      "narration": "With the starting conditions prepared, let us follow the recorded run. The lamp is on in daylight with a manual override. Open Walkthrough before starting. Ask whether L-417 is on. The answer is yes, and the trace records a fresh Energy Hub read. Below it is the session identifier. The follow-up button will send that identifier with the next question. This is how our application connects two HTTP requests to one conversation. It is not a new permission to change the city."
+      "narration": "With the starting conditions prepared, let us follow the recorded run. The lamp is on in daylight with a manual override. Open Walkthrough before starting. It predicts that the follow-up will be answered from session context alone, with zero tool calls. Keep that prediction in mind, and watch what actually happens. Ask whether L-417 is on. The answer is yes, and the trace records a fresh Energy Hub read. Below it is the session identifier. The follow-up button will send that identifier with the next question. This is how our application connects two HTTP requests to one conversation. It is not a new permission to change the city."
+    },
+    "lab03-07": {
+      "narration": "Pause and try it. Start a session, ask whether L-417 is on, and follow up with Why. Save the session identifier and the actual tool count. Restore scheduled mode through the deterministic UI, ask again in the same session, and verify the current state directly at the Energy Hub. Your answer may differ from mine; your explanation must account for the evidence you observed. Reapply Lights On Reported by a Client before the next lab. Then investigate three questions. Where is session expiration enforced? What happens to a session after a process restart? How would you prevent conflicting simultaneous updates? We have separated conversation continuity from operational truth. Next, we add evidence that can explain the maintenance history."
     }
   },
-  "shots": {
+  "phrase_markers": {
     "lab03-05": [
       {
-        "source": "../production-batch/assets/windows-03-06.mp4",
-        "start": 170,
-        "seconds": 10,
-        "hold": 2,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
-        ]
+        "phrase": "in-memory dictionary",
+        "rect": [
+          180,
+          715,
+          1350,
+          42
+        ],
+        "seconds": 3.5
       },
       {
-        "source": "../production-batch/assets/windows-03-06.mp4",
-        "start": 204,
-        "seconds": 2,
-        "hold": 22
+        "phrase": "thirty-minute sliding lifetime",
+        "rect": [
+          170,
+          478,
+          1160,
+          112
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "a new request creates a session",
+        "rect": [
+          290,
+          338,
+          1000,
+          155
+        ],
+        "seconds": 3
+      },
+      {
+        "phrase": "a known identifier restores one",
+        "rect": [
+          290,
+          489,
+          1540,
+          217
+        ],
+        "seconds": 3.2
+      },
+      {
+        "phrase": "before RunAsync",
+        "rect": [
+          290,
+          872,
+          1500,
+          56
+        ],
+        "seconds": 4
+      }
+    ],
+    "lab03-06": [
+      {
+        "phrase": "unknown session identifier",
+        "rect": [
+          160,
+          120,
+          520,
+          48
+        ],
+        "seconds": 3.5
+      },
+      {
+        "phrase": "The service returned",
+        "rect": [
+          130,
+          216,
+          1770,
+          265
+        ],
+        "seconds": 9
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

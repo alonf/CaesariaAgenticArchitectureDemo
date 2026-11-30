@@ -3,7 +3,7 @@
 Actual local Windows execution, baseline843e0d0. Synthetic review narration. Procedure unchanged in this recording.
 
 ## 01 — Knowing facts is not knowing a procedure
-**Picture:** Context-engineering slide, skills walkthrough.
+**Picture:** Lab title card, context-engineering slide, Director before Skills is selected.
 
 **Narration:** We have given the agent a live-state tool, organizational evidence, and a store of past conclusions. Now we give it a documented way to investigate. A skill supplies procedural context: what to check, how to classify the result, and how to report it. It does not add authority to change a system. Our outcome is to connect a versioned Markdown procedure to an actual loaded skill and an evidence-grounded incident brief. We will inspect both the instructions and what the model actually did.
 
@@ -25,9 +25,9 @@ Actual local Windows execution, baseline843e0d0. Synthetic review narration. Pro
 ## 05 — Discover first, load on demand
 **Picture:** Skill preview triage and format, then SkillsCapability provider construction.
 
-**Narration:** In SkillsCapability, AgentSkillsProvider discovers the configured directory. Names and descriptions are advertised first; the model can load the full procedure through a tool. This is progressive disclosure: detailed instructions enter context when needed. The capability snapshots what was advertised and checks the trace for an executed load with a returned result before marking it loaded. This lesson uses a documented procedure only. It does not demonstrate a script runner, and the Markdown does not bypass stage limits, Hub rules, or later approval controls.
+**Narration:** In SkillsCapability, AgentSkillsProvider discovers the configured directory. Names and descriptions are advertised first; the model can load the full procedure through a tool. This is progressive disclosure: detailed instructions enter context when needed. Notice Disable Load Skill Approval set to true. Approval for loading a skill is deliberately turned off in this stage; it returns in the tool-approval lab. Below this region, Prepare Async snapshots what was advertised. Describe, which is off screen here, marks a skill as loaded only when the trace holds an executed load call with a returned result. This lesson uses a documented procedure only. It does not demonstrate a script runner, and the Markdown does not bypass stage limits or Hub rules.
 
 ## 06 — Pause, vary one condition, verify
-**Picture:** Exercise card with absent-evidence classification and reset.
+**Picture:** Exercise card, then the questions card.
 
-**Narration:** Pause and run the investigation yourself. Compare each report section with the Markdown and each factual claim with the returned evidence. As a failure-path exercise, withhold work evidence in Director and start a fresh investigation. The procedure calls that an unexplained override and says to escalate before a command. Check what your actual run does; do not mark it correct just because the heading looks right. Restore evidence afterward. If the procedure is not loaded, inspect the advertised skills, configured directory, exact name, and tool trace. Investigate how you would review procedure changes and test them before deployment. We have added a procedure as context. Next we will move a tool across an MCP boundary while preserving the deterministic owner.
+**Narration:** Pause and run the investigation yourself. Compare each report section with the Markdown, and each factual claim with the returned evidence. Then withhold work evidence in Director and start a fresh investigation. The procedure calls that an unexplained override and says to escalate before a command. Check what your actual run does, then restore the evidence. Three questions to investigate. What enters the initial context, and what enters only after the skill is loaded? What makes the interface mark a skill as loaded? And how would you review and test a procedure change before deployment? We have added a procedure as context. Next, we move a tool across an MCP boundary while preserving the deterministic owner.

@@ -11,23 +11,23 @@
           "source": "../production-batch/assets/windows-15b-durable.mp4",
           "start": 258,
           "seconds": 1,
-          "focus": [
-            300,
-            450,
-            1320,
-            630
-          ],
-          "hold": 15
+          "hold": 15,
+          "crop": [
+            600,
+            674,
+            2640,
+            1485
+          ]
         },
         {
           "source": "../production-batch/assets/windows-15b-durable.mp4",
           "start": 265,
           "seconds": 12,
-          "focus": [
-            300,
-            450,
-            1320,
-            630
+          "crop": [
+            600,
+            674,
+            2640,
+            1485
           ]
         }
       ]
@@ -42,29 +42,48 @@
     "lab15-02": [
       {
         "source": "../production-batch/assets/windows-15b-durable.mp4",
-        "start": 305,
-        "seconds": 6
+        "start": 310.3,
+        "seconds": 3,
+        "crop": [
+          1340,
+          152,
+          2500,
+          1406
+        ]
       },
       {
         "source": "../production-batch/assets/windows-15b-durable.mp4",
-        "start": 318,
-        "seconds": 5
+        "start": 317,
+        "seconds": 4,
+        "crop": [
+          1340,
+          152,
+          2500,
+          1406
+        ],
+        "narration_anchor": "Ask the durable agent"
+      },
+      {
+        "source": "../production-batch/assets/windows-15b-durable.mp4",
+        "start": 357,
+        "seconds": 2,
+        "crop": [
+          1920,
+          280,
+          1920,
+          1080
+        ],
+        "narration_anchor": "The model reads the Hub"
       },
       {
         "source": "../production-batch/assets/windows-15b-durable.mp4",
         "start": 365,
         "seconds": 1,
-        "focus": [
-          1056,
-          594,
-          864,
-          486
-        ],
-        "point": [
-          1570,
-          595,
-          320,
-          350
+        "crop": [
+          2112,
+          1108,
+          1728,
+          972
         ],
         "narration_anchor": "Now inspect the actual pending review"
       }
@@ -74,50 +93,351 @@
         "source": "../production-batch/assets/windows-15b-durable.mp4",
         "start": 384,
         "seconds": 1,
-        "focus": [
-          300,
-          330,
-          1320,
-          750
-        ],
-        "hold": 1
+        "hold": 1,
+        "crop": [
+          600,
+          660,
+          2640,
+          1485
+        ]
       },
       {
         "source": "../production-batch/assets/windows-15b-durable.mp4",
         "start": 391,
         "seconds": 9,
-        "focus": [
-          300,
-          330,
-          1320,
-          750
+        "crop": [
+          600,
+          660,
+          2640,
+          1485
         ]
       },
       {
         "source": "../production-batch/assets/windows-15b-durable.mp4",
         "start": 419,
         "seconds": 8,
+        "narration_anchor": "Return to Command Center",
         "focus": [
           1056,
           300,
           864,
           486
-        ],
-        "narration_anchor": "Return to Command Center"
+        ]
       },
       {
         "source": "../production-batch/assets/windows-15b-durable.mp4",
         "start": 436,
         "seconds": 8,
+        "narration_anchor": "The reply says",
         "focus": [
           1056,
           486,
           864,
           486
-        ],
-        "narration_anchor": "The reply says"
+        ]
       }
     ]
   },
-  "phrase_markers": {}
+  "phrase_markers": {
+    "lab15-01": [
+      {
+        "phrase": "an actual Agent Framework agent",
+        "rect": [
+          186,
+          660,
+          1590,
+          52
+        ],
+        "seconds": 3.66
+      },
+      {
+        "phrase": "Conversation history lives in a durable entity",
+        "rect": [
+          124,
+          502,
+          1364,
+          92
+        ],
+        "seconds": 2.19
+      },
+      {
+        "phrase": "repair orchestration",
+        "rect": [
+          55,
+          138,
+          1702,
+          49
+        ],
+        "seconds": 2.83
+      },
+      {
+        "phrase": "and deadline",
+        "rect": [
+          71,
+          458,
+          1788,
+          166
+        ],
+        "seconds": 0.8
+      }
+    ],
+    "lab15-02": [
+      {
+        "phrase": "agent",
+        "rect": [
+          1389,
+          986,
+          473,
+          70
+        ],
+        "seconds": 1.91
+      },
+      {
+        "phrase": "and starts a supervised operation",
+        "rect": [
+          1244,
+          610,
+          612,
+          64
+        ],
+        "seconds": 1.9
+      },
+      {
+        "phrase": "Acceptance is not repair",
+        "rect": [
+          1244,
+          874,
+          612,
+          196
+        ],
+        "seconds": 1.79
+      },
+      {
+        "phrase": "The review records revision three",
+        "rect": [
+          1170,
+          223,
+          679,
+          110
+        ],
+        "seconds": 3.22
+      }
+    ],
+    "lab15-05": [
+      {
+        "phrase": "Configure Durable Agents registers",
+        "rect": [
+          107,
+          450,
+          718,
+          54
+        ],
+        "seconds": 2.18
+      },
+      {
+        "phrase": "and its retention settings",
+        "rect": [
+          171,
+          533,
+          943,
+          96
+        ],
+        "seconds": 1.23
+      },
+      {
+        "phrase": "contains",
+        "rect": [
+          89,
+          513,
+          1785,
+          137
+        ],
+        "seconds": 3.86
+      },
+      {
+        "phrase": "There is no approval",
+        "rect": [
+          158,
+          430,
+          1430,
+          54
+        ],
+        "seconds": 2.11
+      },
+      {
+        "phrase": "authoritative reads run as activities",
+        "rect": [
+          61,
+          258,
+          1842,
+          45
+        ],
+        "seconds": 2.99
+      },
+      {
+        "phrase": "uses orchestration time",
+        "rect": [
+          71,
+          456,
+          1788,
+          89
+        ],
+        "seconds": 2.82
+      },
+      {
+        "phrase": "then waits for an external supervisor event",
+        "rect": [
+          71,
+          572,
+          1276,
+          50
+        ],
+        "seconds": 3.31
+      },
+      {
+        "phrase": "it rereads state",
+        "rect": [
+          63,
+          448,
+          1839,
+          46
+        ],
+        "seconds": 0.82
+      },
+      {
+        "phrase": "and rejects a changed revision",
+        "rect": [
+          63,
+          483,
+          1466,
+          189
+        ],
+        "seconds": 2.21
+      },
+      {
+        "phrase": "checks the signed review",
+        "rect": [
+          55,
+          323,
+          1840,
+          49
+        ],
+        "seconds": 3.39
+      },
+      {
+        "phrase": "performs no direct external",
+        "rect": [
+          224,
+          364,
+          1164,
+          49
+        ],
+        "seconds": 2.69
+      }
+    ],
+    "lab15-06": [
+      {
+        "phrase": "Recovery Activities first looks",
+        "rect": [
+          120,
+          433,
+          1544,
+          245
+        ],
+        "seconds": 3.15
+      },
+      {
+        "phrase": "means",
+        "rect": [
+          130,
+          639,
+          1492,
+          89
+        ],
+        "seconds": 1.79
+      },
+      {
+        "phrase": "changed",
+        "rect": [
+          110,
+          498,
+          1660,
+          309
+        ],
+        "seconds": 6.75
+      },
+      {
+        "phrase": "and can report outcome unknown",
+        "rect": [
+          168,
+          762,
+          1723,
+          79
+        ],
+        "seconds": 1.5
+      },
+      {
+        "phrase": "allows",
+        "rect": [
+          61,
+          396,
+          1540,
+          92
+        ],
+        "seconds": 5.14
+      },
+      {
+        "phrase": "with fresh approval and a three attempt limit",
+        "rect": [
+          124,
+          630,
+          763,
+          52
+        ],
+        "seconds": 1.98
+      }
+    ],
+    "lab15-04": [
+      {
+        "phrase": "approve the original review",
+        "rect": [
+          1181,
+          736,
+          312,
+          79
+        ],
+        "seconds": 0.9
+      },
+      {
+        "phrase": "reported on is false",
+        "rect": [
+          30,
+          117,
+          440,
+          44
+        ],
+        "seconds": 1.8
+      },
+      {
+        "phrase": "manual override is false",
+        "rect": [
+          30,
+          273,
+          470,
+          44
+        ],
+        "seconds": 1.8
+      },
+      {
+        "phrase": "and the succeeded receipt",
+        "rect": [
+          60,
+          591,
+          1420,
+          83
+        ],
+        "seconds": 4.5
+      }
+    ]
+  }
 }

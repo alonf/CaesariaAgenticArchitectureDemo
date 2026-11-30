@@ -2,13 +2,32 @@
 
 Outcome: prove that a model selected a narrow function, code read the Energy Hub, and the result became context for a second model exchange. Allow 25–35 minutes. Application baseline `843e0d0`; .NET 11.0.100, Aspire 17.0.0. The patterns also apply with .NET 10 LTS. Use Lab 01 and the root README for platform setup and trusted HTTPS.
 
+## Configure the model
+
+From this lab on the agent calls a model. Lab 01 needed no credentials; this lab does. Committed settings point at a reserved `example.invalid` endpoint, so set your own Foundry project endpoint and model deployment in the shell that starts Aspire (the root README, section *Configuration*, is the source of truth):
+
+```powershell
+az login --tenant '<your-tenant-id>'
+az account set --subscription '<your-subscription-id>'
+$projectEndpoint = 'https://<your-account>.services.ai.azure.com/api/projects/<your-project>'
+$modelDeployment = '<your-model-deployment-name>'
+$env:OperationsAgentApi__FoundryProjectEndpoint = $projectEndpoint
+$env:SecurityAgentApi__FoundryProjectEndpoint = $projectEndpoint
+$env:WorkforceAgentApi__FoundryProjectEndpoint = $projectEndpoint
+$env:OperationsAgentApi__ModelDeploymentName = $modelDeployment
+$env:SecurityAgentApi__ModelDeploymentName = $modelDeployment
+$env:WorkforceAgentApi__ModelDeploymentName = $modelDeployment
+```
+
+Replace every `<...>` value. This lab uses only the Operations Agent pair; later labs use all three. Authentication is `DefaultAzureCredential` (your Azure CLI sign-in); no key is stored, and your identity needs access to that Foundry project. Use an existing project and deployment; do not deploy a new resource for this lesson. On macOS or Linux, export the same variable names in your shell.
+
 ## Prepare
 
 ```bash
 dotnet run --project Caesarea.AppHost/Caesarea.AppHost.csproj
 ```
 
-Use Aspire's service links (ports below are the recorded defaults). In Director select **Investigation Agent**, confirm, then **Lights On Reported by a Client**. Open the main Command Center and top-right **Walkthrough**. Model calls require an existing configured Foundry project/model deployment and an authenticated identity with access. Do not deploy a new resource for this lesson.
+Use Aspire's service links (ports below are the recorded defaults). In Director select **Investigation Agent**, confirm, then **Lights On Reported by a Client**. Open the main Command Center and top-right **Walkthrough**. Model calls need the settings from *Configure the model* above.
 
 Before asking, save the Hub state:
 
@@ -56,9 +75,9 @@ Expected for this recorded run: tool request → Hub JSON tool result → natura
 
 ## Failure and recovery
 
-A long breakpoint pause can exceed the web caller's 100-second timeout. This happened during recording. The debugger request and later successful uninterrupted UI request are separate executions. Continue first; inspect correlated logs and Hub state before retrying any command. This lesson's tool is read only. Do not generalize this retry advice to mutations.
+A long breakpoint pause can exceed the web caller's timeout. This happened during recording: that take ran with a 100-second limit, shown in the UI as `00:01:40`. Current code (`Apps/CommandCenter.Web/Program.cs`) allows about 200 seconds, so read the value in your own message. The debugger request and later successful uninterrupted UI request are separate executions. Continue first; inspect correlated logs and Hub state before retrying any command. This lesson's tool is read only. Do not generalize this retry advice to mutations.
 
-If the agent fails before a tool runs, inspect **Aspire → operationsagent-api → logs**. During preparation a previous validation process used `foundry.example.invalid`. Restarting the local AppHost with the existing configured `OperationsAgent__FoundryProjectEndpoint` and `OperationsAgent__ModelDeploymentName` resolved it. Use your own existing endpoint/deployment; never put access tokens in scripts or recordings. An authentication/endpoint problem is not proof that the service needs redeployment.
+If the agent fails before a tool runs, inspect **Aspire → operationsagent-api → logs**. The usual cause is the placeholder endpoint `foundry.example.invalid` from the committed settings (this happened during recording). Set `OperationsAgentApi__FoundryProjectEndpoint` and `OperationsAgentApi__ModelDeploymentName` as shown in *Configure the model*, restart the AppHost from that shell, and ask again. Never put access tokens in scripts or recordings. An authentication/endpoint problem is not proof that the service needs redeployment.
 
 ## Reset and investigate
 
@@ -66,7 +85,7 @@ Reapply **Lights On Reported by a Client** in Director; verify the initial field
 
 1. Where does the stage determine which tools exist? Could a model invoke an unregistered repair method?
 2. What does the method description tell the model, and where is the parameter schema produced?
-3. Trace correlation across the function, gateway and Hub. What would you check if the UI timed out?
+3. Where is the correlation identifier propagated across the function, gateway and Hub? What would you check if the UI timed out?
 4. In the Agent Framework documentation, find the function-invocation loop. Compare it with these recorded exchanges. Use an AI chat to propose an explanation, then verify each claim against code and traces.
 
 Book alignment: chapter 7, agents/tools/sessions. Course slide14: context engineering. Continue with Lab03: conversation history is context, not a fresh read.

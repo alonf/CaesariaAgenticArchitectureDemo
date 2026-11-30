@@ -2,6 +2,52 @@
 
 Outcome: explain the daylight override through a named Workforce peer, then prove its data boundary. Allow 25 minutes. Baseline `59017d7`; book chapter 11 pages 140–145. Local Windows services, real model calls, synthetic work records. C# source and commands also apply to the Mac setup in README.
 
+## How the agents talk, and why A2A here
+
+The Workforce Agent is published over **A2A** (`AddA2AServer` and `MapA2AHttpJson` in `Services/WorkforceAgent.Api/Program.cs`) and is found through its agent card. Application code, not the model, sends the task (`WorkforceDelegation.cs`). Operations still owns the answer, so the relationship is the same as in Lab 11, delegation; only the boundary changed, from MCP to A2A.
+
+Why A2A here: we hand over a goal, not a function call (find the work order that explains this lamp, and say why), and the peer is an agent that another domain owns, with its own skills and records, discovered through its card.
+
+### Four ways for agents to work together
+
+Two choices are separate. The **relationship** says who owns the answer (delegation, handoff, group chat). The **boundary** says how the call travels (in process, MCP, A2A). Lab 11 is delegation over MCP; Lab 12 is delegation over A2A.
+
+| | Agent as a function tool (in process) | Workflow orchestration (Lab 09) | MCP tool (Labs 07, 11) | A2A peer (Lab 12) |
+|---|---|---|---|---|
+| Where | The same process and deployment; no boundary | One runtime; you own every agent | Across a service boundary | Across a service or organisation boundary |
+| Who decides to call | The calling model selects it, like any tool | The graph or the orchestration pattern | The calling model selects it, like any tool | Application code or an agent delegates a task |
+| What the other side looks like | Another agent you built, wrapped with `agent.AsAIFunction()`; it shares your identity and permissions | Executors and agents you composed | A tool with a name and a schema; it may hide a function or a whole agent | An agent with an identity, a discovery card and skills |
+| What comes back | The sub-agent's text answer | Typed messages between steps | A structured result. A tool can ask for input mid-call (Multi Round-Trip Requests, Lab 08), and a long job can return a task handle (Tasks extension) | A message, or a task with artifacts. A task lifecycle and multi-turn conversation are part of the core protocol |
+| Use when | You only want a focused specialist (its own instructions, context and perhaps a cheaper model) and nothing needs to be isolated, owned separately or reused by others | The collaboration structure itself is the design, and the agents ship together | A well-defined capability with a schema that many callers reuse | The other side is an autonomous agent owned by someone else; you delegate a goal, not a function call |
+
+The course runs three of the four live: a workflow in Lab 09, an MCP tool in Labs 07 and 11, an A2A peer in Lab 12. The in-process agent tool is explained, not demonstrated; no code in this repository calls `AsAIFunction`.
+
+### Pros and cons
+
+| Option | Pros | Cons |
+|---|---|---|
+| Agent as a function tool | The simplest: no network or protocol. Easy to debug. The specialist gets its own instructions and context. | No security or ownership boundary: same identity, permissions and deployment. Other applications cannot reuse it. The result is free text. |
+| Workflow | A predictable, repeatable, inspectable path. Gates, approvals and typed messages. Testable. | Only the planned paths exist. More design work. A change to the flow is a deployment (or a YAML edit). |
+| MCP tool | A standard protocol across a service boundary. The widest caller support: many hosts speak only MCP. A schema in and a structured result out, so code can validate and sanitize. It can ask for input mid-call (MRTR, Lab 08) and run long jobs (Tasks extension; not demonstrated in this course). The owning team ships and versions it. | Still a tool call: the caller sees no agent identity, no skill discovery, and not the agent's inner model calls or cost. Tasks is an opt-in extension: caller and server must both support it. |
+| A2A peer | Agent-level discovery: a card and skills. A task lifecycle and multi-turn conversation are part of the core protocol; streaming is a capability the card declares. Any framework or vendor behind it. Natural-language delegation. | More moving parts. A free-form reply is third-party text that must be treated as data, not instructions. Fewer callers support it than MCP. Authentication and authorization are still yours to build. |
+
+### How to choose
+
+Start with the simplest that works.
+
+- Same process and same owner: an agent as a function tool.
+- A fixed structure across several of your own agents, where code decides the order: a workflow.
+- A well-defined capability that another service owns, called as a tool: an MCP tool.
+- A goal you hand to an autonomous agent that someone else owns, where the other side should appear as an agent: A2A.
+
+They combine: a workflow step or an A2A peer can itself use MCP tools.
+
+MCP and A2A overlap. The two protocols started from different problems: MCP at Anthropic, to connect a model to tools and data; A2A at Google, to connect agents to each other. Both are now open projects under the Linux Foundation (MCP within its Agentic AI Foundation), and they have grown closer. Duration is not what separates them: in MCP revision 2026-07-28 a tool can ask for input mid-call (Multi Round-Trip Requests, as in Lab 08), and the opt-in Tasks extension (`io.modelcontextprotocol/tasks`; C# package `ModelContextProtocol.Extensions.Tasks`) lets a long job return a task handle. Tasks is not demonstrated in this course. The choice comes down to what the other side should look like (a tool that the caller's model drives, or an agent you hand a goal to) and what the caller supports.
+
+The caller limits the choice. Many hosts and agents can call only MCP tools. If the agent that will call yours speaks only MCP, publishing your agent as an MCP tool is the only way to reach it, even when the task is agent-shaped.
+
+Agent Framework can publish the same agent both ways. As an MCP tool: `McpServerTool.Create(agent.AsAIFunction())`, registered with `AddMcpServer()` and `WithTools([tool])` (Microsoft Learn, *Using MCP Tools*, section "Exposing an Agent as an MCP Server", C#). Over A2A: `AddA2AServer` and `MapA2AHttpJson`, as `Services/WorkforceAgent.Api/Program.cs` does. The same `AsAIFunction()` call, added to another agent's `tools`, is the in-process agent tool (Microsoft Learn, *Tools Overview*, section "Using an Agent as a Function Tool"). A workflow can be published as an agent too (`AsAIAgent` in `Microsoft.Agents.AI.Workflows`). API names checked against Microsoft.Agents.AI 1.28.0 and ModelContextProtocol 2.4.0.
+
 ## Walkthrough and checkpoints
 
 1. Director → **A2A Delegation** → confirm. This resets **Lights On Reported by a Client**. Use local habitat.
@@ -44,6 +90,7 @@ If the peer is unavailable or exceeds its task budget, the response must state t
 ## Pause and investigate
 
 - Why is this delegation selected by application code rather than by a model tool call?
+- A caller that speaks only MCP must reach the Workforce Agent. What would you publish, and what would the caller lose compared with A2A?
 - How do advertised skills differ from protocol capabilities?
 - Which binding is actually advertised and which client chooses it?
 - Would deleting the card description expose the private fields? Show the enforcing code.

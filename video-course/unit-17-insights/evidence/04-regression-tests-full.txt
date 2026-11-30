@@ -1,0 +1,50 @@
+PS> Caesarea.Deterministic.Tests.exe -method *ASpecialistCallCanOutliveTheDefaultShortRequestTimeout -method *AFailedSpecialistPostIsNotAutomaticallyRepeated -verbose
+The '-verbose' switch has been deprecated in favor of '-reporter verbose' and will be removed in the next major version
+
+  Discovering: Caesarea.Deterministic.Tests
+  Discovered:  Caesarea.Deterministic.Tests
+  Starting:    Caesarea.Deterministic.Tests
+    Caesarea.Deterministic.Tests.OperationsAgentApiTests.ASpecialistCallCanOutliveTheDefaultShortRequestTimeout [STARTING]
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: Services\OperationsAgent.Api
+info: System.Net.Http.HttpClient.securityagent-mcp.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost/mcp
+info: System.Net.Http.HttpClient.securityagent-mcp.ClientHandler[100]
+      Sending HTTP request POST http://localhost/mcp
+info: System.Net.Http.HttpClient.securityagent-mcp.ClientHandler[101]
+      Received HTTP response headers after 11009.8592ms - 200
+info: Polly[3]
+      Execution attempt. Source: 'securityagent-mcp-standard//Standard-Retry', Operation Key: '', Result: '200', Handled: 'False', Attempt: '0', Execution Time: 11054.9681ms
+info: System.Net.Http.HttpClient.securityagent-mcp.LogicalHandler[101]
+      End processing HTTP request after 11173.4501ms - 200
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+    Caesarea.Deterministic.Tests.OperationsAgentApiTests.ASpecialistCallCanOutliveTheDefaultShortRequestTimeout [FINISHED] Time: 15.1s
+    Caesarea.Deterministic.Tests.OperationsAgentApiTests.AFailedSpecialistPostIsNotAutomaticallyRepeated [STARTING]
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: Services\OperationsAgent.Api
+info: System.Net.Http.HttpClient.securityagent-mcp.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost/mcp
+info: System.Net.Http.HttpClient.securityagent-mcp.ClientHandler[100]
+      Sending HTTP request POST http://localhost/mcp
+info: System.Net.Http.HttpClient.securityagent-mcp.ClientHandler[101]
+      Received HTTP response headers after 0.0321ms - 503
+info: Polly[3]
+      Execution attempt. Source: 'securityagent-mcp-standard//Standard-Retry', Operation Key: '', Result: '503', Handled: 'False', Attempt: '0', Execution Time: 4.1712ms
+info: System.Net.Http.HttpClient.securityagent-mcp.LogicalHandler[101]
+      End processing HTTP request after 5.5165ms - 503
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+    Caesarea.Deterministic.Tests.OperationsAgentApiTests.AFailedSpecialistPostIsNotAutomaticallyRepeated [FINISHED] Time: 0.14s
+  Finished:    Caesarea.Deterministic.Tests (ID = '<id>')
+=== TEST EXECUTION SUMMARY ===
+   Caesarea.Deterministic.Tests  Total: 2, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 15.599s
+[exit code: 0]

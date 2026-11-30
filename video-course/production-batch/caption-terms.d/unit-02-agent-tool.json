@@ -1,0 +1,9 @@
+[
+  ["\\bLab two\\b", "Lab 02"],
+  ["\\bone hundred seconds\\b", "100 seconds"],
+  ["\\btwo hundred seconds\\b", "200 seconds"],
+  ["\\bone minute forty\\b", "00:01:40"],
+  ["\\bExchange zero\\b", "Exchange 0"],
+  ["\\bExchange one\\b", "Exchange 1"],
+  ["\\bC L I\\b", "CLI"]
+]

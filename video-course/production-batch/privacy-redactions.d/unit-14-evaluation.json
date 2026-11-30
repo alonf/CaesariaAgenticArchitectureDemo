@@ -1,0 +1,13 @@
+{
+ "note": "Lab 14 captures of 2026-11-27. Terminal clips: one dedicated console window captured by title with ffmpeg gdigrab (client area only, no desktop), prompt 'PS caesarea>', repository-relative commands; the only absolute paths are under C:\\Dev\\CaesariaAgenticArchitectureDemo. Report clips: generated report.html in a profile-less Playwright Chromium context (no address bar). Every distinct frame reviewed. The -framed files are the same captures cropped to the text block, centred (log clip also enlarged 1.19x); no new pixels.",
+ "sources": {
+  "production-batch/assets/windows-14-terminal-error-v2.mp4": [],
+  "production-batch/assets/windows-14-terminal-run-v2.mp4": [],
+  "production-batch/assets/windows-14-terminal-log-v2.mp4": [],
+  "production-batch/assets/windows-14-report-error-v2.mp4": [],
+  "production-batch/assets/windows-14-report-final-v2.mp4": [],
+  "production-batch/assets/windows-14-terminal-error-v2-framed.mp4": [],
+  "production-batch/assets/windows-14-terminal-run-v2-framed.mp4": [],
+  "production-batch/assets/windows-14-terminal-log-v2-framed.mp4": []
+ }
+}

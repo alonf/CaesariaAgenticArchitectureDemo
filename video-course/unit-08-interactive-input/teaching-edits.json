@@ -3,163 +3,431 @@
     {
       "before": "lab08-02",
       "id": "lab08-clarity-prepare",
-      "title": "Locate, select and confirm Interactive Input",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Let us make the preparation visible. In Demo Director, locate Interactive Input. Select that named capability. Read the preparation review before confirming. The remote restore tool is available in this stage. Keep MCP remote selected and check that the lamp is on under an override before starting. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
+      "title": "Select and confirm Interactive Input",
+      "actions": "Actual source footage in recorded order: Director before the change, chip selected, review, confirmation, resulting stage, Command Center Walkthrough.",
+      "narration": "Start in Demo Director. The stage line still reads M C P Tools. On the first scenario card, Lights On Reported by a Client, select the Interactive Input chip. The chip is only a pending choice. A review opens and lists what will change. Confirm it. Now the update line reads: stage set to Interactive Input, ready to present. The Now playing panel names M C P elicitation, M R T R. It also requires the M C P tool source, because this restore tool only arrives over the remote server. Back in Command Center, the Walkthrough lists the same three steps: request, deny first, then ask again and approve.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-07-08.mp4",
-          "start": 431,
-          "seconds": 5,
-          "focus": [
-            285,
-            40,
-            1344,
-            756
+          "start": 431.0,
+          "seconds": 4.4,
+          "crop": [
+            0,
+            0,
+            3480,
+            1958
           ]
         },
         {
           "source": "../production-batch/assets/windows-07-08.mp4",
-          "start": 439,
-          "seconds": 0.2,
-          "focus": [
-            1120,
-            630,
-            800,
-            450
+          "start": 435.4,
+          "seconds": 0.8,
+          "crop": [
+            480,
+            760,
+            1920,
+            1080
           ],
-          "narration_anchor": "Read the preparation review"
+          "narration_anchor": "select the Interactive Input chip"
         },
         {
           "source": "../production-batch/assets/windows-07-08.mp4",
-          "start": 440,
-          "seconds": 3,
-          "narration_anchor": "After applying it"
+          "start": 436.2,
+          "seconds": 1.0,
+          "crop": [
+            1920,
+            1080,
+            1920,
+            1080
+          ],
+          "narration_anchor": "A review opens"
         },
         {
           "source": "../production-batch/assets/windows-07-08.mp4",
-          "start": 447,
-          "seconds": 0.2
+          "start": 441.0,
+          "seconds": 1.13,
+          "crop": [
+            360,
+            202,
+            3480,
+            1958
+          ],
+          "narration_anchor": "Confirm it"
+        },
+        {
+          "source": "../production-batch/assets/windows-07-08.mp4",
+          "start": 441.8,
+          "seconds": 0.2,
+          "crop": [
+            480,
+            180,
+            2880,
+            1620
+          ],
+          "narration_anchor": "Now the update line"
+        },
+        {
+          "source": "../production-batch/assets/windows-07-08.mp4",
+          "start": 445.0,
+          "seconds": 2.0,
+          "hold": 10,
+          "crop": [
+            1920,
+            80,
+            1920,
+            1080
+          ],
+          "narration_anchor": "Back in Command Center"
         }
       ]
     }
   ],
-  "revisions": {
-    "lab08-02": {
-      "narration": "With the starting conditions prepared, let us follow the recorded run. L-417 must start on in daylight with a manual override. Read the main application Walkthrough and choose Restore L-417 to scheduled mode, agent. Wait until Operator input required actually appears. The agent has selected restore scheduled mode; the remote tool is waiting for input. Deny first. A refusal is a successful exercise of control, not a broken demo. We are looking for a cancellation answer and an unchanged Hub command receipt, not simply a button that disappears."
-    }
-  },
-  "shots": {
-    "lab08-04": [
+  "revisions": {},
+  "shots": {},
+  "phrase_markers": {
+    "lab08-01": [
       {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 551,
+        "phrase": "a remote M C P tool asks",
+        "seconds": 5,
+        "rect": [
+          384,
+          250,
+          476,
+          690
+        ]
+      },
+      {
+        "phrase": "a workflow pauses",
+        "seconds": 4,
+        "rect": [
+          884,
+          250,
+          476,
+          690
+        ]
+      },
+      {
+        "phrase": "the agent runtime intercepts",
+        "seconds": 5,
+        "rect": [
+          1384,
+          250,
+          470,
+          690
+        ]
+      },
+      {
+        "phrase": "None of the three",
+        "seconds": 4,
+        "rect": [
+          84,
+          862,
+          1770,
+          64
+        ]
+      }
+    ],
+    "lab08-clarity-prepare": [
+      {
+        "phrase": "The stage line still reads",
         "seconds": 3,
-        "hold": 30,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
-        ],
-        "point": [
-          90,
-          120,
-          1300,
-          460
+        "rect": [
+          969,
+          71,
+          206,
+          50
+        ]
+      },
+      {
+        "phrase": "stage set to Interactive Input",
+        "seconds": 3.5,
+        "rect": [
+          101,
+          27,
+          1701,
+          68
+        ]
+      },
+      {
+        "phrase": "The Now playing panel",
+        "seconds": 4,
+        "rect": [
+          125,
+          771,
+          739,
+          47
+        ]
+      },
+      {
+        "phrase": "It also requires",
+        "seconds": 5,
+        "rect": [
+          141,
+          930,
+          599,
+          47
         ]
       }
     ],
     "lab08-02": [
       {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 432,
-        "seconds": 7,
-        "hold": 0
-      },
-      {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 453,
-        "seconds": 4,
-        "hold": 0
-      },
-      {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 459,
+        "phrase": "its marker on the map",
         "seconds": 3,
-        "hold": 0
-      },
-      {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 473,
-        "seconds": 3,
-        "hold": 6,
-        "focus": [
-          1056,
-          486,
-          864,
-          486
+        "rect": [
+          596,
+          476,
+          90,
+          84
         ]
       },
       {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 477,
+        "phrase": "The agent selected",
+        "seconds": 3,
+        "rect": [
+          1003,
+          698,
+          842,
+          58
+        ]
+      },
+      {
+        "phrase": "The panel says so",
         "seconds": 4,
-        "hold": 3,
-        "focus": [
-          1056,
-          486,
-          864,
-          486
+        "rect": [
+          1003,
+          871,
+          901,
+          195
+        ]
+      },
+      {
+        "phrase": "Deny first",
+        "seconds": 4.5,
+        "rect": [
+          1418,
+          752,
+          400,
+          120
         ]
       }
     ],
     "lab08-03": [
       {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 492,
-        "seconds": 6
+        "phrase": "the restore was not applied",
+        "seconds": 4.5,
+        "rect": [
+          882,
+          48,
+          938,
+          294
+        ]
       },
       {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 497,
-        "seconds": 5
-      },
-      {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 516,
+        "phrase": "carries a green RAN badge",
         "seconds": 9,
-        "focus": [
-          1056,
-          486,
-          864,
-          486
+        "rect": [
+          972,
+          612,
+          150,
+          84
         ]
       },
       {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 525,
+        "phrase": "then approve",
+        "seconds": 2.6,
+        "rect": [
+          1012,
+          752,
+          400,
+          120
+        ]
+      },
+      {
+        "phrase": "The event stream records",
+        "seconds": 4,
+        "rect": [
+          1189,
+          678,
+          368,
+          151
+        ]
+      },
+      {
+        "phrase": "the marker on the map turns green",
+        "seconds": 2,
+        "rect": [
+          596,
+          476,
+          90,
+          84
+        ]
+      }
+    ],
+    "lab08-04": [
+      {
+        "phrase": "Reported is on",
+        "seconds": 3,
+        "rect": [
+          282,
+          263,
+          390,
+          47
+        ]
+      },
+      {
+        "phrase": "Manual override: false",
+        "seconds": 3,
+        "rect": [
+          282,
+          429,
+          420,
+          45
+        ]
+      },
+      {
+        "phrase": "The last command is",
+        "seconds": 4.5,
+        "rect": [
+          316,
+          676,
+          655,
+          126
+        ]
+      },
+      {
+        "phrase": "Its correlation identifier",
+        "seconds": 6,
+        "rect": [
+          316,
+          799,
+          885,
+          44
+        ]
+      }
+    ],
+    "lab08-05": [
+      {
+        "phrase": "First, a client",
         "seconds": 5,
-        "focus": [
-          1056,
-          486,
-          864,
-          486
+        "rect": [
+          330,
+          335,
+          1540,
+          153
         ]
       },
       {
-        "source": "../production-batch/assets/windows-07-08.mp4",
-        "start": 537,
-        "seconds": 8,
-        "hold": 4,
-        "focus": [
-          1056,
-          486,
-          864,
-          486
+        "phrase": "a continuation must consume",
+        "seconds": 6,
+        "rect": [
+          385,
+          658,
+          1535,
+          153
+        ]
+      },
+      {
+        "phrase": "A decline returns",
+        "seconds": 3,
+        "rect": [
+          385,
+          829,
+          1535,
+          161
+        ]
+      },
+      {
+        "phrase": "An approval reaches",
+        "seconds": 2.2,
+        "rect": [
+          385,
+          1010,
+          1535,
+          47
+        ]
+      },
+      {
+        "phrase": "throws InputRequiredException",
+        "seconds": 3,
+        "rect": [
+          330,
+          335,
+          560,
+          40
+        ]
+      },
+      {
+        "phrase": "a Boolean schema",
+        "seconds": 2.5,
+        "rect": [
+          620,
+          688,
+          1018,
+          159
+        ]
+      },
+      {
+        "phrase": "a fresh request state",
+        "seconds": 3,
+        "rect": [
+          385,
+          1016,
+          760,
+          46
+        ]
+      }
+    ],
+    "lab08-06": [
+      {
+        "phrase": "awaits the decision",
+        "seconds": 3,
+        "rect": [
+          389,
+          424,
+          466,
+          46
+        ]
+      },
+      {
+        "phrase": "it checks the stage again",
+        "seconds": 5,
+        "rect": [
+          387,
+          703,
+          1142,
+          161
+        ]
+      },
+      {
+        "phrase": "TryConsume removes the token",
+        "seconds": 4,
+        "rect": [
+          335,
+          770,
+          1214,
+          48
+        ]
+      },
+      {
+        "phrase": "Then it checks the asset",
+        "seconds": 4,
+        "rect": [
+          335,
+          950,
+          1200,
+          90
+        ]
+      },
+      {
+        "phrase": "These are useful controls",
+        "seconds": 4,
+        "rect": [
+          274,
+          390,
+          1366,
+          74
         ]
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

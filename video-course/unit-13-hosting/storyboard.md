@@ -1,12 +1,14 @@
-# Lab 13 — choose a habitat, preserve authority
+# Lab 13 storyboard (re-cut 2026-11-27)
 
-Outcome: compare the local composition with the existing Foundry-hosted Operations Agent, inspect real provenance and the C# hosting boundary. No deployment, permission change or publication in this lesson. Baseline59017d7; book chapter12. Consult current Microsoft Learn for platform contracts; historical book findings are not current limits.
+Generated from shooting-script.md; the edit ranges actually rendered are in output/timeline.json.
 
-1. Recall Agent Framework code versus Foundry runtime responsibility. Introduce three separate questions: execution, context and authority. Both Foundry hosting and Durable extension support state; durability semantics must be explicit.
-2. Director Hosting prepares local fixture. Main Walkthrough; ask the work-records question locally and inspect simulated evidence label.
-3. Flip existing habitat to Foundry hosted and ask the same question. Verify actual completion, response ID and source attribution. If consent or service unavailable, show the real blocker; no fabricated success, new permission grants or deployment.
-4. Show the existing hosted agent in portal if accessible without changing configuration. Then Program.cs hosting registration/shared read tool, authorization handler and omitted controls.
-5. Explain cloud Hub is separate from laptop, Work IQ uses user delegation while Energy Hub authorizes agent identity. Work IQ instruction-only boundary is weaker than missing write capability.
-6. Exercise: identify real versus simulated evidence, trace reduced composition, compare session persistence with orchestration history. Reset to LOCAL; optional cloud exercise only with an existing authorized deployment.
-
-Primary references: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents and https://learn.microsoft.com/en-us/agent-framework/hosting/durable-extension. Current docs describe optional hosted resilient execution, so do not claim only Functions can recover work. A local Functions demo does not prove Azure deployment or scale.
+| Scene | Title | Picture |
+|---|---|---|
+| 01 | Lab 13: hosting, and three terms | Title card, then the local-versus-hosted comparison card with the three definitions. |
+| 02 | Prepare: select Hosting and confirm | Director: select beat 13, confirmation dialog, Confirm, ready banner, stage notes. |
+| 03 | Local habitat: the simulated source | Command Center: Local habitat badge, ask about work records, answer, capability trace. |
+| 04 | Switch the habitat to Foundry Hosted | Director switchboard: Agent Habitat card, LOCAL selected, click FOUNDRY HOSTED, selection moves. |
+| 05 | Foundry Hosted: the same question | Command Center: Foundry-hosted badge, same button, hosted answer, footer, laptop map. |
+| 06 | Ask the platform: agent record, toolbox, direct call | Three real-output cards (masked), then Director: habitat back to LOCAL. |
+| 07 | Read the hosting boundary in C sharp | Real source lines of OperationsAgent.Hosted/Program.cs: toolbox registration, tool list, protocol. |
+| 08 | Pause and compare responsibilities | Exercise card with the five questions. |

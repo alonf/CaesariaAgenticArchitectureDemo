@@ -1,0 +1,11 @@
+Operator question
+
+What do our maintenance records say about streetlight L-417? Name the work order you used, summarise what it requires, and state where the record lives.
+
+Hosted agent answer
+
+I can’t answer that from the available tools in this session.
+
+The streetlight-investigation procedure requires searching work knowledge / maintenance records for L-417, but no Work IQ or maintenance-record search tool is currently available to me. Therefore I can’t truthfully name a work order, summarise its requirements, or state where the record lives without inventing facts.
+
+Answered from Foundry's hosted runtime. Its configured services are separate from this laptop's city and are not reset by this switchboard. Work IQ requires a configured toolbox and authorized user delegation. Check the actual answer and trace for which sources were used; this habitat label does not establish retrieval or a repair. · Response caresp_0dd4f

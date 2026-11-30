@@ -1,0 +1,7 @@
+PS> dotnet run --no-build --project tools/FoundryInsights -- $endpoint --list-monitors caesarea-operations
+{"kind":"completion","complete":true,"count":0}
+[exit code: 0]
+
+PS> dotnet run --no-build --project tools/FoundryInsights -- $endpoint --list-monitors
+{"kind":"completion","complete":true,"count":0}
+[exit code: 0]

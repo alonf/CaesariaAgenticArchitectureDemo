@@ -4,124 +4,217 @@
       "before": "lab05-02",
       "id": "lab05-clarity-prepare",
       "title": "Locate, select and confirm Memory",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
+      "actions": "Actual source footage in recorded order: chip, review dialog, Confirm, ready banner, Command Center.",
       "narration": "Let us make the preparation visible. In Demo Director, locate Memory. Select that named capability. Read the preparation review before confirming. This transition adds memory to the already explained incident. Keep the work evidence available and finish the grounded explanation before recording a case. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-05-06.mp4",
-          "start": 24,
-          "seconds": 5,
+          "start": 23,
+          "seconds": 2,
           "focus": [
-            285,
-            40,
-            1344,
-            756
+            300,
+            150,
+            800,
+            450
+          ],
+          "point": [
+            478,
+            364,
+            68,
+            28
           ]
         },
         {
           "source": "../production-batch/assets/windows-05-06.mp4",
-          "start": 27,
-          "seconds": 0.2,
+          "start": 25.5,
+          "seconds": 1.2,
+          "narration_anchor": "Select that named capability",
           "focus": [
-            1120,
-            630,
-            800,
-            450
-          ],
-          "narration_anchor": "Read the preparation review"
+            300,
+            60,
+            960,
+            540
+          ]
         },
         {
           "source": "../production-batch/assets/windows-05-06.mp4",
           "start": 28,
-          "seconds": 3,
-          "narration_anchor": "After applying it"
+          "seconds": 1,
+          "narration_anchor": "Read the preparation review",
+          "focus": [
+            1216,
+            684,
+            704,
+            396
+          ]
         },
         {
           "source": "../production-batch/assets/windows-05-06.mp4",
-          "start": 35,
-          "seconds": 0.2
-        }
-      ]
-    },
-    {
-      "before": "lab05-03",
-      "id": "lab05-clarity-close-case",
-      "title": "Record a case only after the grounded answer",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "After the grounded explanation, locate Close case, record to memory, in the agent panel. Watch the button change to Case recorded. This stores the incident explanation as a remembered case. It is not the Restore Scheduled Mode command and does not turn the lamp off. The next supported question names L-528 in a new session, so we can inspect how a previous case influences a different investigation.",
-      "shots": [
-        {
-          "source": "../production-batch/assets/windows-05-06.mp4",
-          "start": 176,
-          "seconds": 5,
+          "start": 30.9,
+          "seconds": 0.7,
+          "narration_anchor": "After applying it",
           "focus": [
-            1056,
-            200,
-            864,
-            486
+            300,
+            10,
+            1296,
+            729
           ],
           "point": [
-            1560,
-            445,
-            335,
-            50
+            320,
+            114,
+            1267,
+            42
           ]
+        },
+        {
+          "source": "../production-batch/assets/windows-05-06.mp4",
+          "start": 32.3,
+          "seconds": 2,
+          "narration_anchor": "then return to Command Center"
         }
       ]
     },
     {
-      "before": "lab05-05",
+      "before": "lab05-06",
       "id": "lab05-clarity-clear",
       "title": "Show exactly which store is cleared",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "In Director, expand Advanced controls and find Case Memory. The list shows one case before the action. Watch Clear case memory, then read Empty. This clears the case store, not the Hub and not every conversation. Return to the application and ask about L-528 in a fresh session. Now the comparison tests whether the remembered lead is absent, while current operational facts still come from the Hub.",
+      "actions": "Actual source footage: Case Memory panel with one case, Clear case memory, Empty, then the fresh Command Center.",
+      "narration": "For a controlled comparison, return to Director. Under Advanced controls, find Case Memory. The list shows one case before the action. Watch Clear case memory, then read Empty. This clears the case store, not the Hub and not every conversation. Return to the application for a fresh session. Now the comparison tests whether the remembered lead is absent, while current operational facts still come from the Hub.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-05-06.mp4",
-          "start": 290,
-          "seconds": 12,
+          "start": 291,
+          "seconds": 3,
           "focus": [
-            285,
-            490,
-            1344,
-            590
+            300,
+            540,
+            800,
+            450
           ],
           "point": [
-            325,
-            580,
-            1270,
-            145
+            332,
+            646,
+            640,
+            30
           ]
+        },
+        {
+          "source": "../production-batch/assets/windows-05-06.mp4",
+          "start": 296.3,
+          "seconds": 1.0,
+          "narration_anchor": "Watch Clear case memory",
+          "focus": [
+            300,
+            540,
+            800,
+            450
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-05-06.mp4",
+          "start": 298,
+          "seconds": 1,
+          "narration_anchor": "then read Empty",
+          "focus": [
+            560,
+            455,
+            1040,
+            585
+          ],
+          "point": [
+            1518,
+            612,
+            68,
+            34
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-05-06.mp4",
+          "start": 299,
+          "seconds": 1,
+          "narration_anchor": "This clears the case store",
+          "focus": [
+            300,
+            540,
+            800,
+            450
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-05-06.mp4",
+          "start": 305.6,
+          "seconds": 2,
+          "narration_anchor": "Return to the application"
         }
       ]
     }
   ],
   "revisions": {
     "lab05-02": {
-      "narration": "With the starting conditions prepared, let us follow the recorded run. Read the main-app Walkthrough. If you refreshed the page, use Ask agent, expand Earlier stages, and ask Why to obtain the explanation again. Check that the answer actually refers to the work order and technician note before saving it. Click Close case, record to memory. The UI confirms CASE one for L-417. This button stores the investigation conclusion. It does not repair the lamp, create a maintenance record, or prove that the conclusion will apply to another asset."
+      "narration": "With the starting conditions prepared, let us follow the recorded run. Read the main-app Walkthrough. Then use Ask agent, expand Earlier stages, and ask Why to obtain the grounded explanation in this session. Check that the answer actually refers to the work order and technician note before saving it. Click Close case, record to memory. The button changes to Case recorded, and the panel confirms CASE one for L-417. This button stores the investigation conclusion. It does not repair the lamp, create a maintenance record, or prove that the conclusion will apply to another asset."
+    },
+    "lab05-05": {
+      "narration": "Open CaseMemoryProvider in CaseMemory dot C S. It finds the latest user question and asks the store for related cases. The store, whose term expression ends just above the provider, uses bounded, deterministic token matching, not a vector database. The provider puts static behavioral rules in Instructions and serializes recalled case content into a separate reference-data message. The rules say to verify current state and treat the case as a hypothesis. This separation reduces the risk of stored text acting like new instructions, but a prompt is not a security guarantee. The actual tools and deterministic services still enforce their own boundaries."
+    },
+    "lab05-06": {
+      "narration": "Now ask about L-528 in a new session. The model still reads the Hub and searches work knowledge. It reports that it cannot determine why the override was set, and this time there is no recalled-case card below the empty evidence card. Clearing memory did not clear the Hub or repair the lamp. If an old analogy survives in an existing conversation, start fresh: clearing the case store does not erase messages already placed into a session. To recover the original demonstration, investigate L-417 and record its explained case again."
+    },
+    "lab05-07": {
+      "narration": "Pause and reproduce the comparison. Save an explained L-417 case, then ask about L-528 in a new session. Identify which statements are current facts, which are missing evidence, and which are analogy. Verify L-528 directly through the Hub. Then clear the demo memory and repeat in a fresh session. Three things to investigate. What are the store's capacity and matching threshold? Where does the interface truncate the closing summary? And where is the boundary between trusted rules and stored text? We have added experience across sessions without turning experience into operational truth. Next, we give the agent a documented procedure."
     }
   },
-  "shots": {
-    "lab05-03": [
+  "phrase_markers": {
+    "lab05-05": [
       {
-        "source": "../production-batch/assets/windows-05-06.mp4",
-        "start": 183,
-        "seconds": 5,
-        "hold": 0,
-        "focus": [
-          1056,
-          280,
-          864,
-          486
-        ]
+        "phrase": "finds the latest user question",
+        "rect": [
+          240,
+          1000,
+          1032,
+          84
+        ],
+        "seconds": 4
       },
       {
-        "source": "../production-batch/assets/windows-05-06.mp4",
-        "start": 219,
-        "seconds": 7,
-        "hold": 18
+        "phrase": "whose term expression",
+        "rect": [
+          175,
+          115,
+          650,
+          115
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "static behavioral rules in Instructions",
+        "rect": [
+          330,
+          597,
+          640,
+          49
+        ],
+        "seconds": 3
+      },
+      {
+        "phrase": "serializes recalled case content",
+        "rect": [
+          262,
+          155,
+          1300,
+          335
+        ],
+        "seconds": 3
+      },
+      {
+        "phrase": "treat the case as a hypothesis",
+        "rect": [
+          215,
+          484,
+          1590,
+          133
+        ],
+        "seconds": 6
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

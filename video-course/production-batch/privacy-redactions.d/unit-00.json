@@ -1,0 +1,20 @@
+{
+ "sources": {
+  ".build/orientation-repo.mp4": [
+   {
+    "start": 0,
+    "end": 24.6,
+    "rect": [
+     150,
+     312,
+     1200,
+     78
+    ],
+    "reason": "Stale latest-commit line (commit age and count); the public repository is behind the course code"
+   }
+  ],
+  "production-batch/assets/pickups-v2/aspire-dashboard-resources-dark.mp4": [],
+  "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4": []
+ },
+ "cuts": {}
+}

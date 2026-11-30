@@ -1,9 +1,12 @@
-# Optional Lab 17 — an observation becomes a reviewed regression
+# Lab 17 storyboard (re-cut 2026-11-27)
 
-Outcome: follow the engineering feedback path in code and turn a real course failure into a proposed regression. This is a preparation lab; no generated Foundry Insight is claimed.
+Generated from shooting-script.md; the edit ranges actually rendered are in output/timeline.json.
 
-1. Recall ASSERT's measured behavior. Distinguish operational health, observed agent decisions, and hypotheses about improvement.
-2. Use a real course failure: Security consultation hit a 10-second caller timeout while a specialist needed a larger budget. Inspect correlated evidence and the reviewed timeout regression test. Do not label this a Foundry-generated finding.
-3. Inspect tools/FoundryInsights: existing monitors/findings only, pagination, unique IDs, expanded details, complete:false on partial failure. No monitoring creation or proposed patch execution.
-4. Explain required representative telemetry and sensitive-content export decision. Missing monitors or empty findings are not health evidence. Current connected toolset has no agent_insights_get; historical zero monitors are historical, not this session's verified inventory.
-5. Exercise: propose a concrete requirement and held-out case, review intervention, rerun and compare. No automatic promotion, policy change, deployment or publication.
+| Scene | Title | Picture |
+|---|---|---|
+| 01 | Lab 17: what Insights returned | Title card, real monitor listing with zero monitors, package reference. |
+| 02 | The reader keeps partial results honest | Real reader source with moving highlights, then the real missing-monitor run. |
+| 03 | Observation, hypothesis, intervention | Loop card, then the real failed consultation and the later successful one from Lab 11. |
+| 04 | Pin the explanation with two tests | Real test source, both tests with their assertions visible. |
+| 05 | Validate, and name the limits | Real test run output with moving highlights. |
+| 06 | Pause and close the loop | Exercise card with the five questions. |

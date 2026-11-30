@@ -1,70 +1,128 @@
 {
-  "lab16-01": [
-    {
-      "source": "../production-batch/assets/windows-16-17.mp4",
-      "start": 30,
-      "seconds": 5,
-      "hold": 17
-    },
-    {
-      "source": "../production-batch/assets/windows-02-03.mp4",
-      "start": 418,
-      "seconds": 4,
-      "hold": 11
-    }
-  ],
-  "lab16-02": [
-    {
-      "source": "../production-batch/assets/windows-16-17.mp4",
-      "start": 30,
-      "seconds": 5,
-      "hold": 19
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 380,
-      "seconds": 6,
-      "hold": 10
-    }
-  ],
-  "lab16-03": [
-    {
-      "source": "../production-batch/assets/windows-16-17.mp4",
-      "start": 44,
-      "seconds": 4,
-      "hold": 5
-    },
-    {
-      "source": "../production-batch/assets/windows-16-17.mp4",
-      "start": 60,
-      "seconds": 5,
-      "hold": 4
-    },
-    {
-      "source": "../production-batch/assets/windows-16-17.mp4",
-      "start": 70,
-      "seconds": 8,
-      "hold": 19
-    }
-  ],
-  "lab16-04": [
-    {
-      "source": "../production-batch/assets/windows-16-17.mp4",
-      "start": 99,
-      "seconds": 5,
-      "hold": 10
-    },
-    {
-      "source": "../production-batch/assets/windows-16-17.mp4",
-      "start": 43,
-      "seconds": 5,
-      "hold": 19
-    }
-  ],
-  "lab16-05": [
-    {
-      "source": "assets/exercise.png",
-      "seconds": 40
-    }
-  ]
+ "lab16-01": [
+  {
+   "source": "assets/title.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/manifest-1.png",
+   "seconds": 4,
+   "narration_anchor": "A Foundry routine pairs"
+  },
+  {
+   "source": "assets/ext-list.png",
+   "seconds": 4,
+   "narration_anchor": "The commands come from"
+  },
+  {
+   "source": "assets/help-1.png",
+   "seconds": 4,
+   "narration_anchor": "Its help text says"
+  },
+  {
+   "source": "assets/help-2.png",
+   "seconds": 4,
+   "narration_anchor": "it lists the verbs"
+  },
+  {
+   "source": "assets/scope.png",
+   "seconds": 8,
+   "narration_anchor": "One thing up front"
+  }
+ ],
+ "lab16-02": [
+  {
+   "source": "assets/manifest-1.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/manifest-2.png",
+   "seconds": 4,
+   "narration_anchor": "The action invokes"
+  },
+  {
+   "source": "assets/manifest-3.png",
+   "seconds": 4,
+   "narration_anchor": "The input is the stored prompt"
+  },
+  {
+   "source": "assets/hosted-tools.png",
+   "seconds": 8,
+   "narration_anchor": "Enforcement is the deployed composition"
+  }
+ ],
+ "lab16-03": [
+  {
+   "source": "assets/script-1.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/script-2.png",
+   "seconds": 4,
+   "narration_anchor": "Otherwise it fills"
+  },
+  {
+   "source": "assets/script-3.png",
+   "seconds": 4,
+   "narration_anchor": "it always passes"
+  },
+  {
+   "source": "assets/whatif-1.png",
+   "seconds": 4,
+   "narration_anchor": "Now the real dry run"
+  },
+  {
+   "source": "assets/whatif-2.png",
+   "seconds": 8,
+   "narration_anchor": "Then pass a time in the past"
+  }
+ ],
+ "lab16-04": [
+  {
+   "source": "assets/show-1.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/show-2.png",
+   "seconds": 4,
+   "narration_anchor": "Asking A Z D for a Foundry token"
+  },
+  {
+   "source": "assets/show-3.png",
+   "seconds": 4,
+   "narration_anchor": "That is where an unattended helper"
+  },
+  {
+   "source": "assets/target.png",
+   "seconds": 8,
+   "narration_anchor": "There is a second finding"
+  }
+ ],
+ "lab16-05": [
+  {
+   "source": "assets/runbook-1.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/runbook-2.png",
+   "seconds": 4,
+   "narration_anchor": "For a rehearsal"
+  },
+  {
+   "source": "assets/runbook-3.png",
+   "seconds": 8,
+   "narration_anchor": "Enable only"
+  }
+ ],
+ "lab16-06": [
+  {
+   "source": "assets/exercise.png",
+   "seconds": 10
+  },
+  {
+   "source": "assets/questions.png",
+   "seconds": 10,
+   "narration_anchor": "Then investigate five questions"
+  }
+ ]
 }

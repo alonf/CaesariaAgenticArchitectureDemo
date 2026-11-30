@@ -1,89 +1,269 @@
 {
-  "lab14-01": [
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 380,
-      "seconds": 7,
-      "hold": 14
-    },
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 28,
-      "seconds": 10,
-      "hold": 9
-    }
-  ],
-  "lab14-02": [
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 28,
-      "seconds": 12,
-      "hold": 12
-    },
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 275,
-      "seconds": 10,
-      "hold": 10
-    }
-  ],
-  "lab14-03": [
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 180,
-      "seconds": 7
-    },
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 190,
-      "seconds": 9,
-      "hold": 20
-    }
-  ],
-  "lab14-04": [
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 315,
-      "seconds": 4,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 322,
-      "seconds": 7,
-      "hold": 9
-    },
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 334,
-      "seconds": 6,
-      "hold": 12
-    }
-  ],
-  "lab14-05": [
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 345,
-      "seconds": 8,
-      "hold": 6
-    },
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 154,
-      "seconds": 7,
-      "hold": 4
-    },
-    {
-      "source": "../production-batch/assets/windows-14-evaluation.mp4",
-      "start": 170,
-      "seconds": 2,
-      "hold": 24
-    }
-  ],
-  "lab14-06": [
-    {
-      "source": "assets/exercise.png",
-      "seconds": 43
-    }
-  ]
+ "lab14-01": [
+  {
+   "source": "assets/title.png",
+   "seconds": 5
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 384,
+   "seconds": 2,
+   "crop": [
+    1800,
+    152,
+    2040,
+    1148
+   ],
+   "narration_anchor": "How do we check that behavior"
+  },
+  {
+   "source": "assets/v2-base-checks.png",
+   "seconds": 4,
+   "narration_anchor": "Deterministic checks over live runs"
+  },
+  {
+   "source": "assets/v2-base-judge.png",
+   "seconds": 4,
+   "narration_anchor": "A model judge scores"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 280,
+   "seconds": 2,
+   "crop": [
+    140,
+    200,
+    2560,
+    1440
+   ],
+   "narration_anchor": "The judge here runs through ASSERT"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 386,
+   "seconds": 2,
+   "crop": [
+    1800,
+    152,
+    2040,
+    1148
+   ],
+   "narration_anchor": "This lesson runs two reviewed cases"
+  }
+ ],
+ "lab14-02": [
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 40,
+   "seconds": 2,
+   "crop": [
+    180,
+    192,
+    3340,
+    1879
+   ]
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 280,
+   "seconds": 2,
+   "crop": [
+    140,
+    200,
+    2560,
+    1440
+   ],
+   "narration_anchor": "The baseline is the real"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-terminal-error-v2-framed.mp4",
+   "start": 6.0,
+   "seconds": 8.0,
+   "narration_anchor": "Here is the real run"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-terminal-error-v2-framed.mp4",
+   "start": 81.5,
+   "seconds": 5.0,
+   "narration_anchor": "About a minute later"
+  }
+ ],
+ "lab14-03": [
+  {
+   "source": "assets/v2-error-banner.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/v2-error-row.png",
+   "seconds": 4,
+   "narration_anchor": "There is one row"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-report-error-v2.mp4",
+   "start": 12.6,
+   "seconds": 4.0,
+   "narration_anchor": "Expand it"
+  },
+  {
+   "source": "assets/v2-error-open.png",
+   "seconds": 4,
+   "narration_anchor": "the deterministic checks passed"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-report-error-v2.mp4",
+   "start": 18.9,
+   "seconds": 4.0,
+   "narration_anchor": "Now expand raw scores"
+  },
+  {
+   "source": "assets/v2-error-raw.png",
+   "seconds": 4,
+   "narration_anchor": "Scores is an empty list"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-terminal-log-v2-framed.mp4",
+   "start": 7.0,
+   "seconds": 6.0,
+   "narration_anchor": "So print the end of the run log"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-terminal-run-v2-framed.mp4",
+   "start": 4.5,
+   "seconds": 9.5,
+   "narration_anchor": "The lab notes include a small wrapper"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-terminal-run-v2-framed.mp4",
+   "start": 178.0,
+   "seconds": 5.0,
+   "narration_anchor": "Pass, pass, fail, pass"
+  }
+ ],
+ "lab14-04": [
+  {
+   "source": "assets/v2-final-table-pass.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/v2-final-table-fail.png",
+   "seconds": 4,
+   "narration_anchor": "For forgotten override"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-report-final-v2.mp4",
+   "start": 20.3,
+   "seconds": 4.0,
+   "narration_anchor": "Expand that row"
+  },
+  {
+   "source": "assets/v2-base-checks.png",
+   "seconds": 4,
+   "narration_anchor": "The deterministic check names"
+  },
+  {
+   "source": "assets/v2-base-answer.png",
+   "seconds": 4,
+   "narration_anchor": "In its answer"
+  },
+  {
+   "source": "assets/v2-base-judge.png",
+   "seconds": 4,
+   "narration_anchor": "The judge explains its verdict"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-report-final-v2.mp4",
+   "start": 40.2,
+   "seconds": 4.0,
+   "narration_anchor": "Expand raw scores and observations"
+  },
+  {
+   "source": "assets/v2-base-raw.png",
+   "seconds": 4,
+   "narration_anchor": "the judge status is ok"
+  },
+  {
+   "source": "assets/v2-final-judge-model.png",
+   "seconds": 4,
+   "narration_anchor": "Keep two cautions"
+  },
+  {
+   "source": "assets/v2-final-table-fail.png",
+   "seconds": 4,
+   "narration_anchor": "And this comparison adds"
+  },
+  {
+   "source": "assets/v2-base-markdown.png",
+   "seconds": 4,
+   "narration_anchor": "The asterisks and pound signs"
+  }
+ ],
+ "lab14-05": [
+  {
+   "source": "../production-batch/assets/windows-14-report-final-v2.mp4",
+   "start": 71.2,
+   "seconds": 4.0
+  },
+  {
+   "source": "assets/v2-gov-evidence.png",
+   "seconds": 4,
+   "narration_anchor": "cites the seeded work order"
+  },
+  {
+   "source": "assets/v2-gov-tools.png",
+   "seconds": 4,
+   "narration_anchor": "Its completed tools include"
+  },
+  {
+   "source": "assets/v2-gov-recommend.png",
+   "seconds": 4,
+   "narration_anchor": "It recommends a controlled next step"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 160,
+   "seconds": 2,
+   "crop": [
+    140,
+    200,
+    2200,
+    1238
+   ],
+   "narration_anchor": "How was this evidence collected"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 161.5,
+   "seconds": 0.5,
+   "crop": [
+    440,
+    880,
+    2200,
+    1238
+   ],
+   "narration_anchor": "For each question"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 169.5,
+   "seconds": 0.6,
+   "crop": [
+    200,
+    1000,
+    2000,
+    1125
+   ],
+   "narration_anchor": "The checks function then inspects"
+  }
+ ],
+ "lab14-06": [
+  {
+   "source": "assets/exercise.png",
+   "seconds": 5
+  },
+  {
+   "source": "assets/questions.png",
+   "seconds": 5,
+   "narration_anchor": "Then investigate three questions"
+  }
+ ]
 }

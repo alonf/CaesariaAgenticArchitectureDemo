@@ -1,0 +1,826 @@
+{
+ "note": "From the every-frame sweep of all raw recordings, 2026-11-27. Times are source presentation timestamps.",
+ "sources": {
+  "unit-01-deterministic-foundation/assets/mac-main.mp4": [
+   {
+    "start": 69.8,
+    "end": 96.8,
+    "rect": [
+     365,
+     0,
+     155,
+     80
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 95.8,
+    "end": 123.0,
+    "rect": [
+     365,
+     495,
+     155,
+     35
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 155.9,
+    "end": 163.9,
+    "rect": [
+     365,
+     495,
+     155,
+     35
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 163.2,
+    "end": 165.8,
+    "rect": [
+     365,
+     0,
+     155,
+     80
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 164.8,
+    "end": 208.8,
+    "rect": [
+     365,
+     495,
+     155,
+     35
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 207.8,
+    "end": 219.0,
+    "rect": [
+     365,
+     450,
+     155,
+     35
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 207.8,
+    "end": 219.0,
+    "rect": [
+     365,
+     1000,
+     155,
+     35
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 69.8,
+    "end": 123.0,
+    "rect": [
+     0,
+     945,
+     55,
+     60
+    ],
+    "reason": "editor account avatar (no mask exists for this source)"
+   },
+   {
+    "start": 155.9,
+    "end": 219.0,
+    "rect": [
+     0,
+     945,
+     55,
+     60
+    ],
+    "reason": "editor account avatar (no mask exists for this source)"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/mac-editor.mp4": [
+   {
+    "start": 0,
+    "end": 24.2,
+    "rect": [
+     365,
+     65,
+     155,
+     90
+    ],
+    "reason": "terminal prompt with user and machine name"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/mac-foundry.mp4": [
+   {
+    "start": 41.2,
+    "end": 61.9,
+    "rect": [
+     380,
+     325,
+     750,
+     45
+    ],
+    "reason": "container registry hostname and image digest (existing mask covers only 24-56)"
+   },
+   {
+    "start": 43.7,
+    "end": 61.9,
+    "rect": [
+     1135,
+     280,
+     765,
+     40
+    ],
+    "reason": "real Foundry endpoint hostname in Deployment Details"
+   },
+   {
+    "start": 60.9,
+    "end": 79.2,
+    "rect": [
+     365,
+     68,
+     155,
+     85
+    ],
+    "reason": "terminal prompt with user and machine name (existing masks cover only 64-74)"
+   },
+   {
+    "start": 78.2,
+    "end": 180.0,
+    "rect": [
+     0,
+     0,
+     1920,
+     92
+    ],
+    "reason": "Safari tab strip showing titles of other sites and sign-in pages"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/mac-proof.mp4": [
+   {
+    "start": 19.0,
+    "end": 53.9,
+    "rect": [
+     0,
+     0,
+     1920,
+     92
+    ],
+    "reason": "Safari tab strip showing titles of other sites and sign-in pages"
+   },
+   {
+    "start": 114.9,
+    "end": 240.0,
+    "rect": [
+     0,
+     0,
+     1920,
+     92
+    ],
+    "reason": "Safari tab strip showing titles of other sites and sign-in pages"
+   },
+   {
+    "start": 89.5,
+    "end": 105.7,
+    "rect": [
+     365,
+     540,
+     155,
+     35
+    ],
+    "reason": "terminal prompt with user and machine name (existing mask at this row ends at 90 s)"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/windows-screen.mp4": [
+   {
+    "start": 93.8,
+    "end": 96.6,
+    "rect": [
+     570,
+     45,
+     810,
+     450
+    ],
+    "reason": "IDE Quick Open list with rows showing user-profile paths (user/machine name)"
+   },
+   {
+    "start": 110.4,
+    "end": 112.5,
+    "rect": [
+     570,
+     45,
+     810,
+     450
+    ],
+    "reason": "IDE Quick Open list with rows showing user-profile paths (user/machine name)"
+   },
+   {
+    "start": 125.1,
+    "end": 127.3,
+    "rect": [
+     570,
+     45,
+     810,
+     450
+    ],
+    "reason": "IDE Quick Open list with rows showing user-profile paths (user/machine name)"
+   },
+   {
+    "start": 140.4,
+    "end": 142.6,
+    "rect": [
+     570,
+     45,
+     810,
+     450
+    ],
+    "reason": "IDE Quick Open list with rows showing user-profile paths (user/machine name)"
+   },
+   {
+    "start": 235.9,
+    "end": 237.9,
+    "rect": [
+     570,
+     45,
+     810,
+     450
+    ],
+    "reason": "IDE Quick Open list with rows showing user-profile paths (user/machine name)"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/windows-orientation.mp4": [
+   {
+    "start": 0,
+    "end": 16.1,
+    "rect": [
+     0,
+     1040,
+     1920,
+     40
+    ],
+    "reason": "editor status bar with cloud profile identifier (this source has no bottom-strip mask)"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/mac-reset.mp4": [
+   {
+    "start": 52.2,
+    "end": 59.8,
+    "rect": [
+     300,
+     445,
+     240,
+     40
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 52.2,
+    "end": 59.8,
+    "rect": [
+     300,
+     995,
+     240,
+     40
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 58.5,
+    "end": 60.4,
+    "rect": [
+     300,
+     0,
+     300,
+     35
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 59.4,
+    "end": 90.0,
+    "rect": [
+     340,
+     490,
+     240,
+     40
+    ],
+    "reason": "terminal prompt with user and machine name"
+   },
+   {
+    "start": 52.2,
+    "end": 90.0,
+    "rect": [
+     0,
+     950,
+     60,
+     60
+    ],
+    "reason": "editor account avatar (no mask exists for this source)"
+   }
+  ],
+  "production-batch/assets/windows-02-03.mp4": [
+   {
+    "start": 594.2,
+    "end": 595.6,
+    "rect": [
+     570,
+     0,
+     790,
+     480
+    ],
+    "reason": "IDE Quick Open list with rows containing user-profile paths"
+   },
+   {
+    "start": 361.4,
+    "end": 375.4,
+    "rect": [
+     1525,
+     70,
+     55,
+     45
+    ],
+    "reason": "browser account avatar at shifted position (window not maximized, outside the fixed corner mask)"
+   },
+   {
+    "start": 791.2,
+    "end": 801.9,
+    "rect": [
+     1525,
+     70,
+     55,
+     45
+    ],
+    "reason": "browser account avatar at shifted position (window not maximized, outside the fixed corner mask)"
+   },
+   {
+    "start": 800.8,
+    "end": 801.9,
+    "rect": [
+     1680,
+     35,
+     70,
+     50
+    ],
+    "reason": "browser account avatar ghost during maximize animation"
+   }
+  ],
+  "production-batch/assets/windows-03-06.mp4": [
+   {
+    "start": 165.5,
+    "end": 167.2,
+    "rect": [
+     575,
+     0,
+     775,
+     480
+    ],
+    "reason": "VS Code Quick Open list with a row showing a user-profile path (user/machine name)"
+   },
+   {
+    "start": 199.4,
+    "end": 200.9,
+    "rect": [
+     575,
+     0,
+     775,
+     480
+    ],
+    "reason": "VS Code Quick Open list with a row showing a user-profile path (user/machine name)"
+   },
+   {
+    "start": 208.2,
+    "end": 209.7,
+    "rect": [
+     575,
+     0,
+     775,
+     480
+    ],
+    "reason": "VS Code Quick Open list with a row showing a user-profile path (user/machine name)"
+   },
+   {
+    "start": 610.0,
+    "end": 611.9,
+    "rect": [
+     575,
+     0,
+     775,
+     480
+    ],
+    "reason": "VS Code Quick Open list with a row showing a user-profile path (user/machine name)"
+   },
+   {
+    "start": 220.8,
+    "end": 240.9,
+    "rect": [
+     1520,
+     68,
+     60,
+     50
+    ],
+    "reason": "browser account avatar outside the pre-masked corner (browser window un-maximized)"
+   },
+   {
+    "start": 239.9,
+    "end": 241.2,
+    "rect": [
+     1488,
+     28,
+     60,
+     50
+    ],
+    "reason": "browser account avatar outside the pre-masked corner (browser window moved before full screen)"
+   }
+  ],
+  "production-batch/assets/windows-05-06.mp4": [
+   {
+    "start": 257.8,
+    "end": 259.8,
+    "rect": [
+     575,
+     0,
+     775,
+     480
+    ],
+    "reason": "VS Code Quick Open list with a row showing a user-profile path (user/machine name)"
+   },
+   {
+    "start": 488.2,
+    "end": 489.8,
+    "rect": [
+     575,
+     0,
+     775,
+     480
+    ],
+    "reason": "VS Code Quick Open list with a row showing a user-profile path (user/machine name) (row partially clipped at list bottom but readable)"
+   },
+   {
+    "start": 509.9,
+    "end": 511.4,
+    "rect": [
+     575,
+     0,
+     775,
+     480
+    ],
+    "reason": "precautionary: VS Code Quick Open recent-files list; user-profile-path row is just below the visible rows in the kept frame"
+   }
+  ],
+  "production-batch/assets/windows-09-10.mp4": [
+   {
+    "start": 273.6,
+    "end": 330.6,
+    "rect": [
+     245,
+     110,
+     520,
+     395
+    ],
+    "reason": "IDE Open File dialog navigation pane: mapped network drives showing home-network server/machine host names and personal share names"
+   }
+  ],
+  ".build/orientation-code.mp4": [
+   {
+    "start": 45.7,
+    "end": 57.0,
+    "rect": [
+     580,
+     45,
+     800,
+     480
+    ],
+    "reason": "IDE Quick Open list with rows showing user-profile paths (user/machine name)"
+   }
+  ],
+  ".build/orientation-foundry.mp4": [
+   {
+    "start": 14.5,
+    "end": 26.4,
+    "rect": [
+     60,
+     33,
+     1600,
+     38
+    ],
+    "reason": "portal address with environment identifiers (existing mask ends at 15 s; page stays until 25.9)"
+   },
+   {
+    "start": 14.5,
+    "end": 26.4,
+    "rect": [
+     860,
+     450,
+     850,
+     45
+    ],
+    "reason": "real project and model endpoint hostnames (existing mask ends at 15 s)"
+   },
+   {
+    "start": 25.4,
+    "end": 72.8,
+    "rect": [
+     205,
+     26,
+     270,
+     24
+    ],
+    "reason": "subscription display name under the project name"
+   },
+   {
+    "start": 59.0,
+    "end": 72.8,
+    "rect": [
+     1290,
+     335,
+     215,
+     115
+    ],
+    "reason": "Entra agent identity and blueprint object IDs"
+   },
+   {
+    "start": 59.0,
+    "end": 72.8,
+    "rect": [
+     650,
+     652,
+     350,
+     34
+    ],
+    "reason": "real Foundry endpoint hostname"
+   }
+  ],
+  ".build/vscode-values.mp4": [
+   {
+    "start": 35.6,
+    "end": 45.9,
+    "rect": [
+     570,
+     0,
+     780,
+     475
+    ],
+    "reason": "VS Code Quick Open recently-opened list with 3 rows whose paths are under the Windows user profile (user/machine name)"
+   },
+   {
+    "start": 330.2,
+    "end": 340.3,
+    "rect": [
+     570,
+     0,
+     780,
+     475
+    ],
+    "reason": "VS Code Quick Open recently-opened list with 3 rows whose paths are under the Windows user profile (user/machine name)"
+   }
+  ]
+ },
+ "cuts": {
+  "unit-01-deterministic-foundation/assets/mac-main.mp4": [
+   {
+    "start": 24.6,
+    "end": 25.4,
+    "reason": "Aspire console-log stack trace with user home-directory paths (during a transition)"
+   },
+   {
+    "start": 40.0,
+    "end": 45.4,
+    "reason": "Safari address-bar dropdown with private content (favorites, suggestions, history incl. other sites and sign-in entries)"
+   },
+   {
+    "start": 69.8,
+    "end": 71.0,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   },
+   {
+    "start": 122.2,
+    "end": 123.0,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   },
+   {
+    "start": 156.0,
+    "end": 157.2,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   },
+   {
+    "start": 218.2,
+    "end": 218.9,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/mac-foundry.mp4": [
+   {
+    "start": 78.2,
+    "end": 79.0,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/mac-proof.mp4": [
+   {
+    "start": 19.0,
+    "end": 19.9,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   },
+   {
+    "start": 52.9,
+    "end": 54.1,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   },
+   {
+    "start": 114.9,
+    "end": 115.8,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/windows-screen.mp4": [
+   {
+    "start": 34.5,
+    "end": 36.3,
+    "reason": "address-bar dropdown with private content (recent searches / work file results)"
+   },
+   {
+    "start": 74.2,
+    "end": 75.9,
+    "reason": "address-bar dropdown with private content (recent searches / work file results)"
+   },
+   {
+    "start": 206.9,
+    "end": 208.0,
+    "reason": "address-bar dropdown with private content (recent searches / work file results)"
+   },
+   {
+    "start": 35.4,
+    "end": 41.6,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   },
+   {
+    "start": 75.0,
+    "end": 76.6,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   },
+   {
+    "start": 207.2,
+    "end": 214.7,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/windows-orientation.mp4": [
+   {
+    "start": 61.1,
+    "end": 62.7,
+    "reason": "address-bar dropdown with private content (recent searches / work file results); then localhost suggestions that include a login URL carrying a token"
+   }
+  ],
+  "unit-01-deterministic-foundation/assets/mac-reset.mp4": [
+   {
+    "start": 29.9,
+    "end": 35.3,
+    "reason": "Safari address-bar dropdown with private content (favorites, suggestions, history incl. other sites and sign-in entries)"
+   },
+   {
+    "start": 52.1,
+    "end": 52.8,
+    "reason": "window-slide transition; shell prompt / tab strip at shifted position (not covered by static masks; not every transition frame read at full resolution)"
+   }
+  ],
+  "production-batch/assets/windows-02-03.mp4": [
+   {
+    "start": 31.4,
+    "end": 32.6,
+    "reason": "address-bar dropdown with private content (recent searches, work file results, copied-text suggestion)"
+   },
+   {
+    "start": 420.8,
+    "end": 422.0,
+    "reason": "address-bar dropdown with private content (recent searches, work file results)"
+   },
+   {
+    "start": 501.2,
+    "end": 502.2,
+    "reason": "address-bar dropdown with private content (recent searches, work file results)"
+   },
+   {
+    "start": 838.7,
+    "end": 849.6,
+    "reason": "browser new-tab page: personal favorites bar, top-site shortcuts, home-location weather, external news feed"
+   },
+   {
+    "start": 31.8,
+    "end": 33.6,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   },
+   {
+    "start": 421.2,
+    "end": 422.6,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   },
+   {
+    "start": 501.4,
+    "end": 503.0,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   }
+  ],
+  "production-batch/assets/windows-11-12.mp4": [
+   {
+    "start": 23.6,
+    "end": 25.0,
+    "reason": "address-bar dropdown with personal recent searches (private); first faint fade-in frame at 23.9, replaced by localhost suggestions at 24.7"
+   },
+   {
+    "start": 24.2,
+    "end": 25.9,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   }
+  ],
+  "production-batch/assets/windows-14-evaluation.mp4": [
+   {
+    "start": 172.4,
+    "end": 175.1,
+    "reason": "browser new-tab page (news feed, favorites, weather) - already covered by the existing 172.5-176 full-frame mask"
+   },
+   {
+    "start": 249.5,
+    "end": 250.5,
+    "reason": "address-bar dropdown with private content (recent searches / work file results)"
+   },
+   {
+    "start": 249.7,
+    "end": 251.1,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   }
+  ],
+  "production-batch/assets/windows-15b-durable.mp4": [
+   {
+    "start": 494.6,
+    "end": 495.6,
+    "reason": "Edge address-bar dropdown listing personal recent searches and Microsoft 365 work file results"
+   },
+   {
+    "start": 494.8,
+    "end": 496.2,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   }
+  ],
+  ".build/director-live.mp4": [
+   {
+    "start": 68.9,
+    "end": 69.9,
+    "reason": "address-bar dropdown with private content (recent searches / work file results)"
+   },
+   {
+    "start": 69.1,
+    "end": 70.3,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   }
+  ],
+  ".build/vscode-values.mp4": [
+   {
+    "start": 56.6,
+    "end": 65.8,
+    "reason": "browser address-bar dropdown with personal recent searches and Microsoft 365 work file results"
+   },
+   {
+    "start": 65.6,
+    "end": 66.6,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   }
+  ],
+  ".build/vs-values.mp4": [
+   {
+    "start": 196.0,
+    "end": 196.8,
+    "reason": "browser address-bar dropdown with personal recent searches and Microsoft 365 work file results"
+   },
+   {
+    "start": 203.7,
+    "end": 205.0,
+    "reason": "browser address-bar dropdown with personal recent searches and Microsoft 365 work file results"
+   },
+   {
+    "start": 474.2,
+    "end": 475.0,
+    "reason": "browser address-bar dropdown with personal recent searches and Microsoft 365 work file results (includes opaque fade-in frame)"
+   },
+   {
+    "start": 196.6,
+    "end": 197.7,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   },
+   {
+    "start": 204.8,
+    "end": 205.7,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   },
+   {
+    "start": 474.8,
+    "end": 489.2,
+    "reason": "Address-bar dropdown (benign, cosmetic)"
+   }
+  ]
+ }
+}

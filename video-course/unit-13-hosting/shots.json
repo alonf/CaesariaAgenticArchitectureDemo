@@ -1,112 +1,243 @@
 {
-  "lab13-01": [
-    {
-      "source": "../unit-00-agentic-csharp/assets/deck-13.png",
-      "seconds": 17
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 40,
-      "seconds": 5,
-      "hold": 15
-    }
-  ],
-  "lab13-02": [
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 34,
-      "seconds": 4,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 46,
-      "seconds": 4,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 86,
-      "seconds": 7,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 95,
-      "seconds": 7,
-      "hold": 17
-    }
-  ],
-  "lab13-03": [
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 280,
-      "seconds": 4,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 310,
-      "seconds": 3,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 400,
-      "seconds": 7,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 408,
-      "seconds": 11,
-      "hold": 18
-    }
-  ],
-  "lab13-04": [
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 408,
-      "seconds": 12,
-      "hold": 27
-    }
-  ],
-  "lab13-05": [
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 366,
-      "seconds": 3,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 380,
-      "seconds": 5,
-      "hold": 7
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 389,
-      "seconds": 2,
-      "hold": 3
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 434,
-      "seconds": 4,
-      "hold": 2
-    },
-    {
-      "source": "../production-batch/assets/windows-13-hosting.mp4",
-      "start": 442,
-      "seconds": 7,
-      "hold": 25
-    }
-  ],
-  "lab13-06": [
-    {
-      "source": "assets/exercise.png",
-      "seconds": 44
-    }
-  ]
+ "lab13-01": [
+  {
+   "source": "assets/title.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/compare-1.png",
+   "seconds": 4,
+   "narration_anchor": "Hosting changes where"
+  },
+  {
+   "source": "assets/compare-2.png",
+   "seconds": 4,
+   "narration_anchor": "A habitat is"
+  },
+  {
+   "source": "assets/compare-3.png",
+   "seconds": 4,
+   "narration_anchor": "A toolbox is"
+  },
+  {
+   "source": "assets/compare-4.png",
+   "seconds": 4,
+   "narration_anchor": "Work IQ is one such tool"
+  },
+  {
+   "source": "assets/compare-5.png",
+   "seconds": 8,
+   "narration_anchor": "Hosted agents, toolboxes and Work IQ are preview"
+  }
+ ],
+ "lab13-02": [
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 5.6,
+   "seconds": 5.6
+  },
+  {
+   "source": "assets/z-dialog.png",
+   "seconds": 4,
+   "narration_anchor": "It lists one change"
+  },
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 23.0,
+   "seconds": 1.3,
+   "narration_anchor": "Confirm."
+  },
+  {
+   "source": "assets/z-ready.png",
+   "seconds": 4,
+   "narration_anchor": "The banner reports"
+  },
+  {
+   "source": "assets/z-nowplaying.png",
+   "seconds": 8,
+   "narration_anchor": "One caution"
+  }
+ ],
+ "lab13-03": [
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 45.6,
+   "seconds": 5.5
+  },
+  {
+   "source": "assets/z-local-badge.png",
+   "seconds": 4,
+   "narration_anchor": "The badge says"
+  },
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 57.1,
+   "seconds": 4.2,
+   "narration_anchor": "Ask about"
+  },
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 71.8,
+   "seconds": 5.0,
+   "narration_anchor": "This is a real model call"
+  },
+  {
+   "source": "assets/z-local-answer-1.png",
+   "seconds": 4,
+   "narration_anchor": "The answer names"
+  },
+  {
+   "source": "assets/z-local-answer-2.png",
+   "seconds": 4,
+   "narration_anchor": "It also cites"
+  },
+  {
+   "source": "assets/z-local-trace.png",
+   "seconds": 8,
+   "narration_anchor": "The capability trace"
+  }
+ ],
+ "lab13-04": [
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 98.9,
+   "seconds": 3.2
+  },
+  {
+   "source": "assets/z-habitat-local.png",
+   "seconds": 4,
+   "narration_anchor": "Local, Aspire is selected"
+  },
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 107.1,
+   "seconds": 4.0,
+   "narration_anchor": "Now select Foundry Hosted",
+   "focus": [
+    150,
+    560,
+    924,
+    520
+   ]
+  },
+  {
+   "source": "assets/z-habitat-hosted.png",
+   "seconds": 8,
+   "narration_anchor": "the label in the corner"
+  }
+ ],
+ "lab13-05": [
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 124.4,
+   "seconds": 3.0
+  },
+  {
+   "source": "assets/z-hosted-badge.png",
+   "seconds": 4,
+   "narration_anchor": "the badge now says"
+  },
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 132.2,
+   "seconds": 4.6,
+   "narration_anchor": "Ask the same question"
+  },
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 148.9,
+   "seconds": 4.0,
+   "narration_anchor": "Read the hosted answer"
+  },
+  {
+   "source": "assets/z-hosted-answer.png",
+   "seconds": 4,
+   "narration_anchor": "It says"
+  },
+  {
+   "source": "assets/z-hosted-footer.png",
+   "seconds": 4,
+   "narration_anchor": "The footer is careful"
+  },
+  {
+   "source": "assets/z-hosted-wide.png",
+   "seconds": 8,
+   "narration_anchor": "Meanwhile the map"
+  }
+ ],
+ "lab13-06": [
+  {
+   "source": "assets/cli-agent-1.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/cli-agent-2.png",
+   "seconds": 4,
+   "narration_anchor": "The container speaks"
+  },
+  {
+   "source": "assets/cli-agent-3.png",
+   "seconds": 4,
+   "narration_anchor": "And one environment setting"
+  },
+  {
+   "source": "assets/cli-toolbox-1.png",
+   "seconds": 4,
+   "narration_anchor": "Next, ask that toolbox"
+  },
+  {
+   "source": "assets/cli-toolbox-2.png",
+   "seconds": 4,
+   "narration_anchor": "The tools list call fails"
+  },
+  {
+   "source": "assets/cli-call-1.png",
+   "seconds": 4,
+   "narration_anchor": "Finally, a direct call"
+  },
+  {
+   "source": "assets/cli-call-2.png",
+   "seconds": 4,
+   "narration_anchor": "The cloud Hub reports"
+  },
+  {
+   "source": "../production-batch/assets/windows-13-hosting-v2.mp4",
+   "start": 163.6,
+   "seconds": 6.8,
+   "narration_anchor": "Return the habitat to Local",
+   "focus": [
+    150,
+    560,
+    924,
+    520
+   ]
+  }
+ ],
+ "lab13-07": [
+  {
+   "source": "assets/code-toolbox.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/code-tools.png",
+   "seconds": 4,
+   "narration_anchor": "The agent's own tool list"
+  },
+  {
+   "source": "assets/code-protocol.png",
+   "seconds": 8,
+   "narration_anchor": "Last, Add Foundry Responses"
+  }
+ ],
+ "lab13-08": [
+  {
+   "source": "assets/exercise.png",
+   "seconds": 10
+  },
+  {
+   "source": "assets/questions.png",
+   "seconds": 10,
+   "narration_anchor": "Then investigate four questions"
+  }
+ ]
 }

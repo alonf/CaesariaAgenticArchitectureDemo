@@ -14,9 +14,10 @@ already know the APIs, focus on the decisions, boundaries and evidence behind th
 ## 0. Orient yourself: code, framework, platform
 
 1. Open the [GitHub repository](https://github.com/alonf/CaesariaAgenticArchitectureDemo).
-   Read the README introduction and cumulative-stage section. In your local checkout locate
-   `Apps`, `Services`, `Contracts`, `Caesarea.AppHost`, `Tests` and `docs`. Pick one visible
-   component and identify its project. The recorded local baseline differs from remote main
+   At the repository root locate `Apps`, `Caesarea.AppHost`, `Contracts`, `Services`, `Tests` and
+   `docs`, then read the README section on the cumulative stages. Pick one visible component and
+   identify its project. The video crops the GitHub page to the folder structure because commit
+   dates and counts on that page change. The recorded local baseline differs from remote main
    until the release gate below is completed.
 2. Open [Your First Agent (C#)](https://learn.microsoft.com/en-us/agent-framework/get-started/your-first-agent?pivots=programming-language-csharp)
    and [Add Tools](https://learn.microsoft.com/en-us/agent-framework/get-started/add-tools?pivots=programming-language-csharp).
@@ -214,8 +215,10 @@ shows messages, arguments and results; it is not access to private model reasoni
 8. F5 finishes. Remove the ordinary breakpoint. Use **Detach VS Code** in Director.
    This is an attach session, not an IDE-launched server.
 
-**Timing:** keep the entire request under 100 seconds. The web client still has a 100-second
-attempt timeout while the agent is paused. Pause the *video* to study the code; do not hold a live
+**Timing:** keep the entire paused request short. The web client keeps its own timeout while the
+agent is paused. In the recorded build the browser gave up after 1 minute 40 seconds
+(`00:01:40` in the error message); current code in `Apps/CommandCenter.Web/Program.cs` uses longer
+budgets (190 s per attempt, 200 s total, 210 s client). Read the values in your own checkout. Pause the *video* to study the code; do not hold a live
 request through a long explanation. See recovery below if it expires.
 
 ## 5. Repeat in Visual Studio 2026
@@ -294,7 +297,7 @@ Submit one file location or source link per answer and one reproducible observat
 The merged source passed restore, format, build (zero errors/warnings), and 469 tests with four skips.
 Both IDEs attached to process 27972, stepped through Agent Creation and Function Tool, inspected
 returned model values, and detached without restarting the process. Long pauses caused the
-100-second web timeout; these were not successful browser requests. A **separate detached retry**
+web timeout of the recorded build (1 minute 40 seconds); these were not successful browser requests. A **separate detached retry**
 returned an answer with one tool call and two model round trips (UI correlation prefix `276e2fef4061`).
 The independent Hub check still reported On and override true at revision 3. The visible Director
 reset selected Deterministic and reapplied Lights On, producing revision 5. Your IDs and revisions

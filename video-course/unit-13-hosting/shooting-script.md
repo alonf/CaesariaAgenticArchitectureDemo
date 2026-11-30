@@ -1,33 +1,43 @@
-# Lab 13 — the habitat changes; evidence still matters
+# Lab 13 — hosting: local and Foundry habitats
 
-Real local Windows execution; baseline `59017d7`. Synthetic review narration. Holds are labelled.
+Fresh Windows take recorded 2026-11-27 with a clean, profile-less browser; code baseline `4e5a6d3`. Synthetic narration. Hosted agents, toolboxes and Work IQ are preview features. The hosted run completed but retrieved nothing through Work IQ; the lesson says so. Terminal-style cards typeset real output with identifiers masked.
 
-## 01 — Separate execution, context and authority
-**Picture:** Architecture slide, then hosting Walkthrough.
+## 01 — Lab 13: hosting, and three terms
+**Picture:** Lab title card, then the local-versus-hosted comparison card; the three definitions appear as they are spoken.
 
-**Narration:** The previous lessons changed what the agent could do. Hosting changes where its code runs and who operates that runtime. Keep three questions separate: where does execution happen, where is conversation context kept, and who authorizes access to real systems? Microsoft Agent Framework provides our development model. Foundry can provide a managed habitat. In this lesson we compare the existing local and hosted paths, inspect their actual answers, and trace the C sharp composition. We will not deploy or alter shared cloud configuration.
+**Narration:** Lab thirteen: hosting. The earlier lessons changed what the agent can do. Hosting changes where its code runs, and who operates that runtime. Three terms first. A habitat is this demo's word for the place where the agent runs: a process on this laptop under Aspire, or a container that Microsoft Foundry operates. A toolbox is a Foundry resource that serves a managed set of tools to an agent. Work IQ is one such tool: it reads Microsoft 365 content as the signed-in person. Hosted agents, toolboxes and Work IQ are preview features, so names and behavior may change. We deploy nothing in this lesson. We ask one question in both habitats and read what really comes back.
 
-## 02 — Establish the local source first
-**Picture:** Director, work-records question, simulated provenance.
+## 02 — Prepare: select Hosting and confirm
+**Picture:** Director: select beat 13, confirmation dialog, Confirm, ready banner, stage notes.
 
-**Narration:** Prepare Hosting in Director and open the main application Walkthrough. Begin with Local habitat and ask about L-417 work records. The answer refers to the seeded work order and technician note. Inspect the provenance label: simulated work knowledge. This is a real model invocation over synthetic training evidence. The Energy Hub remains the operational authority. A useful explanation of a work order is not a command receipt, and it does not clear the override.
+**Narration:** In Demo Director the stage is still Deterministic. Select beat thirteen, Hosting. The director asks for confirmation. It lists one change: set the stage to Hosting. Below that it lists what the presenter arranged beforehand: a deployed hosted agent, and a work order in OneDrive. Confirm. The banner reports that the stage is set and Hosting is ready to present. Selecting the stage deploys nothing, and it does not switch the habitat. One caution. The stage notes on screen describe the fully configured path, where Work IQ retrieval succeeds. That is the plan. It is not what we observe in this run. The evidence is what our run returns.
 
-## 03 — Measure the hosted path, including its limits
-**Picture:** Habitat switch, submitted question, actual hosted response.
+## 03 — Local habitat: the simulated source
+**Picture:** Command Center: Local habitat badge, ask about work records, answer, capability trace.
 
-**Narration:** Now select Foundry Hosted and ask the same supported question. This take completed with a hosted response identifier, but it did not demonstrate the expected Work IQ retrieval. The answer explicitly says that a maintenance-record search tool was unavailable and that no work-order evidence was used. It also reports a different cloud Hub situation. That is the agent answer, not an independently captured cloud Hub receipt. The laptop map still shows our local anomaly. These are separate systems; switching habitat does not reset the deployed city.
+**Narration:** Open Command Center. First collapse the durable recovery panel; it belongs to a later lesson. The badge says Local habitat. Ask about L four seventeen's work records. This is a real model call by the local agent. The answer names work order W O eight seven three two, and it states where the record lives: simulated work knowledge. It also cites the technician note: the light was left on for verification after maintenance. The capability trace shows one tool call, search work knowledge, over two model round trips, and both records are marked as cited. This explains the lamp. It is not a command receipt, and the lamp is still on.
 
-## 04 — Do not turn explanatory text into evidence
-**Picture:** Actual response and the incorrect static footnote.
+## 04 — Switch the habitat to Foundry Hosted
+**Picture:** Director switchboard: Agent Habitat card, LOCAL selected, click FOUNDRY HOSTED, selection moves.
 
-**Narration:** Notice the footnote below the answer. It says Work IQ read Microsoft 365 and describes a permanently faulted cloud fixture. That text is static, and this execution does not support it. Treat it as a presentation defect, not proof that a tool ran. The correct learning checkpoint is to inspect the actual response, trace and source record. Missing evidence should remain missing. We are preserving this limitation in the review cut, with no new permission grant or cloud configuration change hidden behind the recording.
+**Narration:** Back in Demo Director, scroll to the Agent Habitat card. Local, Aspire is selected. Now select Foundry Hosted. The selection moves, and the label in the corner changes to Foundry hosted. From now on the work-records question goes to the deployed agent, and our own Azure sign-in travels with the call. Nothing else moved: the laptop Energy Hub and the local tools stay where they are.
 
-## 05 — Read the hosting boundary in C sharp
-**Picture:** AgentHost, reduced tools, Responses protocol, identity handler and conditional toolbox.
+## 05 — Foundry Hosted: the same question
+**Picture:** Command Center: Foundry-hosted badge, same button, hosted answer, footer, laptop map.
 
-**Narration:** Open OperationsAgent.Hosted, Program. AgentHost constructs the runtime. The agent reuses EnergyTools and the shared instruction core, but this is a deliberately reduced composition: the local approvals, workflow and peer delegation are not registered here. AddFoundryResponses and RegisterProtocol expose the Responses contract. EnergyHubAuthorizationHandler adds an Entra bearer token around the shared gateway. Work IQ is registered separately and only when its toolbox configuration is present. An agent identity reading the Hub and user-delegated document access are distinct boundaries. Neither is granted merely by adding a prompt.
+**Narration:** In Command Center the badge now says Foundry-hosted. The subtitle under it, Work IQ asks as you, states the design intent. Ask the same question. In this take the hosted call took about fifteen seconds; the wait is cut. Read the hosted answer. It says: I can't answer that from the available tools in this session. Its investigation procedure requires a search of the work records, but no Work IQ or maintenance-record search tool was available to it. So it names no work order, and it invents no facts. That is the behavior we want: missing evidence stays missing. The footer is careful too. It says the habitat label does not establish retrieval, and it gives a response identifier for this hosted run. Meanwhile the map still shows the laptop city, with the lamp on. The hosted agent reads a different, deployed Hub.
 
-## 06 — Pause and compare responsibilities
-**Picture:** Exercise card.
+## 06 — Ask the platform: agent record, toolbox, direct call
+**Picture:** Three real-output cards (masked), then Director: habitat back to LOCAL.
 
-**Narration:** Pause and trace the two compositions. Identify the source of state, the registered tools, the host endpoint and each identity boundary. If an existing authorized hosted deployment is available, compare its real response with the local answer and retain the response identifier. If Work IQ or consent is missing, report the blocker instead of treating the static footnote as evidence. Return habitat to Local before the next lesson. Both hosting models can support session state; optional Foundry resilient execution and Durable orchestration have explicit contracts. Our later recovery lesson demonstrates one concrete worker-restart boundary, not a universal hosting winner.
+**Narration:** Why was the tool missing? Ask the platform. These cards show abridged real output. With an Azure command line token, read the agent record from the Foundry project. Kind: hosted. Latest version thirteen, status active. The container speaks the Responses protocol, with one CPU and two gigabytes of memory. And one environment setting names the Work IQ toolbox, so the tool is configured. Next, ask that toolbox for its tools, as the same signed-in person. The initialize call succeeds. The tools list call fails: connection resolution failed, forbidden. For this caller the toolbox listed no tools. That matches the agent's answer: no such tool was available to it. I did not grant a permission or a consent to make the demonstration pass. That decision belongs to the tenant owner. Finally, a direct call to the agent endpoint shows the trace: load skill, then get streetlight state. The cloud Hub reports the lamp off, with no override. That is the hosted city, not the laptop. Return the habitat to Local before the next lesson.
+
+## 07 — Read the hosting boundary in C sharp
+**Picture:** Real source lines of OperationsAgent.Hosted/Program.cs: toolbox registration, tool list, protocol.
+
+**Narration:** Open OperationsAgent.Hosted, Program. The Work IQ toolbox is registered only when its setting is present. Registration is configuration; it is not authorization. Tonight's forbidden answer came from the platform, not from this code. The agent's own tool list holds exactly one function: get streetlight state. Approvals, workflow and the repair command are not composed here, so this habitat cannot write. Last, Add Foundry Responses and Register Protocol expose the Responses contract the platform calls. The comment about the hosting package version describes this repository today; check the current release before you copy it.
+
+## 08 — Pause, compare and investigate
+**Picture:** Exercise card, then the Investigate card with the four spoken questions.
+
+**Narration:** Pause and do the exercise. Ask the work-records question in the local habitat, and note the provenance label. If you have an authorized hosted deployment, switch the habitat and ask again. Keep the response identifier, read the agent record, and say what is configured and what is authorized. Return the habitat to Local before the next lab. Then investigate four questions. One: which code is shared, and what did the hosted composition omit? Two: what would prove that a specific document was read? Three: why can the cloud answer and the laptop map differ? Four: what changes when a delegated tool runs with no user present?

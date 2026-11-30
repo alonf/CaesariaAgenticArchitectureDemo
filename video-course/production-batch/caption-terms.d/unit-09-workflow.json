@@ -1,0 +1,19 @@
+[
+  ["\\bLab nine\\b", "Lab 09"],
+  ["\\bLab fifteen\\b", "Lab 15"],
+  ["\\bLab eight\\b", "Lab 08"],
+  ["\\bLab ten\\b", "Lab 10"],
+  ["\\bDeclarative Workflow Builder\\b", "DeclarativeWorkflowBuilder"],
+  ["\\bAgent Workflow Builder\\b", "AgentWorkflowBuilder"],
+  ["\\bWorkflow Builder\\b", "WorkflowBuilder"],
+  ["\\bInvoke Function Tool\\b", "InvokeFunctionTool"],
+  ["\\bCondition Group\\b", "ConditionGroup"],
+  ["\\bRequest External Input\\b", "RequestExternalInput"],
+  ["\\bPower F x\\b", "Power Fx"],
+  ["\\bAsk Operator Async\\b", "AskOperatorAsync"],
+  ["\\bSend Response Async\\b", "SendResponseAsync"],
+  ["\\bkind If\\b", "kind: If"],
+  ["\\brestore remediation dot YAML\\b", "restore-remediation.yaml"],
+  ["\\brequest info event\\b", "RequestInfoEvent"],
+  ["\\brequest port\\b", "RequestPort"]
+]

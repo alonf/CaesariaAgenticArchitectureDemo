@@ -3,118 +3,759 @@
     {
       "before": "lab10-02",
       "id": "lab10-clarity-prepare",
-      "title": "Locate, select and confirm Tool Approval under Controller Fault",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Let us make the preparation visible. In Demo Director, locate Tool Approval under Controller Fault. Select that named capability. Read the preparation review before confirming. Use the Controller Fault card, not the daylight override card. The model will investigate a fault, and the protected action is creating maintenance work. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
+      "title": "Select and confirm Tool Approval under Controller Fault",
+      "actions": "One recorded session: Director with the stage line on Workflow, the Tool Approval chip on the Controller Fault card, the two-change review, Confirm, the update line; Command Center with the stage label and the faulted asset, then the Walkthrough.",
+      "narration": "Start in Demo Director. The stage line reads Workflow. This time use the third scenario card, Controller Fault, and select its Tool Approval chip. The review lists two changes: apply the scenario Controller Fault, and set the stage to Tool Approval. Confirm. The update line reports Controller Fault applied, and the stage set to Tool Approval. In Command Center, the stage label now reads Tool Approval, and the selected asset shows health Faulted. The Walkthrough lists the steps: investigate, deny first, ask again and approve, then apply Existing Incident.",
       "shots": [
         {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 765,
-          "seconds": 5,
-          "focus": [
-            285,
-            40,
-            1344,
-            756
+          "source": "../production-batch/assets/tool-approval-v2-director.mp4",
+          "start": 0.6,
+          "seconds": 8.72,
+          "crop": [
+            540,
+            0,
+            2760,
+            1552
           ]
         },
         {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 770,
-          "seconds": 0.2,
-          "focus": [
-            1120,
-            630,
-            800,
-            450
+          "source": "../production-batch/assets/tool-approval-v2-director.mp4",
+          "start": 9.52,
+          "seconds": 2.2,
+          "crop": [
+            960,
+            220,
+            1920,
+            1080
           ],
-          "narration_anchor": "Read the preparation review"
+          "narration_anchor": "select its Tool Approval chip"
         },
         {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 771,
-          "seconds": 3,
-          "narration_anchor": "After applying it"
+          "source": "../production-batch/assets/tool-approval-v2-director.mp4",
+          "start": 12.31,
+          "seconds": 7.88,
+          "crop": [
+            1920,
+            1080,
+            1920,
+            1080
+          ],
+          "narration_anchor": "The review lists two changes"
         },
         {
-          "source": "../production-batch/assets/windows-09-10.mp4",
-          "start": 778,
-          "seconds": 0.2
+          "source": "../production-batch/assets/tool-approval-v2-director.mp4",
+          "start": 21.29,
+          "seconds": 2.0,
+          "crop": [
+            1920,
+            1080,
+            1920,
+            1080
+          ],
+          "narration_anchor": "Confirm"
+        },
+        {
+          "source": "../production-batch/assets/tool-approval-v2-director.mp4",
+          "start": 23.48,
+          "seconds": 5.0,
+          "crop": [
+            540,
+            0,
+            2760,
+            1552
+          ],
+          "narration_anchor": "The update line reports"
+        },
+        {
+          "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+          "start": 4.62,
+          "seconds": 8.34,
+          "narration_anchor": "In Command Center"
+        },
+        {
+          "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+          "start": 13.56,
+          "seconds": 12.82,
+          "crop": [
+            1280,
+            180,
+            2560,
+            1440
+          ],
+          "narration_anchor": "The Walkthrough lists"
         }
       ]
     },
     {
       "before": "lab10-05",
       "id": "lab10-clarity-learn-approval",
-      "title": "Locate the protected function boundary",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Here is the function-tool approval mechanism on Microsoft Learn. ApprovalRequiredAIFunction wraps a callable function. If the model selects that protected capability, the caller receives an approval request and must provide a decision before execution can proceed. This differs from placing a fixed approval node in a workflow. In our code, find the wrapper around the maintenance function and then the resolver that binds the response to the requested call. The deterministic function still validates the actual write.",
+      "title": "The documented function-tool approval mechanism",
+      "actions": "Microsoft Learn page for function-tool approval with highlights on the wrapper sentence and the wrapping code.",
+      "narration": "Here is the function-tool approval mechanism on Microsoft Learn. ApprovalRequiredAIFunction wraps a callable function. If the model selects that protected capability, the caller receives an approval request, and must provide a decision before execution can proceed. This differs from placing a fixed approval node in a workflow. Both lessons use a documented framework mechanism: there, a request port in the graph; here, a wrapper around the function. In our code, find the wrapper around the maintenance function, and then the resolver that binds the response to the requested call.",
       "shots": [
         {
           "source": "../production-batch/assets/clarity/learn-approval-code.png",
-          "seconds": 45
+          "seconds": 1
         }
       ]
     },
     {
       "before": "lab10-06",
       "id": "lab10-clarity-existing",
-      "title": "Select the Existing Incident fixture deliberately",
-      "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-      "narration": "Find the Existing Incident card in Director. Watch Apply Scenario on that card. This prepares a controller fault that already has an incident and dispatch, so the next investigation should look before creating more work. After returning to Command Center, check the Active Incident panel before asking. We are changing the fixture for a new run, not replaying the previous approval.",
+      "title": "Apply the Existing Incident fixture",
+      "actions": "Director: the Existing Incident card, Apply Scenario pressed once, the applied time; Command Center with the Active Incident panel, wide and then close.",
+      "narration": "For the last run, change only the fixture. In Director, find the fourth scenario card, Existing Incident, and press Apply Scenario. Its applied time appears on the card. Back in Command Center, the Active Incident panel is no longer empty. It shows incident I N C L four seventeen zero zero one: a controller fault, with a technician dispatch already requested.",
       "shots": [
         {
-          "source": "../production-batch/assets/windows-10b-11.mp4",
-          "start": 150,
-          "seconds": 10,
-          "focus": [
-            285,
-            40,
-            1344,
-            756
-          ],
-          "point": [
-            1090,
-            120,
-            250,
-            420
+          "source": "../production-batch/assets/tool-approval-v2-director.mp4",
+          "start": 287.38,
+          "seconds": 7.22,
+          "crop": [
+            1492,
+            180,
+            1920,
+            1080
           ]
+        },
+        {
+          "source": "../production-batch/assets/tool-approval-v2-director.mp4",
+          "start": 294.9,
+          "seconds": 2.7,
+          "crop": [
+            1492,
+            180,
+            1920,
+            1080
+          ],
+          "narration_anchor": "press Apply Scenario"
+        },
+        {
+          "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+          "start": 262.99,
+          "seconds": 3.0,
+          "narration_anchor": "Back in Command Center"
+        },
+        {
+          "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+          "start": 262.89,
+          "seconds": 0.6,
+          "hold": 9.4,
+          "crop": [
+            1024,
+            192,
+            1536,
+            864
+          ],
+          "narration_anchor": "It shows incident"
+        }
+      ]
+    },
+    {
+      "before": "lab10-07",
+      "id": "lab10-compare",
+      "title": "Three approval mechanisms side by side",
+      "actions": "The shared comparison card, rows marked as they are named.",
+      "narration": "Now put the three mechanisms side by side. In Lab eight, the remote tool asked, in the middle of its own call. In Lab nine, the workflow asked at a planned step, and bound the decision to a state revision. Here, the runtime asked when the model selected a protected function, and bound the decision to that one call. All three waits live in memory, so none of them survives a restart. Durable approval, through an external event, is Lab fifteen.",
+      "shots": [
+        {
+          "source": "../unit-08-interactive-input/assets/card-approvals.png",
+          "seconds": 30
         }
       ]
     }
   ],
-  "revisions": {
-    "lab10-02": {
-      "narration": "With the starting conditions prepared, let us follow the recorded run. Read the main application Walkthrough and choose Investigate the reported controller fault. The request does not name a function. The agent reads the live state, consults its procedure and evidence, and selects create maintenance work item. The review names the capability, L-417, and the exact proposed summary. Deny it. In this recorded run the model tries the same capability again with a shorter summary. The resolver applies the standing refusal without asking the operator a second time. Both write attempts are marked denied, did not run."
-    }
-  },
-  "shots": {
-    "lab10-04": [
+  "revisions": {},
+  "shots": {},
+  "phrase_markers": {
+    "lab10-01": [
       {
-        "source": "../production-batch/assets/windows-09-10.mp4",
-        "start": 1165,
+        "phrase": "the model selects a consequential function",
         "seconds": 8,
-        "hold": 4
-      },
+        "rect": [
+          1385,
+          257,
+          448,
+          667
+        ]
+      }
+    ],
+    "lab10-clarity-prepare": [
       {
-        "source": "../production-batch/assets/windows-10b-11.mp4",
-        "start": 18,
-        "seconds": 5,
-        "hold": 5,
-        "focus": [
-          30,
-          55,
-          1568,
-          882
+        "phrase": "The stage line reads",
+        "seconds": 3,
+        "rect": [
+          28,
+          21,
+          1005,
+          132
         ]
       },
       {
-        "source": "../production-batch/assets/windows-10b-11.mp4",
-        "start": 29,
-        "seconds": 8,
-        "hold": 18
+        "phrase": "apply the scenario Controller Fault",
+        "seconds": 3.93,
+        "rect": [
+          638,
+          816,
+          639,
+          104
+        ]
+      },
+      {
+        "phrase": "Controller Fault applied",
+        "seconds": 3.53,
+        "rect": [
+          29,
+          160,
+          1862,
+          76
+        ]
+      },
+      {
+        "phrase": "the stage label now reads",
+        "seconds": 3,
+        "rect": [
+          1609,
+          73,
+          174,
+          49
+        ]
+      },
+      {
+        "phrase": "shows health Faulted",
+        "seconds": 1.34,
+        "rect": [
+          2,
+          766,
+          287,
+          113
+        ]
+      },
+      {
+        "phrase": "investigate, deny first",
+        "seconds": 0.89,
+        "rect": [
+          1276,
+          276,
+          557,
+          166
+        ]
+      },
+      {
+        "phrase": "deny first",
+        "seconds": 1.0,
+        "rect": [
+          1275,
+          438,
+          546,
+          108
+        ]
+      },
+      {
+        "phrase": "ask again and approve",
+        "seconds": 1.5,
+        "rect": [
+          1275,
+          543,
+          556,
+          80
+        ]
+      },
+      {
+        "phrase": "then apply Existing Incident",
+        "seconds": 3,
+        "rect": [
+          1274,
+          620,
+          597,
+          167
+        ]
+      }
+    ],
+    "lab10-02": [
+      {
+        "phrase": "The request does not name a function",
+        "seconds": 3,
+        "rect": [
+          664,
+          767,
+          1234,
+          195
+        ]
+      },
+      {
+        "phrase": "It names the capability",
+        "seconds": 1.45,
+        "rect": [
+          730,
+          318,
+          635,
+          50
+        ]
+      },
+      {
+        "phrase": "the asset L-417",
+        "seconds": 1.4,
+        "rect": [
+          729,
+          363,
+          283,
+          44
+        ]
+      },
+      {
+        "phrase": "summary that the model proposes",
+        "seconds": 2.21,
+        "rect": [
+          730,
+          404,
+          1127,
+          249
+        ]
+      },
+      {
+        "phrase": "the work-item tool invocation was rejected",
+        "seconds": 5,
+        "rect": [
+          685,
+          435,
+          1165,
+          148
+        ]
+      }
+    ],
+    "lab10-03": [
+      {
+        "phrase": "It records five requested calls",
+        "seconds": 2.2,
+        "rect": [
+          723,
+          112,
+          1137,
+          830
+        ]
+      },
+      {
+        "phrase": "Three ran",
+        "seconds": 4.09,
+        "rect": [
+          725,
+          112,
+          853,
+          305
+        ]
+      },
+      {
+        "phrase": "carry the label denied",
+        "seconds": 2.49,
+        "rect": [
+          134,
+          383,
+          491,
+          74
+        ]
+      },
+      {
+        "phrase": "The second one is the model asking",
+        "seconds": 5.5,
+        "rect": [
+          77,
+          472,
+          1725,
+          337
+        ]
+      },
+      {
+        "phrase": "The summary line agrees",
+        "seconds": 5.5,
+        "rect": [
+          37,
+          886,
+          1617,
+          112
+        ]
+      },
+      {
+        "phrase": "was empty before the run",
+        "seconds": 1.73,
+        "rect": [
+          92,
+          369,
+          1002,
+          143
+        ]
+      },
+      {
+        "phrase": "still empty after the denial",
+        "seconds": 1.97,
+        "rect": [
+          89,
+          589,
+          951,
+          143
+        ]
+      },
+      {
+        "phrase": "Approval is specific to this call",
+        "seconds": 5,
+        "rect": [
+          729,
+          318,
+          1144,
+          366
+        ]
+      }
+    ],
+    "lab10-04": [
+      {
+        "phrase": "this time the answer names",
+        "seconds": 4,
+        "rect": [
+          685,
+          147,
+          1190,
+          105
+        ]
+      },
+      {
+        "phrase": "the maintenance call now carries",
+        "seconds": 2.81,
+        "rect": [
+          683,
+          542,
+          1178,
+          333
+        ]
+      },
+      {
+        "phrase": "The summary line reports",
+        "seconds": 5.29,
+        "rect": [
+          659,
+          917,
+          849,
+          55
+        ]
+      },
+      {
+        "phrase": "exactly one item",
+        "seconds": 1.29,
+        "rect": [
+          64,
+          92,
+          1759,
+          664
+        ]
+      },
+      {
+        "phrase": "W I one, for L-417",
+        "seconds": 2.2,
+        "rect": [
+          153,
+          185,
+          469,
+          103
+        ]
+      },
+      {
+        "phrase": "created under the same correlation",
+        "seconds": 2.28,
+        "rect": [
+          153,
+          606,
+          1115,
+          51
+        ]
+      },
+      {
+        "phrase": "still reported on",
+        "seconds": 1.97,
+        "rect": [
+          48,
+          313,
+          615,
+          69
+        ]
+      },
+      {
+        "phrase": "still reads Faulted",
+        "seconds": 3.2,
+        "rect": [
+          47,
+          622,
+          963,
+          248
+        ]
+      }
+    ],
+    "lab10-clarity-learn-approval": [
+      {
+        "phrase": "wraps a callable function",
+        "seconds": 6,
+        "rect": [
+          442,
+          91,
+          1010,
+          142
+        ]
+      },
+      {
+        "phrase": "find the wrapper around",
+        "seconds": 5,
+        "rect": [
+          465,
+          995,
+          988,
+          80
+        ]
+      }
+    ],
+    "lab10-05": [
+      {
+        "phrase": "wraps the ordinary maintenance function",
+        "seconds": 4,
+        "rect": [
+          329,
+          511,
+          1262,
+          194
+        ]
+      },
+      {
+        "phrase": "The incident lookup below",
+        "seconds": 2.8,
+        "rect": [
+          330,
+          830,
+          1250,
+          199
+        ]
+      },
+      {
+        "phrase": "keyed by the call identifier",
+        "seconds": 3,
+        "rect": [
+          446,
+          1000,
+          942,
+          47
+        ]
+      },
+      {
+        "phrase": "bounded by a round limit",
+        "seconds": 2.5,
+        "rect": [
+          335,
+          489,
+          720,
+          89
+        ]
+      },
+      {
+        "phrase": "the declined set",
+        "seconds": 3.21,
+        "rect": [
+          330,
+          246,
+          825,
+          49
+        ]
+      },
+      {
+        "phrase": "validates the asset",
+        "seconds": 2,
+        "rect": [
+          331,
+          308,
+          1348,
+          155
+        ]
+      },
+      {
+        "phrase": "the summary length",
+        "seconds": 2,
+        "rect": [
+          331,
+          552,
+          1589,
+          162
+        ]
+      },
+      {
+        "phrase": "it checks the stage again",
+        "seconds": 6,
+        "rect": [
+          331,
+          847,
+          1362,
+          147
+        ]
+      }
+    ],
+    "lab10-clarity-existing": [
+      {
+        "phrase": "the fourth scenario card",
+        "seconds": 2.89,
+        "rect": [
+          698,
+          49,
+          524,
+          900
+        ]
+      },
+      {
+        "phrase": "Its applied time appears",
+        "seconds": 2.09,
+        "rect": [
+          730,
+          764,
+          235,
+          53
+        ]
+      },
+      {
+        "phrase": "the Active Incident panel",
+        "seconds": 2.5,
+        "rect": [
+          897,
+          116,
+          394,
+          308
+        ]
+      },
+      {
+        "phrase": "It shows incident",
+        "seconds": 4.01,
+        "rect": [
+          1006,
+          257,
+          525,
+          126
+        ]
+      },
+      {
+        "phrase": "a controller fault",
+        "seconds": 0.89,
+        "rect": [
+          1006,
+          320,
+          525,
+          63
+        ]
+      },
+      {
+        "phrase": "with a technician dispatch already requested",
+        "seconds": 4,
+        "rect": [
+          1006,
+          391,
+          808,
+          122
+        ]
+      }
+    ],
+    "lab10-06": [
+      {
+        "phrase": "did not create a duplicate",
+        "seconds": 2.33,
+        "rect": [
+          685,
+          147,
+          1084,
+          149
+        ]
+      },
+      {
+        "phrase": "four read or procedure calls ran",
+        "seconds": 2.17,
+        "rect": [
+          659,
+          896,
+          859,
+          55
+        ]
+      },
+      {
+        "phrase": "including the incident lookup",
+        "seconds": 1.45,
+        "rect": [
+          683,
+          752,
+          729,
+          103
+        ]
+      },
+      {
+        "phrase": "There is no protected-write request",
+        "seconds": 3.85,
+        "rect": [
+          683,
+          434,
+          883,
+          421
+        ]
+      },
+      {
+        "phrase": "The agent had enough knowledge",
+        "seconds": 3.39,
+        "rect": [
+          696,
+          308,
+          1144,
+          103
+        ]
+      },
+      {
+        "phrase": "Looking before writing",
+        "seconds": 4,
+        "rect": [
+          685,
+          827,
+          1141,
+          194
+        ]
+      }
+    ],
+    "lab10-compare": [
+      {
+        "phrase": "the remote tool asked",
+        "seconds": 3.6,
+        "rect": [
+          385,
+          257,
+          457,
+          667
+        ]
+      },
+      {
+        "phrase": "the workflow asked at a planned step",
+        "seconds": 5,
+        "rect": [
+          885,
+          257,
+          464,
+          667
+        ]
+      },
+      {
+        "phrase": "the runtime asked when",
+        "seconds": 6,
+        "rect": [
+          1385,
+          257,
+          448,
+          667
+        ]
+      },
+      {
+        "phrase": "none of them survives",
+        "seconds": 3.5,
+        "rect": [
+          86,
+          872,
+          1367,
+          52
+        ]
       }
     ]
-  },
-  "phrase_markers": {}
+  }
 }

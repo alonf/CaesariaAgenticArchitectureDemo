@@ -108,10 +108,10 @@ or publishing is authorized as part of this local course-production task.
 | 06 | Skills as procedures | Deck 26–27 | Lights On / Skills | `AGENT_SKILLS`, actual `SKILL.md`; observe skill load and structured incident brief |
 | 07 | Move a tool across an MCP boundary | Deck 28–31 | Lights On / McpTools, LOCAL then MCP | `MCP_CLIENT`, `MCP_SERVER`; same focused state query, different transport, correlated Hub read |
 | 08 | The tool asks for human input | Deck 32–33 | Lights On / InteractiveInput, MCP required | `MULTI_ROUND_TRIP_REQUEST`; deny with no command, rerun/approve, verify final state |
-| 09 | An explicit remediation workflow | Deck 34–35 | Lights On / Workflow | `WORKFLOW`, `RemediationWorkflowService.cs`; validate, policy, approval, execute, verify; finish denied and approved runs |
+| 09 | An explicit remediation workflow | Deck 34–35 | Lights On / Workflow, definition CODE-BUILT then YAML | `WORKFLOW`, `RemediationWorkflowService.cs`, `workflows/restore-remediation.yaml`; control spectrum and orchestration patterns as concepts; request-port gate; deny, stale and approved runs in both definitions; live YAML edits and `git restore` |
 | 10 | Policy intercepts a model-selected tool | Deck 36–37 | Controller Fault, then Existing Incident / ToolApproval | `TOOL_APPROVAL`, `MaintenanceTools.cs`; deny then approve work item, existing incident avoids duplication |
-| 11 | A second reasoning and authority boundary | Deck 38–42 | Security Operation / MultiAgent, consult OFF then ON | `SecurityAssessmentAgent.cs`, `SecurityMcpTools.cs`; sanitized judgment explains required lighting, lamp remains on |
-| 12 | Delegate to a peer with A2A | Deck 43–44 | Lights On / A2ADelegation | `A2A_DELEGATION`, workforce agent card and `WorkOrderTools.cs`; shareable work-order projection, cost never enters accessible tool data |
+| 11 | A second reasoning and authority boundary | Deck 38–42 | Security Operation / MultiAgent, consult OFF then ON | Four ways for agents to work together (function tool, workflow, MCP tool, A2A peer) with pros and cons, as concepts; this lab is delegation over MCP; `SecurityAssessmentAgent.cs`, `SecurityMcpTools.cs`; sanitized judgment explains required lighting, lamp remains on; Agent Framework's agent-as-MCP-tool export shown from Microsoft Learn |
+| 12 | Delegate to a peer with A2A | Deck 43–44 | Lights On / A2ADelegation | Why A2A here; `A2A_DELEGATION`, workforce agent card and `WorkOrderTools.cs`; shareable work-order projection, cost never enters accessible tool data; closing comparison of the four ways and how to choose |
 | 13 | Hosting, identity and deployment | Deck 45–51; W20 40–46 | Hosting, LOCAL then FOUNDRY HOSTED | Hosted `Program.cs`, cloud gateway and deployment workflows; real hosted answer with Work IQ source and consent, cloud Hub distinguished from local |
 | 14 | Prove behavior with ASSERT | Deck 52–55 | Evaluation harness owns fixture changes | `evaluation/assert_demo/cases.json`, `Invoke-AssertDemo.ps1`; baseline/governed report with actual tools, approvals, outcomes and failures |
 | 15 | A durable agent and a surviving repair | Deck 45–46, refer back to 34–37; new explanatory insert needed | Director 15 / Workflow or later | `RecoveryHttpFunctions.cs`, `RecoveryOrchestration.cs`, `RecoveryActivities.cs`; same session, unchanged review, crash/restart, decision, terminal receipt |
@@ -209,39 +209,61 @@ Exercise: deny and verify no succeeded restore receipt; start a new request to r
 
 ### 09 — Workflow
 
-Start with the need to enforce a complete repair sequence. Use Deck 34 to explain the planned gate.
-Prepare **9 Workflow**, show its rendered graph and equivalent displayed YAML.
-Run, deny the review, and verify no repair. Reapply the fixture, run and approve. Use Visual Studio
-2026 for this unit's code walk through validation, revision-bound decision, execute and verify.
-Resume every breakpoint before checking the outcome. Optional negative case: Security Operation
-requires lighting and policy prevents turning it off. Do not call this in-process graph durable.
-Exercise: change the fixture while a review is pending and inspect the stale-state refusal. Reset,
-re-read and start a new workflow; never reuse approval against different state. Do not imply that
-these in-memory approvals survive process restart.
+Start with when and why a workflow is needed, and the spectrum of control: model-driven agent, agent
+inside a workflow, deterministic graph. Explain the Agent Framework orchestration patterns
+(sequential, concurrent, handoff, group chat, magentic) as concepts only; the demo implements the
+custom graph. Compare the code-built graph with the declarative YAML definition that runs the same
+C# steps, and explain the gate as a framework request port answered by the host.
+Prepare **9 Workflow**; show the Workflow Definition switch and the definition card with its badge.
+Run deny, a stale approval and a fresh approval with the code-built definition, then approve and
+deny from YAML; the run view colours the path. Edit `workflows/restore-remediation.yaml` while the
+application runs: remove the gate (execute refuses), write `kind: If` (the file is refused),
+restore with `git restore`, and run once more. Code is shown on cards rendered from the repository.
+Optional negative case: Security Operation requires lighting and policy prevents turning it off.
+Do not call this in-process graph durable.
+Exercise: every path in both definitions, the two edits and the restore. Never reuse approval
+against different state. Do not imply that these in-memory approvals survive process restart.
 
 ### 10 — Tool approval
 
 Start with a repair that failed because L-417's controller is faulted. Use Deck 36 to locate policy.
 Prepare **10 Tool Approval** with Controller Fault. Let the model select the protected
 maintenance tool and show the framework's interception. Deny with no work item, then approve a
-new attempt and show the actual work item. Apply Existing Incident and show reuse without another
+new attempt and verify the one work item in the service's own records: same correlation as the
+run, lamp still on, controller still faulted. Apply Existing Incident and show reuse without another
 item. Inspect `ApprovalRequiredAIFunction` and the domain enforcement that remains beneath it.
 
 ### 11 — Multi-agent boundary
 
 Start with evidence that another domain may need L-417 on. Use Deck 38 and 42 to explain the boundary.
+Before the demo, explain how two agents connect: the relationship (who owns the answer) and the
+boundary (how the call travels) are separate choices. Present the four ways (agent as a function
+tool, workflow, MCP tool, A2A peer), the comparison table shared with Lab 12, and the pros and cons.
+Say plainly that this lab is delegation over MCP: the Security Agent service hosts an MCP server and
+the Operations Agent is its client, as in Lab 07, with a second agent behind the tool. The agent as a
+function tool is explained from Microsoft Learn, not demonstrated.
 Prepare **11 Multi-Agent**, Security Operation, consult OFF. Ask why the lamp
 is on. Enable consult and repeat. Show Operations asking Security through a remote capability,
-then inspect the sanitized response and the domain API boundary. Finish with lighting still on
+then inspect the sanitized response and the domain API boundary. Next to the code, show that Agent
+Framework can publish an agent as an MCP tool in one line, and that this demo writes the tool by hand
+to return a typed, sanitized record. Finish with lighting still on
 and an explanation. Do not demonstrate handoff or group chat as implemented features.
 
 ### 12 — A2A
 
 Start with the missing workforce explanation for L-417. Use Deck 44 to explain delegation.
+Recall the comparison table from Lab 11 with the A2A column marked, and say why A2A fits here: a
+goal handed to a peer agent that another domain owns, with its own skills and records, discovered
+through its card.
 Prepare **12 A2A Delegation**. Discover the workforce card and delegate the work-order
 question. Inspect the shareable projection at its source. Ask for labor cost and show that this
 field was never included in accessible records. Complete the peer task and the caller's answer.
 Contrast task delegation with Security agent-as-tool without claiming every A2A pattern is used.
+Close with the comparison of the four ways: start with the simplest that works; MCP and A2A began
+from different problems, are both open projects now and overlap, so the choice is what the other
+side should look like (a tool or an agent) and what the caller supports. Do not present either
+protocol as the winner, and do not say MCP is limited to short calls. Agent Framework can publish
+the same agent as an MCP tool or over A2A.
 
 ### 13 — Hosting and cloud deployment
 

@@ -1,111 +1,271 @@
 {
   "lab12-01": [
     {
-      "source": "../unit-00-agentic-csharp/assets/deck-14.png",
-      "seconds": 15
+      "source": "assets/title.png",
+      "seconds": 4
     },
     {
-      "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 260,
-      "seconds": 6,
-      "hold": 12
+      "source": "assets/card-relationship.png",
+      "seconds": 1,
+      "narration_anchor": "This lesson keeps the delegation"
     }
   ],
   "lab12-02": [
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 242,
-      "seconds": 5
+      "start": 266.0,
+      "seconds": 1.0
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 260,
-      "seconds": 6,
-      "hold": 0
+      "start": 300,
+      "seconds": 1,
+      "crop": [
+        2432,
+        800,
+        1408,
+        792
+      ],
+      "narration_anchor": "The button sends"
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 267,
-      "seconds": 5
+      "start": 301,
+      "seconds": 1,
+      "crop": [
+        2432,
+        1280,
+        1408,
+        792
+      ],
+      "narration_anchor": "Operations answers according"
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 332,
-      "seconds": 7,
-      "hold": 14
+      "start": 335,
+      "seconds": 1,
+      "hold": 10,
+      "crop": [
+        2432,
+        1120,
+        1408,
+        792
+      ],
+      "narration_anchor": "The answer also separates"
     }
   ],
   "lab12-03": [
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 338,
-      "seconds": 10,
-      "hold": 0
+      "start": 339,
+      "seconds": 1,
+      "crop": [
+        2432,
+        600,
+        1408,
+        792
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-11-12.mp4",
+      "start": 339.9,
+      "seconds": 0.1,
+      "crop": [
+        2432,
+        700,
+        1408,
+        792
+      ],
+      "narration_anchor": "And it shows the exact task"
+    },
+    {
+      "source": "../production-batch/assets/windows-11-12.mp4",
+      "start": 340,
+      "seconds": 1,
+      "crop": [
+        2432,
+        1280,
+        1408,
+        792
+      ],
+      "narration_anchor": "Below that is"
+    },
+    {
+      "source": "../production-batch/assets/windows-11-12.mp4",
+      "start": 365,
+      "seconds": 1,
+      "crop": [
+        2432,
+        1280,
+        1408,
+        792
+      ],
+      "narration_anchor": "The line under the block"
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
       "start": 398,
-      "seconds": 4,
-      "hold": 20
+      "seconds": 1,
+      "hold": 40,
+      "crop": [
+        160,
+        520,
+        1920,
+        1080
+      ],
+      "narration_anchor": "Now open the actual agent-card"
     }
   ],
   "lab12-04": [
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 366,
-      "seconds": 7
+      "start": 369.6,
+      "seconds": 0.6
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 410,
-      "seconds": 10,
-      "hold": 0
+      "start": 372,
+      "seconds": 1,
+      "crop": [
+        2432,
+        880,
+        1408,
+        792
+      ],
+      "narration_anchor": "Read the task"
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 435,
-      "seconds": 10,
-      "hold": 18
+      "start": 412,
+      "seconds": 1,
+      "crop": [
+        2432,
+        600,
+        1408,
+        792
+      ],
+      "narration_anchor": "Here is the answer"
+    },
+    {
+      "source": "../production-batch/assets/windows-11-12.mp4",
+      "start": 413,
+      "seconds": 1,
+      "crop": [
+        2432,
+        1240,
+        1408,
+        792
+      ],
+      "narration_anchor": "technician, badge number and labour cost"
+    },
+    {
+      "source": "../production-batch/assets/windows-11-12.mp4",
+      "start": 435.2,
+      "seconds": 0.3,
+      "crop": [
+        660,
+        1120,
+        1706,
+        960
+      ],
+      "narration_anchor": "In Director, under Advanced"
+    },
+    {
+      "source": "assets/fixture-labelled.png",
+      "seconds": 1,
+      "narration_anchor": "These are synthetic"
+    },
+    {
+      "source": "assets/fixture-rows.png",
+      "seconds": 1,
+      "narration_anchor": "The full fixture does include"
     }
   ],
   "lab12-05": [
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 459,
-      "seconds": 2,
-      "hold": 12
+      "start": 456,
+      "seconds": 1,
+      "crop": [
+        0,
+        60,
+        2560,
+        1440
+      ]
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 474,
-      "seconds": 6,
-      "hold": 2
+      "start": 472,
+      "seconds": 1,
+      "crop": [
+        0,
+        580,
+        2560,
+        1440
+      ],
+      "narration_anchor": "Now the important method"
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 529,
-      "seconds": 0.2,
-      "hold": 20.8
+      "start": 524,
+      "seconds": 1,
+      "hold": 30,
+      "crop": [
+        0,
+        60,
+        2560,
+        1440
+      ],
+      "narration_anchor": "The saved response"
     }
   ],
   "lab12-06": [
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 497,
-      "seconds": 10,
-      "hold": 9
+      "start": 495,
+      "seconds": 1,
+      "crop": [
+        0,
+        60,
+        2560,
+        1440
+      ]
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 540,
-      "seconds": 6,
-      "hold": 12
+      "start": 536,
+      "seconds": 1,
+      "crop": [
+        0,
+        60,
+        2240,
+        1260
+      ],
+      "narration_anchor": "Finally, verify the Energy Hub"
+    },
+    {
+      "source": "../production-batch/assets/windows-11-12.mp4",
+      "start": 537,
+      "seconds": 1,
+      "hold": 20,
+      "crop": [
+        0,
+        800,
+        2240,
+        1260
+      ],
+      "narration_anchor": "The revision is five"
     }
   ],
   "lab12-07": [
     {
       "source": "assets/exercise.png",
-      "seconds": 40
+      "seconds": 20
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 1,
+      "narration_anchor": "Three questions"
     }
   ]
 }

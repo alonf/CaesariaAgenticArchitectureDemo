@@ -2,37 +2,37 @@
 
 Real local Windows execution; baseline `843e0d0`. Synthetic review narration. Holds are labelled.
 
-## 01 — A tool can need more information
-**Picture:** Context loop then input-stage Walkthrough.
+## 01 — Three ways to ask a human; this one is MRTR
+**Picture:** Lab title card; the comparison card for the three approval mechanisms (Labs 08, 09, 10); the MRTR definition card.
 
-**Narration:** A remote capability sometimes needs information that the model cannot supply on its own. MCP elicitation lets the tool ask its client for input. In this lesson that input is an operator decision, but the same interaction shape can request a missing field or choice. Our outcome is observable: decline a restore and prove no command happened, then approve a fresh request and verify the actual repair. This is the tool asking for input during its invocation. Later we will compare a planned workflow gate and a runtime interception before a protected tool executes.
+**Narration:** Lab eight. A tool requests input. Over three lessons we meet three ways to put a human decision in front of a consequential action. In this lesson, a remote M C P tool asks for input in the middle of its own call. In the next lesson, a workflow pauses at a planned gate. After that, the agent runtime intercepts a protected function that the model selected. Compare who asks, when, what the decision is bound to, and where the wait lives. None of the three survives a restart; durable approval arrives in Lab fifteen. The mechanism here is the M C P multi round-trip request, written M R T R on screen. The server answers the tool call with input required, a schema, and a one-use request state. The client asks the human, then repeats the call with the answer. Our outcome is observable: decline a restore and prove that no command happened, then approve a fresh request and verify the repair.
 
-## 02 — Prepare and deny first
-**Picture:** Director stage, Walkthrough, restore request and actual pending panel, Deny.
+## 02 — Request the restore and deny first
+**Picture:** Command Center with the amber marker; the Restore request; the actual pending panel; Deny pressed; panel gone.
 
-**Narration:** Prepare Interactive Input in Director and keep MCP remote selected. L-417 must start on in daylight with a manual override. Read the main application Walkthrough and choose Restore L-417 to scheduled mode, agent. Wait until Operator input required actually appears. The agent has selected restore scheduled mode; the remote tool is waiting for input. Deny first. A refusal is a successful exercise of control, not a broken demo. We are looking for a cancellation answer and an unchanged Hub command receipt, not simply a button that disappears.
+**Narration:** L-417 starts on in daylight under a manual override; its marker on the map is amber. Close the Walkthrough and choose Restore L-417 to scheduled mode, agent. Wait until Operator input required actually appears. The agent selected restore scheduled mode, and the remote tool is paused. The panel says so: nothing changes until you answer. Deny first. A refusal is a successful exercise of control, not a broken demo. We are looking for a cancellation answer and an unchanged Hub receipt, not simply a panel that disappears.
 
 ## 03 — Verify denial, then approve a new request
-**Picture:** Denied answer, repeated request, pending review, approve, resulting green map.
+**Picture:** Denied answer and trace with the RAN badge; card built from the saved before/after Hub snapshots; new request, pending panel, Approve pressed; event stream and green map marker; final answer.
 
-**Narration:** The answer reports that the operator declined and the lamp remains unchanged. The Hub snapshot confirms that its command receipt and revision are unchanged. Now request the restore again. This is a new confirmation, not reuse of the old decision. Review the asset and the effect: clearing the manual override. Approve this request. Watch the deterministic path finish. The SmartPole simulator confirms off, the Hub records success, and the map becomes green. The model summarizes that outcome after the tool returns; its sentence is not what changed the lamp.
+**Narration:** The answer reports that the restore was not applied: the operator declined, and L-417 remains unchanged. Now read the capability trace. Restore scheduled mode carries a green RAN badge. That is accurate. The M C P tool was invoked, and it returned a cancellation. What never ran is the Hub command. The saved Hub snapshots, before the request and after the denial, agree: revision six, override still on, and the last command is still the scenario application. Now request the restore again. This is a new confirmation, not reuse of the old decision. Review the asset and the effect, then approve. The deterministic path finishes. The event stream records the command and the SmartPole confirmation, and the marker on the map turns green. The model summarizes that outcome after the tool returns; its sentence is not what changed the lamp.
 
 ## 04 — Prove the result at the Hub
-**Picture:** Actual saved GET response, highlight state and receipt.
+**Picture:** Actual saved GET response, zoomed; state, override, receipt and correlation highlighted as they are read.
 
-**Narration:** Here is the saved response from a fresh Energy Hub GET, taken after approval. Reported on is false, manual override is false, and the last command is Restore scheduled mode with status Succeeded. The correlation matches the application trace. This is our verification checkpoint. The physical device here is a simulator, but the agent request, protocol exchange, Hub execution, and receipt are real application behavior. If the UI said success while these fields disagreed, we would investigate the discrepancy rather than accept the prose.
+**Narration:** Here is the saved response from a fresh Energy Hub GET, taken after approval. Reported is on: false. Manual override: false. The last command is Restore scheduled mode, with status Succeeded. Its correlation identifier starts five four B D, the same prefix the application trace showed. This is our verification checkpoint. The physical device here is a simulator, but the agent request, the protocol exchange, the Hub execution and the receipt are real application behavior. If the UI said success while these fields disagreed, we would investigate the discrepancy rather than accept the prose.
 
 ## 05 — Read the server control flow
-**Picture:** EnergyRestoreMcpTool continuation checks then InputRequiredException/schema.
+**Picture:** EnergyRestoreMcpTool continuation checks, then InputRequiredException and schema.
 
-**Narration:** Open EnergyMcpTools. A client without the supported interaction gets a refusal. A continuation must consume the server-issued request state for this asset. Then the code checks the decision. Decline returns without calling restore. Approval reaches the deterministic Hub method. With no answer yet, the method throws InputRequiredException containing a Boolean schema and fresh request state. The MCP client handles that interaction and retries with the response. From the agent perspective this remains one tool invocation, although protocol round trips and a human decision happen inside it.
+**Narration:** Open EnergyMcpTools. First, a client that does not support M R T R gets a refusal. Next, a continuation must consume the one-time request state that the server issued for this asset. Then the code checks the decision. A decline returns without calling restore. An approval reaches the deterministic Hub method. With no answer yet, the method throws InputRequiredException. It carries the question, a Boolean schema, and a fresh request state. The M C P client handles that interaction and repeats the call with the response. From the agent's perspective this remains one tool invocation, although protocol round trips and a human decision happen inside it.
 
 ## 06 — Understand what this does not guarantee
-**Picture:** Client handler and request-state store.
+**Picture:** Client elicitation handler, then the request-state store.
 
-**Narration:** The client handler parks the question in a pending store, awaits the decision, and checks that the stage still permits this capability. The server consumes request state once, with an asset binding and expiry. These are useful controls, but they do not authenticate the operator. The demo trusts its client to ask the human, and the restore in this stage is not bound to the state revision the operator saw. Both the pending question and request-state store are in memory. A restart does not preserve this approval wait. The workflow and durable lessons address different parts of those requirements.
+**Narration:** On the client side, the elicitation handler parks the question in a pending store and awaits the decision. Before it answers, it checks the stage again. If the stage no longer permits this capability, the answer becomes false. On the server, TryConsume removes the token first, so it is valid exactly once. Then it checks the asset binding and the expiry. These are useful controls, but they do not authenticate the operator. The demo trusts its client to ask the human. The restore is not bound to the state revision the operator saw. And both stores are in memory, so a restart does not preserve this approval wait. The workflow and durable lessons address different parts of those requirements.
 
 ## 07 — Pause and prove both decisions
-**Picture:** Exercise card.
+**Picture:** Exercise card with the two branches and the three spoken questions.
 
-**Narration:** Pause and reproduce both branches. Reset the daylight anomaly, deny, and compare the Hub receipt before and after. Then start a fresh request, approve, and verify off with the override cleared. If the wait expires, start again with a fresh request; do not reuse an old confirmation. Investigate where request state is issued and consumed, whether the server knows who approved, and what happens if operational state changes while a question is open. We have demonstrated tool-driven interaction, not durable or fully state-bound authorization. Next we put the corrective operation on an explicit workflow path.
+**Narration:** Pause and reproduce both branches. Reset the daylight anomaly, deny, and compare the Hub receipt before and after. Then approve a fresh request and verify off, with the override cleared. If the wait expires, start a fresh request. Three questions to investigate. Where is the request state issued, and where is it consumed? Does the server know who approved? And what happens if the lamp changes state while a question is open? Next, we put the correction on an explicit workflow path.

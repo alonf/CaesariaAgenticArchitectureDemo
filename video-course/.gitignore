@@ -4,3 +4,5 @@ unit-*/output/
 __pycache__/
 production-batch/assets/
 production-batch/evidence/
+*.local.json
+production-batch/review-publish-readiness.md

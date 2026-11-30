@@ -584,3 +584,96 @@ CARDS = {'outcomes': ('Four questions in every lab',
                 'Tests + docs  Evidence and rationale')}
 
 CARDS['editors'] = ('Choose your debugger', 'Windows: VS Code or Visual Studio 2026\nmacOS: VS Code\n\nAttach and detach through the Director\nInspect the same running C# request\n\nMac recording: a later lesson')
+
+
+# Publish-readiness revision: cards that carry what the narration says, so long
+# spoken passages have matching text to highlight. A dictionary body is drawn by
+# cards() in the renderer: 'rows' = aligned term/explanation pairs, 'boxes' = a
+# small authored diagram (never application output).
+CARDS['decisions'] = ('Four design decisions', {'rows': [
+    ('Deterministic code', 'What belongs there?'),
+    ('Language model', 'Where does it help?'),
+    ('Agent', 'When is it justified?'),
+    ('Orchestration', 'When must it be explicit?')],
+    'size': 46, 'gap': 44, 'top': 260, 'footer': 'Run the code. Inspect its behavior. Explain the tradeoffs.'})
+CARDS['audience'] = ('Who this course is for',
+    'C# developers who architect, design, and implement\n'
+    'new agentic systems, or agents inside existing software\n'
+    '\n'
+    'Assumed: C# development experience\n'
+    'Not assumed: experience building agents')
+CARDS['pattern'] = ('How every lab works', {'rows': [
+    ('1', 'Start from an observable outcome'),
+    ('2', 'Prepare the fixture: a known starting state'),
+    ('3', 'Select the stage: the capabilities switched on'),
+    ('4', 'Walk through the behavior, then read the code'),
+    ('5', 'Reproduce it, check the result, try one failure path')],
+    'size': 44, 'gap': 34, 'top': 250, 'footer': 'The Demo Director page sets the fixture and the stage.'})
+CARDS['paths'] = ('Two execution paths', {'boxes': {
+    'local': (95, 300, 800, 330, 'Local: this unit\nOperations Agent runs on your machine\nCalls remote model inference\nReads the local Energy Hub\nReset by the local Demo Director', '#1d3f6e'),
+    'hosted': (1005, 300, 800, 330, 'Hosted: later lessons\nOperations Agent runs in Foundry\nUses cloud copies of the city services\nNot reset by the local Demo Director\nNot needed for this exercise', '#4a2a6b')},
+    'notes': [(95, 700, 'Same agent design, two places to run it. Keep them apart when you debug.', 38)]})
+CARDS['slice'] = ('The running slice', {'boxes': {
+    'web': (95, 270, 400, 120, 'Command Center Web\noperator screen', '#1d3f6e'),
+    'api': (95, 520, 400, 120, 'Command Center API\nview and incidents', '#1d3f6e'),
+    'hub': (760, 520, 400, 120, 'Energy Hub\noperational twin, commands', '#1f6b4f'),
+    'pole': (1425, 520, 400, 120, 'Smart Pole simulator\nstands in for the controller', '#1f6b4f'),
+    'agent': (760, 270, 400, 120, 'Operations Agent\nmodel, instructions, tools', '#4a2a6b')},
+    'arrows': [(295, 390, 295, 515, ''), (495, 580, 755, 580, ''), (1160, 580, 1420, 580, ''),
+               (495, 330, 755, 330, 'question'), (960, 390, 960, 515, '')],
+    'notes': [(985, 440, 'read tool', 26),
+              (95, 720, 'Blue and green: the deterministic core. It owns operational facts.', 38),
+              (95, 780, 'Purple: the agent layer. It reads through the Hub, never around it.', 38)]})
+CARDS['twin'] = ("The operational twin: the Hub's record of an asset", {'rows': [
+    ('Reported', 'what the controller has reported'),
+    ('Desired', 'the requested target'),
+    ('Schedule', 'the rule for expected operation'),
+    ('Override', 'why operation may differ from the rule'),
+    ('Health', "the controller's condition"),
+    ('Revision', 'detects a change between observing and acting'),
+    ('Receipt', 'progress and outcome of one command')],
+    'size': 40, 'gap': 22, 'top': 230, 'footer': 'A session is not a digital twin.'})
+CARDS['journey'] = ('One incident, four growing needs', {'rows': [
+    ('1  Investigate', 'current state, sessions, knowledge, memory, skills, remote tools'),
+    ('2  Control', 'missing input, a planned workflow gate, a protected tool'),
+    ('3  Collaborate', 'specialist agents and delegation'),
+    ('4  Operate', 'hosting, durable recovery, evaluation, optional cloud paths')],
+    'size': 40, 'gap': 40, 'top': 250, 'wrap': 46, 'footer': 'Each step: why, when, how, and proof.'})
+CARDS['setup'] = ('Prepare the lab: code', {'rows': [
+    ('1', 'Clone the repository and open its root folder'),
+    ('2', 'global.json selects the .NET 11 SDK'),
+    ('3', 'Restore, build, and run the test project'),
+    ('4', 'Open the same folder in your editor'),
+    ('5', 'Install the VS Code attach extension, or build the Visual Studio helper on Windows')],
+    'size': 40, 'gap': 30, 'top': 250, 'wrap': 62, 'footer': 'The same Agent Framework patterns apply on .NET 10 LTS.'})
+CARDS['setup2'] = ('Prepare the lab: model access and run', {'rows': [
+    ('6', 'Use an existing Foundry project and model deployment'),
+    ('7', 'Set the environment variables shown in the lab'),
+    ('8', 'Start the AppHost from that shell and keep it open'),
+    ('9', 'Sign in first; keep private tokens out of recordings')],
+    'size': 40, 'gap': 34, 'top': 250, 'footer': 'Copyable commands and checks: companion lab.'})
+CARDS['recovery'] = ('A paused process still has callers',
+    'In this recording the browser gave up after 1 min 40 s\n'
+    'Timeout budgets change: read them in your checkout\n'
+    '\n'
+    'Continue → detach → verify the Hub\n'
+    'Then retry this read-only question\n'
+    '\n'
+    'For writes, reconcile before retrying.')
+CARDS['practice'] = ('Pause and do', {'rows': [
+    ('1', 'Attach, ask, inspect, continue'),
+    ('2', 'Detach in the Director'),
+    ('3', 'Check the Hub state and the process ID'),
+    ('4', 'Say where the truth lives, what the model chose, and why nothing was repaired'),
+    ('5', 'Before Lab 01: clear the stops, then choose Deterministic')],
+    'size': 40, 'gap': 30, 'top': 250, 'wrap': 60, 'footer': 'Use your preferred IDE.'})
+CARDS['questions'] = ('Investigate before the next lab', {'rows': [
+    ('Code', 'Trace the state read from Energy Tools to the Energy Hub endpoint. Which service owns the answer? How does the correlation ID travel?'),
+    ('Docs', 'Find the agent and web client timeout budgets in your checkout. Why can one request give a debugger result but no browser answer?'),
+    ('AI chat', 'Give an assistant one responsibility and the architecture skills. Code, model call, agent, or workflow? Challenge it with a failure case.')],
+    'size': 36, 'gap': 34, 'top': 240, 'wrap': 70, 'footer': 'Save each answer with a source location and a reproducible observation.'})
+
+CARDS['before'] = ('Before the debugger exercise', {'rows': [
+    ('1', 'Read the Energy Hub endpoint with the command in the lab'),
+    ('2', 'Save the Operations Agent process ID')],
+    'size': 44, 'gap': 40, 'top': 260, 'footer': 'You will compare both after detaching the debugger.'})

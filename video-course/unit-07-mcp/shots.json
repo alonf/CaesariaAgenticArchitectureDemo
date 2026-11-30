@@ -1,112 +1,358 @@
 {
   "lab07-01": [
     {
+      "source": "assets/title.png",
+      "seconds": 6
+    },
+    {
       "source": "../unit-00-agentic-csharp/assets/deck-14.png",
-      "seconds": 18
+      "seconds": 10,
+      "narration_anchor": "What changes when"
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 90,
-      "seconds": 10,
-      "hold": 6
+      "start": 20,
+      "seconds": 1,
+      "narration_anchor": "Our outcome is",
+      "focus": [
+        160,
+        95,
+        1600,
+        900
+      ]
     }
   ],
   "lab07-02": [
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 27,
-      "seconds": 4,
-      "hold": 0
+      "start": 33,
+      "seconds": 3
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
       "start": 40,
+      "seconds": 1,
+      "narration_anchor": "Open the main application Walkthrough",
+      "focus": [
+        1150,
+        85,
+        770,
+        433
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 44.0,
+      "seconds": 1.5,
+      "narration_anchor": "then ask whether"
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 56,
+      "seconds": 1,
+      "narration_anchor": "The local trace shows",
+      "focus": [
+        1280,
+        470,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        615,
+        325,
+        162
+      ]
+    },
+    {
+      "source": "assets/tool-source-inset.mp4",
+      "start": 0,
       "seconds": 3,
-      "hold": 0
+      "narration_anchor": "Now go back to Director"
+    },
+    {
+      "source": "assets/tool-source-inset.mp4",
+      "start": 5.6,
+      "seconds": 1.5,
+      "narration_anchor": "and switch Tool Source"
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 90,
-      "seconds": 3,
-      "hold": 1
+      "start": 124.1,
+      "seconds": 1.5,
+      "narration_anchor": "Ask the same question again"
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 109,
-      "seconds": 4,
-      "hold": 0
+      "start": 139,
+      "seconds": 1,
+      "narration_anchor": "Look at the badge",
+      "focus": [
+        1280,
+        470,
+        640,
+        360
+      ],
+      "point": [
+        1690,
+        622,
+        112,
+        34
+      ]
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 252,
-      "seconds": 9,
-      "hold": 9
+      "start": 140,
+      "seconds": 1,
+      "narration_anchor": "The name and business capability",
+      "focus": [
+        1280,
+        470,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        712,
+        325,
+        72
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 141,
+      "seconds": 1,
+      "narration_anchor": "Both answers say"
     }
   ],
   "lab07-03": [
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 375,
-      "seconds": 10,
-      "hold": 0
+      "start": 374,
+      "seconds": 14,
+      "focus": [
+        60,
+        362,
+        1205,
+        678
+      ]
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 391,
-      "seconds": 10,
-      "hold": 14
+      "start": 390,
+      "seconds": 2,
+      "narration_anchor": "Further down",
+      "focus": [
+        60,
+        230,
+        1440,
+        810
+      ]
     }
   ],
   "lab07-04": [
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 276,
-      "seconds": 6,
-      "hold": 1
+      "start": 277.75,
+      "seconds": 0.7,
+      "focus": [
+        300,
+        0,
+        1280,
+        720
+      ]
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 315,
-      "seconds": 5,
-      "hold": 10
+      "start": 281.2,
+      "seconds": 1.2,
+      "narration_anchor": "and attach VS Code",
+      "focus": [
+        300,
+        0,
+        1280,
+        720
+      ]
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 322,
-      "seconds": 4,
-      "hold": 0
+      "start": 289.5,
+      "seconds": 0.8,
+      "narration_anchor": "The process to debug",
+      "focus": [
+        300,
+        0,
+        1280,
+        720
+      ],
+      "point": [
+        335,
+        112,
+        1242.7,
+        128
+      ]
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 333,
-      "seconds": 5,
-      "hold": 12
+      "start": 299.2,
+      "seconds": 1.5,
+      "narration_anchor": "Ask again"
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 309.05,
+      "seconds": 0.5,
+      "narration_anchor": "Now the breakpoint has stopped",
+      "focus": [
+        570,
+        250,
+        1280,
+        720
+      ],
+      "point": [
+        650,
+        795,
+        1130,
+        30
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 317.5,
+      "seconds": 0.8,
+      "narration_anchor": "with asset identifier",
+      "focus": [
+        40,
+        70,
+        400,
+        225
+      ],
+      "point": [
+        105,
+        176,
+        250,
+        26
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 318.5,
+      "seconds": 1,
+      "narration_anchor": "The class and method attributes",
+      "focus": [
+        570,
+        250,
+        1280,
+        720
+      ],
+      "point": [
+        690,
+        660,
+        1090,
+        48.7
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 321.3,
+      "seconds": 1.2,
+      "narration_anchor": "Step into GetState",
+      "focus": [
+        570,
+        250,
+        1280,
+        720
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 334.9,
+      "seconds": 0.2,
+      "narration_anchor": "then print the actual twin",
+      "focus": [
+        570,
+        610,
+        768,
+        432
+      ]
     }
   ],
   "lab07-05": [
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 341,
-      "seconds": 8,
-      "hold": 4
+      "start": 341.7,
+      "seconds": 3
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 353,
-      "seconds": 4,
-      "hold": 0
+      "start": 342,
+      "seconds": 1,
+      "narration_anchor": "and the Command Center reports",
+      "focus": [
+        1280,
+        330,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        478,
+        325,
+        50
+      ]
     },
     {
       "source": "../production-batch/assets/windows-07-08.mp4",
-      "start": 402,
-      "seconds": 9,
-      "hold": 11
+      "start": 358.6,
+      "seconds": 0.8,
+      "narration_anchor": "We detach through Director",
+      "focus": [
+        300,
+        75,
+        960,
+        540
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 367.8,
+      "seconds": 0.9,
+      "narration_anchor": "Then we make a separate read"
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 403.6,
+      "seconds": 1,
+      "narration_anchor": "It succeeds",
+      "focus": [
+        1280,
+        470,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        592,
+        325,
+        175
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-07-08.mp4",
+      "start": 404.6,
+      "seconds": 1,
+      "narration_anchor": "This is a useful diagnostic"
     }
   ],
   "lab07-06": [
     {
       "source": "assets/exercise.png",
-      "seconds": 38
+      "seconds": 20
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 10,
+      "narration_anchor": "Three questions to investigate"
     }
   ]
 }

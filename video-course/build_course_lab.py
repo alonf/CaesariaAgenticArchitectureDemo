@@ -16,6 +16,7 @@ import build_foundations as speech
 import build_intro as r
 import render_privacy
 import teaching_clarity
+import course_pipeline as cp
 
 import os
 UNIT = Path(os.environ['COURSE_UNIT']).resolve()
@@ -35,6 +36,7 @@ for index, section in enumerate(re.split(r'^## ', script, flags=re.M)[1:], 1):
 
 
 r.SCENES = teaching_clarity.scenes(UNIT, r.SCENES)
+r.VOICE = cp.VOICE
 
 
 def render():
@@ -46,9 +48,20 @@ def render():
         voice_hash = hashlib.sha256((r.VOICE + r.SPEECH_RATE + scene['narration']).encode()).hexdigest()
         if (r.ASSETS / (scene['id'] + '-voice.sha256')).read_text() != voice_hash:
             raise RuntimeError('Narration changed; regenerate audio first')
-        shots = teaching_clarity.timed_shots(UNIT, scene, manifest[scene['id']])
+        shots = teaching_clarity.timed_shots(UNIT, scene, render_privacy.split_shots(UNIT, manifest[scene['id']]))
         inputs, filters, identities = [], [], []
         motion_seconds = 0
+        # Narration determines the cut. Extra visual handles must not create silent tails.
+        length = math.ceil((r.duration(audio) + 1.2) * 15) / 15
+        highlights = teaching_clarity.absolute_highlights(UNIT, scene, manifest.get('highlights', {}).get(scene['id'], [])) + teaching_clarity.phrase_markers(UNIT, scene)
+        # The hold label moves to a free corner when a highlight shown during the hold would sit under it.
+        label_at, tail_label_at, moved = teaching_clarity.pause_labels(
+            [dict(shot, label=bool(shot.get('hold', 0))) for shot in shots], highlights, length,
+            tail=Path(shots[-1]['source']).suffix.lower() not in ['.png', '.jpg'],
+            override=teaching_clarity.edits(UNIT).get('pause_label', {}).get(scene['id']))
+        for index, corner, note in moved:
+            print(f"Pause label {scene['id']} {'tail' if index == 'tail' else 'shot ' + str(index)}: "
+                  f"{corner}{' (' + note + ')' if note else ''}", flush=True)
         for i, shot in enumerate(shots):
             source = (UNIT / shot['source']).resolve()
             if not source.is_file():
@@ -73,18 +86,16 @@ def render():
             if hold:
                 shot_filter += (f',tpad=stop_mode=clone:stop_duration={hold},'
                                 "drawtext=fontfile=sans.ttf:text='Paused for explanation':fontcolor=white:fontsize=24:"
-                                f"box=1:boxcolor=0x222222:x=w-tw-24:y=h-th-22:enable='gte(t,{duration})'")
+                                f"box=1:boxcolor=0x222222:{label_at[i]}:enable='gte(t,{duration})'")
             filters.append(shot_filter + teaching_clarity.guide_filter(shot) + f'[v{i}]')
-        # Narration determines the cut. Extra visual handles must not create silent tails.
-        length = math.ceil((r.duration(audio) + 1) * 15) / 15
         chain = ''.join(f'[v{i}]' for i in range(len(shots)))
         filters.append(f'{chain}concat=n={len(shots)}:v=1:a=0,'
                        f'tpad=stop_mode=clone:stop_duration={max(0, length-motion_seconds)}[base]')
         marker = '[base]null'
         if length > motion_seconds and Path(shots[-1]['source']).suffix.lower() not in ['.png', '.jpg']:
             marker += ",drawtext=fontfile=sans.ttf:text='Paused for explanation':fontcolor=white:fontsize=24:" \
-                      f"box=1:boxcolor=0x222222:x=w-tw-24:y=h-th-22:enable='gte(t,{motion_seconds})'"
-        for highlight in manifest.get('highlights', {}).get(scene['id'], []) + teaching_clarity.phrase_markers(UNIT, scene):
+                      f"box=1:boxcolor=0x222222:{tail_label_at}:enable='gte(t,{motion_seconds})'"
+        for highlight in highlights:
             x, y, width, height = highlight['rect']
             marker += f",drawbox=x={x}:y={y}:w={width}:h={height}:color=0xffd54f:thickness=4:" \
                       f"enable='between(t,{highlight['start']},{highlight['end']})'"
@@ -101,13 +112,7 @@ def render():
         clips.append(clip)
         timeline.append({**scene, 'start': position, 'end': position + length, 'shots': shots})
         words = json.loads((r.ASSETS / (scene['id'] + '-words.json')).read_text())
-        group = []
-        for word in words:
-            group.append(word)
-            if len(' '.join(w['text'] for w in group)) >= 76 or len(group) >= 13 or word is words[-1]:
-                cues.append((position + .3 + group[0]['start'], position + .3 + group[-1]['end'],
-                             '\n'.join(textwrap.wrap(' '.join(w['text'] for w in group), 44))))
-                group = []
+        cues += cp.cues(scene['narration'], words, position)
         position += length
         print(f"Rendered {scene['id']}: {length:.1f}s", flush=True)
     base = 'agentic-csharp-lab-' + LAB
@@ -117,7 +122,7 @@ def render():
     (r.OUT / (base + '.en.vtt')).write_text('WEBVTT\n\n' + '\n\n'.join(
         f'{r.srt_time(a).replace(",", ".")} --> {r.srt_time(b).replace(",", ".")}\n{t}'
         for a, b, t in cues), encoding='utf-8')
-    meta = [';FFMETADATA1', 'title=Agentic C# - Lab ' + LAB, 'artist=Alon Fliess - synthetic review narration']
+    meta = [';FFMETADATA1', 'title=Agentic C# - Lab ' + LAB, 'artist=' + cp.ARTIST]
     for scene in timeline:
         meta += ['[CHAPTER]', 'TIMEBASE=1/1000', f'START={round(scene["start"]*1000)}',
                  f'END={round(scene["end"]*1000)}', 'title=' + scene['title']]
@@ -125,10 +130,7 @@ def render():
     (r.BUILD / (PREFIX + '-concat.txt')).write_text('\n'.join(f"file '{p.name}'" for p in clips))
     r.run('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', (PREFIX + '-concat.txt'),
           '-c', 'copy', (PREFIX + '-joined.mp4'))
-    r.run('ffmpeg', '-y', '-v', 'error', '-i', (PREFIX + '-joined.mp4'), '-i', srt, '-i', (PREFIX + '-chapters.txt'),
-          '-map', '0:v', '-map', '0:a', '-map', '1:0', '-map_metadata', '2', '-map_chapters', '2',
-          '-c:v', 'copy', '-c:a', 'copy', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng',
-          '-movflags', '+faststart', r.OUT / (base + '-rough-cut.mp4'))
+    cp.master(r.run, PREFIX + '-joined.mp4', srt, PREFIX + '-chapters.txt', r.OUT / (base + '-rough-cut.mp4'))
     (r.OUT / 'timeline.json').write_text(json.dumps(timeline, indent=2), encoding='utf-8')
     (r.OUT / 'timed-shooting-script.md').write_text('# Lab ' + LAB + ' — recorded edit\n\nSynthetic review narration; real footage.\n\n' + '\n\n'.join(
         f"## {r.srt_time(s['start'])}–{r.srt_time(s['end'])} — {s['title']}\n\n{s['narration']}"
@@ -143,6 +145,6 @@ if __name__ == '__main__':
     r.ASSETS.mkdir(exist_ok=True)
     r.OUT.mkdir(exist_ok=True)
     if args.phase in ['audio', 'all']:
-        asyncio.run(speech.speech())
+        cp.speech(r.SCENES, r.ASSETS)
     if args.phase in ['video', 'all']:
         render()

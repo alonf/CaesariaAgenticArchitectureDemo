@@ -136,7 +136,7 @@ configs[0]['revisions']['agentic-24'] = dict(narration=
     'Command Center is where we will ask the question and observe the result. Keep those two responsibilities separate: Director prepares; the main application demonstrates.')
 configs[0]['motion'] = {'Director prepares the starting fixture':[
     ['director-live',10,1,None],['director-live',55,2,[310,180,1300,732]],
-    ['director-live',60,.2,[1120,630,800,450]],['director-live',65,6,None]],
+    ['director-live',60,.2,[1120,630,800,450]],['director-live',65,3.7,None]],
     'Pause, practice, and prepare Lab 01':[
     ['card:practice',0,1,None],['reset-live',15,5,None],['reset-live',52,10,None]]}
 configs[0]['motion_anchors']={'agentic-24':[None,'We select Investigation Agent','inspect the preparation review','Confirm the selection'],

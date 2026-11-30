@@ -148,22 +148,27 @@ rather than trusting what the caller hoped would happen.
 
 ## 07:06–08:36 — Make failure visible
 
-**Picture:** Director Controller Fault; main UI restore; fresh Hub read. Mark failed receipt
-and reported On. Keep unsuccessful result visible long enough to read.
+**Picture:** Director attach (click, Attaching, Debugger attached) once and in order; Visual
+Studio 2026 attached to EnergyHub.Api; Director Controller Fault; Visual Studio at the guard,
+Locals, step over; Command Center timeout banner; detach; second request; fresh Hub read.
+The breakpoint being set and the first Restore click were not recorded (see revision-notes.md).
 
 **Narration:** A successful demonstration is only half the lesson. On Windows, attach Visual
-Studio 2026 to the Energy Hub through the Director. This is an optional debugger choice; you
-can inspect the same C sharp with VS Code. Set an ordinary breakpoint at the confirmation guard.
-Prepare Controller Fault, return to Command Center, and request Restore Scheduled Mode.
+Studio 2026 to the Energy Hub through the Director. The row now reads Debugger attached.
+This is an optional debugger choice; you can inspect the same C sharp with VS Code. Before
+this take, Controller Fault was prepared and Restore Scheduled Mode was requested in Command
+Center.
 
-The breakpoint has stopped after the controller call. Expand command Result in Locals.
+An ordinary breakpoint at the confirmation guard has stopped execution after the controller
+call. Expand command Result in Locals.
 Status is Failed. Actual Is On is null. The summary says the controller rejected the command.
 Step over the condition. Execution skips the successful update and reaches the failure path.
 This is the value of debugging: we can connect the observed behavior to the exact rule that
 enforces it. A selected operation is not a confirmed repair.
 
 There is another useful observation in this take. Holding the Hub at a breakpoint caused the
-caller to time out. After continuing, the Hub still recorded the controller's failed result.
+caller to time out. The thirty second limit in the banner belongs to this recorded baseline;
+the budgets were tuned later. After continuing, the Hub still recorded the controller's failed result.
 A timeout alone does not establish the outcome. Read the receipt before retrying. Now detach
 through the Director. Having verified the previous failure, make another request without the
 debugger pause. Command Center reports the rejection immediately. Here is the freshly saved
@@ -183,7 +188,7 @@ exercise repeatable and keeps the next lesson's starting point honest.
 
 If a request appears stuck, check service health and whether a debugger is paused before
 clicking again. Inspect the latest receipt before repeating a write with an unknown outcome.
-We end with the original anomaly ready for the next investigation. A repair in one lesson
+Back on the Mac, the same reset leaves the original anomaly ready for the next investigation. A repair in one lesson
 does not silently disappear between videos; we show the reset that recreates the problem.
 
 ## 09:16–10:12 — Pause and do
