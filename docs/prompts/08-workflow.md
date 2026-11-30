@@ -16,6 +16,12 @@ The same orchestration exists in two definitions, selected live: the **code-buil
 (`DeclarativeWorkflowBuilder`). Both run the same step library through the same host, so the
 lesson can show that the expression of a workflow is replaceable while its rules are not.
 
+Either definition runs with either of two **durabilities**, also selected live: **in memory**, where
+the run lives in the Operations Agent process and a crash loses it, or **checkpointed**, where every
+superstep is written to a file store beside the host's own record of the run, so a run waiting for
+approval survives a kill of the process and is resumed at the same gate. Durability is about where
+state is stored, not about the host: the same workflow in the same service, no Durable Functions.
+
 From this stage the agent **no longer performs the write**. It requests the operation
 (`start_restore_lighting_operation`) and the workflow owns validation, policy, approval,
 execution, and verification. The direct `restore_scheduled_mode` MCP tool exists in exactly one
@@ -116,6 +122,69 @@ stage window — InteractiveInput up to Workflow — and is withdrawn here.
   drives rows from executor events (the port's doubled request/response events collapse into one
   gate row); YAML mode from `DeclarativeActionInvoked/Completed` filtered to the seven ids, with the
   status taken from the result the host captured while dispatching. A refusal never paints green.
+- **Durability, selectable at runtime** — Demo Director's **Workflow Durability: IN MEMORY /
+  CHECKPOINTED** switch, built like the definition switch: `GET`/`POST
+  /api/operations-agent/workflow-durability` (the `POST` gated to the Workflow stage), reset to IN
+  MEMORY below Workflow, a Workflow-beat prerequisite, and a badge beside the definition badge on
+  the card and on every run. A run reads it once and keeps it - after a restart too. The switch
+  itself lives in the service's memory like the other switches, so a restart resets it; the
+  Director's restart control sets the definition and durability switches back afterwards.
+- **Checkpointed runs** (`RemediationRunStore`) — one folder per run under the store root
+  (`OperationsAgentApi:WorkflowCheckpointDirectory`; default `%LOCALAPPDATA%\Caesarea\workflow-checkpoints`,
+  outside the repository, created on demand). Each folder holds the framework's own
+  `FileSystemJsonCheckpointStore` (`checkpoints/`, one store per run because it holds its index
+  exclusively) and the host's record (`run.json`, written atomically: temporary file, flush to
+  disk, replace). The run id is the checkpoint session id, so a resumed run keeps its id and the
+  Command Center following it never loses it. The framework writes a checkpoint at every superstep
+  (`CheckpointManager.CreateJson`, `InProcessExecution.RunStreamingAsync(..., checkpointManager,
+  runId)`); a resume is `GetLatestCheckpointAsync` + `ResumeStreamingAsync`, which re-raises the
+  gate's pending request with the same request id.
+- **The record is the trap, not the checkpoint** — the approval rule lives in the host, so the host's
+  record is persisted beside the checkpoint: the run's identity, definition (for YAML the snapshot
+  text and its hash), absolute deadline, the plan and the revision it was validated against, the
+  gate's question and pending-approval id, the operator's recorded answer, and the run view's rows.
+  **Write order:** the record leads wherever authority moves forward - it is written before the
+  engine starts, and the operator's answer is written *before* it is sent into the run, so a run can
+  never pass its gate without a recorded answer. It trails where it describes what the engine
+  already holds - "waiting" is written only after the superstep that raised the gate has committed
+  its checkpoint, so a waiting record always names a gate checkpoint that is on disk. A crash between
+  the answer and the run hearing it leaves an answer with no run behind it, which is reported and
+  never executed.
+- **Resume, fail closed** (`RemediationRunRecovery`, once at startup after the stage is authoritative)
+  — only a record that says *waiting at the gate* is resumed, and only when the latest checkpoint is
+  exactly the gate's and the resumed engine re-raises exactly the recorded request; the same
+  question reappears in the approval panel under the same approval id. Everything else becomes
+  **Unresolved** with the reason and never executes: a record or checkpoint that cannot be read, a
+  checkpoint that is not the gate's, a run interrupted mid-step (a command may or may not have
+  landed - the panel says to check the Hub), an answer recorded but not delivered. A run whose
+  deadline (start + the five-minute budget, `OperationsAgentApi:WorkflowRunBudgetSeconds`) passed
+  while the service was down is not resumed: its gate closes Skipped "Withdrawn: the approval window
+  expired while the service was down" - no work item, no command. A stage below Workflow after the
+  restart withdraws it the same way.
+- **An answer on disk is history, never authority** — a restarted service never loads a recorded
+  answer into a run: a resumed gate is always asked again, so a forged or replayed decision in
+  `run.json` authorizes nothing. Every execute rule holds after a resume unchanged: approval only
+  from this process's record for this run's request and the revision shown, a fresh authoritative
+  read, the stage recheck, the revision-bound command, one re-validation, no carry-over.
+- **A resumed YAML run keeps its definition** — it is rebuilt from the snapshot recorded when it
+  started (re-checked, hash verified), never from the file on disk; when the file changed while
+  the service was down the run panel says so, with both hashes.
+- **Stopping is not a decision** — the service's shutdown closes the store before it cancels
+  anything, so a graceful stop leaves a checkpointed run exactly as a crash would, for the next
+  process to resume. An in-memory run simply ends.
+- **The crash control** — Demo Director's **Kill and restart Operations Agent** (Workflow Durability
+  panel, with a confirmation and a status line): it asks the Aspire CLI for the resource's process
+  (`aspire describe operationsagent-api --format json`), confirms that process's Win32 command line
+  runs the resource's executable, force-terminates it (no shutdown), and starts the same resource
+  again with `aspire resource operationsagent-api start`. The AppHost keeps the resource's
+  endpoints and proxies them to the new process, so service discovery and every other service carry
+  on. Disabled, with the reason, when the stack is not running under the AppHost (the AppHost sets
+  `CAESAREA_APPHOST_PROJECT` on the Director).
+- **After a restart in memory** — the Command Center following a run that the service no longer
+  knows clears it and says "No workflow runs survived the restart (durability: In memory)"; while
+  the service does not answer, the panel says the state shown is the last one reported. A resumed
+  run shows the steps completed before the crash, the gate Waiting, and "Resumed after restart
+  from checkpoint <short id> at <time>".
 - **Definition endpoint and Command Center panel** — `GET /api/operations-agent/remediation/definition`
   returns the definition the next run would execute: in code mode the Mermaid generated by
   `WorkflowVisualizer.ToMermaidString` from the executing graph (the port renders as `approval`); in
@@ -151,7 +220,17 @@ stage window — InteractiveInput up to Workflow — and is withdrawn here.
 7. Ask the agent to restore instead: it calls `start_restore_lighting_operation`, not the write. The
    Command Center finds the run the agent started (by the ask's correlation) and follows it in the
    same panel, so its gate is answerable there.
-8. Optional: apply **Security Operation** and run. Nothing happens — required lighting is not an
+8. Durability, the same crash twice. Re-apply the scenario, run, and leave the gate waiting. In Demo
+   Director click **Kill and restart Operations Agent**: the process is force-terminated and the
+   AppHost starts it again. "Durability: In memory" — the panel says no workflow runs survived the
+   restart; the approval is gone and nothing executed.
+9. Flip **Workflow Durability** to CHECKPOINTED, run again, leave the gate waiting, kill and restart
+   again. The same run comes back: the steps that completed before the crash, the gate dashed amber,
+   "Resumed after restart from checkpoint … at …", the same question in the approval panel. Approve:
+   the repair executes and verifies at the Energy Hub. The checkpoint held the engine's state; the
+   host's record held the approval rule — both are needed. Repeat in YAML if time allows: a resumed
+   YAML run keeps the snapshot it started with even if the file changed meanwhile.
+10. Optional: apply **Security Operation** and run. Nothing happens — required lighting is not an
    anomaly. Contrast: MRTR was a *tool* pausing mid-call; the workflow is *structure* — the pause is
    a node you can see. Foundry hosting arrives in the Hosting stage.
 
@@ -178,18 +257,31 @@ stage window — InteractiveInput up to Workflow — and is withdrawn here.
 - The topology derived from the YAML equals the code-built graph's — start, nodes, edges, and which
   edges are conditional — and each mode draws its own diagram. The run-view state machine keeps one
   row per step, shows Waiting, never regresses, and reconstructs the traversed path.
+- The whole workflow matrix runs in both durabilities. Durability tests stop the service the way a
+  crash leaves it and build a fresh one over the same store, in both definitions: resumed at the
+  same gate with the same request and approval id, then approve executes and verifies, deny leaves
+  the asset untouched, a state that moved during the downtime refuses the earlier approval, a
+  deadline that passed during the downtime withdraws the run with no command, a stage change before
+  the answer is not honoured, a stage below Workflow after the restart withdraws, a YAML file
+  changed during the downtime leaves the resumed run on its snapshot, an unreadable checkpoint
+  index, a missing gate checkpoint or an unreadable record is reported Unresolved with no command,
+  a forged or replayed decision in the record authorizes nothing, a run interrupted mid-execute is
+  reported and never run again, a run keeps the durability it started with, and in memory nothing
+  survives. The run view after a resume shows the completed steps, the gate Waiting and the marker.
 - The state-precondition contract is proven over real HTTP against the actual Energy Hub endpoint
   with the real `HttpEnergyCommandGateway`.
 - The full flow is verified live under the AppHost in both definitions — deny, stale approval,
   approve, the gate-removed and forged-argument edits, and a refused `kind: If` edit — with
-  screenshots of the colored path.
+  screenshots of the colored path. Durability is verified live with the Director's crash control:
+  in memory the run is lost; checkpointed it is resumed and approve repairs (independent Energy Hub
+  read), deny leaves it, and a shortened budget expires during the downtime.
 
 ## Deferred (with trigger)
 
-- **Checkpoint / restart durability** (requirement 9, "where practical"): runs are in-process and
-  bounded by a five-minute budget, and the presenter restarts nothing mid-demo, so the service wires
-  no `CheckpointManager` and the run record lives in memory. A test pins that the YAML definition and
-  the host's steps resume from an **in-memory** checkpoint taken at the pending gate. Trigger: a
-  lecture beat that survives a service restart mid-approval, or a run that must outlive the process
-  — then persist checkpoints and the run record, and resume with
-  `InProcessExecution.ResumeStreamingAsync`.
+- **Resuming a run interrupted between steps**: only a run parked at its gate is resumed; one
+  interrupted mid-step is reported Unresolved, because re-running a step that may already have
+  commanded the city needs an idempotency guarantee the demo does not claim. Trigger: a step that
+  can take long enough for a crash to land inside it in practice.
+- **Shared or remote checkpoint storage** (blob, database) and several service instances resuming
+  each other's runs: the file store is process-exclusive per run. Trigger: running more than one
+  Operations Agent instance.

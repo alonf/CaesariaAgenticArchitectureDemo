@@ -805,8 +805,14 @@ runtime — over one step library and one host. The approval activity is the fra
 approval panel; the host, not the definition, decides whether approval is required (from a fresh
 authoritative read) and accepts it only for the exact state revision the operator was shown. The
 YAML is loaded from disk on every run and refused before it runs when the runtime would silently
-skip part of it. Checkpoint/resume (item 9) is proven in-memory by a test and otherwise deferred:
-the service persists no checkpoints. See [Stage 8 — Workflow](prompts/08-workflow.md).
+skip part of it. Checkpoint/resume (item 9) is a second live switch, **Workflow durability: IN
+MEMORY / CHECKPOINTED**: checkpointed, every superstep is written to the framework's
+`FileSystemJsonCheckpointStore` beside the host's own run record, and a run waiting for approval
+is resumed at the same gate, with the same request, after the Operations Agent is killed and
+restarted (Demo Director's **Kill and restart Operations Agent**). A resumed run keeps every
+execute rule, an answer found on disk authorizes nothing, and a run that cannot be resumed exactly
+where it parked is reported as Unresolved and never executed. See
+[Stage 8 — Workflow](prompts/08-workflow.md).
 
 ---
 

@@ -98,7 +98,7 @@ grows one capability at a time, and each stage maps to a concrete MAF concept:
 | Skills | `AgentSkillsProvider` — progressive disclosure of documented, auditable procedures |
 | McpTools | MCP server (`ModelContextProtocol.AspNetCore`) + runtime tool discovery (`McpClient`) |
 | InteractiveInput | MCP Multi Round-Trip Requests — `InputRequiredException` + elicitation handler |
-| Workflow | `Microsoft.Agents.AI.Workflows` — code-built graph (`WorkflowBuilder`) or declarative YAML (`DeclarativeWorkflowBuilder`), `RequestPort` approval gate, self-rendered diagram with the run's path |
+| Workflow | `Microsoft.Agents.AI.Workflows` — code-built graph (`WorkflowBuilder`) or declarative YAML (`DeclarativeWorkflowBuilder`), `RequestPort` approval gate, self-rendered diagram with the run's path, in-memory or checkpointed durability (`FileSystemJsonCheckpointStore`) |
 | ToolApproval | `ApprovalRequiredAIFunction` — the model selects a protected capability and the framework intercepts it |
 | MultiAgent | A second agent with its own permission boundary, consulted as a remote capability over MCP (a hand-written `[McpServerTool]` runs the agent and returns a sanitized, typed assessment) |
 | A2ADelegation | `Microsoft.Agents.AI.A2A` — a peer agent in another domain, discovered by its agent card and given a task (`A2ACardResolver`, `A2AAgent`) |
@@ -163,7 +163,10 @@ The demo runs as one application with a presenter-controlled `DemoStage`:
   on every run. The host owns the approval and the invariants — deleting the gate from the YAML or
   forging its arguments cannot authorize a restore, and a file the runtime would partly skip is
   refused before it runs. Live steps stream to the Command Center and the diagram (generated from
-  the graph, or derived from the YAML) colors the path the run took.
+  the graph, or derived from the YAML) colors the path the run took. A second switch sets the
+  run's **durability**: in memory (a crash loses the run) or checkpointed to a file store outside
+  the repository, so a run waiting for approval survives a kill of the Operations Agent and is
+  resumed at the same gate — Demo Director's *Kill and restart Operations Agent* shows both.
 - `DemoStage=Hosting` — the same Operations Agent, **hosted by Microsoft Foundry**. A switchboard
   toggle (`Habitat: LOCAL / FOUNDRY HOSTED`) routes the Command Center's question to the deployed
   agent: the platform owns the runtime, the endpoint and the agent's Entra identity, the Energy Hub
