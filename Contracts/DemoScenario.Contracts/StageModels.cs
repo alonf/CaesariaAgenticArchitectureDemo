@@ -150,7 +150,10 @@ public enum DemoSwitch
     AgentHabitat,
 
     /// <summary>Which definition the remediation workflow runs: the code-built graph or the declarative YAML.</summary>
-    WorkflowDefinition
+    WorkflowDefinition,
+
+    /// <summary>Where a remediation run keeps its state: only in memory, or checkpointed to a file store.</summary>
+    WorkflowDurability
 }
 
 /// <summary>
@@ -189,6 +192,12 @@ public static class DemoSwitchValues
     /// <summary>The remediation workflow runs the declarative YAML file.</summary>
     public const string WorkflowDefinitionYaml = "Yaml";
 
+    /// <summary>A remediation run lives only in the Operations Agent's memory.</summary>
+    public const string WorkflowDurabilityInMemory = "InMemory";
+
+    /// <summary>A remediation run checkpoints every superstep to a file store and survives a restart.</summary>
+    public const string WorkflowDurabilityCheckpointed = "Checkpointed";
+
     /// <summary>
     /// The presenter-facing name of a switch.
     /// </summary>
@@ -199,6 +208,7 @@ public static class DemoSwitchValues
         DemoSwitch.WorkKnowledge => "Work knowledge evidence",
         DemoSwitch.AgentHabitat => "Habitat",
         DemoSwitch.WorkflowDefinition => "Workflow definition",
+        DemoSwitch.WorkflowDurability => "Workflow durability",
         _ => @switch.ToString()
     };
 }

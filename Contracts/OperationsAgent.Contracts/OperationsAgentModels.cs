@@ -250,6 +250,42 @@ public enum OperationsAgentWorkflowDefinitionMode
 public sealed record OperationsAgentWorkflowDefinitionModeStatus(OperationsAgentWorkflowDefinitionMode Mode);
 
 /// <summary>
+/// Where a remediation run keeps its state, and so whether it survives the Operations Agent
+/// process. Durability is about where state is stored, not about the host: the same workflow, in
+/// the same process, either lives only in memory or checkpoints every superstep to a file store.
+/// </summary>
+public enum OperationsAgentWorkflowDurabilityMode
+{
+    /// <summary>The run lives only in this process's memory; a restart loses it.</summary>
+    InMemory,
+
+    /// <summary>
+    /// The run checkpoints every superstep to a file store, beside the host's own record of it, so
+    /// a run waiting for approval is resumed at the same gate after a restart.
+    /// </summary>
+    Checkpointed
+}
+
+/// <summary>
+/// Reports the presenter-selected remediation workflow durability.
+/// </summary>
+/// <param name="Mode">The durability used by subsequent remediation runs.</param>
+public sealed record OperationsAgentWorkflowDurabilityModeStatus(OperationsAgentWorkflowDurabilityMode Mode);
+
+/// <summary>
+/// Marks a run that was resumed from its checkpoint after the Operations Agent restarted.
+/// </summary>
+/// <param name="CheckpointId">The checkpoint the run was resumed from: the one taken at its approval gate.</param>
+/// <param name="ResumedAt">When the restarted service resumed the run.</param>
+/// <param name="CurrentFileHash">For a YAML run, the content hash of the file on disk when the run was
+/// resumed. The run keeps the snapshot it started with; a different hash here means the file changed
+/// while the service was down.</param>
+public sealed record OperationsAgentWorkflowResume(
+    string CheckpointId,
+    DateTimeOffset ResumedAt,
+    string? CurrentFileHash = null);
+
+/// <summary>
 /// Identifies exactly which definition a run used or a diagram shows. For the YAML definition the
 /// file, its last write time and a short content hash are part of the record, so an edit made on
 /// disk without a rebuild is visible on screen.
@@ -306,6 +342,8 @@ public sealed record MaintenanceWorkItem(
 /// <param name="Steps">The steps of the run, in execution order, one row per logical step.</param>
 /// <param name="Definition">The definition the run executed, fixed when it started.</param>
 /// <param name="Transitions">The edges the run actually traversed so far, in order.</param>
+/// <param name="Durability">Where the run keeps its state, fixed when it started.</param>
+/// <param name="Resume">Set when the run was resumed from its checkpoint after a restart.</param>
 public sealed record OperationsAgentWorkflowRunReport(
     string RunId,
     string AssetId,
@@ -318,7 +356,9 @@ public sealed record OperationsAgentWorkflowRunReport(
     string? WorkItemId,
     IReadOnlyList<OperationsAgentWorkflowStep> Steps,
     OperationsAgentWorkflowDefinitionSource? Definition = null,
-    IReadOnlyList<OperationsAgentWorkflowEdge>? Transitions = null);
+    IReadOnlyList<OperationsAgentWorkflowEdge>? Transitions = null,
+    OperationsAgentWorkflowDurabilityMode Durability = OperationsAgentWorkflowDurabilityMode.InMemory,
+    OperationsAgentWorkflowResume? Resume = null);
 
 /// <summary>
 /// The remediation workflow definition the next run would execute: its diagram, its logical
@@ -332,13 +372,18 @@ public sealed record OperationsAgentWorkflowRunReport(
 /// <param name="EngineMermaid">The declarative runtime's own generated graph for the YAML file, every
 /// synthetic node included, when the YAML definition is selected and valid.</param>
 /// <param name="Error">Why the YAML definition was rejected, when it was; a rejected file never runs.</param>
+/// <param name="Durability">The durability the next run would use.</param>
+/// <param name="ServiceStartedAt">When this Operations Agent process started, so a caller following
+/// a run can tell "the run is gone because the service restarted" from any other absence.</param>
 public sealed record OperationsAgentWorkflowDefinition(
     OperationsAgentWorkflowDefinitionSource Source,
     string Mermaid,
     IReadOnlyList<OperationsAgentWorkflowEdge> Edges,
     string Yaml,
     string? EngineMermaid = null,
-    string? Error = null);
+    string? Error = null,
+    OperationsAgentWorkflowDurabilityMode Durability = OperationsAgentWorkflowDurabilityMode.InMemory,
+    DateTimeOffset? ServiceStartedAt = null);
 
 /// <summary>
 /// Identifies where the agent's streetlight tool comes from for a run.
