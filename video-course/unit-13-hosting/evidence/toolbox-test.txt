@@ -1,0 +1,16 @@
+PS> ./scripts/Test-FoundryToolbox.ps1 -ToolboxName caesarea-workiq
+# older versions of the toolbox left out
+=== Checking prerequisites
+  Project:  https://<account>.services.ai.azure.com/api/projects/<project>
+  Toolbox:  caesarea-workiq
+=== Toolboxes in this project
+=== Toolbox 'caesarea-workiq'
+  [found] 'caesarea-workiq' exists
+  default_version: 6
+  version 6 (default): mcp
+=== MCP endpoint probe
+  [found] initialize answered: Foundry Toolbox MCP 1.0.0
+  [found] tools/list reports CONSENT_REQUIRED - healthy; this caller has not consented to Work IQ yet
+=== Verdict
+  [found] default version 6 carries exactly one 'mcp' bound to 'caesarea-workiq-mcp', and its MCP endpoint answers
+  AddFoundryToolboxes('caesarea-workiq') in the hosted agent will resolve this configuration.

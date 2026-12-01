@@ -8,6 +8,7 @@ placed on the exact line that is being read.
 Run from anywhere: python unit-09-workflow/build-cards.py
 """
 import json
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -22,6 +23,7 @@ FONT, BOLD, MONO = 'C:/Windows/Fonts/segoeui.ttf', 'C:/Windows/Fonts/seguisb.ttf
 CYAN, GOLD, WHITE, DIM, RULE, GREY = '#8de6ed', '#ffd54f', 'white', '#c9c4d6', '#6f6a85', '#8b949e'
 GOOD, BAD, CODE = '#7ee787', '#ff8a80', '#d4d4d4'
 GEOMETRY = {}
+RUN = '09v4'  # evidence saved by the recording sessions of 30 Nov 2026
 
 
 def font(size, face=FONT):
@@ -99,17 +101,18 @@ def why_card():
         if index < len(names) - 1:
             arrow(draw, (x + 75, 490), (x + 93, 490), DIM, 3, 9)
         x += 168
-    one(draw, 980, 660, 'The path is planned before the run starts.', 32, WHITE)
+    one(draw, 980, 660, 'Every possible path is drawn before the run.', 32, WHITE)
 
     draw.line((100, 730, 1840, 730), fill=RULE, width=2)
-    words = [('Organised', 'steps and edges in one graph'), ('Repeatable', 'the same path for the same state'), ('Inspectable', 'every step leaves a record')]
+    words = [('Organised', 'steps and edges in one graph'), ('Repeatable structure', 'the same steps and gates, every run'), ('Inspectable', 'every step leaves a record')]
     geometry = {'loop': [90, 250, 820, 460], 'path': [960, 250, 880, 460]}
     for x, (word, note) in zip((100, 700, 1300), words):
         one(draw, x, 760, word, 46, WHITE, BOLD)
         one(draw, x, 826, note, 30, DIM)
         geometry[word.lower()] = [x - 14, 752, 540, 118]
-    one(draw, 100, 924, 'A model can still work inside a step. It no longer decides what comes next.', 36, GOLD, limit=1400)
-    geometry['takeaway'] = [90, 914, 1300, 62]
+    takeaway = 'A model can work in a step or pick an edge, but only among the paths you drew.'
+    one(draw, 100, 924, takeaway, 36, GOLD, limit=1700)
+    geometry['takeaway'] = [90, 914, round(draw.textlength(takeaway, font=font(36))) + 22, 62]
     GEOMETRY['card-why'] = geometry
     image.save(ASSETS / 'card-why.png')
 
@@ -128,13 +131,13 @@ def control_card():
         one(draw, x, 312, head, 34, GOLD, BOLD)
     rows = [
         ('Who picks the next step', ['The model, while it runs',
-                                     'The graph. A model works inside one step',
+                                     'The graph. A model works in a step, and may pick among drawn edges',
                                      'The graph. No model chooses the path']),
         ('You gain', ['Flexibility: it handles what you did not plan',
                       'A fixed order and gates around a flexible step',
                       'Predictable, auditable and testable runs']),
         ('You give up', ['Predictability: the path can differ on every run',
-                         'Some flexibility, and more design work',
+                         'Full predictability: a model step can still vary',
                          'Flexibility: only the planned paths exist']),
     ]
     row_y = [400, 540, 680]
@@ -277,14 +280,24 @@ def hil_card():
         y = bottom + 34
     one(draw, 110, y + 8, 'In the YAML definition, the same gate is a RequestExternalInput action.', 36, DIM)
     geometry['yaml'] = [96, y, 1300, 62]
-    block(draw, 110, 880, 'This run lives in the memory of one process: a pending approval does not survive a restart. '
-          'The durable lesson is Lab 15.', 36, 1330, GOLD)
-    geometry['restart'] = [96, 870, 1350, 110]
+    bottom = block(draw, 110, 862, 'By default the run lives in memory: a pending approval does not survive a restart. '
+                   'Checkpointed, every superstep is stored and the run resumes at its gate. Lab 15: Durable Task.', 34, 1300, GOLD)
+    assert bottom <= 1040, bottom
+    geometry['restart'] = [96, 852, 1330, bottom - 852 + 6]
     GEOMETRY['card-hil'] = geometry
     image.save(ASSETS / 'card-hil.png')
 
 
 # ------------------------------------------------------------------ code cards
+
+def find(path, fragment, after=1):
+    """The line number of the first line at or after `after` that contains the fragment (the code may move)."""
+    lines = (REPO / path).read_text(encoding='utf-8').splitlines()
+    for number in range(after, len(lines) + 1):
+        if fragment in lines[number - 1]:
+            return number
+    raise AssertionError(f'{path}: {fragment} not found after line {after}')
+
 
 def source_lines(path, expect):
     lines = (REPO / path).read_text(encoding='utf-8').splitlines()
@@ -328,23 +341,65 @@ def code_card(name, title, path, parts, footer, expect, size=26, pitch=31, gold=
     image.save(ASSETS / f'{name}.png')
 
 
+SERVICE = 'Services/OperationsAgent.Api/Services/RemediationWorkflowService.cs'
+
+
 def graph_card():
-    code_card('code-graph', 'The graph, built in C#',
-              'Services/OperationsAgent.Api/Services/RemediationWorkflowService.cs', [(632, 654)],
+    top = find(SERVICE, 'private Workflow CreateRemediationWorkflow')
+    code_card('code-graph', 'The graph, built in C#', SERVICE, [(top, top + 22)],
               'Executors are the nodes. Edges, some with a condition, are the only ways through.',
-              {632: 'CreateRemediationWorkflow', 636: 'RequestPort.Create<RemediationPlan, bool>("approval")',
-               645: 'policy, approval', 649: 'verify, workItem', 652: 'WithOutputFrom(complete)'},
+              {top: 'CreateRemediationWorkflow', top + 4: 'RequestPort.Create<RemediationPlan, bool>("approval")',
+               top + 13: 'policy, approval', top + 17: 'verify, workItem', top + 20: 'WithOutputFrom(complete)', top + 22: '}'},
               size=24, pitch=28)
 
 
 def request_card():
-    code_card('code-request', 'The host answers the request',
-              'Services/OperationsAgent.Api/Services/RemediationWorkflowService.cs',
-              [(463, 467), (598, 598), (604, 604), (606, 613), (615, 616)],
+    follow = find(SERVICE, 'private async Task FollowCodeRunAsync')
+    raised = find(SERVICE, 'raisedGate = request.Request', follow)
+    superstep = find(SERVICE, 'case SuperStepCompletedEvent completed', raised)
+    answer = find(SERVICE, 'await AnswerCodeGateAsync(state, run, gate', superstep)
+    ask = find(SERVICE, 'var approved = await AskOperatorAsync', answer)
+    park = find(SERVICE, 'state.Park(gate', ask)
+    create = find(SERVICE, '_pendingApprovals.Create(', park)
+    decision = find(SERVICE, 'var approved = await decision', create)
+    code_card('code-request', 'The host answers the request', SERVICE,
+              [(raised - 1, raised), (superstep, answer), (ask, ask + 2), (park, park), (create, create), (decision, decision + 2)],
               'The run stops on a request event. The host asks, records, and sends the response.',
-              {463: 'RequestInfoEvent request', 466: 'SendResponseAsync', 598: 'AskOperatorAsync',
-               604: 'state.WaitStep', 606: '_pendingApprovals.Create', 613: 'await decision', 615: 'RecordApproval'},
-              size=25, pitch=30)
+              {raised - 1: 'RequestInfoEvent request', superstep + 1: 'NoteCheckpoint', ask + 2: 'SendResponseAsync',
+               decision + 2: 'RecordApproval'},
+              size=24, pitch=28)
+    return {'raised': raised - 1, 'superstep': superstep, 'answer': answer, 'ask': ask, 'send': ask + 2, 'park': park,
+            'create': create, 'decision': decision, 'record': decision + 2}
+
+
+def durable_card():
+    """The checkpointed run: a file store per run, and the host's record written before the answer reaches the run."""
+    store = find(SERVICE, 'One file store per run')
+    run = find(SERVICE, 'RunStreamingAsync(workflow, input, checkpoints, state.RunId')
+    resume = find(SERVICE, 'InProcessExecution.ResumeStreamingAsync(workflow, checkpoint, checkpoints')
+    ask = find(SERVICE, 'var approved = await AskOperatorAsync')
+    decision = find(SERVICE, 'var approved = await decision')
+    leads = find(SERVICE, 'The record leads here', decision)
+    recorded = find(SERVICE, 'if (!state.RecordDecision())', leads)
+    code_card('code-durable', 'Checkpointed: the engine state and the host record', SERVICE,
+              [(store, store + 2), (run, run), (resume, resume), (decision, decision + 2), (leads, recorded), (ask, ask + 2)],
+              'A checkpoint alone is not enough: the approval rule lives in the host.',
+              {store + 1: 'OpenCheckpoints', store + 2: 'CheckpointManager.CreateJson', decision + 2: 'RecordApproval',
+               ask + 2: 'SendResponseAsync'},
+              size=24, pitch=29)
+    return {'store': store, 'manager': store + 2, 'run': run, 'resume': resume, 'decision': decision, 'record': decision + 2,
+            'leads': leads, 'recorded': recorded, 'ask': ask, 'send': ask + 2}
+
+
+def learn_checkpoints():
+    """The clean Microsoft Learn still of the workflow checkpoints page (captured 30 Nov 2026), as Lab 15 shows it."""
+    sys.path.insert(0, str(COURSE / 'unit-13-hosting'))
+    import live_cards as lc
+    GEOMETRY['learn-checkpoints'] = lc.learn_view(
+        COURSE / 'production-batch/assets/clarity/learn-workflow-checkpoints.png', [570, 6, 768, 432], ASSETS / 'learn-checkpoints.png',
+        boxes={'when': [616, 86, 688, 112],          # "Checkpoints are created at the end of each superstep ..."
+               'pending': [636, 270, 670, 28]},      # "Pending requests and responses"
+        label='Microsoft Learn · 30 Nov 2026')
 
 
 def guard_card():
@@ -375,15 +430,15 @@ def yaml_card():
 
 def stale_card():
     """Values are read from the evidence saved during the recorded stale run, so the card cannot drift from it."""
-    pending = json.loads((EVIDENCE / '09v3-stale-pending.json').read_text(encoding='utf-8'))[0]
-    before = json.loads((EVIDENCE / '09v3-stale-hub-before.json').read_text(encoding='utf-8'))
-    after = json.loads((EVIDENCE / '09v3-stale-hub-after.json').read_text(encoding='utf-8'))
-    result = json.loads((EVIDENCE / '09v3-stale-hub-result.json').read_text(encoding='utf-8'))
+    pending = json.loads((EVIDENCE / f'{RUN}-stale-pending.json').read_text(encoding='utf-8'))[0]
+    before = json.loads((EVIDENCE / f'{RUN}-stale-hub-before.json').read_text(encoding='utf-8'))
+    after = json.loads((EVIDENCE / f'{RUN}-stale-hub-after.json').read_text(encoding='utf-8'))
+    result = json.loads((EVIDENCE / f'{RUN}-stale-hub-result.json').read_text(encoding='utf-8'))
     review = int({a['name']: a['value'] for a in pending['toolArguments']}['stateRevision'])
     assert review == before['stateRevision'] < after['stateRevision'] == result['stateRevision']
     assert result['reportedIsOn'] and result['manualOverride'] and result['lastCommand']['operation'] == 'Apply scenario'
     image, draw = card(f'{LAB} · Saved evidence', 'Same lamp, different revision')
-    one(draw, 104, 250, 'Saved while the review was open: 09v3-stale-pending.json, 09v3-stale-hub-after.json', 30, DIM)
+    one(draw, 104, 250, f'Saved while the review was open: {RUN}-stale-pending.json, {RUN}-stale-hub-after.json', 30, DIM)
     one(draw, 104, 340, 'Open review (pending approval)', 40, GOLD, BOLD)
     one(draw, 104, 410, f'stateRevision   {review}', 68, WHITE, BOLD)
     one(draw, 104, 510, 'requested ' + pending['requestedAt'][11:19] + ' UTC', 36, DIM)
@@ -406,10 +461,12 @@ if __name__ == '__main__':
     declarative_card()
     hil_card()
     graph_card()
-    request_card()
+    GEOMETRY['lines'] = {'request': request_card()}
     guard_card()
     yaml_card()
-    if (EVIDENCE / '09v3-stale-hub-result.json').exists():
+    GEOMETRY['lines']['durable'] = durable_card()
+    learn_checkpoints()
+    if (EVIDENCE / f'{RUN}-stale-hub-result.json').exists():
         stale_card()
     (ASSETS / 'card-geometry.json').write_text(json.dumps(GEOMETRY, indent=1), encoding='utf-8')
     print('Lab 09 cards written')

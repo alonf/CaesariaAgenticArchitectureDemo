@@ -66,9 +66,14 @@
       "narration_anchor": "And here is the host side"
     },
     {
+      "source": "assets/learn-checkpoints.png",
+      "seconds": 1,
+      "narration_anchor": "But Agent Framework workflows can write"
+    },
+    {
       "source": "assets/card-hil.png",
       "seconds": 1,
-      "narration_anchor": "Be accurate about durability"
+      "narration_anchor": "This demo can do both"
     }
   ],
   "lab09-07": [
@@ -79,9 +84,9 @@
   ],
   "lab09-08": [
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
       "start": 0.6,
-      "seconds": 4.7,
+      "seconds": 4.84,
       "crop": [
         600,
         0,
@@ -90,8 +95,8 @@
       ]
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
-      "start": 4.9,
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 5.04,
       "seconds": 2.2,
       "crop": [
         200,
@@ -102,9 +107,9 @@
       "narration_anchor": "select the Workflow chip"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
-      "start": 7.68,
-      "seconds": 7.6,
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 7.79,
+      "seconds": 7.87,
       "crop": [
         1920,
         1080,
@@ -114,8 +119,8 @@
       "narration_anchor": "The review lists two changes"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
-      "start": 16.38,
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 16.76,
       "seconds": 2.0,
       "crop": [
         1920,
@@ -126,9 +131,9 @@
       "narration_anchor": "Confirm"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
-      "start": 18.02,
-      "seconds": 5.94,
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 18.33,
+      "seconds": 6.07,
       "crop": [
         600,
         0,
@@ -138,46 +143,58 @@
       "narration_anchor": "The update line reports"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
-      "start": 24.36,
-      "seconds": 6.11,
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 24.8,
+      "seconds": 6.8,
       "crop": [
         600,
-        338,
+        0,
         2640,
         1484
       ],
       "narration_anchor": "Further down the page"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
-      "start": 30.47,
-      "seconds": 15.38,
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 31.6,
+      "seconds": 15.55,
       "crop": [
-        1626,
-        390,
-        1920,
-        1080
+        600,
+        32,
+        2644,
+        1488
       ],
-      "narration_anchor": "It has two choices"
+      "narration_anchor": "Workflow Definition has two choices"
+    },
+    {
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 46.55,
+      "seconds": 11.9,
+      "crop": [
+        600,
+        32,
+        2644,
+        1488
+      ],
+      "narration_anchor": "Beside it, Workflow Durability"
     }
   ],
   "lab09-09": [
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
       "start": 0.8,
-      "seconds": 4.63
+      "seconds": 4.73
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 5.53,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 5.63,
       "seconds": 2.4,
       "narration_anchor": "The assistant panel on the right"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 7.84,
-      "seconds": 12.08,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 7.58,
+      "seconds": 15.84,
       "crop": [
         782,
         248,
@@ -187,9 +204,9 @@
       "narration_anchor": "Its badge reads"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 20.22,
-      "seconds": 14.38,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 23.72,
+      "seconds": 14.35,
       "crop": [
         1920,
         248,
@@ -201,14 +218,14 @@
   ],
   "lab09-10": [
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 46.77,
-      "seconds": 4.47
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 50.45,
+      "seconds": 4.38
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 51.71,
-      "seconds": 7.19,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 55.24,
+      "seconds": 7.16,
       "crop": [
         1848,
         1040,
@@ -218,8 +235,8 @@
       "narration_anchor": "The operator panel names"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 63.06,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 66.45,
       "seconds": 5.1,
       "crop": [
         1920,
@@ -230,8 +247,8 @@
       "narration_anchor": "in the diagram that node"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 73.02,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 76.52,
       "seconds": 3.0,
       "crop": [
         1920,
@@ -242,9 +259,9 @@
       "narration_anchor": "Now deny"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 78.83,
-      "seconds": 6.74,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 81.35,
+      "seconds": 6.56,
       "crop": [
         1848,
         256,
@@ -254,9 +271,9 @@
       "narration_anchor": "First the step list"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 88.59,
-      "seconds": 6.6,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 91.06,
+      "seconds": 6.52,
       "crop": [
         782,
         248,
@@ -266,9 +283,9 @@
       "narration_anchor": "Now the diagram"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 88.59,
-      "seconds": 6.6,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 91.06,
+      "seconds": 6.52,
       "crop": [
         1920,
         400,
@@ -278,9 +295,9 @@
       "narration_anchor": "Green into validate"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 88.59,
-      "seconds": 6.6,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 91.06,
+      "seconds": 6.52,
       "crop": [
         1920,
         940,
@@ -292,13 +309,13 @@
   ],
   "lab09-11": [
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 101.68,
-      "seconds": 4.34
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 103.67,
+      "seconds": 4.4
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 106.46,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 108.43,
       "seconds": 12,
       "crop": [
         1848,
@@ -309,9 +326,9 @@
       "narration_anchor": "It names state revision"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
-      "start": 167.1,
-      "seconds": 7.6,
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 181.9,
+      "seconds": 7.74,
       "crop": [
         200,
         300,
@@ -321,9 +338,9 @@
       "narration_anchor": "switch to Demo Director"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-director.mp4",
-      "start": 174.7,
-      "seconds": 9.18,
+      "source": "../production-batch/assets/workflow-v4-code-director.mp4",
+      "start": 189.64,
+      "seconds": 9.09,
       "crop": [
         200,
         300,
@@ -338,9 +355,9 @@
       "narration_anchor": "The saved records show it"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 131.43,
-      "seconds": 7.77,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 132.57,
+      "seconds": 7.32,
       "crop": [
         1848,
         1040,
@@ -350,9 +367,9 @@
       "narration_anchor": "Back in Command Center"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 139.6,
-      "seconds": 4.04,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 140.29,
+      "seconds": 4.13,
       "crop": [
         1848,
         1040,
@@ -362,9 +379,9 @@
       "narration_anchor": "Approve it"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 145.39,
-      "seconds": 8.64,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 146.22,
+      "seconds": 8.49,
       "crop": [
         1848,
         560,
@@ -374,9 +391,9 @@
       "narration_anchor": "The approval step records"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 157.93,
-      "seconds": 6.54,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 158.6,
+      "seconds": 6.48,
       "crop": [
         782,
         248,
@@ -388,14 +405,14 @@
   ],
   "lab09-12": [
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 172.46,
-      "seconds": 3.73
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 173.0,
+      "seconds": 3.65
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 176.23,
-      "seconds": 8.39,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 176.76,
+      "seconds": 8.34,
       "crop": [
         1848,
         1040,
@@ -405,9 +422,9 @@
       "narration_anchor": "The fresh review names"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 185.07,
-      "seconds": 4.45,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 185.55,
+      "seconds": 4.71,
       "crop": [
         1848,
         1040,
@@ -417,9 +434,9 @@
       "narration_anchor": "Approve"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 191.18,
-      "seconds": 7.62,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 191.88,
+      "seconds": 7.53,
       "crop": [
         1848,
         256,
@@ -429,9 +446,9 @@
       "narration_anchor": "Every step completes"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 201.93,
-      "seconds": 7.58,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 202.53,
+      "seconds": 7.51,
       "crop": [
         782,
         248,
@@ -441,15 +458,15 @@
       "narration_anchor": "In the diagram the path is green"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-command-center.mp4",
-      "start": 212.31,
+      "source": "../production-batch/assets/workflow-v4-code-command-center.mp4",
+      "start": 212.84,
       "seconds": 12,
       "narration_anchor": "On the map"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-code-hub-read.mp4",
+      "source": "../production-batch/assets/workflow-v4-code-hub-read.mp4",
       "start": 0.3,
-      "seconds": 5.03,
+      "seconds": 5.05,
       "crop": [
         0,
         0,
@@ -472,9 +489,9 @@
   ],
   "lab09-13": [
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-director.mp4",
-      "start": 4.09,
-      "seconds": 6.65,
+      "source": "../production-batch/assets/workflow-v4-yaml-director.mp4",
+      "start": 3.99,
+      "seconds": 6.51,
       "crop": [
         200,
         300,
@@ -483,21 +500,21 @@
       ]
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-director.mp4",
-      "start": 20.34,
-      "seconds": 11.93,
+      "source": "../production-batch/assets/workflow-v4-yaml-director.mp4",
+      "start": 20.75,
+      "seconds": 13.77,
       "crop": [
         1626,
-        390,
+        328,
         1920,
         1080
       ],
       "narration_anchor": "Then select YAML"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 21.11,
-      "seconds": 21.59,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 23.12,
+      "seconds": 23.13,
       "crop": [
         1920,
         248,
@@ -507,9 +524,9 @@
       "narration_anchor": "Watch the card"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 44.62,
-      "seconds": 10.91,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 48.22,
+      "seconds": 10.88,
       "crop": [
         782,
         300,
@@ -519,8 +536,8 @@
       "narration_anchor": "The graph is now derived"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 55.93,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 59.5,
       "seconds": 1.2,
       "crop": [
         1920,
@@ -531,9 +548,9 @@
       "narration_anchor": "A third tab shows"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 57.23,
-      "seconds": 7.56,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 60.8,
+      "seconds": 7.97,
       "crop": [
         1920,
         1080,
@@ -543,15 +560,15 @@
       "narration_anchor": "the graph that the declarative engine"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 79.94,
-      "seconds": 4.27,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 83.67,
+      "seconds": 4.14,
       "narration_anchor": "Run the workflow"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 104.89,
-      "seconds": 4.88,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 108.52,
+      "seconds": 4.82,
       "crop": [
         1920,
         248,
@@ -561,9 +578,9 @@
       "narration_anchor": "and we approve"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 110.54,
-      "seconds": 6.65,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 113.98,
+      "seconds": 6.48,
       "crop": [
         1750,
         256,
@@ -573,9 +590,9 @@
       "narration_anchor": "The same steps"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 120.46,
-      "seconds": 7.65,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 123.63,
+      "seconds": 7.52,
       "crop": [
         782,
         300,
@@ -585,8 +602,8 @@
       "narration_anchor": "the same green path"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-director.mp4",
-      "start": 135.08,
+      "source": "../production-batch/assets/workflow-v4-yaml-director.mp4",
+      "start": 137.97,
       "seconds": 5.5,
       "crop": [
         200,
@@ -597,9 +614,9 @@
       "narration_anchor": "Apply the scenario again, run"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 161.49,
-      "seconds": 4.67,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 163.67,
+      "seconds": 4.9,
       "crop": [
         1848,
         1040,
@@ -609,8 +626,8 @@
       "narration_anchor": "and deny"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 167.12,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 169.39,
       "seconds": 6.6,
       "crop": [
         1750,
@@ -621,9 +638,9 @@
       "narration_anchor": "Approval declined"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-yaml-command-center.mp4",
-      "start": 176.85,
-      "seconds": 7.61,
+      "source": "../production-batch/assets/workflow-v4-yaml-command-center.mp4",
+      "start": 179.23,
+      "seconds": 7.49,
       "crop": [
         782,
         300,
@@ -635,9 +652,9 @@
   ],
   "lab09-14": [
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
       "start": 0.6,
-      "seconds": 4.95,
+      "seconds": 4.98,
       "crop": [
         0,
         0,
@@ -646,9 +663,9 @@
       ]
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
-      "start": 5.35,
-      "seconds": 7.69,
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
+      "start": 5.38,
+      "seconds": 7.61,
       "crop": [
         0,
         0,
@@ -658,8 +675,8 @@
       "narration_anchor": "Select the approval gate"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
-      "start": 13.09,
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
+      "start": 13.04,
       "seconds": 2.0,
       "crop": [
         0,
@@ -670,8 +687,8 @@
       "narration_anchor": "Delete it, and save"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
-      "start": 16.71,
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
+      "start": 16.46,
       "seconds": 3.0,
       "crop": [
         0,
@@ -682,9 +699,9 @@
       "narration_anchor": "and save the file"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 21.61,
-      "seconds": 14.93,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 21.39,
+      "seconds": 14.48,
       "crop": [
         1920,
         1080,
@@ -694,15 +711,15 @@
       "narration_anchor": "In Command Center the fingerprint"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 36.84,
-      "seconds": 5.49,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 36.17,
+      "seconds": 5.22,
       "narration_anchor": "Run. Nobody is asked"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 44.52,
-      "seconds": 9.64,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 43.37,
+      "seconds": 9.47,
       "crop": [
         1750,
         256,
@@ -712,9 +729,9 @@
       "narration_anchor": "The flow reaches execute"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 60.75,
-      "seconds": 7.6,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 59.05,
+      "seconds": 7.52,
       "crop": [
         782,
         380,
@@ -732,9 +749,9 @@
   ],
   "lab09-16": [
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
-      "start": 77.13,
-      "seconds": 10.49,
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
+      "start": 75.36,
+      "seconds": 10.43,
       "crop": [
         0,
         0,
@@ -743,9 +760,9 @@
       ]
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 101.0,
-      "seconds": 7.6,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 99.19,
+      "seconds": 7.56,
       "crop": [
         1848,
         1040,
@@ -755,8 +772,8 @@
       "narration_anchor": "So the host refuses the file"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 112.19,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 110.61,
       "seconds": 9,
       "crop": [
         1920,
@@ -767,8 +784,8 @@
       "narration_anchor": "Press Run anyway"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
-      "start": 124.32,
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
+      "start": 122.75,
       "seconds": 3.0,
       "crop": [
         0,
@@ -779,8 +796,8 @@
       "narration_anchor": "Now put the file back"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
-      "start": 130.58,
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
+      "start": 129.1,
       "seconds": 5.0,
       "crop": [
         0,
@@ -791,8 +808,8 @@
       "narration_anchor": "In the terminal"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
-      "start": 136.42,
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
+      "start": 134.93,
       "seconds": 6.0,
       "crop": [
         0,
@@ -803,8 +820,8 @@
       "narration_anchor": "Git restore with the path"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-editor-terminal.mp4",
-      "start": 144.2,
+      "source": "../production-batch/assets/workflow-v4-edit-editor-terminal.mp4",
+      "start": 142.61,
       "seconds": 2.9,
       "crop": [
         0,
@@ -823,12 +840,12 @@
         2880,
         1620
       ],
-      "narration_anchor": "nothing to commit"
+      "narration_anchor": "no output, so the file matches"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 154.39,
-      "seconds": 13.75,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 152.92,
+      "seconds": 13.17,
       "crop": [
         782,
         256,
@@ -838,15 +855,15 @@
       "narration_anchor": "The card is back on the first fingerprint"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 171.76,
-      "seconds": 5.45,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 169.6,
+      "seconds": 5.29,
       "narration_anchor": "One normal run proves it"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 183.99,
-      "seconds": 4.63,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 181.4,
+      "seconds": 5.46,
       "crop": [
         1848,
         1040,
@@ -856,9 +873,9 @@
       "narration_anchor": "you approve"
     },
     {
-      "source": "../production-batch/assets/workflow-v3-edit-command-center.mp4",
-      "start": 199.15,
-      "seconds": 6.63,
+      "source": "../production-batch/assets/workflow-v4-edit-command-center.mp4",
+      "start": 197.46,
+      "seconds": 6.52,
       "crop": [
         782,
         300,

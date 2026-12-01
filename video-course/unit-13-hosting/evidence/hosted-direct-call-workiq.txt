@@ -1,0 +1,22 @@
+PS> $r = Invoke-RestMethod -Method Post "$endpoint/agents/caesarea-operations/endpoint/protocols/openai/responses?api-version=v1" -Headers $bearer -Body $question
+PS> # output items of the response, in order
+status: completed   agent: caesarea-operations version 13   total tokens: 21634
+
+function_call          workiq___retrieve {"query":"L-417","strategy":"copilot"}
+function_call_output   {"content":[],"structuredContent":{"application/vnd.ms-wor ...
+message                (the answer text)
+
+PS> # the answer (the record's SharePoint URL is left out: it names the owner's account)
+Maintenance record found: WO-8732 — “Streetlight L-417 maintenance”.
+Evidence used: WorkIQ retrieval result h3.
+What the work order requires / says:
+- Asset: L-417, North Promenade
+- Status: In progress
+- The luminaire is under scheduled maintenance.
+- The pole was placed into manual override so the crew could safely work on the fitting during daylight.
+- The override was left active pending a replacement diffuser.
+- The controller is noted as healthy: no controller fault is present.
+- Required follow-up: clear the manual override and return L-417 to scheduled mode once the diffuser is fitted.
+Where the record lives:
+- File: WO-8732 Streetlight L-417 maintenance.md
+- Location: the document owner’s OneDrive, retrieved through WorkIQ / Microsoft 365.

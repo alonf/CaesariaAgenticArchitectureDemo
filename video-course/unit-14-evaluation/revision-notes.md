@@ -1,93 +1,119 @@
-# Lab 14 — revision notes (27 November 2026)
+# Lab 14 — revision notes
 
-New export: `output/agentic-csharp-lab-14-rough-cut.mp4` 4:41 (was 3:32). The previous export is in `../.build/pre-fix-backup-20261127/unit-14-evaluation/output/`.
+## 1 December 2026 (round 2) — author's three changes; not voiced
 
-All six scenes were re-authored with phrase-anchored shots and phrase markers; the old base timings were deleted, so the numbers in `shots.json` are literal. Zooms use `crop` (source pixels).
+- `lab14-01`: "This lab asks two questions: how do we know it behaves correctly today, and how do we know it will still
+  behave correctly tomorrow?"; overview card subtitle "Does it behave correctly today? Will it still, tomorrow?".
+- `lab14-options`: new narration (graders defined first); graders card retitled "Graders: who decides pass or fail?".
+  Each tool's documentation page is shown while it is named, with the named block boxed: `doc-af-view` (intro, then
+  "In .NET, the evaluation framework builds on Microsoft.Extensions.AI.Evaluation"), `doc-meai-view` ("Test
+  integration": MSTest, xUnit), `doc-assert-view` (title, then "ASSERT generates … test scenarios"), `doc-foundry-view`
+  (title, "rubric evaluator generated from your agent's context", sidebar "Continuous and scheduled evaluation"),
+  `doc-vscode-view` (title, "Foundry Toolkit for Visual Studio Code has four evaluation experiences"). The tools card
+  (`card-tools-4`) is the summary at the end of the scene ("This lab demonstrates ASSERT and Foundry").
+- `lab14-how`: new narration (real failures plus tool-generated scenarios); 8-item checklist (`card-how-0..8`); the
+  Foundry and ASSERT pages are shown again for "Foundry can generate questions…" and "ASSERT can expand…". The wording
+  matches `evaluation/assert_demo/README.md` ("With `-Generate`, ASSERT generates additional candidate categories and test
+  cases for review").
+- Documentation stills (public pages; Playwright Chromium, fresh context, no profile, dark scheme, 1920x1080 CSS px,
+  device scale 2, full page; no consent banner appeared): `production-batch/assets/clarity/docs-af-evaluation.png`,
+  `docs-meai-evaluation.png`, `docs-assert.png`, `docs-foundry-evaluate-agent.png`, `docs-vscode-evaluation.png`;
+  URL, final URL, capture time and block positions in `production-batch/assets/clarity/lab14-docs-provenance.json`. The
+  views are cut by `build-cards.py` (`doc_views`); the VS Code page's deprecation banner and the fixed license footer are
+  outside its view.
+- Silent preview (estimated timings): 11:35, 76 boxes, 0 crossing, 2 "tight" (Add run button edge, not text).
+- Voicing was **not** done: the request to voice came through the coordinating agent, and the permission check blocked
+  synthesizing audio without the author's own go-ahead. Order when approved: `--phase audio`, `retime-markers.py`,
+  `--phase video`; no stale `*-words.base.json` remains for any changed scene (only `lab14-05`, unchanged, keeps one).
 
-## What the raw take contains
+## 1 December 2026 — rebuild: overview, why, options, how, demos, optimization, conclusions
 
-`../production-batch/assets/windows-14-evaluation.mp4` (1200 s) was looked at one frame every 6 s over its full length, and more closely where it is used. It contains: Director (0–22 s), `cases.json` (24–150 s), `target.py` `chat` (154–164 s) and `checks` (168–171.4 s, then the take switches to Director), a new-tab page (cut), the first report with the ERROR row (180–246 s), the launcher script (264–306 s), the final report (312–360 s), the Command Center Evaluation walkthrough (372–438 s) and Director durable-recovery controls afterwards. **No terminal is ever on screen, and "Raw scores and observations" is never expanded.**
+Author's direction: order overview → why → options → how to start → demos → optimization → conclusions → exercise; no
+failure on screen or in narration that is not an evaluation result; the lesson discusses evaluation itself. Stopped
+before voicing: **no narration was synthesized**. The drafts are for the author's review. The previous files are in the
+session scratchpad (`fix-lab14/before/`).
 
-## Findings and what changed
+### Scenes (14; estimated length about 11 minutes at 0.364 s per word)
 
-| Finding (old time) | Change | Where in the new export |
+| id | content | picture |
 |---|---|---|
-| The evaluation command is never shown running | Not recorded. A labelled command card (`assets/command-card.png`, from `build-evidence-cards.py`: "the terminal run was not recorded") shows the two launcher commands, the macOS command and where the report lands; narration says it is a card. | Scene 02, second half |
-| "CAPTURED / NOT LIVE" banner unexplained (01:12–02:17) | Explained in two sentences while the banner is boxed: it comes from the `-Captured` switch (`scripts/Invoke-AssertDemo.ps1`), marks a report shown after the run, and the results under it are real. `lab.md` says the same. | Scene 03 start |
-| Judge authentication cause asserted without evidence (01:12–01:44) | The cause is not in the take. A labelled log excerpt card (`assets/log-card.png`) shows the real lines from `evaluation/assert_demo/artifacts/20261125T044212Z-891812/current-state/baseline.log` (three credential arguments, mutually exclusive). Narration: the report does not say why, so we opened the run log. | Scene 03 middle |
-| `checks(...)` on screen 1.4 s, then an unrelated Director shot (02:43–02:53) | The take leaves `target.py` at 171.4 s. The shot now freezes at 170.1 s for the whole sentence, with boxes on the function header, the required-tools line and the no-direct-write line. The Director frames are gone. | Scene 05 end |
-| Fixed highlight rectangle misses the narrated lines (00:33–01:12) | Per-phrase boxes: `required_tools` and `expect_change` of current-state, `required_tools` of forgotten-override, the `$Arm` / `$Case` parameters of the launcher. | Scene 02 |
-| Report text small on a mostly empty frame; raw Markdown (01:19–01:44) | The ERROR row is shown in a 1.5× crop; the final report uses 1.1–1.24× crops with a box on each narrated line. One sentence says the asterisks and pound signs are raw Markdown. | Scenes 03–05 |
-| ASSERT never defined; judge is the same model family | Scene 01 defines ASSERT (open-source framework, preview version pinned; `requirements.txt` pins `responsibleai/ASSERT`). Scene 04 boxes "Judge: azure/gpt-5.5" and says it is the same model family the agent uses by default, so its agreement is weaker evidence. `lab.md` updated. | Scenes 01, 04 |
-| No title; 43 s end card without the questions | Title card first; exercise card then a questions card with the three spoken questions (`cards.json`). | Start, scene 06 |
+| `lab14-01` | Overview | title card; `card-overview-0..7` (one part per phrase) |
+| `lab14-why` | Why evaluate | `card-why-0..10`: five sources, footer, three outcomes; boxes on each source as its example is spoken |
+| `lab14-options` | Graders and tools | `card-graders-0..3`, `card-tools-0..4`; box on the "In this lab" cells |
+| `lab14-how` | How to start | `card-how-0..7` |
+| `lab14-02` | Demo 1: ASSERT | cases.json (40 s), 2.4× zoom with three line boxes; launcher parameters (zoom, `$Arm` then `$Arm`/`$Case` boxed); launcher description (zoom, "dedicated rehearsal instance" lines boxed); terminal 178–184 s cropped below the command line |
+| `lab14-04` | Compare the results | unchanged shots; one sentence replaced (no reference to the removed error) |
+| `lab14-05` | The pass and the adapter | unchanged (narration, audio, shots, boxes) |
+| `lab14-foundry-def` | eval.yaml, rubric, dataset, description | VS Code 4.6–13.6 s (explorer, eval.yaml opens); eval.yaml 3× with four block boxes; rubric wide; rubric 3.2× (ids of grounding, evidence, retry and the weight 9 boxed); rubric 3.2× lower half (governed, m365 boxed); dataset; instructions.md |
+| `lab14-foundry-run` | The Toolkit run | VS Code 174.5–179 s (Toolkit tree, click Evaluations, run list appears at 177 s); result.json table below the breadcrumb (query, agent_version, conversation_id columns boxed); card `foundry-toolkit-verdict` (Passed 1/1, Pass: 0.75) |
+| `lab14-foundry-portal` | The portal | Evaluations list (1–9 s, cropped below tab strip/subscription/avatar); cards `foundry-portal-buttons`, `foundry-portal-rows`, `foundry-row6-a`, `foundry-row6-b` |
+| `lab14-compare` | ASSERT or Foundry | `card-compare`, cells boxed as read |
+| `lab14-optimize` | Then optimize | `card-optimize-0..9` |
+| `lab14-conclusions` | Conclusions | `card-conclusions-0..4` |
+| `lab14-06` | Exercise, questions | `exercise.png`, `questions.png` (new `cards.json`) |
 
-## Verification
+### How the files fit
 
-Contact sheets of one frame per shot and per highlight were read against the narration. Three problems found on the first render were corrected: the judge-rationale shot and its boxes did not match the scroll position (now 337 s, where the judge rationale and the governed PASS row are both visible), the `checks` shot ran into the Director frames (now 0.6 s of motion, then a freeze), and the ERROR row was too small (crop added). Every-frame privacy pass on the final export (4,210 frames decoded, each frame that differs from the previous one kept, all 69 kept frames looked at): no browser chrome, address bar, dropdown, new-tab page, avatar or status bar appears; visible identifiers are the run ids, timestamps and the judge deployment name `azure/gpt-5.5`. `python production-batch/validate_media.py` checks pass for this unit.
+- Scene ids: `build_course_lab.py` numbers shooting-script scenes by position. Scene 03 (the ERROR run) was deleted from
+  `shooting-script.md`; `revisions` in `teaching-edits.json` give positions 03, 04, 05 their old ids `lab14-04`,
+  `lab14-05`, `lab14-06`, so their audio and timings keep their names. Inserts use the positional id in `before`.
+- `build-cards.py`: all new cards (Lab 11 `card`/`Ink` helpers) and the real-crop cards; writes
+  `assets/card-geometry.json`. `build-shots.py`: writes `shots.json` and `teaching-edits.json` (insert narration,
+  shots, phrase markers). `retime-markers.py`: sets each marker's `seconds` from its `until` phrase — **run it after
+  voicing** (until then the values are estimates).
+- Removed from the edit: `windows-14-terminal-error-v2*`, `windows-14-report-error-v2.mp4`, `windows-14-terminal-log-v2*`,
+  `v2-error-*`, the wrapper command line (cropped away), `command-card.png`, `log-card.png`. The files remain on disk.
+- Deleted (derived): `assets/lab14-03.*` (removed scene); `*-words.base.json` and `*-words.json` of the changed scenes
+  01, 02, 04, 06, so voicing does not turn the stale timings into a new base. `lab14-05` keeps its audio and base.
+- Caption terms: Microsoft.Extensions.AI.Evaluation, eval.yaml, cases.json, Microsoft 365, and VS Code / xUnit / MSTest
+  if they are ever spelled phonetically. The narration writes "VS Code", "xUnit", "MSTest" as words.
+- Narration normalized to the course's spoken forms: "C#" → "C sharp"; "Microsoft 365" → "Microsoft three six five" in
+  `lab14-foundry-def` (the portal scene already used it).
 
-## Not fixed / pickups
+### Real-crop cards (Foundry)
 
-- **Pickup:** record the terminal running `./scripts/Invoke-AssertDemo.ps1 -Arm both -Case current-state -Captured` to the line that prints the artifact folder, then opening `report.html` from that folder (about 20 s after trimming the wait). It replaces the command card.
-- **Pickup:** in the first report, expand "Raw scores and observations" on the ERROR row, or show the `baseline.log` lines in an editor. It replaces the log card.
-- The final report is cropped at x = 1736–1880 in some shots because the fixed corner mask for this source covers the top-right of the full-screen report; long requirement lines are cut at the right edge in the table shot.
-- The baseline answer paragraph ("I do not have a work-record search tool…") sits on the bottom edge of its shot (the take has no better scroll position while the table is visible); it is fully readable in the next shot.
-- The lesson grew from 3:32 to 4:41 because of the added explanations (ASSERT, banner, log evidence, command, self-judging).
+Where the brief allows only part of a screen and no 16:9 crop of the video avoids forbidden text, the picture is a card
+built from crops of single raw frames (labelled "Real Foundry portal/Toolkit view … cropped"); every crop lies outside
+the registered mask rectangles:
 
-## Requests for shared files
+- `foundry-toolkit-verdict`: VS Code 296 s, the "Passed 1/1" and "caesarea-operations-behavior Pass: 0.75" rows only
+  (the pointer sits in the Output row between them; the reason row is below the crop).
+- `foundry-portal-buttons`: portal 35 s, x 1180–1905, y 145–380: Delete, Make recurring, Add run, Cancel runs, Compare
+  runs, Analyze Results. The run row (73%, 11/15) starts at y 445.
+- `foundry-portal-rows`: portal 67 s, header and rows 0–7 (all Pass), y 598–997, without agent_id; the overall-metric box
+  and rows 8–14 are outside.
+- `foundry-row6-a`/`-b`: row6 take 30 s (0.66/1.0, the title line with Pass, the table header), 150 s (evidence and retry
+  rows; pointer elsewhere), 140 s (cross-domain, governed action, m365 rows; pointer elsewhere). Never the summary
+  paragraph, `authoritative_state_grounding`, `uncertainty_calibration` or `general_quality`.
 
-Optional: add `reviewedFullscreenIntervals` (180–246 s and 312–360 s) to the two fixed masks of `production-batch/assets/windows-14-evaluation.mp4` in `privacy-redactions.json`. The report is full-screen there with no browser or editor chrome, and the masks force the crops described above. I did not change the file.
+### Voicing order (important)
+
+`teaching_clarity.phrase_markers` uses `seconds` only; `until` is read by `retime-markers.py`. All `seconds` are now
+estimates (0.364 s per word). After approval run: `build_course_lab.py --phase audio`, then
+`python unit-14-evaluation/retime-markers.py`, then `--phase video`. Re-running `build-shots.py` resets the estimates,
+so `retime-markers.py` must always follow it.
+
+### Verification (silent preview)
+
+A full render was made in the scratchpad with the current shots, silent audio and estimated word timings
+(`fix-lab14/preview.py`; nothing in `video-course` written): 14 scenes, 11:01. Box scan (`boxaudit/scan.py`): 64 boxes,
+0 crossing, 2 "tight" (the Add run box edge next to the button art, not text). One frame at the start and end of every
+shot was read against the narration (`fix-lab14/sheets.py`). The terminal shot is now a 16:9 crop (`[0, 458, 1560,
+878]`): no command line, PASS/PASS/FAIL/PASS and the `Artifacts:` line visible, the right ends of the long paths cut.
+The two uncropped VS Code shots (4.6–13.6 s, 174.5–179 s) were checked frame by frame: the author's name and a generic
+avatar icon only. Repeat the scan and an every-frame privacy pass on the voiced render.
 
 ---
 
-# Live-capture addendum (27 November 2026, later the same day)
+## 27 November 2026 (superseded by the rebuild above)
 
-New export: `output/agentic-csharp-lab-14-rough-cut.mp4` 5:07 (was 4:41). Both pickups listed above are done, and the report scenes were rebuilt so the lesson shows one session of two real runs. Pre-edit script, shots and teaching edits: `../.build/lab14-*.before-live.*`.
+The earlier notes described the version with the ERROR run (scene 03), the command card and the log card; see the
+scratchpad copy `fix-lab14/before/revision-notes.md` and git history.
 
-## What was run
+## Final render and verification (1 December 2026)
 
-1. `./scripts/Invoke-AssertDemo.ps1 -Arm both -Case current-state,forgotten-override -Captured` → run `20261127T112542Z-fb1702`: ERROR on the first arm after 73 s, exit code 2. The log shows the same judge credential conflict as on 25 Nov, even though the terminal had the key variables removed and `ASSERT_AZURE_USE_AAD=1` set.
-2. `.venv-assert/Scripts/python.exe video-course/unit-14-evaluation/run-with-aad.py --arm both --case current-state --case forgotten-override --captured` (the lab's documented wrapper) → run `20261127T112736Z-2b976c`: PASS, PASS, FAIL, PASS in 166 s.
+Voiced and rendered after the author's go-ahead ("do all, create the lab, I will review in the morning"). Export 10:34. Scene starts: 01 0:00, why 0:38, options 1:28, how 2:44, 02 (ASSERT) 3:37, 04 4:29, 05 5:32, foundry-def 6:19, foundry-run 7:10, foundry-portal 7:27, compare 8:19, optimize 8:56, conclusions 9:38, 06 10:00.
 
-The launcher failure was a real, unplanned result. Because it is the failure the lab already documents, with a documented second command, I went on to the wrapper run rather than stopping.
-
-## What changed in the cut
-
-| Was | Now |
-|---|---|
-| Command card, "the terminal run was not recorded" (scene 02) | Real terminal footage: the launcher command typed and run, ERROR line, exit code 2. The 73 s wait is cut and the narration says so |
-| First report with the ERROR row, 25 Nov take, 1.5× crop (scene 03) | Report of run `…fb1702` in a clean browser: banner, ERROR row, row expanded (checks passed, tool completed), **"Raw scores and observations" expanded: `"scores": []`** |
-| Log excerpt card (scene 03) | Real terminal footage: `Get-Content …/baseline.log -Tail 16` with the "mutually exclusive" lines |
-| "We ran the judge again with Azure sign-in only" with no picture | Real terminal footage of the wrapper command and its four result lines plus `Artifacts: …` |
-| Final report from the 25 Nov take, cropped by a fixed corner mask, long lines cut (scene 04) | Report of run `…2b976c` from 3840×2160 screenshots: table, FAIL row expanded, execution check, the "I do not currently have a work-record search tool" sentence, judge rationale, **raw scores expanded** (`judge_status: ok`, `requirement_violation: true`), judge model |
-| Governed evidence from the 25 Nov take (scene 05 start) | Governed row of the same run: evidence lines, tool list, recommended action |
-
-Kept from the 25 Nov take: Evaluation walkthrough, launcher synopsis and parameters, `cases.json`, `target.py` (scenes 01, 02 first half, 05 second half) and their phrase markers. Phrase markers for the replaced shots were removed; the new stills carry their own yellow frames.
-
-Narration changes: scene 02 second half, scenes 03 and 04, and one added sentence at the start of scene 05. One new sentence in scene 04 ("So this fail is a measured result, unlike the earlier error"). Results stated in the narration match this run: both current-state arms pass; forgotten-override fails in baseline for the missing `search_work_knowledge` and passes in governed.
-
-## Verification
-
-Timeline read shot by shot against the action logs; four clip starts were moved after the first render because the click fell outside the visible part of the clip. Every-distinct-frame pass on the final export: 4,599 frames decoded, 83 distinct frames kept, all looked at; the terminal shows only `PS caesarea>`, repository-relative commands and paths under `C:\Dev\CaesariaAgenticArchitectureDemo`; the report pages have no browser chrome. `validate_media.py`: passed for this unit.
-
-## Still open
-
-- The typed command is written to the console by the capture script, character by character, and then executed exactly as written. It is real execution, not a hand typing on camera.
-- Why the launcher still receives a second credential in a process without the key variables was not traced (the wrapper additionally disables automatic `.env` loading). **Suggested follow-up for the repository:** make `Invoke-AssertDemo.ps1` apply the same isolation, or document the wrapper in `evaluation/assert_demo/README.md`. Until then the lesson's first command fails on this machine as shown.
-- Terminal text is about 17 px high (31 px line pitch) at 1080p: readable full screen, small on a phone.
-- The lesson is 26 s longer.
-- `assets/command-card.png`, `assets/log-card.png` and the 180–360 s range of `windows-14-evaluation.mp4` are no longer used; the optional mask request above is moot.
-
----
-
-# Review round (27 November 2026, afternoon)
-
-New export 5:13 (was 5:07). `apply-review-round.py` records the edit; pre-edit files are in `../.build/lab14-*.before-review.*`.
-
-| Finding | Change |
-|---|---|
-| Second run's wait not stated | Narration: "The run takes almost three minutes; that wait is cut too." (166 s measured) |
-| Terminal text flush top-left, rest black | Derived `…-v2-framed.mp4` files: the text block is cropped and centred vertically; the log clip is also enlarged 1.19×. The two run clips cannot be enlarged without cutting the 132-character result lines, so they are centred only |
-| Walkthrough panel on screen ~36 s, "Optional Insights beat" legible | Scene 01 now: title 8 s, walkthrough 8 s (box on "The point"), two report stills for "deterministic checks" and "model judge", launcher synopsis, walkthrough 9 s at the end. The optional step is still visible in those two shorter shots, unboxed |
-| Failed report first shown small for 14 s | Shown in a 1.33× crop |
-| target.py about 10 px | Three closer shots (1.27×, 1.27×, 1.4×) instead of two; the seven phrase markers were recomputed for the new crops |
-| Report theme | The generated report has one (dark) style and no light variant; left as is |
+- `validate_media.py`: all 19 units pass. Box scan: 76 boxes, 0 crossing text, 2 tight (the Add run button edge, not text). idcheck: 0 mentions, 0 flagged.
+- Re-voiced scenes transcribed against the script (ratio 0.90–1.00): differences are number and term spellings (14, gpt55, 365, evalyaml); "ASSERT" was transcribed "acert" in `lab14-how` and `lab14-compare`, and "C sharp" as "C" in `lab14-options`. Listen there. Nobody has listened to the audio.
+- Frames: the Foundry scenes (6:19–8:19) at 1 fps; the options scene at 1 fps; the whole export every 3 s. No 73%/11-15 summary, no failed row, no overall-metric box, no row 8/row 0 dialog, no Row 1 reason, no row 6 summary/grounding/uncertainty/general-quality/governed reason; no ASSERT error footage or wrapper command (the terminal shot shows only PASS/PASS/FAIL/PASS and the artifact lines); the VS Code breadcrumb and Safari tab strip are outside every crop.

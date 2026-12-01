@@ -90,3 +90,11 @@ The two Lab 09 excerpts in "Put authority at an explicit boundary" came from the
 | "For the physical repair workflow, approval also had to match the state being changed. A stale decision was refused." | old `lab09-03` +20.5 s, 5 s | new `lab09-11` +29.45 s, 5 s: approval "for state revision 33", execute Skipped "State changed after the operator approved…" |
 
 Both excerpts carry the highlight that is baked into the Lab 09 export at that moment. No `focus` is applied: the Lab 09 shots are already close-ups. Narration is unchanged (no audio was synthesized). The new source is registered in `production-batch/privacy-redactions.d/unit-18.json` (written by `prepare-summary.py`) and its hash is in `sources.json`. Checked on frames at every shot of the chapter. Audio not listened to.
+
+---
+
+# Renumbered to Lab 16 and scene 08 rewritten (1 December 2026)
+
+Labs 16 and 17 were removed, so this chapter is now Lab 16 (`unit-16-summary`, scene ids `lab16-*`). Scene 08 no longer mentions Routines or Insights and uses the rebuilt Lab 14: the ASSERT table (5 s from `lab14-04`) and the Foundry rubric card (8 s from `lab14-foundry-portal`, at "In Foundry, a rubric"). The hand-tuned `lab16-03` marker rect `[700,727,1050,88]` is now in `prepare-summary.py`, so a re-run keeps it.
+
+Re-rendered 1 Dec 2026 evening: export 9:36. Scene 08 shows two still frames from the frozen Lab 14 export (the ASSERT table and the 0.66 rubric card, `frozen_still` in `prepare-summary.py`) instead of short clips, so no "Paused for explanation" label overlaps the card caption. Media validation passes; transcript ratio 1.00.

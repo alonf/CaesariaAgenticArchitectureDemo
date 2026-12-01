@@ -47,11 +47,11 @@ def block(draw, x, y, text, size, width, color=WHITE, face=FONT, pitch=1.28):
 
 
 # Geometry is shared with the phrase markers in teaching-edits.json (Labs 08, 09 and 10).
-COLUMN_X, COLUMN_W, ROW_Y = [400, 900, 1400], 440, [372, 500, 620, 740, 876]
+COLUMN_X, COLUMN_W, ROW_Y = [400, 900, 1400], 440, [372, 500, 620, 740, 860]
 
 
 def approvals_card():
-    """Facts follow EnergyMcpTools.cs, RemediationWorkflowService.cs (RequestPort, RequestInfoEvent), ToolApprovalResolver.cs and PendingApprovalStore.cs."""
+    """Facts follow EnergyMcpTools.cs, RemediationWorkflowService.cs (RequestPort, RequestInfoEvent, checkpointed runs in RemediationRunStore.cs), ToolApprovalResolver.cs and PendingApprovalStore.cs."""
     image, draw = card('Labs 08 · 09 · 10', 'Three ways to ask a human before acting')
     heads = [('Lab 08', 'MCP tool requests input'), ('Lab 09', 'Planned workflow gate'), ('Lab 10', 'Runtime tool approval')]
     for x, (lab, name) in zip(COLUMN_X, heads):
@@ -68,16 +68,32 @@ def approvals_card():
                                   'The validated state revision of the asset',
                                   'That one call: its call id and arguments']),
         ('Where the wait lives', ['Server: request state in memory. Client: pending store in memory',
-                                  'In memory: the run waits on a request event; the host parks the question',
+                                  'In memory, or checkpointed to a file store',
                                   'In memory: pending store, then the same session resumes']),
-        ('Survives a restart?', ['No', 'No', 'No']),
+        ('Survives a restart?', ['No', 'When checkpointed (Lab 09 shows both)', 'No']),
     ]
-    for y, (label, cells) in zip(ROW_Y, rows):
+    bottoms = []
+    for index, (y, (label, cells)) in enumerate(zip(ROW_Y, rows)):
         draw.line((100, y - 12, 1840, y - 12), fill=RULE, width=2)
-        block(draw, 100, y, label, 30, 280, CYAN, BOLD)
+        low = block(draw, 100, y, label, 30, 280, CYAN, BOLD)
         for x, cell in zip(COLUMN_X, cells):
-            block(draw, x, y, cell, 30, COLUMN_W)
-    draw.text((100, 960), 'Durable approval through an external event: Lab 15.', font=font(38), fill=GOLD)
+            low = max(low, block(draw, x, y, cell, 30, COLUMN_W))
+        assert index + 1 == len(ROW_Y) or low <= ROW_Y[index + 1] - 16, (label, low)
+        bottoms.append(low)
+    footer = ['Any wait can be made durable by persisting its state:', 'workflow checkpoints (Lab 09), Durable Task (Lab 15).']
+    y = bottoms[-1] + 22
+    widths = []
+    for line in footer:
+        widths.append(draw.textlength(line, font=font(32)))
+        assert widths[-1] < 1300, line
+        draw.text((100, y), line, font=font(32), fill=GOLD)
+        y += 42
+    assert y <= 1060, y
+    # Rectangles for the phrase markers of Labs 08, 09 and 10 (whole columns, the restart row, the footer).
+    geometry = {f'column{n + 1}': [x - 16, 250, COLUMN_W + 36, bottoms[-1] - 250 + 12] for n, x in enumerate(COLUMN_X)}
+    geometry['restart'] = [84, ROW_Y[-1] - 10, 1770, bottoms[-1] - ROW_Y[-1] + 18]
+    geometry['footer'] = [86, bottoms[-1] + 8, round(max(widths)) + 32, y - bottoms[-1] + 4]
+    (ASSETS / 'card-approvals-geometry.json').write_text(json.dumps(geometry, indent=1), encoding='utf-8')
     image.save(ASSETS / 'card-approvals.png')
 
 

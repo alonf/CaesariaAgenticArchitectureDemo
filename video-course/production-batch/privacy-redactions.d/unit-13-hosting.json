@@ -1,6 +1,19 @@
 {
- "note": "Lab 13 take recorded 2026-11-27 with a profile-less Playwright Chromium context (no address bar, history or profile). Frames reviewed; only the two localhost demo pages appear.",
+ "note": "Lab 13 take recorded 2026-11-27 with a profile-less Playwright Chromium context (no address bar, history or profile). Frames reviewed; only the two localhost demo pages appear. Take v3 recorded 2026-12-01 the same way (windows-13-hosting-v3.mp4, after Work IQ moved to the GA MCP toolbox). Its hosted answer prints the work order's SharePoint URL, which contains the owner's account and tenant name: the lower agent rail is masked for the whole hosted scroll (161-178 s), and the stills in hosting-v3-stills carry a painted mask.",
  "sources": {
-  "production-batch/assets/windows-13-hosting-v2.mp4": []
+  "production-batch/assets/windows-13-hosting-v2.mp4": [],
+  "production-batch/assets/windows-13-hosting-v3.mp4": [
+   {
+    "start": 160.5,
+    "end": 178.0,
+    "rect": [
+     1556,
+     250,
+     364,
+     830
+    ],
+    "reason": "hosted answer: OneDrive/SharePoint URL with account and tenant name"
+   }
+  ]
  }
 }

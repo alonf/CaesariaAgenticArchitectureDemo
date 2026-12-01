@@ -1,8 +1,8 @@
 # Closing chapter — review notes
 
-The local **09:32** rough cut concludes the course after Lab 17. It revisits the learner's progress through actual earlier recordings, then transfers that learning to an existing application or a new C# system. It is a course conclusion, not another application stage.
+The local **09:32** rough cut concludes the course after Lab 15. It revisits the learner's progress through actual earlier recordings, then transfers that learning to an existing application or a new C# system. It is a course conclusion, not another application stage.
 
-[Video](output/agentic-csharp-lab-18-rough-cut.mp4) · [Captions](output/agentic-csharp-lab-18.en.srt) · [Timed narration](output/timed-shooting-script.md) · [Design exercise](lab.md) · [Storyboard](storyboard.md)
+[Video](output/agentic-csharp-lab-16-rough-cut.mp4) · [Captions](output/agentic-csharp-lab-16.en.srt) · [Timed narration](output/timed-shooting-script.md) · [Design exercise](lab.md) · [Storyboard](storyboard.md)
 
 ## Opening revision
 
@@ -37,7 +37,7 @@ Ranges below are rounded down to whole seconds; embedded chapters and the timed 
 - The opening explicitly identifies separate recorded experiments and fixtures. The chapter does not imply a new uninterrupted run, a fresh cloud deployment, or new evaluation results.
 - Large branded cards use the approved signature background and existing slide/app references. The authority review and denial are enlarged to make the selected capability, arguments and outcome readable. Narration-anchored cuts bring each piece of evidence on screen when it is discussed.
 - During QA, the approval excerpt was moved past the waiting screen to the actual protected-call review. The denial excerpt now shows both “DENIED - DID NOT RUN” entries. The debugger excerpt starts at the expanded selected-tool result and its highlight.
-- Durable recovery remains the local Functions worker interruption with the scheduler and city services available. Routines dispatch and generated Insights retrieval remain uncompleted cloud demonstrations; preparation is identified as preparation.
+- Durable recovery remains the local Functions worker interruption with the scheduler and city services available. The evaluation scene uses the rebuilt Lab 14 (ASSERT report and a Foundry rubric explanation).
 
 ## Verification
 

@@ -208,8 +208,8 @@
       "before": "lab11-05",
       "id": "lab11-export",
       "title": "Agent Framework can publish an agent as an MCP tool",
-      "actions": "Microsoft Learn, Using MCP Tools, section Exposing an Agent as an MCP Server (C#): the section, then the code with the McpServerTool.Create(agent.AsAIFunction()) statement and the server registration marked. Then a code card of SecurityMcpTools.cs from the repository.",
-      "narration": "Agent Framework can also publish an agent as an M C P tool, in one line. Here it is on Microsoft Learn. The agent's name and description become the server's metadata. As A I Function turns the agent into a function tool. Used directly, that is the in-process option from our table. Wrap it with M C P Server Tool dot Create, register it on an M C P server, and the same agent crosses a boundary. That is the quick path, and it is how you reach a caller that speaks only M C P. Our demo does not use it. Security M C P Tools is written by hand: one method runs the Security agent, and returns Security Lighting Assessment. That is a typed record that code has sanitized, not the agent's own prose.",
+      "actions": "Microsoft Learn, Using MCP Tools, section Exposing an Agent as an MCP Server (C#): the section, then the code with the McpServerTool.Create(agent.AsAIFunction()) statement and the server registration marked. Then the options card (one-line export, tool options, agent run middleware, MCP call filter, the hand-written tool), one row marked at a time, and the code card of SecurityMcpTools.cs from the repository.",
+      "narration": "Agent Framework can also publish an agent as an M C P tool, in one line. Here it is on Microsoft Learn. As A I Function turns the agent into a function tool, and M C P Server Tool dot Create puts it on an M C P server. That is the quick path, and it is how you reach a caller that speaks only M C P. So why does our demo not use it? Here are the options. The one-line export takes one free-text question and returns the agent's reply as text. You can add around it: tool options for read-only hints and an output schema, agent middleware that intercepts every run, so it can read the records first and check the reply, and an M C P call filter. Export plus middleware is the reusable path for a general agent. Our case is narrower, and it is a security boundary. The Security agent reads restricted records. A caller should not get an open prompt into that agent, and should not get its prose back. So the tool is written by hand, in about fifteen lines. The input is one area name. The agent returns a typed classification, through the framework's structured output. Code checks it against the same records the agent read, and the caller receives Security Lighting Assessment, a structured result with a schema. The rule: use the one-line export when the agent's reply is the product; write the tool by hand when the boundary needs a typed, checked contract.",
       "shots": [
         {
           "source": "../production-batch/assets/clarity/learn-agent-mcp-server.png",
@@ -233,9 +233,14 @@
           "narration_anchor": "As A I Function turns"
         },
         {
+          "source": "assets/card-export-options.png",
+          "seconds": 1,
+          "narration_anchor": "So why does our demo not use it"
+        },
+        {
           "source": "assets/code-tool.png",
           "seconds": 1,
-          "narration_anchor": "Our demo does not use it"
+          "narration_anchor": "So the tool is written by hand"
         }
       ]
     }
@@ -824,89 +829,89 @@
     "lab11-04": [
       {
         "phrase": "available only at the Multi-Agent stage",
-        "seconds": 4,
+        "seconds": 4.69,
         "rect": [
-          275,
-          138,
-          1619,
-          48
+          130,
+          180,
+          1354,
+          49
         ]
       },
       {
         "phrase": "propagates the correlation header",
-        "seconds": 2.5,
+        "seconds": 1.53,
         "rect": [
-          272,
-          205,
-          1658,
-          195
+          178,
+          356,
+          1367,
+          93
         ]
       },
       {
-        "phrase": "adopts one named tool",
-        "seconds": 2.8,
+        "phrase": "discovers the Security Agent's M C P tools",
+        "seconds": 5.77,
         "rect": [
-          329,
-          633,
-          1601,
-          460
+          226,
+          840,
+          1645,
+          181
         ]
       },
       {
-        "phrase": "bound to one authoritative snapshot",
-        "seconds": 2.6,
+        "phrase": "builds a tool that is bound",
+        "seconds": 3.65,
         "rect": [
-          330,
-          382,
-          1600,
-          163
+          178,
+          213,
+          1488,
+          49
         ]
       },
       {
         "phrase": "creates its own Agent Framework agent",
-        "seconds": 2.6,
+        "seconds": 3.73,
         "rect": [
-          328,
-          560,
-          654,
-          339
+          178,
+          301,
+          544,
+          356
         ]
       },
       {
         "phrase": "its own session",
-        "seconds": 3,
+        "seconds": 2.97,
         "rect": [
-          329,
-          847,
-          1601,
-          128
+          178,
+          375,
+          822,
+          49
         ]
       },
       {
-        "phrase": "the service sanitizes it first",
-        "seconds": 4,
+        "phrase": "returns a typed classification",
+        "seconds": 4.05,
         "rect": [
-          329,
-          990,
-          1601,
-          89
+          178,
+          419,
+          858,
+          225
+        ]
+      },
+      {
+        "phrase": "the service checks it before anything crosses",
+        "seconds": 2.49,
+        "rect": [
+          178,
+          683,
+          1185,
+          313
         ]
       }
     ],
     "lab11-export": [
       {
-        "phrase": "The agent's name and description",
-        "seconds": 3.5,
-        "rect": [
-          417,
-          85,
-          1054,
-          159
-        ]
-      },
-      {
-        "phrase": "Function turns the agent",
-        "seconds": 8,
+        "phrase": "As A I Function turns",
+        "seconds": 5.85,
         "rect": [
           368,
           669,
@@ -915,8 +920,8 @@
         ]
       },
       {
-        "phrase": "register it on an M C P server",
-        "seconds": 4,
+        "phrase": "puts it on an M C P server",
+        "seconds": 7.29,
         "rect": [
           368,
           768,
@@ -925,8 +930,68 @@
         ]
       },
       {
-        "phrase": "Security M C P Tools is written by hand",
-        "seconds": 2.8,
+        "phrase": "The one-line export takes one free-text question",
+        "seconds": 6.65,
+        "rect": [
+          84,
+          353,
+          1772,
+          112
+        ]
+      },
+      {
+        "phrase": "tool options for read-only hints",
+        "seconds": 3.21,
+        "rect": [
+          84,
+          486,
+          1772,
+          90
+        ]
+      },
+      {
+        "phrase": "agent middleware that intercepts every run",
+        "seconds": 5.05,
+        "rect": [
+          84,
+          584,
+          1772,
+          121
+        ]
+      },
+      {
+        "phrase": "and an M C P call filter",
+        "seconds": 1.93,
+        "rect": [
+          84,
+          713,
+          1772,
+          84
+        ]
+      },
+      {
+        "phrase": "Export plus middleware is the reusable path",
+        "seconds": 3.21,
+        "rect": [
+          84,
+          584,
+          1772,
+          121
+        ]
+      },
+      {
+        "phrase": "Our case is narrower",
+        "seconds": 10.63,
+        "rect": [
+          84,
+          811,
+          1772,
+          90
+        ]
+      },
+      {
+        "phrase": "So the tool is written by hand",
+        "seconds": 3.21,
         "rect": [
           96,
           302,
@@ -935,55 +1000,85 @@
         ]
       },
       {
-        "phrase": "one method runs the Security agent",
-        "seconds": 2.1,
+        "phrase": "The input is one area name",
+        "seconds": 1.85,
         "rect": [
           96,
-          807,
+          715,
+          1242,
+          56
+        ]
+      },
+      {
+        "phrase": "The agent returns a typed classification",
+        "seconds": 7.85,
+        "rect": [
+          96,
+          853,
           1228,
           56
         ]
       },
       {
-        "phrase": "returns Security Lighting Assessment",
-        "seconds": 2.4,
+        "phrase": "the caller receives Security Lighting Assessment",
+        "seconds": 2.86,
         "rect": [
           96,
-          623,
+          669,
           1172,
           56
         ]
       },
       {
-        "phrase": "a typed record that code has sanitized",
-        "seconds": 4.5,
+        "phrase": "a structured result with a schema",
+        "seconds": 1.69,
+        "rect": [
+          96,
+          531,
+          1410,
+          102
+        ]
+      },
+      {
+        "phrase": "The rule:",
+        "seconds": 8.47,
         "rect": [
           94,
-          909,
-          1134,
-          114
+          955,
+          1193,
+          66
         ]
       }
     ],
     "lab11-05": [
       {
         "phrase": "Requires lighting and the deadline",
-        "seconds": 3.8,
+        "seconds": 4.01,
         "rect": [
-          330,
-          525,
-          1600,
-          235
+          178,
+          413,
+          1379,
+          269
         ]
       },
       {
-        "phrase": "Only a recognized reason code",
-        "seconds": 2.5,
+        "phrase": "The agent's reason code is kept only",
+        "seconds": 3.29,
         "rect": [
-          329,
-          776,
-          1601,
-          56
+          178,
+          721,
+          1355,
+          49
+        ]
+      },
+      {
+        "phrase": "the comment states the rule for the recommendation",
+        "seconds": 7.21,
+        "rect": [
+          179,
+          809,
+          1126,
+          269
         ]
       },
       {

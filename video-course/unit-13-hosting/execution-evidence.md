@@ -1,5 +1,26 @@
 # Lab 13 execution and edit evidence
 
+## Take v3 (1 December 2026): Work IQ through the GA MCP toolbox
+
+The 27 Nov take could not show Work IQ: the toolbox's preview A2A connection (`work_iq_preview`) failed with "Connection resolution failed … Forbidden" for every caller. On 1 Dec Work IQ was moved to its generally available MCP endpoint: new connection `caesarea-workiq-mcp` (RemoteTool, OAuth2, the existing app registration and admin consent; a new client secret handed straight to the connection), redirect URI registered, toolbox version 6 with one `mcp` tool, verified, then promoted to default. Nothing was deleted. The presenter completed the one-time Work IQ sign-in. The cloud SmartPole simulator and Energy Hub revisions were restarted, so the cloud city is back in its documented forgotten-override state (lamp on in daylight, override, recent maintenance).
+
+| Step | Result |
+|---|---|
+| Demo Director: 13 Hosting → Confirm | Banner "Stage set to Hosting. Hosting is ready to present." |
+| Command Center, LOCAL: work-records question | Real local model call, about 12 s; WO-8732 and WO-8732/NOTE-1 from simulated work knowledge; 1 tool call / 2 round trips; correlation `5ce93b898abe` |
+| Director: Agent Habitat → FOUNDRY HOSTED | Selection and label changed |
+| Command Center, FOUNDRY HOSTED: same question | Completed in about 40 s; WO-8732 from Microsoft 365, replacement diffuser, OneDrive location retrieved through Work IQ; response prefix `caresp_03060` |
+| `Test-FoundryToolbox.ps1` | Default version 6 carries one `mcp` tool bound to `caesarea-workiq-mcp`; endpoint answers |
+| Direct `POST …/protocols/openai/responses` | completed; one `workiq___retrieve`; 21,634 tokens |
+| Same call before the first sign-in | `status: incomplete`, `oauth_consent_request` (server `workiq`) |
+| Director: habitat back to LOCAL | Done and shown |
+
+Sources: `../production-batch/assets/windows-13-hosting-v3.mp4` (Playwright Chromium, fresh context, 1920×1080, dark, 185 s; action log and 3840×2160 stills in `../production-batch/assets/hosting-v3-stills/`, git-ignored). Raw platform output: `../production-batch/evidence/live-20261201/` (git-ignored). Privacy: the hosted answer prints the work order's SharePoint URL, which names the owner's account and tenant; the stills carry a painted mask and the video's lower agent rail is masked for the hosted scroll (`privacy-redactions.d/unit-13-hosting.json`). An earlier direct call (also 1 Dec) began with a failed `workiq___retrieve` followed by a successful retry; it is not shown.
+
+---
+
+## Take v2 (27 November 2026), kept for reference
+
 Re-recorded and re-cut on 2026-11-27 (two takes; the dark-theme take is the one shown). Code baseline `4e5a6d3` (the running services were started from the existing build with `--no-build`). Synthetic narration.
 
 ## What was actually done

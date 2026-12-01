@@ -1,7 +1,0 @@
-PS> dotnet run --no-build --project tools/FoundryInsights -- $endpoint no-such-monitor
-{"kind":"completion","complete":false,"count":0}
-Incomplete Insights retrieval: An error was encountered while processing the request.
-HTTP 404: NotFound
-
-(service error body: Agent Insights monitor 'no-such-monitor' was not found; code NotFoundError)
-[exit code: 2]

@@ -119,53 +119,29 @@
   ],
   "lab11-04": [
     {
-      "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 154,
-      "seconds": 1,
-      "crop": [
-        0,
-        636,
-        2560,
-        1440
-      ]
+      "source": "../production-batch/assets/lab11-v2-editor.mp4",
+      "start": 4.0,
+      "seconds": 1
     },
     {
-      "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 172,
+      "source": "../production-batch/assets/lab11-v2-editor.mp4",
+      "start": 19.0,
       "seconds": 1,
-      "crop": [
-        0,
-        60,
-        2560,
-        1440
-      ],
       "narration_anchor": "On the other side"
     },
     {
-      "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 173,
+      "source": "../production-batch/assets/lab11-v2-editor.mp4",
+      "start": 37.0,
       "seconds": 1,
       "hold": 30,
-      "crop": [
-        0,
-        636,
-        2560,
-        1440
-      ],
       "narration_anchor": "It runs its own session"
     }
   ],
   "lab11-05": [
     {
-      "source": "../production-batch/assets/windows-11-12.mp4",
-      "start": 184,
-      "seconds": 1,
-      "crop": [
-        0,
-        60,
-        2560,
-        1440
-      ]
+      "source": "../production-batch/assets/lab11-v2-editor.mp4",
+      "start": 64.5,
+      "seconds": 1
     },
     {
       "source": "../production-batch/assets/windows-11-12.mp4",

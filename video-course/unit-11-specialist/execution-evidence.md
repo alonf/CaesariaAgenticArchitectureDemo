@@ -1,6 +1,6 @@
 # Lab 11 execution and edit evidence
 
-Code baseline: `843e0d0 OFF / 59017d7 ON`. Actual Windows capture; synthetic review narration. Source recording(s), retained locally under `../production-batch/assets/`: `windows-10b-11.mp4 and windows-11-12.mp4`.
+Code baseline: `843e0d0 OFF / 59017d7 ON`; the code walk (scenes 04 and 05) was re-recorded on `3ba506a`, after `SecurityAssessmentAgent` moved to `RunAsync<SecurityClassification>` and the tool to MCP structured content. Actual Windows capture; synthetic review narration. Source recording(s), retained locally under `../production-batch/assets/`: `windows-10b-11.mp4`, `windows-11-12.mp4` and `lab11-v2-editor.mp4` (with `lab11-v2-editor-log.json`).
 
 OFF/ON consultation; old HTTP-budget defect fixed and new live invocation recorded.
 

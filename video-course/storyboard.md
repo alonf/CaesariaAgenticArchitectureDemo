@@ -93,7 +93,7 @@ The numbers are navigation anchors into the Director, not a requirement for seve
 weighted videos. The learning path is **operate and verify → investigate with evidence → control
 consequential actions → collaborate across boundaries → prove and operate the system**.
 Combine or split later lessons after reviewing the pilot. Unit 00 is approved. Production is now
-authorized through the remaining lessons for a batch review when Alon returns. Hosting, Routines, Insights and other cloud or preview experiences are optional labs
+authorized through the remaining lessons for a batch review when Alon returns. Hosting and other cloud or preview experiences are labs
 with explicit prerequisites and availability labels. No cloud deployment, shared-setting change,
 or publishing is authorized as part of this local course-production task.
 
@@ -110,14 +110,12 @@ or publishing is authorized as part of this local course-production task.
 | 08 | The tool asks for human input | Deck 32–33 | Lights On / InteractiveInput, MCP required | `MULTI_ROUND_TRIP_REQUEST`; deny with no command, rerun/approve, verify final state |
 | 09 | An explicit remediation workflow | Deck 34–35 | Lights On / Workflow, definition CODE-BUILT then YAML | `WORKFLOW`, `RemediationWorkflowService.cs`, `workflows/restore-remediation.yaml`; control spectrum and orchestration patterns as concepts; request-port gate; deny, stale and approved runs in both definitions; live YAML edits and `git restore` |
 | 10 | Policy intercepts a model-selected tool | Deck 36–37 | Controller Fault, then Existing Incident / ToolApproval | `TOOL_APPROVAL`, `MaintenanceTools.cs`; deny then approve work item, existing incident avoids duplication |
-| 11 | A second reasoning and authority boundary | Deck 38–42 | Security Operation / MultiAgent, consult OFF then ON | Four ways for agents to work together (function tool, workflow, MCP tool, A2A peer) with pros and cons, as concepts; this lab is delegation over MCP; `SecurityAssessmentAgent.cs`, `SecurityMcpTools.cs`; sanitized judgment explains required lighting, lamp remains on; Agent Framework's agent-as-MCP-tool export shown from Microsoft Learn |
+| 11 | A second reasoning and authority boundary | Deck 38–42 | Security Operation / MultiAgent, consult OFF then ON | Four ways for agents to work together (function tool, workflow, MCP tool, A2A peer) with pros and cons, as concepts; this lab is delegation over MCP; `SecurityAssessmentAgent.cs` (typed classification through structured output), `SecurityMcpTools.cs` (structured result); sanitized judgment explains required lighting, lamp remains on; Agent Framework's agent-as-MCP-tool export shown from Microsoft Learn, the options for publishing an agent over MCP, and why this boundary gets a hand-written tool (about 10 minutes) |
 | 12 | Delegate to a peer with A2A | Deck 43–44 | Lights On / A2ADelegation | Why A2A here; `A2A_DELEGATION`, workforce agent card and `WorkOrderTools.cs`; shareable work-order projection, cost never enters accessible tool data; closing comparison of the four ways and how to choose |
-| 13 | Hosting, identity and deployment | Deck 45–51; W20 40–46 | Hosting, LOCAL then FOUNDRY HOSTED | Hosted `Program.cs`, cloud gateway and deployment workflows; real hosted answer with Work IQ source and consent, cloud Hub distinguished from local |
-| 14 | Prove behavior with ASSERT | Deck 52–55 | Evaluation harness owns fixture changes | `evaluation/assert_demo/cases.json`, `Invoke-AssertDemo.ps1`; baseline/governed report with actual tools, approvals, outcomes and failures |
-| 15 | A durable agent and a surviving repair | Deck 45–46, refer back to 34–37; new explanatory insert needed | Director 15 / Workflow or later | `RecoveryHttpFunctions.cs`, `RecoveryOrchestration.cs`, `RecoveryActivities.cs`; same session, unchanged review, crash/restart, decision, terminal receipt |
-| 16 | Routines activate the agent | Deck 45–46 plus clearly labeled course insert | Prepared deployed agent and routine identity | `docs/runbooks/routines-and-insights.md`, actual routine invocation code; real run ID/status and read-only outcome |
-| 17 | Insights feed engineering improvement | Deck 52–55 plus clearly labeled course insert; W20 36–38 | Existing monitor with findings | Insights retrieval and reviewed ASSERT case; show evidence/version attribution and a bounded regression, not automatic production repair |
-| 18 | The journey and your next step | Deck 6, 12, 14; approved branded cards; reviewed earlier footage | Retrospective conclusion, no new stage or fixture | Retrace authority → context → governed action → collaboration → recovery/evaluation. Choose an existing-system layer or a new C# system; complete a design brief and share the course. [Storyboard](unit-18-summary/storyboard.md) · [Exercise](unit-18-summary/lab.md) |
+| 13 | Hosting, identity and deployment | Deck 45–51; W20 40–46 | Hosting, LOCAL then FOUNDRY HOSTED | Hosting comparison first (own process or container, Foundry hosted agent, Foundry hosted agent on your AKS, Azure Functions; pros and cons; durability is a separate question, answered in Lab 15); hosted `Program.cs`, cloud gateway and deployment workflows; real hosted answer with Work IQ source and consent, cloud Hub distinguished from local |
+| 14 | Evaluation: why, options, how, two demos | Deck 52–55 | Evaluation harness owns fixture changes | Why evaluate (what changes under an agent); graders and tools with their documentation pages; how to start (real failures plus tool-generated scenarios); ASSERT (`cases.json`, launcher, baseline/governed report); Foundry evaluation of the hosted agent (`eval.yaml`, rubric, dataset; Foundry Toolkit for VS Code and the portal); ASSERT vs Foundry; optimization; conclusions |
+| 15 | A durable agent and a surviving repair | Deck 45–46, refer back to 34–37; durability table insert (what must survive, where the state lives) | Director 15 / Workflow or later | Durability is where state is stored, not the host; why Durable Task (wait, external event, timer, replay), hosted here in Functions locally; `RecoveryHttpFunctions.cs`, `RecoveryOrchestration.cs`, `RecoveryActivities.cs`; same session, unchanged review, crash/restart, decision, terminal receipt |
+| 16 | The journey and your next step | Deck 6, 12, 14; approved branded cards; reviewed earlier footage | Retrospective conclusion, no new stage or fixture | Retrace authority → context → governed action → collaboration → recovery/evaluation. Choose an existing-system layer or a new C# system; complete a design brief and share the course. [Storyboard](unit-16-summary/storyboard.md) · [Exercise](unit-16-summary/lab.md) |
 
 ## Detailed shooting beats
 
@@ -245,8 +243,9 @@ function tool is explained from Microsoft Learn, not demonstrated.
 Prepare **11 Multi-Agent**, Security Operation, consult OFF. Ask why the lamp
 is on. Enable consult and repeat. Show Operations asking Security through a remote capability,
 then inspect the sanitized response and the domain API boundary. Next to the code, show that Agent
-Framework can publish an agent as an MCP tool in one line, and that this demo writes the tool by hand
-to return a typed, sanitized record. Finish with lighting still on
+Framework can publish an agent as an MCP tool in one line, compare the options (export, tool options,
+agent run middleware, MCP call filter, a hand-written tool), and say why this security boundary gets a
+hand-written tool: one area name in, a typed, structured result out, checked against the records. Finish with lighting still on
 and an explanation. Do not demonstrate handoff or group chat as implemented features.
 
 ### 12 — A2A
@@ -297,15 +296,6 @@ unchanged original review, approve, and poll to a terminal business result plus 
 Show entity-owned conversation, orchestration timer/event, activities, bounded read retries and
 pending-receipt reconciliation. Finish with the documented local-worker-only recovery boundary.
 
-### 16–17 — Extensions with explicit evidence gates
-
-Routines: prepare authentication and a deployed runnable agent before recording. Dispatch a
-read-only run and retain real run evidence. A schedule grants no additional command authority.
-Insights: retrieve generated findings from an existing monitor and inspect linked evidence.
-Separate diagnosis hypotheses from verified causes and convert one reviewed finding into a
-behavioral regression. If authentication, monitor data or a meaningful finding is unavailable,
-record a clearly labeled explanation of setup and limitations; never fabricate a successful run.
-
 ## Capture and editing rules
 
 - Preserve Alon Fliess's deck attribution. Show original slides, not rewritten approximations.
@@ -343,9 +333,8 @@ same seven-part lesson structure above and turn its file/region anchor into an e
 | 11 | Compare consult off/on for security-required lighting | Shareable verdict, lamp stays on, no restricted records leaked | Restore consult toggle and re-investigate; do not repair required lighting |
 | 12 | Ask the peer for work context and then inaccessible cost | Shareable result; cost absent from accessible projection | Restore peer endpoint and begin a new task |
 | 13 (optional) | Identify local/cloud Hub and habitat of one real response | Actual cloud execution identity/version and reachable Hub | Missing permissions/setup: use local lesson, label cloud section unavailable |
-| 14 | Run a single behavioral case and explain its outcome | Actual tools, approvals, Hub outcome and judge scope | Infrastructure failure is not a pass; correct it and rerun the case |
+| 14 | Run a single behavioral case, explain its outcome, then add one rubric requirement and a case that tests it | Actual tools, approvals, Hub outcome and judge scope | Infrastructure failure is not a pass; correct it and rerun the case |
 | 15 | Restart only the worker while AwaitingApproval | Same pending operation, original review, terminal Hub receipt | Expired/terminated operation: explain status and begin a new attempt |
-| 16–17 (optional) | Link a real run/finding to evidence and a regression | Real invocation/monitor identifiers, bounded reviewed test | Missing monitor data/auth: stop the cloud exercise; never invent findings |
 
 
 ## End-of-lab investigation questions
@@ -368,10 +357,8 @@ Every lab ends with a code investigation, an official-documentation check, or a 
 | 11 | What information stays inside Security? | Allowed projection and negative query result. |
 | 12 | Why can inaccessible cost not be recovered by a clever prompt? | Source projection and peer contract. |
 | 13 | Compare session state, memory and durable execution across hosting choices. | Current official docs and configured runtime evidence. |
-| 14 | What does ASSERT measure, and what would an infrastructure failure look like? | Case, evaluator scope and actual report. |
+| 14 | Which checks could be code instead of a judge? Could the judge miss a blind spot in the specification? Why do repeated and held-out cases matter? | Case, evaluator scope, rubric and actual reports. |
 | 15 | What survives worker restart, and what if the scheduler or Hub disappears? | Orchestration/activity boundaries, retry policy and runbook limits. |
-| 16 | Does a routine grant the agent any new command authority? | Invocation identity, tools and domain authorization path. |
-| 17 | When is an Insight a hypothesis, and how does it become a regression test? | Linked finding evidence and a reviewed bounded case. |
 
 ## Current production baseline
 

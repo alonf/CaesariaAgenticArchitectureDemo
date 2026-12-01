@@ -1,4 +1,0 @@
-PS> azd auth token --scope https://ai.azure.com/.default --output json
-error: AADSTS50078: Presented multi-factor authentication has expired due to policies configured by your administrator, you must refresh your multi-factor authentication to access '<guid>'. Trace ID: <guid> Correlation ID: <guid> Timestamp: 2026-11-27 10:39:59Z
-message: Reauthentication required.
-suggestion: reauthentication required, run `azd auth login --scope https://ai.azure.com/.default` to acquire a new token.

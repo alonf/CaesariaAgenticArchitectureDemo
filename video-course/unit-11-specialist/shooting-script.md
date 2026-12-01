@@ -1,12 +1,12 @@
 # Lab 11 — consult across a reasoning boundary
 
-Real local Windows execution; OFF baseline `843e0d0`; ON/code baseline `59017d7`. Synthetic review narration. Holds are labelled.
+Real local Windows execution; OFF baseline `843e0d0`; ON baseline `59017d7`; the code walk of scenes 04 and 05 was re-recorded on `3ba506a` (`production-batch/assets/lab11-v2-editor.mp4`, VS Code for the Web in a clean browser). Synthetic review narration. Holds are labelled.
 
 Scenes that are not numbered here are inserts in `teaching-edits.json` (text, pictures and highlights), played in this order:
 01, **How do two agents connect?**, **Four ways for agents to work together**, **Pros and cons of each way**,
 **This lab: delegation over MCP**, the prepare sequence, 02, the consult switch, 03, 04,
 **Agent Framework can publish an agent as an MCP tool**, 05, 06. The rendered order and text are in `output/timed-shooting-script.md`.
-The four concept scenes use cards built by `build-cards.py`; the comparison and pros-and-cons cards are shared with Lab 12.
+The four concept scenes use cards built by `build-cards.py`; the comparison and pros-and-cons cards are shared with Lab 12. The export scene uses `card-export-options.png` and `code-tool.png`, built there too (Lab 11 only).
 
 ## 01 — When does a second agent earn its place?
 **Picture:** Lab title card, then the plan card: same question with consultation off and on, and the Hub check.
@@ -24,14 +24,14 @@ The four concept scenes use cards built by `build-cards.py`; the comparison and 
 **Narration:** Ask the same daylight question in a new session. The answer now says the lamp is on intentionally, because North Promenade has an active security lighting requirement. Now the trace. Assess lighting requirement ran. The consulted specialist is named: Caesarea Security Operations Agent. The verdict is lighting required. The classification is an active operation that requires lighting. The recommendation is to leave it lit until the window ends. Operational details are withheld, and the block says so. The outer trace counts four tools and four model round trips. It does not count the model calls inside the specialist.
 
 ## 04 — Two contexts, one narrow result
-**Picture:** SecurityConsultCapability; SecurityAssessmentAgent construction; session, run and sanitize call.
+**Picture:** SecurityConsultCapability; SecurityAssessmentAgent construction; session, `RunAsync<SecurityClassification>`, `TryRead` and the `Sanitize` call (re-recorded on `3ba506a`).
 
-**Narration:** In SecurityConsultCapability, the capability is available only at the Multi-Agent stage with the switch on. The Operations Agent propagates the correlation header, discovers the Security Agent's M C P tools, and adopts one named tool. The model may select it. On the other side, SecurityAssessmentAgent builds a tool that is bound to one authoritative snapshot, then creates its own Agent Framework agent with its own instructions. It runs its own session, its own context loop. The model's answer does not cross the boundary directly: the service sanitizes it first. A remote tool can therefore contain a second agent, but M C P alone does not make every remote tool an agent.
+**Narration:** In SecurityConsultCapability, the capability is available only at the Multi-Agent stage with the switch on. The Operations Agent propagates the correlation header, discovers the Security Agent's M C P tools, and adopts one named tool. The model may select it. On the other side, SecurityAssessmentAgent builds a tool that is bound to one authoritative snapshot, then creates its own Agent Framework agent with its own instructions. It runs its own session, its own context loop. The agent returns a typed classification, through the framework's structured output, and the service checks it before anything crosses. A remote tool can therefore contain a second agent, but M C P alone does not make every remote tool an agent.
 
 ## 05 — The safety rule belongs to code
-**Picture:** Sanitizer implementation; saved Hub JSON after the consultation; card comparing the saved before and after snapshots.
+**Picture:** Sanitizer implementation (re-recorded on `3ba506a`); saved Hub JSON after the consultation; card comparing the saved before and after snapshots.
 
-**Narration:** Look at SecurityAssessmentSanitizer. Requires lighting and the deadline come from records, not from model prose. Only a recognized reason code is kept. And the comment states the rule for the recommendation: it may not contradict the records, so it cannot switch a light off under an active operation. Now inspect the Hub response saved after the consultation. Reported on: true. The operation context requires lighting. Effective target on, and anomalous false. The snapshot saved before the question has the same revision, three, and the same scenario receipt. Consultation explained the situation without changing it. One more caution from the lab notes: the Security Hub accepts a local caller header in this demo. That is a policy seam, not production authentication.
+**Narration:** Look at SecurityAssessmentSanitizer. Requires lighting and the deadline come from records, not from model prose. The agent's reason code is kept only when the records support it. And the comment states the rule for the recommendation: it may not contradict the records, so it cannot switch a light off under an active operation. Now inspect the Hub response saved after the consultation. Reported on: true. The operation context requires lighting. Effective target on, and anomalous false. The snapshot saved before the question has the same revision, three, and the same scenario receipt. Consultation explained the situation without changing it. One more caution from the lab notes: the Security Hub accepts a local caller header in this demo. That is a policy seam, not production authentication.
 
 ## 06 — Pause and test the boundary
 **Picture:** Exercise card with the three steps and the three spoken questions.

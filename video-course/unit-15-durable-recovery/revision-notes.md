@@ -38,3 +38,31 @@ None.
 - **Black bands on Director shots (00:38–01:05, 01:36–01:47):** they were letterboxing from non-16:9 `focus` rectangles. Both are now 16:9 `crop`s of the same area; the frames fill the screen with no bands. Checked at 0:38, 0:54, 1:05, 1:37 and 1:39.
 - Duration unchanged (4:52). Captions were rebuilt with the shared two-line cap.
 - Not repeated: the every-frame privacy pass. The second round uses only source ranges that were already in the first-round export (same frames, tighter crops).
+
+# Durability first, then why Durable Task (30 November 2026)
+
+New export 6:54 (was 4:51). Brief: `.build/hosting-durability-lessons-brief.md`. Scene 01 said the lesson "adds an actual Agent Framework agent hosted in Durable Functions", which reads as if Functions were the source of durability.
+
+| Change | Detail |
+|---|---|
+| Scene 01 (0:00–1:08) now "What must survive a crash" | Title card, then the durability table (`card-durability.png`, new `build-cards.py`, Lab 11 card helpers): nothing / the conversation / the process and its pending approvals, with how, where the state lives and works on; rows and options boxed as read. The Learn checkpoints still (`learn-workflow-checkpoints-view.png`) boxes "Pending requests and responses". The two sentences about "our planned workflow gate" (Lab 09) were removed; the opening cites Labs 03, 08 and 10, whose own narration says their waits are in memory |
+| New scene `lab15-durable-task` (1:08–2:40) "Why this lab uses Durable Task" | The table with the gold Durable Task options boxed; an approval that can wait (five minutes in this run), an external event, a durable timer and replay; Foundry resilient execution restarts the handler instead. "The agent here is an Agent Framework durable agent, run by the Durable Task runtime. Its host is Azure Functions, running locally. That is a hosting choice, not the source of durability." The Learn hosting-model table (`learn-durable-extension-view.png`) shows bring-your-own compute. Then the four code stills scene 01 used to show, with their 30 Nov box rectangles, and the walkthrough panel. Keeps "This does not convert the earlier workflow graph into a durable graph"; nothing is said about Lab 09's demo |
+| Facts checked 30 Nov 2026 | Workflow checkpoints at each superstep include pending requests and responses (Learn); .NET 1.28.0 ships `FileSystemJsonCheckpointStore` (package XML) while Learn's C# section shows only the in-memory manager, so the card says "a file, or your own store". Foundry resilience: opt-in, re-enters the handler from the beginning, not deterministic replay, use a workflow engine for durable timers (Learn). Durable extension: Functions or bring-your-own compute through `Microsoft.Agents.AI.DurableTask` (both Learn pages). Package status conflicts: NuGet lists 1.16.0 stable for both packages (published 9 Nov 2026, the version this repo uses) while both Learn pages still install with `--prerelease`; the narration claims neither GA nor preview |
+| Captions | `caption-terms.d/unit-15-durable-recovery.json`: Labs three, eight and ten; S D K |
+
+Verification: frames at every shot start and box of scenes 01 and `lab15-durable-task`; box scan 46 boxes, 2 "cross" both in unchanged scenes (4:55 `ConfigureDurableAgents` and 5:37 receipt reconciliation, where the bottom edge meets VS Code's bracket-match outline under the boxed line; from the earlier box pass), 5 "tight" also in unchanged scenes; 2-second sweep; `validate_media.py` passes. Re-voiced clips transcribed: only normalisation differences (the first take of "A deadline timer" was heard as "teamwork"; reworded to "A durable timer for the deadline" and re-voiced). Nobody has listened to the audio.
+
+# Two wording corrections after Lab 09 gained checkpoints (30 November 2026)
+
+Brief: `.build/durability-lessons-brief.md`. Only `lab15-durable-task` was re-voiced.
+- "This lab uses the gold options" → "This lab uses the two options marked in gold" (both boxes follow the new phrase).
+- "This does not convert the earlier workflow graph into a durable graph." → "Lab nine made its workflow durable with checkpoints; this lab uses a different mechanism." The table returns for that sentence with the workflow-checkpoints row boxed.
+- `card-durability.png`: the workflow-checkpoints row's "Works on" reads "Any host (Lab 09)"; geometry unchanged.
+New export 6:56. Verified: frames at every shot start and box of the scene; box scan (no flag in this scene; the two "cross" flags are the unchanged ones at 4:55 and 5:37 described above); transcription of the re-voiced clip (normalisation only, plus "and prove" heard as "improve" in an unchanged sentence). Audio not listened to.
+
+
+---
+
+# Opening from Lab 09 and the ingress line (1 December 2026)
+
+Export 7:32 (was 6:54). Scene 01 now opens from Lab 09's checkpointed approval gate and ends: checkpoints and hosted agents do not use Azure Functions at all; Durable Task is the engine behind Durable Functions and also runs without Functions, in your own worker process (replacing the ambiguous "none of them requires Azure Functions"). Scene `lab15-durable-task` adds: Functions supplies the ingress, here HTTP triggers written in the demo with the generated agent endpoints turned off (`Program.cs:98`), and Lab 13 compares what each host lets in. Both scenes re-voiced; markers retimed with `retime_markers.py unit-15-durable-recovery`. The title card now holds about 24 s while the new introduction is spoken. Checks: media validation passes; transcript ratio 0.95 and 0.97 (spelling only).

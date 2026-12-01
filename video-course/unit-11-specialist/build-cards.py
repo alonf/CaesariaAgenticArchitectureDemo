@@ -319,23 +319,35 @@ def tradeoff_cards():
         image.save(ASSETS / f'{name}.png')
 
 
-def source_lines(path, expect):
+def find(path, fragment):
+    """The number of the one line that contains the fragment. The code may move; a quoted line must exist exactly once."""
     lines = (REPO / path).read_text(encoding='utf-8').splitlines()
-    for number, fragment in expect.items():
-        assert fragment in lines[number - 1], f'{path}:{number} moved; re-pick lines ({fragment})'
-    return lines
+    found = [number for number, line in enumerate(lines, 1) if fragment in line]
+    assert len(found) == 1, f'{path}: {fragment!r} found on lines {found}; re-pick the quoted line'
+    return found[0]
+
+
+def source_lines(path, fragments):
+    """The file's lines, after asserting that every quoted fragment is still there, once. Returns (lines, {fragment: number})."""
+    lines = (REPO / path).read_text(encoding='utf-8').splitlines()
+    return lines, {fragment: find(path, fragment) for fragment in fragments}
 
 
 def path_card():
-    """How the consult travels. Names and line numbers are asserted against the repository."""
+    """How the consult travels. The quoted names are found in the repository by text; the line references follow them."""
     client = 'Services/OperationsAgent.Api/Services/Capabilities/SecurityConsultCapability.cs'
     server = 'Services/SecurityAgent.Api/Program.cs'
     agent = 'Services/SecurityAgent.Api/Services/SecurityAssessmentAgent.cs'
-    source_lines(client, {39: 'McpClient.CreateAsync', 41: 'ListToolsAsync', 42: 'AssessLightingRequirement'})
-    source_lines(server, {51: 'AddMcpServer()', 52: 'WithHttpTransport()', 53: 'WithTools<SecurityMcpTools>()', 66: 'MapMcp("/mcp")'})
+    _, at = source_lines(client, ['McpClient.CreateAsync', 'ListToolsAsync', 'OperationsAgentToolNames.AssessLightingRequirement'])
+    client_lines = f"{at['McpClient.CreateAsync']}-{at['OperationsAgentToolNames.AssessLightingRequirement']}"
+    assert at['McpClient.CreateAsync'] < at['ListToolsAsync'] < at['OperationsAgentToolNames.AssessLightingRequirement'], at
+    _, at = source_lines(server, ['AddMcpServer()', 'WithHttpTransport()', 'WithTools<SecurityMcpTools>()', 'MapMcp("/mcp")'])
+    assert at['WithHttpTransport()'] == at['AddMcpServer()'] + 1 and at['WithTools<SecurityMcpTools>()'] == at['AddMcpServer()'] + 2, at
+    server_lines = f"{at['AddMcpServer()']}-{at['WithTools<SecurityMcpTools>()']}, {at['MapMcp(\"/mcp\")']}"
     source_lines('Services/SecurityAgent.Api/Services/SecurityMcpTools.cs',
-                 {18: '"assess_lighting_requirement"', 28: 'Task<SecurityLightingAssessment>', 37: 'assessmentAgent.AssessAsync'})
-    source_lines(agent, {85: 'Instructions = Instructions', 98: 'CreateSessionAsync', 102: 'SecurityAssessmentSanitizer.Sanitize'})
+                 ['"assess_lighting_requirement"', 'Task<SecurityLightingAssessment>', 'assessmentAgent.AssessAsync'])
+    source_lines(agent, ['Instructions = Instructions', 'CreateSessionAsync', 'RunAsync<SecurityClassification>',
+                         'SecurityAssessmentSanitizer.Sanitize('])
     image, draw = card('Lab 11', 'This lab: delegation over MCP')
     ink = Ink(draw)
 
@@ -348,11 +360,11 @@ def path_card():
     box('client', (100, 290, 600, 560), CYAN, 'Operations Agent', 'MCP client')
     ink.one(None, 124, 400, 'McpClient.CreateAsync', 24, CODE, MONO, limit=590)
     ink.one(None, 124, 434, 'ListToolsAsync', 24, CODE, MONO, limit=590)
-    ink.one(None, 124, 484, 'SecurityConsultCapability.cs:39-42', 20, GREY, MONO, limit=590)
+    ink.one(None, 124, 484, f'SecurityConsultCapability.cs:{client_lines}', 20, GREY, MONO, limit=590)
     box('server', (1010, 290, 1840, 560), GOLD, 'Security Agent service', 'MCP server')
     ink.one(None, 1034, 400, 'AddMcpServer().WithHttpTransport()', 24, CODE, MONO, limit=1830)
     ink.one(None, 1034, 434, '.WithTools<SecurityMcpTools>()   MapMcp("/mcp")', 24, CODE, MONO, limit=1830)
-    ink.one(None, 1034, 484, 'SecurityAgent.Api/Program.cs:51-53, 66', 20, GREY, MONO, limit=1830)
+    ink.one(None, 1034, 484, f'SecurityAgent.Api/Program.cs:{server_lines}', 20, GREY, MONO, limit=1830)
     # The arrows stop short of the two boxes, so a highlight around either box crosses nothing.
     arrow(draw, (626, 372), (984, 372), CYAN)
     width = draw.textlength('assess_lighting_requirement', font=font(24, MONO))
@@ -381,19 +393,30 @@ def path_card():
 
 
 def tool_card():
-    """SecurityMcpTools.cs, quoted from the repository. Lines are 46 px apart, so one line can be boxed on its own."""
+    """SecurityMcpTools.cs, quoted from the repository and found by text. Lines are 46 px apart, so one line can be
+    boxed on its own. The [McpServerTool] attribute is too long for one card line: it is wrapped after
+    `Destructive = false,` onto a second, unnumbered card line, so `UseStructuredContent = true` stays whole, and both
+    card lines are boxed as one element."""
     path = 'Services/SecurityAgent.Api/Services/SecurityMcpTools.cs'
-    parts = [(12, 13), (18, 18), (26, 30), (37, 37)]
-    lines = source_lines(path, {12: '[McpServerToolType]', 13: 'SecurityMcpTools(SecurityAssessmentAgent assessmentAgent',
-                                18: 'AssessLightingRequirementToolName = "assess_lighting_requirement"',
-                                26: '[McpServerTool(Name = AssessLightingRequirementToolName', 27: '[Description(',
-                                28: 'Task<SecurityLightingAssessment> AssessLightingRequirementAsync', 29: 'string area',
-                                37: 'assessmentAgent.AssessAsync(area, correlationId, cancellationToken)'})
+    lines, at = source_lines(path, ['[McpServerToolType]', 'SecurityMcpTools(SecurityAssessmentAgent assessmentAgent',
+                                    'AssessLightingRequirementToolName = "assess_lighting_requirement"',
+                                    '[McpServerTool(Name = AssessLightingRequirementToolName', 'UseStructuredContent = true',
+                                    'Task<SecurityLightingAssessment> AssessLightingRequirementAsync',
+                                    'assessmentAgent.AssessAsync(area, correlationId, cancellationToken)'])
     assert not any('AsAIFunction' in line for line in lines), 'the demo now uses the one-line export; rewrite the scene'
+    kind, name = at['[McpServerToolType]'], at['AssessLightingRequirementToolName = "assess_lighting_requirement"']
+    attribute = at['[McpServerTool(Name = AssessLightingRequirementToolName']
+    method = at['Task<SecurityLightingAssessment> AssessLightingRequirementAsync']
+    call = at['assessmentAgent.AssessAsync(area, correlationId, cancellationToken)']
+    assert at['SecurityMcpTools(SecurityAssessmentAgent assessmentAgent'] == kind + 1 and at['UseStructuredContent = true'] == attribute
+    assert method == attribute + 2 and '[Description(' in lines[attribute] and 'string area' in lines[method], at
+    parts = [(kind, kind + 1), (name, name), (attribute, method + 2), (call, call)]
+    split, flag = 'Destructive = false,', 'UseStructuredContent = true'
+    assert lines[attribute - 1].count(split) == 1 and lines[attribute - 1].rstrip().endswith(flag + ')]')
     image, draw = card(f'{LAB} · Code card from the repository', 'The Security tool is written by hand')
     ink = Ink(draw)
     size, pitch, face = 26, 46, font(26, MONO)
-    count = sum(last - first + 1 for first, last in parts) + len(parts) - 1
+    count = sum(last - first + 1 for first, last in parts) + len(parts) - 1 + 1     # one more card line for the wrap
     bottom = 312 + count * pitch + 20
     draw.rounded_rectangle((90, 250, 1830, bottom), 18, fill=(13, 17, 23, 225))
     ink.one(None, 112, 264, path, 24, GREY, MONO)
@@ -406,18 +429,93 @@ def tool_card():
         indent = min(len(line) - len(line.lstrip()) for line in chosen if line.strip())
         for number, line in zip(range(first, last + 1), chosen):
             text = line[indent:]
-            while draw.textlength(text, font=face) > 1610:
-                text = text[:-2].rstrip() + '…'
             ink.one(str(number), 112, y, f'{number:>3}', size, GREY, MONO)          # the line number is part of the boxed line
-            ink.one(str(number), 174, y, text, size, GOLD if number in (28, 37) else CODE, MONO, limit=1806)
+            if number == attribute:
+                head, tail = text.split(split)
+                ink.one(str(number), 174, y, head + split, size, CODE, MONO, limit=1806)
+                y += pitch
+                rest = tail.strip()[:-len(flag + ')]')]
+                x = 174 + draw.textlength('    ', font=face)                 # the same source line, continued
+                x += ink.one(str(number), x, y, rest, size, CODE, MONO, limit=1806)
+                x += ink.one(str(number), x, y, flag, size, GOLD, MONO, limit=1806)
+                ink.one(str(number), x, y, ')]', size, CODE, MONO, limit=1806)
+            else:
+                while draw.textlength(text, font=face) > 1610:
+                    text = text[:-2].rstrip() + '…'
+                ink.one(str(number), 174, y, text, size, GOLD if number in (method, call) else CODE, MONO, limit=1806)
             y += pitch
-    ink.one('footer', 110, bottom + 30, 'One method runs the Security agent. What crosses back is a typed record,', 34, GOLD)
-    ink.one('footer', 110, bottom + 78, "sanitized by code: not the agent's own prose.", 34, GOLD)
-    assert bottom + 130 <= 1040, bottom
+    ink.one('footer', 110, bottom + 30, 'One area name in. A typed, structured result out, checked against the records.', 34, GOLD)
+    assert bottom + 30 + 50 <= 1040, bottom
     geometry = {key: ink.rect(key) for key in ink.boxes}
-    geometry['class'] = ink.rect('12', '13')
+    geometry['class'] = ink.rect(str(kind), str(kind + 1))
+    # Named aliases, so teaching-edits.json does not depend on line numbers.
+    geometry.update({'name': geometry[str(name)], 'attribute': geometry[str(attribute)], 'method': geometry[str(method)],
+                     'area': geometry[str(method + 1)], 'call': geometry[str(call)]})
     GEOMETRY['code-tool'] = geometry
     image.save(ASSETS / 'code-tool.png')
+
+
+# One row per way to publish an agent over MCP; ours last, in gold. Facts: AIAgentExtensions.AsAIFunction (a query
+# string in, the agent's reply as a string out), McpServerTool.Create(AIFunction, McpServerToolCreateOptions) (hints such
+# as ReadOnly, and UseStructuredContent / an output schema), agent run middleware, MCP call filters (ModelContextProtocol
+# 2.4.0), SecurityMcpTools.cs and SecurityAssessmentAgent.cs (RunAsync<SecurityClassification>, Sanitize).
+EXPORT_COLUMNS = [('Option', 100, 380), ('Input', 516, 290), ('Output', 842, 310), ('Checked against the records?', 1188, 300),
+                  ('Good for', 1524, 316)]
+EXPORT_ROWS = [
+    (('One-line export', 'McpServerTool.Create( agent.AsAIFunction())'), 'One free-text question', "The agent's reply, as text",
+     'No', 'A general assistant whose reply is the product'),
+    (('+ MCP tool options', None), 'Same', 'Text, plus read-only hints and an output schema', 'No', 'The same, better described'),
+    (('+ agent run middleware', None), 'Same; the area must be parsed from the question', 'Text that middleware can replace',
+     'Yes, in middleware', 'Reusing the export while adding context and checks'),
+    (('+ MCP call filter', None), 'Same', 'A rewritten result', 'Only what the protocol sees', 'Policy across many tools'),
+    (('Hand-written tool (ours)', 'SecurityMcpTools.cs'), 'One area name', 'A typed, structured result',
+     'Yes, against the same snapshot the agent read', 'A narrow question across a security boundary'),
+]
+
+
+def export_options_card():
+    """The options for publishing an agent over MCP, one row each, in the style of the comparison cards."""
+    image, draw = card(LAB, 'Publishing an agent over MCP: the options')
+    ink = Ink(draw)
+    head_bottom = max(ink.wrapped('heads', x, 262, name, 26, width, CYAN, BOLD) for name, x, width in EXPORT_COLUMNS)
+    gap = 36
+    y = head_bottom + gap
+    for index, (option, *cells) in enumerate(EXPORT_ROWS, 1):
+        ours = index == len(EXPORT_ROWS)
+        color, key = (GOLD if ours else WHITE), f'row{index}'
+        (label, code), (_, x, width) = option, EXPORT_COLUMNS[0]
+        bottom = ink.wrapped(key, x, y, label, 27, width, color, BOLD, pitch=1.15)
+        if code:
+            bottom = ink.wrapped(key, x, bottom + 8, code, 22, width, color if ours else DIM, MONO, pitch=1.3)
+        bottoms = [bottom] + [ink.wrapped(key, x, y, cell, 27, width, color, pitch=1.15) for cell, (_, x, width) in zip(cells, EXPORT_COLUMNS[1:])]
+        y = max(bottoms) + gap
+    # Rules sit halfway between the ink of neighbouring rows, so a row's box (ink + 16 px) never meets a rule.
+    keys = ['heads'] + [f'row{index}' for index in range(1, len(EXPORT_ROWS) + 1)]
+    for upper, lower in zip(keys, keys[1:]):
+        middle = round((ink.boxes[upper][3] + ink.boxes[lower][1]) / 2)
+        assert middle - ink.boxes[upper][3] >= PAD + 4 and ink.boxes[lower][1] - middle >= PAD + 4, (upper, lower)
+        draw.line((100, middle, 1840, middle), fill=RULE, width=2)
+    middle = round(ink.boxes[keys[-1]][3] + PAD + 8)
+    draw.line((100, middle, 1840, middle), fill=RULE, width=2)
+    y = middle + 22
+    takeaway = ['Use the export when the reply is the product.',
+                'Write the tool by hand when the boundary needs a typed, checked contract.']
+    for line in takeaway:
+        ink.one('takeaway', 100, y, line, 30, GOLD)
+        y += 42
+    assert y <= 1050, y
+    geometry = {key: ink.rect(key) for key in ink.boxes}
+    # Every row box spans the table width, so the marker moves down without changing shape, and never meets a neighbour's ink.
+    for index in range(1, len(EXPORT_ROWS) + 1):
+        _, y0, _, h = geometry[f'row{index}']
+        geometry[f'row{index}'] = [100 - PAD, y0, 1740 + 2 * PAD, h]
+    for index in range(1, len(EXPORT_ROWS)):
+        upper, lower = geometry[f'row{index}'], geometry[f'row{index + 1}']
+        assert upper[1] + upper[3] + 8 <= ink.boxes[f'row{index + 1}'][1], f'row {index} box would touch row {index + 1}'
+        assert lower[1] >= ink.boxes[f'row{index}'][3] + 8, f'row {index + 1} box would touch row {index}'
+    assert geometry['row1'][1] >= ink.boxes['heads'][3] + 8
+    GEOMETRY['card-export-options'] = geometry
+    image.save(ASSETS / 'card-export-options.png')
 
 
 # ------------------------------------------------------------------ Microsoft Learn stills
@@ -469,6 +567,7 @@ if __name__ == '__main__':
     tradeoff_cards()
     path_card()
     tool_card()
+    export_options_card()
     learn_views()
     (ASSETS / 'card-geometry.json').write_text(json.dumps(GEOMETRY, indent=1), encoding='utf-8')
     print('Lab 11 cards written')

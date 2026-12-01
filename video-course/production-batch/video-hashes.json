@@ -80,17 +80,7 @@
     "sha256": "140bfee45aabc382ad3143c8b39327e678aad71e9c0015444d70e8eee432337d"
   },
   {
-    "file": "unit-16-routines/output/agentic-csharp-lab-16-rough-cut.mp4",
-    "bytes": 5701823,
-    "sha256": "eca04d7017c8da5bd7821ebca212b9aac0d323d740dd69a2bd5b092402fa1b8c"
-  },
-  {
-    "file": "unit-17-insights/output/agentic-csharp-lab-17-rough-cut.mp4",
-    "bytes": 6239275,
-    "sha256": "4748340f49aeb5c09e8dc85735964a89dfc9f268ed759f2fbdb2d876073b7f39"
-  },
-  {
-    "file": "unit-18-summary/output/agentic-csharp-lab-18-rough-cut.mp4",
+    "file": "unit-16-summary/output/agentic-csharp-lab-16-rough-cut.mp4",
     "bytes": 22957460,
     "sha256": "d9dbb299caf210140c50be3b3c4ca64db41414bb0d82326b6e6256cb609a034b"
   }

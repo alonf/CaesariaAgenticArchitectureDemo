@@ -62,8 +62,8 @@ switch, exactly like Tools LOCAL/MCP:
    restoring the local lamp changes nothing in the cloud, and the panel footnote states it.
 5. **Identity, without configuring any.** The Command Center mints the hosted call's token with the
    presenter's own credential (`az login` via `DefaultAzureCredential`), the platform reads the
-   caller from it and injects `x-agent-user-id`, and Work IQ answers with what *that person* can
-   see. A different presenter gets their own OneDrive's answer, with nothing edited anywhere.
+   caller from it, the toolbox resolves that person from `x-agent-foundry-call-id`, and Work IQ
+   answers with what *that person* can see (after their one-time sign-in). A different presenter gets their own OneDrive's answer, with nothing edited anywhere.
 
 The switch state lives on the Operations Agent service (`/api/operations-agent/habitat`), is
 flipped from the switchboard, requires the Hosting stage, and resets to LOCAL on any stage

@@ -5,50 +5,44 @@
    "seconds": 5
   },
   {
-   "source": "../production-batch/assets/windows-14-evaluation.mp4",
-   "start": 384,
-   "seconds": 2,
-   "crop": [
-    1800,
-    152,
-    2040,
-    1148
-   ],
-   "narration_anchor": "How do we check that behavior"
+   "source": "assets/card-overview-0.png",
+   "seconds": 1,
+   "narration_anchor": "This lab asks two questions"
   },
   {
-   "source": "assets/v2-base-checks.png",
-   "seconds": 4,
-   "narration_anchor": "Deterministic checks over live runs"
+   "source": "assets/card-overview-1.png",
+   "seconds": 1,
+   "narration_anchor": "First, why evaluation matters"
   },
   {
-   "source": "assets/v2-base-judge.png",
-   "seconds": 4,
-   "narration_anchor": "A model judge scores"
+   "source": "assets/card-overview-2.png",
+   "seconds": 1,
+   "narration_anchor": "Then the options"
   },
   {
-   "source": "../production-batch/assets/windows-14-evaluation.mp4",
-   "start": 280,
-   "seconds": 2,
-   "crop": [
-    140,
-    200,
-    2560,
-    1440
-   ],
-   "narration_anchor": "The judge here runs through ASSERT"
+   "source": "assets/card-overview-3.png",
+   "seconds": 1,
+   "narration_anchor": "and how to start"
   },
   {
-   "source": "../production-batch/assets/windows-14-evaluation.mp4",
-   "start": 386,
-   "seconds": 2,
-   "crop": [
-    1800,
-    152,
-    2040,
-    1148
-   ],
-   "narration_anchor": "This lesson runs two reviewed cases"
+   "source": "assets/card-overview-4.png",
+   "seconds": 1,
+   "narration_anchor": "ASSERT, running locally"
+  },
+  {
+   "source": "assets/card-overview-5.png",
+   "seconds": 1,
+   "narration_anchor": "and a Foundry evaluation"
+  },
+  {
+   "source": "assets/card-overview-6.png",
+   "seconds": 1,
+   "narration_anchor": "We finish with optimization"
+  },
+  {
+   "source": "assets/card-overview-7.png",
+   "seconds": 1,
+   "narration_anchor": "and with what to take away"
   }
  ],
  "lab14-02": [
@@ -65,77 +59,50 @@
   },
   {
    "source": "../production-batch/assets/windows-14-evaluation.mp4",
-   "start": 280,
-   "seconds": 2,
+   "start": 41,
+   "seconds": 1,
    "crop": [
-    140,
-    200,
-    2560,
-    1440
+    346,
+    436,
+    1392,
+    783
    ],
-   "narration_anchor": "The baseline is the real"
+   "narration_anchor": "Current state requires"
   },
   {
-   "source": "../production-batch/assets/windows-14-terminal-error-v2-framed.mp4",
-   "start": 6.0,
-   "seconds": 8.0,
-   "narration_anchor": "Here is the real run"
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 281,
+   "seconds": 1,
+   "crop": [
+    287,
+    707,
+    1653,
+    930
+   ],
+   "narration_anchor": "We run them against two real compositions"
   },
   {
-   "source": "../production-batch/assets/windows-14-terminal-error-v2-framed.mp4",
-   "start": 81.5,
-   "seconds": 5.0,
-   "narration_anchor": "About a minute later"
-  }
- ],
- "lab14-03": [
-  {
-   "source": "assets/v2-error-banner.png",
-   "seconds": 4
-  },
-  {
-   "source": "assets/v2-error-row.png",
-   "seconds": 4,
-   "narration_anchor": "There is one row"
-  },
-  {
-   "source": "../production-batch/assets/windows-14-report-error-v2.mp4",
-   "start": 12.6,
-   "seconds": 4.0,
-   "narration_anchor": "Expand it"
-  },
-  {
-   "source": "assets/v2-error-open.png",
-   "seconds": 4,
-   "narration_anchor": "the deterministic checks passed"
-  },
-  {
-   "source": "../production-batch/assets/windows-14-report-error-v2.mp4",
-   "start": 18.9,
-   "seconds": 4.0,
-   "narration_anchor": "Now expand raw scores"
-  },
-  {
-   "source": "assets/v2-error-raw.png",
-   "seconds": 4,
-   "narration_anchor": "Scores is an empty list"
-  },
-  {
-   "source": "../production-batch/assets/windows-14-terminal-log-v2-framed.mp4",
-   "start": 7.0,
-   "seconds": 6.0,
-   "narration_anchor": "So print the end of the run log"
-  },
-  {
-   "source": "../production-batch/assets/windows-14-terminal-run-v2-framed.mp4",
-   "start": 4.5,
-   "seconds": 9.5,
-   "narration_anchor": "The lab notes include a small wrapper"
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 281,
+   "seconds": 1,
+   "crop": [
+    287,
+    280,
+    1933,
+    1087
+   ],
+   "narration_anchor": "Always run it on a dedicated instance"
   },
   {
    "source": "../production-batch/assets/windows-14-terminal-run-v2-framed.mp4",
    "start": 178.0,
-   "seconds": 5.0,
+   "seconds": 6.0,
+   "crop": [
+    0,
+    458,
+    1560,
+    878
+   ],
    "narration_anchor": "Pass, pass, fail, pass"
   }
  ],

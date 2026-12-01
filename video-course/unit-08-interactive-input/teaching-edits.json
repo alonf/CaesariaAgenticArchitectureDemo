@@ -93,7 +93,7 @@
           384,
           250,
           476,
-          690
+          698
         ]
       },
       {
@@ -103,7 +103,7 @@
           884,
           250,
           476,
-          690
+          698
         ]
       },
       {
@@ -112,18 +112,28 @@
         "rect": [
           1384,
           250,
-          470,
-          690
+          476,
+          698
         ]
       },
       {
-        "phrase": "None of the three",
-        "seconds": 4,
+        "phrase": "In this demo, the M C P wait",
+        "seconds": 5,
         "rect": [
           84,
-          862,
+          850,
           1770,
-          64
+          94
+        ]
+      },
+      {
+        "phrase": "The workflow can checkpoint its wait",
+        "seconds": 4.5,
+        "rect": [
+          86,
+          944,
+          790,
+          110
         ]
       }
     ],

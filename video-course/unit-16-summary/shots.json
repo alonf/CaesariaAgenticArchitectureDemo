@@ -1,5 +1,5 @@
 {
-  "lab18-01": [
+  "lab16-01": [
     {
       "source": "assets/title.png",
       "seconds": 1
@@ -36,7 +36,7 @@
       "narration_anchor": "The skills you have"
     }
   ],
-  "lab18-02": [
+  "lab16-02": [
     {
       "source": "../unit-00-agentic-csharp/assets/deck-fixed/deck-12.png",
       "seconds": 1
@@ -65,7 +65,7 @@
       "narration_anchor": "Keep that separation"
     }
   ],
-  "lab18-03": [
+  "lab16-03": [
     {
       "source": "../unit-00-agentic-csharp/assets/deck-fixed/deck-14.png",
       "seconds": 1
@@ -95,7 +95,7 @@
       ]
     }
   ],
-  "lab18-04": [
+  "lab16-04": [
     {
       "source": "../.build/pre-fix-backup-20261127/unit-04-knowledge/output/agentic-csharp-lab-04-rough-cut.mp4",
       "start": 100.2,
@@ -139,7 +139,7 @@
       "narration_anchor": "None of those replaces"
     }
   ],
-  "lab18-05": [
+  "lab16-05": [
     {
       "source": "assets/approval-3.png",
       "seconds": 1
@@ -192,7 +192,7 @@
       "narration_anchor": "The lesson is"
     }
   ],
-  "lab18-06": [
+  "lab16-06": [
     {
       "source": "../.build/pre-fix-backup-20261127/unit-08-interactive-input/output/agentic-csharp-lab-08-rough-cut.mp4",
       "start": 122.5333,
@@ -243,7 +243,7 @@
       "narration_anchor": "A protocol connection"
     }
   ],
-  "lab18-07": [
+  "lab16-07": [
     {
       "source": "../.build/pre-fix-backup-20261127/unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4",
       "start": 79.6,
@@ -285,22 +285,20 @@
       "narration_anchor": "Remembering a conversation"
     }
   ],
-  "lab18-08": [
+  "lab16-08": [
     {
-      "source": "../.build/pre-fix-backup-20261127/unit-14-evaluation/output/agentic-csharp-lab-14-rough-cut.mp4",
-      "start": 104.7333,
-      "seconds": 12,
-      "focus": [
-        0,
-        60,
-        1280,
-        720
-      ]
+      "source": "assets/lab14-assert-table.png",
+      "seconds": 1
+    },
+    {
+      "source": "assets/lab14-rubric-card.png",
+      "seconds": 1,
+      "narration_anchor": "In Foundry, a rubric"
     },
     {
       "source": "assets/measure-1.png",
       "seconds": 1,
-      "narration_anchor": "The optional Routines"
+      "narration_anchor": "Carry that honesty"
     },
     {
       "source": "assets/measure-2.png",
@@ -318,7 +316,7 @@
       "narration_anchor": "Then make a bounded change"
     }
   ],
-  "lab18-09": [
+  "lab16-09": [
     {
       "source": "assets/deck-6-fixed.png",
       "seconds": 1
@@ -329,7 +327,7 @@
       "narration_anchor": "The Agentic Architecture Skills repository"
     }
   ],
-  "lab18-10": [
+  "lab16-10": [
     {
       "source": "assets/existing-1.png",
       "seconds": 1
@@ -367,7 +365,7 @@
       ]
     }
   ],
-  "lab18-11": [
+  "lab16-11": [
     {
       "source": "assets/new-system-1.png",
       "seconds": 1
@@ -393,7 +391,7 @@
       "narration_anchor": "Expand it when"
     }
   ],
-  "lab18-12": [
+  "lab16-12": [
     {
       "source": "assets/capstone-1.png",
       "seconds": 1
@@ -439,7 +437,7 @@
       "narration_anchor": "Use the companion worksheet"
     }
   ],
-  "lab18-13": [
+  "lab16-13": [
     {
       "source": "../.build/pre-fix-backup-20261127/unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4",
       "start": 316.1667,

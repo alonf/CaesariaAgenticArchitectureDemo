@@ -1,12 +1,23 @@
-# Lab 14 — measure behavior, then investigate the evidence
+# Lab 14 — evaluation: does the agent still behave?
 
-Outcome: run a small live ASSERT comparison and distinguish deterministic checks, model judgments and missing evidence. Book chapter 13, pages 172–179; repository evaluation/assert_demo is the executable authority.
+Outcome: explain why agents need evaluation, choose graders and tools, start a small requirement-driven suite, and read
+two real evaluations of this agent. Book chapter 13, pages 172–179; `evaluation/assert_demo` and the Foundry evaluation
+files at the repository root are the executable authority.
 
-1. Recall the tool loop and deterministic ownership. Introduce three layers: model-free enforcement tests, deterministic checks over live agent behavior, and semantic model grading.
-2. Director Evaluation and its Walkthrough explain the harness. A dedicated local instance is required because fixtures reset the city and supply scripted decisions.
-3. Read current-state and forgotten-override requirements in cases.json before running them. Show the exact command and real output. Start with current-state, both compositions; then compare forgotten-override. Do not promise either score.
-4. Open the actual generated report, expand evidence and inspect an actual failure/error if present. Explain Session baseline versus cumulative governed composition; this is not a controlled causal study of one policy.
-5. Trace target.py scenario reset, public execution evidence and Hub verification. This projection is not raw per-tool timing or hidden reasoning.
-6. Exercise: predict a result, run one case, inspect tool status and authoritative state, then propose a reviewed regression. Failure recovery separates environment errors from agent behavior; reset via Director afterward.
+1. Overview: two questions (does it behave correctly today; will it still, tomorrow?) and the seven parts of the lab.
+2. Why: behavior comes from model, instructions, tools and descriptions, framework and SDK, data; unit tests check code,
+   evaluation checks behavior; protection, speed, direction.
+3. The options: graders, who decides pass or fail (code checks, model judge, human review); the tools, each shown on
+   its documentation page (Agent Framework evaluation / Microsoft.Extensions.AI.Evaluation, ASSERT, Foundry
+   evaluations, Foundry Toolkit for VS Code), then the tools card as a summary.
+4. How to start: real failures first, then tool-generated scenarios reviewed by people; the eight-item checklist.
+5. Demo 1, ASSERT: requirements in cases.json, two compositions, the launcher, the real run's four results; the report:
+   the baseline FAIL is a requirement that was checked and not met; the governed PASS and the evidence adapter.
+6. Demo 2, Foundry: eval.yaml, rubric, generated dataset, the description it came from; the run in the Toolkit
+   (result.json, Row 1 verdict); the portal (Add run, Compare runs, rows, one pass at 0.66 read dimension by dimension).
+7. ASSERT or Foundry: use both, for different jobs.
+8. Optimization: the loop and three rules.
+9. Conclusions, then the exercise and three questions.
 
-No deployment or shared cloud settings. Agent and judge inference use existing authorized model resources. Generated artifacts remain local.
+Only evaluation results are shown as failures. No deployment or shared cloud settings change; all Foundry footage is
+read-only.

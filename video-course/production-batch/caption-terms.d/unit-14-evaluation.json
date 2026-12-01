@@ -1,5 +1,12 @@
 [
   ["\\bLab fourteen\\b", "Lab 14"],
   ["\\breport dot H T M L\\b", "report.html"],
-  ["\\bG P T five point five\\b", "GPT-5.5"]
+  ["\\bG P T five point five\\b", "GPT-5.5"],
+  ["\\bMicrosoft Extensions A I Evaluation\\b", "Microsoft.Extensions.AI.Evaluation"],
+  ["\\beval dot yaml\\b", "eval.yaml"],
+  ["\\bcases dot json\\b", "cases.json"],
+  ["\\bMicrosoft three six five\\b", "Microsoft 365"],
+  ["\\bV S Code\\b", "VS Code"],
+  ["\\bX unit\\b", "xUnit"],
+  ["\\bM S Test\\b", "MSTest"]
 ]

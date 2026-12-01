@@ -5,52 +5,19 @@
       "seconds": 5
     },
     {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 560,
-      "seconds": 0.4,
-      "crop": [
-        300,
-        786,
-        2300,
-        1294
-      ],
-      "narration_anchor": "This lesson adds"
+      "source": "assets/card-durability.png",
+      "seconds": 1,
+      "narration_anchor": "What makes an agent durable"
     },
     {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 576,
-      "seconds": 0.4,
-      "crop": [
-        300,
-        192,
-        2500,
-        1406
-      ],
-      "narration_anchor": "while a separate repair orchestration"
+      "source": "assets/learn-workflow-checkpoints-view.png",
+      "seconds": 1,
+      "narration_anchor": "Microsoft Learn says a checkpoint"
     },
     {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 576.2,
-      "seconds": 0.4,
-      "crop": [
-        360,
-        660,
-        2400,
-        1350
-      ],
-      "narration_anchor": "approval event and deadline"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 313,
-      "seconds": 0.4,
-      "crop": [
-        2540,
-        620,
-        1280,
-        720
-      ],
-      "narration_anchor": "Our outcome is to restart"
+      "source": "assets/card-durability.png",
+      "seconds": 1,
+      "narration_anchor": "A Foundry hosted agent can opt in"
     }
   ],
   "lab15-02": [

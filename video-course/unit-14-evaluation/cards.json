@@ -1,24 +1,24 @@
 {
   "lab": 14,
   "title": {
-    "title": "Evaluation: measure behavior against a requirement",
-    "outcome": "Tell enforcement tests, behavior checks, judge scores and errors apart."
+    "title": "Evaluation: does the agent still behave?",
+    "outcome": "Write requirements, choose graders, read real scores."
   },
   "exercise": {
-    "title": "Pause, reproduce and challenge the measurement",
+    "title": "Pause, reproduce and extend the evaluation",
     "steps": [
       "Run current-state first; predict the evidence before opening the report.",
       "Compare tool status, answer and Hub state with your prediction.",
       "Run forgotten-override in both arms; explain any difference.",
-      "Judge unavailable? Report ERROR and repair the evaluation environment.",
-      "Reset the city after the harness finishes."
+      "Reset the city after the harness finishes.",
+      "Add one requirement to the rubric, and one case that tests it."
     ],
     "takeaway": "Your scores may differ; your explanation must fit your evidence."
   },
   "questions": {
     "title": "Investigate",
     "items": [
-      "Which checks are deterministic, yet depend on stochastic model behavior?",
+      "Which of your checks could be code instead of a judge?",
       "Could the judge miss a blind spot in the specification?",
       "Why do repeated and held-out cases matter?"
     ],

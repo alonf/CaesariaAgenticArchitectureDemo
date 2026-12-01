@@ -15,5 +15,8 @@
   ["\\bkind If\\b", "kind: If"],
   ["\\brestore remediation dot YAML\\b", "restore-remediation.yaml"],
   ["\\brequest info event\\b", "RequestInfoEvent"],
-  ["\\brequest port\\b", "RequestPort"]
+  ["\\brequest port\\b", "RequestPort"],
+  ["\\bCheckpoint Manager Create Json\\b", "CheckpointManager.CreateJson"],
+  ["\\bRun Streaming Async\\b", "RunStreamingAsync"],
+  ["\\bResume Streaming Async\\b", "ResumeStreamingAsync"]
 ]

@@ -1,8 +1,0 @@
-[
- ["\\bLab sixteen\\b", "Lab 16"],
- ["\\bazure A I routines\\b", "azure.ai.routines"],
- ["\\bShould Process\\b", "ShouldProcess"],
- ["\\bWhat If\\b", "WhatIf"],
- ["\\benabled equals false\\b", "--enabled=false"],
- ["\\bget routine\\b", "get_routine"]
-]

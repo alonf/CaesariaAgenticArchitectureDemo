@@ -2,6 +2,22 @@
 
 Outcome: recover the same conversation and original approval across local Functions worker loss, then verify a terminal repair at Energy Hub. Allow 30 minutes. Recorded code `4e5a6d3`. Actual model calls, local scheduler/storage emulators, simulated SmartPole. No Azure Function App deployment is claimed.
 
+## Durability first: what must survive a crash?
+
+Durability depends on where state is stored, not on the host. It can be achieved by other methods and on other hosts:
+
+| What must survive | How | Where the state lives | Works on |
+|---|---|---|---|
+| Nothing (demo grade) | In-memory sessions and waits | Process memory | Any host (Labs 03, 08 and 10) |
+| The conversation | Save the serialized session to your own store; or Foundry-managed conversation history; or a durable entity | Your database; Foundry; the Durable Task Scheduler | Any host; a Foundry hosted agent; Functions or any Durable Task worker |
+| The process and its pending approvals | Workflow checkpoints in storage, then resume; or a Durable Task orchestration; or Foundry resilient execution | A checkpoint store (`FileSystemJsonCheckpointStore` or your own `ICheckpointStore`); the Durable Task Scheduler; Foundry plus your own checkpoints | Any host; Functions or any Durable Task worker; a Foundry hosted agent |
+
+- An Agent Framework workflow checkpoints at the end of each superstep, including pending requests and responses, and can resume from a checkpoint ([Learn: checkpoints](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints)).
+- A Foundry hosted agent keeps conversation history and, with opt-in resilient execution, re-enters your handler from the beginning after a process interruption; it is not deterministic replay, and your code keeps its own progress ([Learn: resilience](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/long-running-agent-resilience)).
+- The Agent Framework durable extension keeps each agent session in a durable entity and runs orchestrations on the Durable Task Scheduler, hosted in Azure Functions (`Microsoft.Agents.AI.Hosting.AzureFunctions`) or in your own worker through the Durable Task SDK (`Microsoft.Agents.AI.DurableTask`) ([Learn: durable extension](https://learn.microsoft.com/en-us/agent-framework/hosting/durable-extension)).
+
+**Why this lab uses Durable Task:** the pending repair needs an approval that can wait (five minutes in this run; hours or days in general), an external event that carries the supervisor's decision, a durable timer for the deadline, and replay, so a new worker rebuilds the orchestration's progress from its history. The agent is an Agent Framework durable agent run by the Durable Task runtime. Here its host is Azure Functions, running locally, with the Durable Task Scheduler emulator holding the state; the same durable agent can run in a plain worker through the Durable Task SDK. The host supplies the ingress: here, HTTP triggers written in `RecoveryHttpFunctions.cs`, with the extension's generated agent endpoints turned off (`enableHttpTrigger: false, enableMcpToolTrigger: false` in `Program.cs`). Self-hosted, you write and secure that API yourself. [Lab 13](../unit-13-hosting/lab.md#what-can-reach-your-agent) compares what each host lets in. Workflow checkpoints and Foundry hosted agents do not use Azure Functions at all. Lab 09 made its remediation workflow durable with checkpoints (a file store per run, resumed at the same gate after a restart); this lab uses a different mechanism.
+
 ## Prerequisites
 
 Complete [one-time Functions setup](../../docs/runbooks/durable-recovery.md), including Docker, Core Tools, the separately built Functions project, existing model sign-in and private local settings. Do not commit credentials. Start the city using the root README. VS Code can display these files without adding the optional Functions project to the main solution; use its project explicitly for build/debug setup.

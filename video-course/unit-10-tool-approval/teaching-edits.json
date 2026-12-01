@@ -155,7 +155,7 @@
       "id": "lab10-compare",
       "title": "Three approval mechanisms side by side",
       "actions": "The shared comparison card, rows marked as they are named.",
-      "narration": "Now put the three mechanisms side by side. In Lab eight, the remote tool asked, in the middle of its own call. In Lab nine, the workflow asked at a planned step, and bound the decision to a state revision. Here, the runtime asked when the model selected a protected function, and bound the decision to that one call. All three waits live in memory, so none of them survives a restart. Durable approval, through an external event, is Lab fifteen.",
+      "narration": "Now put the three mechanisms side by side. In Lab eight, the remote tool asked, in the middle of its own call. In Lab nine, the workflow asked at a planned step, and bound the decision to a state revision. Here, the runtime asked when the model selected a protected function, and bound the decision to that one call. In this lab and in Lab eight, the wait lives in memory, so a restart loses it. The workflow in Lab nine can checkpoint its wait and resume it. Lab fifteen shows another way: Durable Task.",
       "shots": [
         {
           "source": "../unit-08-interactive-input/assets/card-approvals.png",
@@ -172,10 +172,10 @@
         "phrase": "the model selects a consequential function",
         "seconds": 8,
         "rect": [
-          1385,
-          257,
-          448,
-          667
+          1384,
+          250,
+          476,
+          698
         ]
       }
     ],
@@ -720,40 +720,50 @@
         "phrase": "the remote tool asked",
         "seconds": 3.6,
         "rect": [
-          385,
-          257,
-          457,
-          667
+          384,
+          250,
+          476,
+          698
         ]
       },
       {
         "phrase": "the workflow asked at a planned step",
         "seconds": 5,
         "rect": [
-          885,
-          257,
-          464,
-          667
+          884,
+          250,
+          476,
+          698
         ]
       },
       {
         "phrase": "the runtime asked when",
         "seconds": 6,
         "rect": [
-          1385,
-          257,
-          448,
-          667
+          1384,
+          250,
+          476,
+          698
         ]
       },
       {
-        "phrase": "none of them survives",
-        "seconds": 3.5,
+        "phrase": "the wait lives in memory",
+        "seconds": 5.5,
+        "rect": [
+          84,
+          850,
+          1770,
+          94
+        ]
+      },
+      {
+        "phrase": "Lab fifteen shows another way",
+        "seconds": 4,
         "rect": [
           86,
-          872,
-          1367,
-          52
+          944,
+          790,
+          110
         ]
       }
     ]

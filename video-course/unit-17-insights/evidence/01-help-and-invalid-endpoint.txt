@@ -1,8 +1,0 @@
-PS> dotnet run --no-build --project tools/FoundryInsights -- --help
-FoundryInsights <project-endpoint> <monitor-id> [--active]
-FoundryInsights <project-endpoint> --list-monitors [agent-name]
-[exit code: 0]
-
-PS> dotnet run --no-build --project tools/FoundryInsights -- http://localhost --list-monitors
-Use --help for arguments. A valid HTTPS Foundry project endpoint is required.
-[exit code: 1]

@@ -21,7 +21,9 @@ def excerpt(number, scene_id, offset, seconds, anchor=None, focus=None):
     # Lab 09 was rebuilt on 29 November 2026 on the new demo (request-port gate, definition
     # badge, decision recorded with its revision), so its excerpts come from a frozen copy of
     # that export instead of the older one.
-    frozen = ROOT / ('.build/lab09-v3-20261129' if number == 9 else '.build/pre-fix-backup-20261127')
+    # Lab 14 was rebuilt on 1 December 2026 (ASSERT and Foundry evaluation, no failed runs on
+    # screen), so its excerpts come from a frozen copy of that export.
+    frozen = ROOT / {9: '.build/lab09-v3-20261129', 14: '.build/lab14-v2-20261201'}.get(number, '.build/pre-fix-backup-20261127')
     unit = frozen / 'unit-00-agentic-csharp' if number == 0 else next(frozen.glob(f'unit-{number:02}-*'))
     scene = next(s for s in json.loads((unit / 'output/timeline.json').read_text(encoding='utf-8')) if s['id'] == scene_id)
     assert offset + seconds <= scene['end'] - scene['start'], scene_id
@@ -35,6 +37,14 @@ def excerpt(number, scene_id, offset, seconds, anchor=None, focus=None):
     if focus:
         result['focus'] = focus
     return result
+
+
+def frozen_still(number, scene_id, offset, name, anchor=None):
+    """One frame of a frozen export, saved as a still: a static view held for its narration without a pause label."""
+    q = excerpt(number, scene_id, offset, .1)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', str(q['start']), '-i', str((UNIT / q['source']).resolve()),
+                    '-frames:v', '1', str(UNIT / 'assets' / f'{name}.png')], check=True)
+    return still(name, anchor=anchor)
 
 
 def still(name, seconds=1, anchor=None):
@@ -118,10 +128,11 @@ add('Make progress and failure observable',
      excerpt(15,'lab15-04',24,8,anchor='Approval was followed'), still('operations',anchor='Remembering a conversation')])
 
 add('Measure before you expand',
-    'Recorded ASSERT report, then explicit optional-preparation boundary and the engineering feedback loop.',
-    'Evaluation gave us a way to compare intended behavior with evidence. We read the requirement, checked the actual tools and outcomes, and kept a behavioral failure separate from an evaluation error. A small passing sample is a useful checkpoint, not a production guarantee. The optional Routines and Insights lessons prepared activation and an engineering feedback loop. They did not demonstrate successful routine dispatch or a retrieved generated Insight. Carry that honesty into your own work. Define representative cases, include missing evidence and dependency failures, inspect traces, and turn a discovered problem into a regression check. Then make a bounded change and measure again.',
-    [excerpt(14,'lab14-04',0,12,focus=[0,60,1280,720])]
-    + builds('measure', ['Define representative cases', 'and turn a discovered problem', 'Then make a bounded change'], 'The optional Routines'))
+    'The Lab 14 ASSERT report with its pass and fail rows, then the Foundry rubric card that explains a score, then the engineering feedback loop.',
+    'Evaluation gave us a way to check behavior, not only code. We wrote the requirements, checked the actual tools and outcomes by code, and let a judge score what code cannot. In Foundry, a rubric scored each requirement and explained the score, and the same dataset can run again after every change of model, prompt or tool. A small passing sample is a useful checkpoint, not a production guarantee. Carry that honesty into your own work. Define representative cases, include missing evidence and dependency failures, inspect traces, and turn a discovered problem into a regression check. Then make a bounded change and measure again.',
+    [frozen_still(14,'lab14-04',2.2,'lab14-assert-table'),
+     frozen_still(14,'lab14-foundry-portal',24,'lab14-rubric-card',anchor='In Foundry, a rubric')]
+    + builds('measure', ['Define representative cases', 'and turn a discovered problem', 'Then make a bounded change'], 'Carry that honesty'))
 
 add('Choose the smallest sufficient design',
     'Return to the Agentic Decision Map slide. Display the architecture-skills repository on the branded resource card.',
@@ -158,7 +169,7 @@ CARDS = {
     'approval': ('Who owns the pause?', ['MCP input: the executing tool', 'Workflow gate: the planned graph', 'Tool approval: the protected invocation', 'Enforce where the side effect can be stopped']),
     'boundaries': ('Give each boundary a reason', ['What knowledge does it own?', 'How will failures be observed?', 'Who may request which capability?', 'What is it allowed to disclose?']),
     'operations': ('Conversation and operation', ['Context continuity and durable progress', 'Pending / failed / completed / unknown', 'Identity, hosting and persistence', 'A receipt plus a fresh state read']),
-    'measure': ('Keep improving from evidence', ['Routines / Insights: preparation only', 'Requirement → observed behavior', 'Failure → hypothesis → regression', 'Bounded change → measured result']),
+    'measure': ('Keep improving from evidence', ['Code checks first, a judge for the rest', 'Requirement → observed behavior', 'Failure → hypothesis → regression', 'Bounded change → measured result']),
     'resources': ('Continue the design conversation', ['Microsoft Learn: learn.microsoft.com/agent-framework', 'Companion book and lab source', 'github.com/alonf/agentic-architecture-skills', 'Review the decision; own the result.']),
     'existing': ('Add a useful agentic layer', ['1. Choose one difficult user question', '2. Keep existing services authoritative', '3. Expose one narrow read capability', '4. Verify before adding write authority', '5. Measure usefulness in the real UI']),
     'new-system': ('Architect, design, implement', ['1. Define outcomes and domain owners', '2. Build deterministic operations', '3. Add one useful C# agent capability', '4. Design authority and persistence', '5. Evaluate, observe and evolve']),
@@ -177,10 +188,10 @@ THUMBNAILS = {
 
 MARKERS = {
     # Scene 3, context-engineering slide: the tool request and the returned result.
-    'lab18-03': [dict(phrase='The model can request a tool', rect=[1274,444,276,106], seconds=3.5),
-                 dict(phrase='and the result becomes input', rect=[700,735,1050,80], seconds=3)],
+    'lab16-03': [dict(phrase='The model can request a tool', rect=[1274,444,276,106], seconds=3.5),
+                 dict(phrase='and the result becomes input', rect=[700,727,1050,88], seconds=3)],
     # Scene 9, decision map: each box as it is named.
-    'lab18-09': [dict(phrase='Use deterministic code', rect=[165,426,330,315], seconds=4),
+    'lab16-09': [dict(phrase='Use deterministic code', rect=[165,426,330,315], seconds=4),
                  dict(phrase='Consider a bounded model', rect=[525,426,360,315], seconds=5),
                  dict(phrase='Use an agent when', rect=[906,426,360,315], seconds=4.5),
                  dict(phrase='Introduce an explicit workflow', rect=[165,801,1494,159], seconds=4),
@@ -236,7 +247,7 @@ def prepare():
     shots={}
     for i,s in enumerate(SCENES,1):
         script += [f'## {i:02} — {s["title"]}','',f'**Picture:** {s["picture"]}','',f'**Narration:** {s["narration"]}','']
-        shots[f'lab18-{i:02}']=s['shots']
+        shots[f'lab16-{i:02}']=s['shots']
     (UNIT/'shooting-script.md').write_text('\n'.join(script),encoding='utf-8')
     (UNIT/'shots.json').write_text(json.dumps(shots,indent=2)+'\n',encoding='utf-8')
     (UNIT/'sources.json').write_text(json.dumps(SOURCES,indent=2)+'\n',encoding='utf-8')
@@ -245,7 +256,7 @@ def prepare():
     # registered in this unit's drop-in file (already-redacted exports; hashes in sources.json).
     known=json.loads((ROOT/'production-batch/privacy-redactions.json').read_text(encoding='utf-8'))['sources']
     extra={key: [] for key in SOURCES if key not in known}
-    (ROOT/'production-batch/privacy-redactions.d/unit-18.json').write_text(
+    (ROOT/'production-batch/privacy-redactions.d/unit-16.json').write_text(
         json.dumps(dict(sources=extra, cuts={}),indent=2)+'\n',encoding='utf-8')
     print('Prepared',len(SCENES),'scenes and',len(CARDS),'branded cards')
 

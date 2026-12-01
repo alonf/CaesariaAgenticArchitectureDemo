@@ -72,4 +72,4 @@ For your own system, use a local/sandbox fixture, save initial state and record 
 
 Share **Agentic C#** with a colleague or your team. Run one lab together, compare design briefs, and explain the evidence behind your choices. Course videos remain local review cuts until Alon chooses to publish them; this invitation does not publish or send anything automatically.
 
-Production note: this chapter uses new synthetic review narration over excerpts from earlier recorded labs. It does not claim a new live run, production readiness, completed Routines dispatch, a retrieved generated Insight, or cloud Functions deployment.
+Production note: this chapter uses new synthetic review narration over excerpts from earlier recorded labs. It does not claim a new live run, production readiness, or cloud Functions deployment.

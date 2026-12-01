@@ -1,8 +1,0 @@
-PS> ./scripts/Manage-InvestigationRoutine.ps1 -Operation Show -ProjectEndpoint $endpoint
-ERROR: get_routine: HTTP request failed: AzureDeveloperCLICredential: please run "azd auth login" from a command prompt to authenticate before using this credential
-Exception: scripts\Manage-InvestigationRoutine.ps1:60
-Line |
-  60 |  … DE -ne 0) { throw "azd routine $Operation failed (exit $LASTEXITCODE) …
-     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | azd routine Show failed (exit 1). Inspect Show before retrying a write.
-[exit code: 1]

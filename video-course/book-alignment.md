@@ -32,4 +32,4 @@ learner-verifiable Hub receipt/state check. Book p188's preparation becomes an e
 
 The durable recovery beat needs its own executable evidence. Explain its
 persisted orchestration separately from the in-memory workflow/approval examples. Routines and
-Insights remain optional future units; require actual evidence before recording claims of execution.
+Insights were removed from the course on 1 Dec 2026; the demo keeps their runbook and script.

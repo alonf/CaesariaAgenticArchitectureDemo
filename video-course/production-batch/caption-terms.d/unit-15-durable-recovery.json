@@ -1,3 +1,5 @@
 [
-  ["\\bLab fifteen\\b", "Lab 15"]
+  ["\\bLab fifteen\\b", "Lab 15"],
+  ["\\bLabs three, eight and ten\\b", "Labs 03, 08 and 10"],
+  ["\\bS D K\\b", "SDK"]
 ]

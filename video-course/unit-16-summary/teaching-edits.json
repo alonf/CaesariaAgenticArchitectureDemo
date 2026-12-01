@@ -1,6 +1,6 @@
 {
   "phrase_markers": {
-    "lab18-03": [
+    "lab16-03": [
       {
         "phrase": "The model can request a tool",
         "rect": [
@@ -22,7 +22,7 @@
         "seconds": 3
       }
     ],
-    "lab18-09": [
+    "lab16-09": [
       {
         "phrase": "Use deterministic code",
         "rect": [

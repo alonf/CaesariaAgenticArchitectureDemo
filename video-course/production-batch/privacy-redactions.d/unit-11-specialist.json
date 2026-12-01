@@ -1,0 +1,7 @@
+{
+ "note": "Lab 11 editor walk, re-recorded 30 Nov 2026 on commit 3ba506a (branch not shown): VS Code for the Web served locally into a clean Playwright Chromium (fresh context, no profile, dark theme, 1920x1080 at device scale 2, CDP screencast of the page surface only), status bar hidden, so no git branch is on screen. Shows SecurityConsultCapability.cs and SecurityAssessmentAgent.cs. Review: all 84 distinct frames (5 fps frame-difference sweep) looked at on contact sheets; visible text is repository code, the two file names, the window title (file name, repository folder name, product name) and, for about one second while the pointer rests on the second tab (source 14.6-15.6 s, not used in the lesson), a tooltip with the repository path C:\\Dev\\CaesariaAgenticArchitectureDemo\\Services\\SecurityAgent.Api\\Services\\SecurityAssessmentAgent.cs (no user or machine name). No mask or cut is needed.",
+ "sources": {
+  "production-batch/assets/lab11-v2-editor.mp4": []
+ },
+ "cuts": {}
+}

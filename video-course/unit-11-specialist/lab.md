@@ -4,15 +4,25 @@ Outcome: explain intentional daylight lighting without exposing the Security dom
 
 ## Baseline and actual takes
 
-OFF footage: `843e0d0`, correlation `018d185af432`. ON footage: `59017d7`, correlation `37dcf6567f6840ac933f3283b8ae1148`. The app was restarted and the fixture reapplied between takes. These are separate requests, not one continuous request. The new baseline corrects agent transport budgets; 471 automated tests passed, four opt-in live debugger tests skipped.
+OFF footage: `843e0d0`, correlation `018d185af432`. ON footage: `59017d7`, correlation `37dcf6567f6840ac933f3283b8ae1148`. The app was restarted and the fixture reapplied between takes. These are separate requests, not one continuous request. The new baseline corrects agent transport budgets; 471 automated tests passed, four opt-in live debugger tests skipped. The code walk in the video (`SecurityConsultCapability.cs`, `SecurityAssessmentAgent.cs`) was re-recorded on `3ba506a`, after the Security Agent moved to structured output (`RunAsync<SecurityClassification>`) and a structured MCP result; the live answer and trace read the same on both commits.
 
 ## How the two agents talk
 
-The consult in this lab travels over **MCP**. `Services/SecurityAgent.Api/Program.cs` hosts an MCP server (`AddMcpServer().WithHttpTransport().WithTools<SecurityMcpTools>()`, mapped at `/mcp`) with one tool, `assess_lighting_requirement`. The Operations Agent is its MCP client (`SecurityConsultCapability.cs`), exactly as in Lab 07. The difference is what sits behind the tool: a second Agent Framework agent (`SecurityAssessmentAgent`) with its own instructions, context and data. The tool returns a typed, sanitized `SecurityLightingAssessment`; the agent's own prose does not cross the boundary.
+The consult in this lab travels over **MCP**. `Services/SecurityAgent.Api/Program.cs` hosts an MCP server (`AddMcpServer().WithHttpTransport().WithTools<SecurityMcpTools>()`, mapped at `/mcp`) with one tool, `assess_lighting_requirement`. The Operations Agent is its MCP client (`SecurityConsultCapability.cs`), exactly as in Lab 07. The difference is what sits behind the tool: a second Agent Framework agent (`SecurityAssessmentAgent`) with its own instructions, context and data. The tool returns a typed `SecurityLightingAssessment` and, with `UseStructuredContent = true` on `[McpServerTool]`, advertises its output schema and returns it as MCP structured content (plus the same JSON as text). The agent's own prose does not cross the boundary: the agent answers through Agent Framework's structured output (`RunAsync<SecurityClassification>`, two selections from closed sets), and `SecurityAssessmentSanitizer` checks that classification against the same records the agent read.
 
 Why MCP here: the question is narrow (does this area need lighting?), the answer must be a typed verdict that code can sanitize, and any MCP caller can reuse it. A tool is the right shape for that; it is not a statement about how long an MCP call may run.
 
-This demo writes the tool by hand (`SecurityMcpTools.cs`). Agent Framework's one-line export, `McpServerTool.Create(agent.AsAIFunction())`, is the quick path, and the way to reach a caller that speaks only MCP; it would return the agent's free text instead of a typed record, which is why the demo does not use it.
+This demo writes the tool by hand (`SecurityMcpTools.cs`, about fifteen lines). Agent Framework's one-line export, `McpServerTool.Create(agent.AsAIFunction())`, is the quick path, and the way to reach a caller that speaks only MCP. The options for publishing an agent over MCP:
+
+| Option | Input | Output | Checked against the records? | Good for |
+|---|---|---|---|---|
+| One-line export (`McpServerTool.Create(agent.AsAIFunction())`) | One free-text question | The agent's reply, as text | No | A general assistant whose reply is the product |
+| + MCP tool options | Same | Text, plus read-only hints and an output schema | No | The same, better described |
+| + agent run middleware | Same; the area must be parsed from the question | Text that middleware can replace | Yes, in middleware | Reusing the export while adding context and checks |
+| + MCP call filter | Same | A rewritten result | Only what the protocol sees | Policy across many tools |
+| **Hand-written tool (ours)** | One area name | A typed, structured result | Yes, against the same snapshot the agent read | A narrow question across a security boundary |
+
+The Security agent reads restricted records, so a caller should neither get an open prompt into it nor get its prose back. The rule: use the one-line export when the agent's reply is the product; write the tool by hand when the boundary needs a typed, checked contract.
 
 ### Four ways for agents to work together
 
@@ -71,8 +81,9 @@ Successful ON evidence is under `../production-batch/evidence/11-fixed-*`: befor
 ## Source investigation
 
 - `Services/OperationsAgent.Api/Services/Capabilities/SecurityConsultCapability.cs`: stage/switch gate, MCP discovery, named-tool adoption and correlation.
-- `Services/SecurityAgent.Api/Services/SecurityAssessmentAgent.cs`: one snapshot, bound area, separate instructions/tool/model run; `SecurityAssessmentSanitizer` produces the disclosed result.
-- `Services/SecurityAgent.Api/Services/SecurityMcpTools.cs`: the advertised tool returns the sanitized assessment.
+- `Services/SecurityAgent.Api/Services/SecurityAssessmentAgent.cs`: one snapshot, bound area, separate instructions/tool/model run; `RunAsync<SecurityClassification>` returns a typed classification, `SecurityClassification.TryRead` fails closed (an unreadable reply is a missing classification), and `SecurityAssessmentSanitizer.Sanitize` produces the disclosed result from the records, keeping the agent's reason code and recommendation only where the records support them.
+- `Services/SecurityAgent.Api/Services/SecurityClassification.cs`: the type whose JSON schema Agent Framework sends as the response format.
+- `Services/SecurityAgent.Api/Services/SecurityMcpTools.cs`: the advertised tool returns the sanitized assessment as MCP structured content (`UseStructuredContent = true`) with an output schema.
 - `Services/SecurityHub.Api/Services/CallerIdentity.cs`: local demonstration caller header; do not present this as authenticated production identity.
 
 ## Failure and recovery

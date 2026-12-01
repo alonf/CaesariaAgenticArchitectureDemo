@@ -7,7 +7,16 @@
   "production-batch/assets/workflow-v3-yaml-director.mp4": [],
   "production-batch/assets/workflow-v3-yaml-command-center.mp4": [],
   "production-batch/assets/workflow-v3-edit-editor-terminal.mp4": [],
-  "production-batch/assets/workflow-v3-edit-command-center.mp4": []
+  "production-batch/assets/workflow-v3-edit-command-center.mp4": [],
+  "production-batch/assets/workflow-v4-code-director.mp4": [],
+  "production-batch/assets/workflow-v4-code-command-center.mp4": [],
+  "production-batch/assets/workflow-v4-code-hub-read.mp4": [],
+  "production-batch/assets/workflow-v4-durable-hub-read.mp4": [],
+  "production-batch/assets/workflow-v4-yaml-director.mp4": [],
+  "production-batch/assets/workflow-v4-yaml-command-center.mp4": [],
+  "production-batch/assets/workflow-v4-edit-editor-terminal.mp4": [],
+  "production-batch/assets/workflow-v4-edit-command-center.mp4": []
  },
- "cuts": {}
+ "cuts": {},
+ "note_v4": "Lab 09 (workflow v4) captures, 30 Nov 2026 06:40-06:57, commit 890d024, same method as v3 (clean Playwright Chromium, page surface only, 3840x2160). Adds the durability beat (Director Kill and restart Operations Agent with confirmation and status line; Command Center lost-run message and resume marker). The VS Code for the Web status bar (git branch) was hidden and the last git command is 'git status --short'. Review: every distinct frame of all eight recordings (5 fps frame-difference sweep, the editor with a lower threshold) on contact sheets; the visible page text was checked for AppData, ':\\Users' and the Windows user name at 46 Command Center holds, after each Director restart and on both pages after the session: none. Visible identifiers are fixture data, correlation ids, run/checkpoint/process ids and the repository folder name. No mask or cut is needed."
 }

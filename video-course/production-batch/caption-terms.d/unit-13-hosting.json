@@ -8,5 +8,22 @@
  ["\\bsearch work knowledge\\b", "search_work_knowledge"],
  ["\\bload skill\\b", "load_skill"],
  ["\\btools list call\\b", "tools/list call"],
- ["\\bone CPU and two gigabytes\\b", "1 CPU and 2 GiB"]
+ ["\\bone CPU and two gigabytes\\b", "1 CPU and 2 GiB"],
+ ["\\bLabs one to twelve\\b", "Labs 01 to 12"],
+ ["\\bA K S\\b", "AKS"],
+ ["\\bIgnite twenty twenty-six\\b", "Ignite 2026"],
+ ["\\bA S P dot net Core\\b", "ASP.NET Core"],
+ ["\\bA G U I\\b", "AG-UI"],
+ ["\\beighty eighty-eight\\b", "8088"],
+ ["\\bH T T P\\b", "HTTP"],
+ ["\\bLab twelve\\b", "Lab 12"],
+ ["\\bdeploy hosted agent workflow\\b", "deploy-hosted-agent workflow"],
+ ["\\bGrant Agent Project Access\\b", "Grant-AgentProjectAccess"],
+ ["\\bGrant Agent Energy Hub Access\\b", "Grant-AgentEnergyHubAccess"],
+ ["\\bConnect Work IQ creates\\b", "Connect-WorkIQ creates"],
+ ["\\bStart Caesarea Demo\\b", "Start-CaesareaDemo"],
+ ["\\bNew Caesarea Work Order\\b", "New-CaesareaWorkOrder"],
+ ["\\bTest Foundry Toolbox\\b", "Test-FoundryToolbox"],
+ ["\\bW O eight seven three two\\b", "WO-8732"],
+ ["\\bL four seventeen\\b", "L-417"]
 ]

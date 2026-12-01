@@ -46,9 +46,9 @@ New synthetic review narration over explicitly retrospective course excerpts. No
 
 ## 08 — Measure before you expand
 
-**Picture:** Recorded ASSERT report, then explicit optional-preparation boundary and the engineering feedback loop.
+**Picture:** The Lab 14 ASSERT report with its pass and fail rows, then the Foundry rubric card that explains a score, then the engineering feedback loop.
 
-**Narration:** Evaluation gave us a way to compare intended behavior with evidence. We read the requirement, checked the actual tools and outcomes, and kept a behavioral failure separate from an evaluation error. A small passing sample is a useful checkpoint, not a production guarantee. The optional Routines and Insights lessons prepared activation and an engineering feedback loop. They did not demonstrate successful routine dispatch or a retrieved generated Insight. Carry that honesty into your own work. Define representative cases, include missing evidence and dependency failures, inspect traces, and turn a discovered problem into a regression check. Then make a bounded change and measure again.
+**Narration:** Evaluation gave us a way to check behavior, not only code. We wrote the requirements, checked the actual tools and outcomes by code, and let a judge score what code cannot. In Foundry, a rubric scored each requirement and explained the score, and the same dataset can run again after every change of model, prompt or tool. A small passing sample is a useful checkpoint, not a production guarantee. Carry that honesty into your own work. Define representative cases, include missing evidence and dependency failures, inspect traces, and turn a discovered problem into a regression check. Then make a bounded change and measure again.
 
 ## 09 — Choose the smallest sufficient design
 

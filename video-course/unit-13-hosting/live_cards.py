@@ -189,3 +189,43 @@ def zoom(source, crop, out, boxes=(), label=None):
         draw.rectangle((1920 - width - 48, 1028, 1920, 1080), fill='#1b2530')
         draw.text((1920 - width - 24, 1036), label, font=font, fill=CYAN)
     result.save(out)
+
+
+def learn_view(source, crop, out, boxes=None, label='Microsoft Learn', pad=12):
+    """Cut a 16:9 view (CSS pixels, device scale 2) from a clean Microsoft Learn still and label it as documentation.
+
+    boxes: {name: [x, y, w, h] in CSS pixels} around whole blocks. Each returned rectangle (1920x1080 output pixels)
+    is the ink inside that block plus `pad` on every side; the renderer draws its 4 px line inside the rectangle,
+    so about pad - 4 px stay clear. An assert fails if any ink lies in the band the line would cover.
+    """
+    import numpy as np
+    image = Image.open(source).convert('RGB')
+    assert image.size == (3840, 2160), image.size
+    x, y, w, h = crop
+    assert abs(w / h - 16 / 9) < .01, crop
+    view = image.crop((2 * x, 2 * y, 2 * (x + w), 2 * (y + h))).resize((1920, 1080), Image.LANCZOS)
+    pixels = np.asarray(view).astype(int)
+    background = np.median(pixels.reshape(-1, 3), axis=0)
+    inked = np.abs(pixels - background).sum(axis=2) > 90
+    scale = 1920 / w
+    geometry = {}
+    for name, (bx, by, bw, bh) in (boxes or {}).items():
+        x0, y0 = round((bx - x) * scale), round((by - y) * scale)
+        x1, y1 = round((bx + bw - x) * scale), round((by + bh - y) * scale)
+        rows, cols = np.nonzero(inked[y0:y1, x0:x1])
+        assert len(rows), name
+        ink = [x0 + cols.min(), y0 + rows.min(), x0 + cols.max() + 1, y0 + rows.max() + 1]
+        rect = [ink[0] - pad, ink[1] - pad, ink[2] + pad, ink[3] + pad]
+        assert rect[0] >= 0 and rect[1] >= 0 and rect[2] <= 1920 and rect[3] <= 1080, (name, rect)
+        band = inked[rect[1]:rect[3], rect[0]:rect[2]].copy()
+        band[pad - 2:-(pad - 2), pad - 2:-(pad - 2)] = False      # the line plus 2 px either side must be empty
+        assert not band.any(), f'{name}: a box edge would cross ink'
+        geometry[name] = [int(rect[0]), int(rect[1]), int(rect[2] - rect[0]), int(rect[3] - rect[1])]
+    if label:
+        draw = ImageDraw.Draw(view)
+        font = _font(SANS_BOLD, 28)
+        width = draw.textlength(label, font=font)
+        draw.rectangle((1920 - width - 64, 16, 1900, 68), fill=YELLOW)
+        draw.text((1920 - width - 42, 23), label, font=font, fill='#1b1b1b')
+    view.save(out)
+    return geometry
