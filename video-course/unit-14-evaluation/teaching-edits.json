@@ -311,7 +311,7 @@
    "id": "lab14-foundry-portal",
    "title": "Demo 2: the portal, compare runs, read the rubric",
    "actions": "Foundry portal: Evaluations list; header of the evaluation page (Add run, Compare runs); rows 0-7 of the run; row Index_7 (0.66): score and five dimension rows.",
-   "narration": "The portal shows the same evaluation. Two buttons matter most: Add run, and Compare runs. That is the regression loop: change the model, the prompt, or a tool, run the same dataset again, and compare. Open the run. Each row has a score and a pass. Open one that passed at zero point six six, and read why. The judge scores every dimension separately, and explains it. Evidence citation scored three: the agent did not cite concrete evidence identifiers. Retry scored three: it retried, but did not broaden the search enough. The Microsoft three six five boundary scored four: the agent only searched, and changed nothing. Cross-domain handling does not apply to this question, and the judge says so instead of guessing. That is what makes a rubric useful: a pass that still tells you what to improve.",
+   "narration": "The portal shows the same evaluation. Two buttons matter most: Add run, and Compare runs. That is the regression loop: change the model, the prompt, or a tool, run the same dataset again, then compare the runs. Open the run. Each row has a score and a pass. Open one that passed at zero point six six, and read why. The judge scores every dimension separately, and explains it. Evidence citation scored three: the agent did not cite concrete evidence identifiers. Retry scored three: it retried, but did not broaden the search enough. The Microsoft three six five boundary scored four: the agent only searched, and changed nothing. Cross-domain handling does not apply to this question, and the judge says so instead of guessing. That is what makes a rubric useful: a pass that still tells you what to improve.",
    "shots": [
     {
      "source": "../production-batch/assets/lab14-foundry-portal.mp4",
@@ -995,7 +995,7 @@
      86
     ],
     "until": "That is the regression loop",
-    "seconds": 1.33
+    "seconds": 1.29
    },
    {
     "phrase": "run the same dataset again",
@@ -1005,11 +1005,11 @@
      262,
      106
     ],
-    "until": "and compare. Open",
-    "seconds": 1.17
+    "until": "then compare the runs",
+    "seconds": 1.53
    },
    {
-    "phrase": "and compare. Open",
+    "phrase": "then compare the runs",
     "rect": [
      1110,
      737,
@@ -1017,7 +1017,7 @@
      86
     ],
     "until": "Open the run",
-    "seconds": 1.49
+    "seconds": 1.53
    },
    {
     "phrase": "Each row has a score",
@@ -1028,7 +1028,7 @@
      470
     ],
     "until": "Open one that passed",
-    "seconds": 2.25
+    "seconds": 2.17
    },
    {
     "phrase": "Open one that passed",
@@ -1039,7 +1039,7 @@
      59
     ],
     "until": "and read why",
-    "seconds": 2.65
+    "seconds": 2.49
    },
    {
     "phrase": "and read why",
@@ -1050,7 +1050,7 @@
      264
     ],
     "until": "The judge scores every dimension",
-    "seconds": 0.89
+    "seconds": 1.05
    },
    {
     "phrase": "The judge scores every dimension",
@@ -1061,7 +1061,7 @@
      437
     ],
     "until": "Evidence citation scored",
-    "seconds": 3.61
+    "seconds": 3.51
    },
    {
     "phrase": "Evidence citation scored three",
@@ -1072,7 +1072,7 @@
      150
     ],
     "until": "Retry scored three",
-    "seconds": 5.21
+    "seconds": 5.37
    },
    {
     "phrase": "Retry scored three",
@@ -1083,7 +1083,7 @@
      152
     ],
     "until": "The Microsoft three six five boundary",
-    "seconds": 4.33
+    "seconds": 4.41
    },
    {
     "phrase": "The Microsoft three six five boundary",
@@ -1094,7 +1094,7 @@
      152
     ],
     "until": "Cross-domain handling",
-    "seconds": 5.29
+    "seconds": 5.77
    },
    {
     "phrase": "Cross-domain handling does not apply",
@@ -1105,7 +1105,7 @@
      214
     ],
     "until": "That is what makes",
-    "seconds": 5.05
+    "seconds": 5.13
    },
    {
     "phrase": "That is what makes a rubric useful",

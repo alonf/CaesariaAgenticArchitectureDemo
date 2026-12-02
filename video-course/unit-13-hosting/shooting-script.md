@@ -37,7 +37,7 @@ Two scenes are inserted after scene 01 through `teaching-edits.json` (2026-11-30
 ## 07 — Read the hosting boundary in C sharp
 **Picture:** Real source lines of OperationsAgent.Hosted/Program.cs: toolbox registration, tool list, protocol.
 
-**Narration:** Open OperationsAgent.Hosted, Program. The Work IQ toolbox is registered only when its setting is present. Registration is configuration; it is not authorization. Who may use Work IQ, and as whom, is decided by the connection, the agent's roles and each person's sign-in, not by this code. The agent's own tool list holds exactly one function: get streetlight state. Approvals, workflow and the repair command are not composed here, so this habitat cannot write. Last, Add Foundry Responses and Register Protocol expose the Responses contract the platform calls. The comment about the hosting package version describes this repository today; check the current release before you copy it.
+**Narration:** Now open the hosted agent's Program file. The Work IQ toolbox is registered only when its setting is present. Registration is configuration; it is not authorization. Who may use Work IQ, and as whom, is decided by the connection, the agent's roles and each person's sign-in, not by this code. The agent's own tool list holds exactly one function: get streetlight state. Approvals, workflow and the repair command are not composed here, so this habitat cannot write. Last, Add Foundry Responses and Register Protocol expose the Responses contract the platform calls. The comment about the hosting package version describes this repository today; check the current release before you copy it.
 
 ## 08 — Pause, compare and investigate
 **Picture:** Exercise card, then the Investigate card with the four spoken questions.

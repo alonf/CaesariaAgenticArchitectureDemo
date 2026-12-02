@@ -233,7 +233,7 @@ LESSON = [('Agentic C#',
   'Show Microsoft Learn Your First Agent with C# selected, then Add Tools. Explain documentation navigation '
   'before signatures.',
   'For framework concepts and API examples, use Microsoft Learn. Start in the Agent Framework get-started '
-  'sequence and select C sharp. Your First Agent introduces construction and invocation; Add Tools adds a '
+  'sequence and select C sharp. The first page, Your First Agent, introduces construction and invocation; Add Tools adds a '
   'callable function. Use this sequence to isolate a framework idea before looking at our larger '
   'application. Documentation and packages evolve, so compare a sample with the versions in your checkout. '
   'The companion lab links these pages. We now have two complementary references: the repository explains '

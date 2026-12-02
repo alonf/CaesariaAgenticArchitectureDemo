@@ -10,7 +10,7 @@ Real local Windows execution; baseline `4e5a6d3`. Synthetic review narration. Ho
 ## 02 — Prepare, ask and wait for a real review
 **Picture:** Director foundation and main application request.
 
-**Narration:** In Director, select beat fifteen and Prepare foundation. This starts the owned worker and existing local emulators, restores the daylight anomaly and makes Workflow capability available. It does not call the model. In Command Center, expand the durable Walkthrough and ask the durable agent to recover L-417. The model reads the Hub and starts a supervised operation. Acceptance is not repair. Wait for Awaiting Approval and the real review: revision three, with its existing expiry. The lamp is still on. An operation identifier alone would not prove that the approval was pending.
+**Narration:** In Director, choose beat fifteen and confirm it. This starts the owned worker and existing local emulators, restores the daylight anomaly and makes Workflow capability available. It does not call the model. In Command Center, expand the durable Walkthrough and ask the durable agent to recover L-417. The model reads the Hub and starts a supervised operation. Acceptance is not repair. Wait for Awaiting Approval and the real review: revision three, with its existing expiry. The lamp is still on. An operation identifier alone would not prove that the approval was pending.
 
 ## 03 — Interrupt only the worker
 **Picture:** Director crash and restart, then continue in main UI.

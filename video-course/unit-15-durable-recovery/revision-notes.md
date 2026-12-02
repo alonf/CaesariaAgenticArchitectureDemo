@@ -66,3 +66,13 @@ New export 6:56. Verified: frames at every shot start and box of the scene; box 
 # Opening from Lab 09 and the ingress line (1 December 2026)
 
 Export 7:32 (was 6:54). Scene 01 now opens from Lab 09's checkpointed approval gate and ends: checkpoints and hosted agents do not use Azure Functions at all; Durable Task is the engine behind Durable Functions and also runs without Functions, in your own worker process (replacing the ambiguous "none of them requires Azure Functions"). Scene `lab15-durable-task` adds: Functions supplies the ingress, here HTTP triggers written in the demo with the generated agent endpoints turned off (`Program.cs:98`), and Lab 13 compares what each host lets in. Both scenes re-voiced; markers retimed with `retime_markers.py unit-15-durable-recovery`. The title card now holds about 24 s while the new introduction is spoken. Checks: media validation passes; transcript ratio 0.95 and 0.97 (spelling only).
+
+---
+
+# Beat 15 made a real beat; demo re-recorded (2 December 2026)
+
+Export 7:41. The author found the Director inconsistent: chip 15 was only a link that never lit, and its panel's Prepare foundation button acted without the confirmation every other beat asks for. Chip 15 is now a beat like the others (preview "Prepare: Durable recovery", Confirm, lit while played; Now playing "Durable recovery (stage Workflow)"); the panel keeps only the on-stage controls. Build 0 warnings/0 errors; 644 tests pass (4 skipped).
+
+- Take v3 (`windows-15-durable-v3.mp4`) replaces the old take in the preparation scene and scenes 02–04; zoomed stills `z3-*.png` and the pretty-printed Energy Hub card `card3-hub-json.png` are built by `build-take3.py`. The code views in scenes 05–06 are unchanged.
+- `lab15-clarity-foundation` is now "Choose beat fifteen and confirm", with new narration; the old phrase markers of scenes 02 and 04 (drawn for the old layout) were removed, the new zooms carry their own boxes.
+- The "Why Durable Task" scene's CC still at "Our outcome is to restart" now uses `z3-cc-walkthrough.png`.

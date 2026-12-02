@@ -1,7 +1,7 @@
 [
   {
     "unit": "unit-00-agentic-csharp",
-    "duration": 2151.11,
+    "duration": 2153.7,
     "chapters": 7,
     "captions": 681,
     "maxNarrationTailSeconds": 1.08,
@@ -11,9 +11,9 @@
   },
   {
     "unit": "unit-01-deterministic-foundation",
-    "duration": 742.12,
+    "duration": 742.11,
     "chapters": 14,
-    "captions": 236,
+    "captions": 235,
     "maxNarrationTailSeconds": 1.113,
     "silencesOver2_5Seconds": 0,
     "decode": "passed",
@@ -21,17 +21,17 @@
   },
   {
     "unit": "unit-02-agent-tool",
-    "duration": 481.42,
+    "duration": 482.1,
     "chapters": 10,
     "captions": 151,
-    "maxNarrationTailSeconds": 1.07,
+    "maxNarrationTailSeconds": 1.08,
     "silencesOver2_5Seconds": 0,
     "decode": "passed",
     "streams": "1080p video + audio + English subtitles"
   },
   {
     "unit": "unit-03-sessions",
-    "duration": 336.32,
+    "duration": 336.54,
     "chapters": 10,
     "captions": 105,
     "maxNarrationTailSeconds": 1.047,
@@ -61,10 +61,10 @@
   },
   {
     "unit": "unit-06-skills",
-    "duration": 279.58,
+    "duration": 279.79,
     "chapters": 8,
     "captions": 86,
-    "maxNarrationTailSeconds": 1.053,
+    "maxNarrationTailSeconds": 1.06,
     "silencesOver2_5Seconds": 0,
     "decode": "passed",
     "streams": "1080p video + audio + English subtitles"
@@ -91,7 +91,7 @@
   },
   {
     "unit": "unit-09-workflow",
-    "duration": 925.84,
+    "duration": 925.34,
     "chapters": 19,
     "captions": 301,
     "maxNarrationTailSeconds": 1.103,
@@ -121,7 +121,7 @@
   },
   {
     "unit": "unit-12-a2a",
-    "duration": 473.41,
+    "duration": 472.91,
     "chapters": 10,
     "captions": 145,
     "maxNarrationTailSeconds": 1.11,
@@ -131,7 +131,7 @@
   },
   {
     "unit": "unit-13-hosting",
-    "duration": 751.41,
+    "duration": 750.03,
     "chapters": 14,
     "captions": 220,
     "maxNarrationTailSeconds": 1.067,
@@ -141,7 +141,7 @@
   },
   {
     "unit": "unit-14-evaluation",
-    "duration": 633.99,
+    "duration": 634.59,
     "chapters": 14,
     "captions": 198,
     "maxNarrationTailSeconds": 1.093,
@@ -151,9 +151,9 @@
   },
   {
     "unit": "unit-15-durable-recovery",
-    "duration": 452.37,
+    "duration": 460.97,
     "chapters": 9,
-    "captions": 139,
+    "captions": 141,
     "maxNarrationTailSeconds": 1.12,
     "silencesOver2_5Seconds": 0,
     "decode": "passed",

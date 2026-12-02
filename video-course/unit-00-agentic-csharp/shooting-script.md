@@ -130,15 +130,15 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Before reading the first tool example, we need to understand the execution loop. This is context engineering. Our code and Microsoft Agent Framework build the context for each model call. On the left are instructions, the user request, conversation history, relevant knowledge, available tool definitions, previous tool results, and any memory we choose to supply. We select what is relevant and permitted; we do not simply send everything. The model receives that context and decides what to produce next. It may answer, ask the caller for more information, or request a tool. A tool request names a capability and supplies arguments. It is not the execution itself. On the right, the framework and our application invoke admitted deterministic code. That code can read an API, retrieve knowledge, perform an authorized action, or call another agent when we expose that capability. Each resource still enforces its own access and business rules. Follow the bottom arrow. The tool result becomes part of the updated context for another model call. The model can now use the new evidence, request another step, or produce its answer. One call from our application to the agent can therefore involve several model calls, tools, and possibly connected agents. Normally the answer returns when the agent has enough information or needs input from the caller. Errors, cancellation, configured limits, and approval gates can also interrupt the run; success is not guaranteed. The engineering work is both the context and this controlled execution loop. In the debugger, we will observe one concrete case: the first model exchange requests a state read, and the second uses the returned facts to answer.
 
-## 00:16:28,867–00:17:04,067 | Use the Microsoft Learn starting point
+## 00:16:28,867–00:17:06,600 | Use the Microsoft Learn starting point
 
 **Screen:** Show Microsoft Learn Your First Agent with C# selected, then Add Tools. Explain documentation navigation before signatures.
 
-**Source:** `deck:15`; motion edits: `[['orientation-learn', 2, 12.25, None, 0], ['orientation-learn', 38.9, 14, None, 0]]`. Holds are labeled.
+**Source:** `deck:15`; motion edits: `[['orientation-learn', 2, 14.25, None, 0], ['orientation-learn', 38.9, 14, None, 0]]`. Holds are labeled.
 
-**Narration:** For framework concepts and API examples, use Microsoft Learn. Start in the Agent Framework get-started sequence and select C sharp. Your First Agent introduces construction and invocation; Add Tools adds a callable function. Use this sequence to isolate a framework idea before looking at our larger application. Documentation and packages evolve, so compare a sample with the versions in your checkout. The companion lab links these pages. We now have two complementary references: the repository explains this system, while Learn explains the framework building blocks.
+**Narration:** For framework concepts and API examples, use Microsoft Learn. Start in the Agent Framework get-started sequence and select C sharp. The first page, Your First Agent, introduces construction and invocation; Add Tools adds a callable function. Use this sequence to isolate a framework idea before looking at our larger application. Documentation and packages evolve, so compare a sample with the versions in your checkout. The companion lab links these pages. We now have two complementary references: the repository explains this system, while Learn explains the framework building blocks.
 
-## 00:17:04,067–00:17:55,600 | The smallest agent call in C sharp
+## 00:17:06,600–00:17:58,133 | The smallest agent call in C sharp
 
 **Screen:** Read the short construction example on slide 16. Explain invocation verbally; inspect the real RunAsync later.
 
@@ -146,7 +146,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Now start with the small construction example in the slides. It is simplified from the repository code. An AI Agent combines a model, instructions, and capabilities. The project client is supplied by our application. As AI Agent selects the model and gives this agent a name and instructions. Notice the instruction to use evidence and never invent operational facts. That expresses the intended behavior; validation and permissions still belong in code. The calling pattern is ordinary asynchronous C sharp: pass the question to Run Async, await the response, and return the result to the caller. This slide isolates construction, while the debugger will show the actual invocation. Remember the context engineering diagram: awaiting one agent call does not mean there was only one model call. The framework can run the tool loop inside it. We will add that capability next.
 
-## 00:17:55,600–00:19:11,733 | The model and tool loop
+## 00:17:58,133–00:19:14,267 | The model and tool loop
 
 **Screen:** Use slide 18 short function and registration code before the real implementation. Point to Description, AIFunctionFactory.Create and tools registration.
 
@@ -154,7 +154,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** A language model cannot inspect a streetlight by itself. We give it a focused function that obtains the state from the Energy Hub. On this slide, simplified from the repository, Get Streetlight State Async is an ordinary C sharp method accepting an asset identifier. The real method also takes a cancellation token. The Description attribute explains the function to the model. In the real implementation, the asset parameter also has a Description explaining its meaning and giving L four seventeen as an example. These descriptions help form the tool schema. They do not register the tool by themselves. AI Function Factory dot Create wraps the method as a callable function, and adding it to the agent's tools makes it available. The class is an ordinary C sharp class; this local function path needs no special tool-class attribute. The model can request the function by name with arguments, and the framework invokes the registered method subject to our controls. That method calls the Hub, and its returned data feeds the next model request, exactly as in Context Engineering. The tool name and metadata guide selection; deterministic code performs the work. We will keep this teaching pattern in later lessons: a short slide example first, then the real implementation and its behavior.
 
-## 00:19:11,733–00:20:13,467 | How the course grows
+## 00:19:14,267–00:20:16,000 | How the course grows
 
 **Screen:** Reveal four groups of learning needs, not seventeen feature boxes.
 
@@ -162,7 +162,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** The labs grow along four practical needs. First, investigate with the right context. We begin with current state, then study sessions, retrieved knowledge, remembered cases, skills, and remote tool boundaries. Second, control consequential action. We separate a tool asking for missing input, a workflow stopping at a planned gate, and the runtime intercepting a protected tool selected by the model. Those are different mechanisms with different guarantees. Third, collaborate across responsibility boundaries, including specialist agents and delegation. Fourth, operate and improve the system: hosting, durable recovery, evaluation, and optional cloud capabilities. Each step asks why this capability belongs here, when it is appropriate, how the code implements it, and how a learner proves it worked. We will not imply that ordinary in-memory approvals survive a restart. Cloud-only and preview paths will be labeled and kept optional when the local lesson does not require them.
 
-## 00:20:13,467–00:21:16,400 | Prepare a reproducible checkout
+## 00:20:16,000–00:21:18,933 | Prepare a reproducible checkout
 
 **Screen:** Show copyable clone/build commands from lab.md, then the exact baseline hash without date comparisons.
 
@@ -170,7 +170,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** The lab code is dot net eleven code. Using dot net ten L T S with Microsoft Agent Framework follows the same concepts and development patterns. This particular checkout targets dot net eleven, so use its required SDK to reproduce the lab. The companion lab records the exact commit and prerequisites. Clone the repository and open its root folder. Read global dot json, select the SDK, restore, build, and run the test project. Open this same folder in your preferred editor so the source matches the running binaries. Install the repository's VS Code attach extension, or on Windows build the Visual Studio helper. For the AI exercises, use an existing Foundry project and model deployment that your account can invoke. Set the local environment variables shown in the lab, then start the AppHost from that shell. Keep the shell open. The services run locally, with remote model inference. Complete sign-in before starting and keep private tokens out of recordings. The lab provides copyable steps and checks for each prerequisite.
 
-## 00:21:16,400–00:22:06,733 | Aspire is our starting point
+## 00:21:18,933–00:22:09,267 | Aspire is our starting point
 
 **Screen:** Show actual running resources; use this run's token off camera. Point to the two web resources and Operations Agent.
 
@@ -178,7 +178,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Start the AppHost from the configured shell using the direct command in the lab, and keep that shell running. Open the private dashboard link printed by this run. Aspire is the first live environment screen because it shows the processes that make up our system. Find the simulator, Energy Hub, Command Center API, Operations Agent, and the two web applications. Check their status, then use their endpoint links rather than memorizing ports. A running process is a useful first checkpoint, but it does not prove that the model endpoint or permissions work. When a request fails, select the relevant resource and inspect its logs and traces. The request correlation helps connect activity across boundaries. Starting here also avoids the common mistake of opening an old browser tab against an application instance that is no longer the one you are debugging.
 
-## 00:22:06,733–00:22:55,333 | Read the resource graph
+## 00:22:09,267–00:22:57,867 | Read the resource graph
 
 **Screen:** Show real graph, then identify the operational path and the agent's dependency on the Hub.
 
@@ -186,7 +186,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** The Aspire graph makes the architecture visible as running services. Follow the application's dependencies and compare them with the slide diagram. The operator uses Command Center. The Operations Agent reaches domain information through its service clients and tools. The Energy Hub connects to the simulated device. These process boundaries matter when you choose a debugger target. Attaching to Command Center Web will not automatically stop inside the Operations Agent service. Likewise, an agent-side breakpoint does not pause every service in the city. We will attach to the process that owns the code we want to inspect and leave the rest of the environment running. Before moving on, locate the two web application links. One is the Director used to prepare the lesson, and the other is the main operator application where we will ask the question and inspect the result.
 
-## 00:22:55,333–00:23:56,133 | Director prepares the starting fixture
+## 00:22:57,867–00:23:58,667 | Director prepares the starting fixture
 
 **Screen:** One linear take: Deterministic stage, select Investigation Agent, preparation review, confirm, resulting state.
 
@@ -194,7 +194,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** The Demo Director is our laboratory control panel. A scenario sets the operational starting conditions, the fixture. A stage controls which implemented capabilities take part. In this recording the Director starts on the Deterministic stage. The ready to present line shows that the scenario Lights On Reported by a Client is applied. For this onboarding exercise, select Investigation Agent in the row of stages. The Director does not switch yet. It shows a preparation review with one change: set the stage to Investigation Agent. This changes the stage only. It is not a repair, and it does not ask the agent anything. Confirm. Now playing changes to Investigation Agent, and the scenario is still ready. If you repaired the lamp in an earlier run, apply the scenario again to reset the fixture. The Director also provides teaching breakpoints and debugger attachment under Advanced controls. Keep the two responsibilities separate: the Director prepares; Command Center is where we ask the question and observe the result.
 
-## 00:23:56,133–00:25:04,733 | Command Center is the operator's application
+## 00:23:58,667–00:25:07,267 | Command Center is the operator's application
 
 **Screen:** Command Center before any question: map, selected asset, idle agent panel, then the Walkthrough panel.
 
@@ -202,7 +202,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Now switch to the main Command Center. This is the operator's application. The map identifies L four seventeen at North Promenade, with a customer report that the light is on during the day. The selected asset panel reports the lamp on, while the schedule and the effective target are off, and the controller is healthy. These are observations from the deterministic system. They do not yet explain why the lamp is on. On the right, the agent panel is idle. It holds a deliberately small question: is streetlight L four seventeen on? We will use that question to learn the debugging workflow. Leave Restore Scheduled Mode alone for now; repair is the first lab after onboarding. Notice that the operator workflow and the agent panel coexist. Enabling the agent did not replace the core. Open Walkthrough at the upper right. It lists the starting conditions, the numbered steps, the code references, and the point of the demonstration. This is your in-app guide throughout the labs; close it when you need the agent controls. Before the debugger exercise, read the Energy Hub endpoint using the companion lab's command and save the process ID. Those checkpoints let us verify both operational state and detach behavior later.
 
-## 00:25:04,733–00:25:56,800 | Attach VS Code
+## 00:25:07,267–00:25:59,333 | Attach VS Code
 
 **Screen:** Show arming and attached captures. Explain attach versus launch and one-shot teaching stops.
 
@@ -210,7 +210,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Keep the same checkout open in Visual Studio Code, and go back to the Director. Expand Advanced controls and Demo Breakpoints. Verify that the attach extension is ready. Attach the Operations Agent row, then arm Agent Creation and Function Tool. The attached status matters: arming a checkbox by itself does not connect a debugger. These teaching stops are consumed on the next matching execution. We will also set an ordinary breakpoint in Foundry Operations Agent, immediately after the awaited Run Async call, so we can inspect its returned result. This is an attach session to an existing process started by Aspire. We are not launching a second copy of the application. Prepare the expressions you want to inspect before asking the question. Keep the live pauses short; we can freeze the edited video to explain the source without holding a real HTTP request open for several minutes.
 
-## 00:25:56,800–00:27:02,000 | Stop and single-step in C sharp
+## 00:25:59,333–00:27:04,533 | Stop and single-step in C sharp
 
 **Screen:** Ask agent click, the Agent Creation stop, Locals and Watch, the construction code, F10 and F5 with their visible effect.
 
@@ -218,7 +218,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Click Ask agent in Command Center. The panel shows that it is working, and Visual Studio Code stops at the Agent Creation teaching point. The yellow execution marker shows where this request is paused. In Locals, the question variable is exactly: is streetlight L four seventeen on? Two Watch entries are red. They name values that do not exist yet at this line, so the debugger reports an exception; they will resolve at the breakpoint after Run Async. Now read the agent construction code below the marker: it supplies the model, instructions, and tools, and the stage has already determined which capabilities were composed. This is the connection between the framework diagram and ordinary application code. Press F ten to step. In this take the marker stays on the same line: the stop happened inside the pause helper, and the step returns to the statement that called it. The call stack label changes from paused on breakpoint to paused on step. Press F five to continue. The threads show running. Because Function Tool is armed, the next stop will show the C sharp method that the model selected.
 
-## 00:27:02,000–00:27:59,800 | Inspect the tool boundary
+## 00:27:04,533–00:28:02,333 | Inspect the tool boundary
 
 **Screen:** Start at the visible EnergyTools breakpoint, source 120s. Highlight Locals assetId, method and parameter Description, then gateway call. Freeze holds labeled.
 
@@ -226,7 +226,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** The yellow execution marker shows that the breakpoint has been reached. We are now in Energy Tools, inside Get Streetlight State Async. In Locals, the asset identifier is L four seventeen. Watch expressions from the caller are out of scope here; use this method's local values. Look at the Description attribute above the method, then the Description on the asset parameter. They provide the purpose and argument meaning we discussed on the short code slide. The enclosing Energy Tools class is ordinary C sharp. Registration through AI Function Factory happens in the capability composition code. Here we see execution: validate the input, get the correlation identifier, log the invocation, and call the Energy read gateway. The gateway reads through the Hub boundary. This is the deterministic part of the loop. The model selected a request; the framework brought us to this method, with these arguments. Continue with F five to the breakpoint after Run Async, where we can inspect the completed exchanges.
 
-## 00:27:59,800–00:28:39,933 | Inspect AI results and model exchanges
+## 00:28:02,333–00:28:42,467 | Inspect AI results and model exchanges
 
 **Screen:** Show post-RunAsync Watch then drill into Exchanges[0].Received. Hold the actual expanded tool request and highlight its name and arguments.
 
@@ -234,7 +234,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** We have reached the breakpoint after Run Async. The recorded exchanges let us reconstruct what happened inside that one awaited call. There are two model round trips in this request. Expand the first exchange, item zero, then Received and its result. Step one: the model requested the get streetlight state tool, with asset ID L four seventeen. The highlighted row is the actual request and arguments. The framework dispatched the function we just inspected. This is the selection side of the Context Engineering loop. We can observe a tool request and its execution without claiming to see the model's private reasoning. The content-type placeholder is not a reasoning transcript.
 
-## 00:28:39,933–00:29:22,200 | The Hub result becomes the next context
+## 00:28:42,467–00:29:24,733 | The Hub result becomes the next context
 
 **Screen:** Show actual Debug Console evaluation of Exchanges[1].Sent[0], source 322–329.8. Highlight actual booleans with narration.
 
@@ -242,7 +242,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Now inspect what went into the second model call. In the Debug Console, evaluate the first Sent string of exchange one. The visible payload is the tool result sent back as context. Reported Is On is true: the device reports that the lamp is on. Is Daylight is true. The expected scheduled state is false: the schedule expects the lamp to be off. Manual Override is true. Those are separate observations, and together they explain why this incident deserves investigation. They came through the Energy Hub, not from the model's memory. This is the return arrow on our Context Engineering slide: deterministic execution contributes evidence to the next model interaction.
 
-## 00:29:22,200–00:30:05,133 | The second exchange produces the answer
+## 00:29:24,733–00:30:07,667 | The second exchange produces the answer
 
 **Screen:** Show expanded second exchange Sent and Received plus response.Text. Highlight received answer. Then detach in a separate scene.
 
@@ -250,7 +250,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Step two: the model receives that evidence and produces the answer. In the second exchange, compare Sent, containing the tool result, with Received, summarized on the exchange row as the statement that L four seventeen is currently reported on. The response text agrees. We can now explain both parts of the behavior: an agentic choice to request a useful capability, followed by deterministic execution, followed by a model answer grounded in the returned data. That is what the debugger adds beyond seeing a sentence in the browser. This recording has two model calls; another question could require a different number. An answer about the lamp does not mean we repaired it. We asked a read-only question.
 
-## 00:30:05,133–00:30:21,133 | Detach VS Code through the Director
+## 00:30:07,667–00:30:23,667 | Detach VS Code through the Director
 
 **Screen:** Show source 400–414 Director Detach VS Code and resulting status.
 
@@ -258,7 +258,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Finish the request and remove the ordinary breakpoint. Return to the Director and choose Detach VS Code. Check that the debugger is no longer attached. The service remains available. Use the Director for this lifecycle so the demo controls and the debugger status stay in agreement.
 
-## 00:30:21,133–00:31:17,467 | A real timeout and recovery
+## 00:30:23,667–00:31:20,000 | A real timeout and recovery
 
 **Screen:** Recovery card, the recorded timeout message in Command Center, then the recovery steps.
 
@@ -266,7 +266,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** There is a useful failure case here. A long debugger pause can outlast the web client's timeout, even though the agent service relaxes its own budget when a debugger is attached. Our recording encountered this: the browser reported a timeout of one minute and forty seconds. That number belongs to the build we recorded. Current code uses longer budgets, so read the values in your own checkout rather than memorizing ours. The debugger returned a model answer, while the browser had already stopped waiting. That does not prove a deployment failure. Continue the paused request, remove ordinary breakpoints, detach, and verify the Hub. Then retry this read-only question as a fresh request. The later browser answer belongs to that fresh retry. For write tools, do not generalize this advice into blindly resending commands. First reconcile the receipt and current state. Pause the video to study the code; keep pauses in your live HTTP request short.
 
-## 00:31:17,467–00:32:45,000 | Switch debuggers without restarting the service
+## 00:31:20,000–00:32:47,533 | Switch debuggers without restarting the service
 
 **Screen:** Show the actual Visual Studio attach, breakpoint, F10, Watch values, result and detach. Windows only.
 
@@ -274,7 +274,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Choose the debugger that suits you. On a Mac, use VS Code. On Windows, either VS Code or Visual Studio twenty twenty-six is suitable; Visual Studio twenty twenty-six is Windows only. Both editors inspect the same C sharp request. VS Code is already detached. In the Director, choose Attach Visual Studio twenty twenty-six on the Operations Agent row, and watch the status become attached. Arm Agent Creation and Function Tool, and set the ordinary breakpoint after Run Async. Ask the same read-only question in Command Center. The yellow marker shows the creation stop. Watch contains the operator question; the two red entries are not in scope yet. Continue to the selected function. At Energy Tools, the inline asset ID is L four seventeen. Continue to the returned response. Watch now contains the answer and two exchanges. Expand Exchanges and item zero. Then expand Received: this is the model response containing the tool request. Now item one, and its Sent list: this is the next model request, containing the tool result. The tree gives you the path; the string visualizer can show longer values. Continue, remove the ordinary breakpoint, and click Detach Visual Studio twenty twenty-six in the Director. The row returns to debugger not attached. We followed the same request through creation, tool invocation, and model response with the editor of our choice. The service remains running.
 
-## 00:32:45,000–00:33:54,467 | Verify the outcome at the Hub
+## 00:32:47,533–00:33:57,000 | Verify the outcome at the Hub
 
 **Screen:** Timeout message, the fresh Ask agent click, the answer and RAN trace, then saved Hub and process evidence.
 
@@ -282,7 +282,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Back in Command Center, the agent panel still shows the timeout from the paused request. Ask the same read-only question again, now with no debugger attached. The panel shows working while the request runs; the recording skips the wait. This fresh request returns the answer: yes, streetlight L four seventeen is currently reported on. The capability trace marks get streetlight state as ran, with one tool call over two model round trips. The Hub still reports that the lamp is on, and the operator has not issued a repair command. The Operations Agent process is still alive after detaching the debugger. These observations answer our four questions. The Hub supplied operational state. The model selected a read tool and formed an answer from its result. No authority to change the lamp was exercised in this onboarding request. And the fresh Hub read confirms that we did not silently turn the investigation into a repair. This is how the course will treat results: a UI message, a tool trace, and authoritative state each contribute evidence, but they answer different questions. Keep that habit when later labs introduce actions that can actually change the city.
 
-## 00:33:54,467–00:34:55,867 | Pause, practice, and prepare Lab 01
+## 00:33:57,000–00:34:58,400 | Pause, practice, and prepare Lab 01
 
 **Screen:** Hold the exercise card; learner repeats an IDE cycle, checks Hub/PID, resets Deterministic fixture. Stop after Unit00 review.
 
@@ -290,7 +290,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Narration:** Pause here and repeat one attach, stop, inspect, continue, and detach cycle without following the video. Use the companion lab's copyable commands to check the Hub and the process ID. Explain aloud where the operational truth lives, what the model selected, and why an answer did not repair the lamp. On Windows, you may repeat with the other IDE after the first is detached. On a Mac, complete the exercise in VS Code. If the user interface times out during a long pause, use the read-only recovery procedure we just demonstrated. When you are ready for Lab one, finish outstanding requests, clear the teaching stops and ordinary breakpoints, and choose Deterministic in the Director. Review and confirm the preparation preview, then verify the daylight anomaly again. A reset can change the revision, so discard old snapshots before the next exercise. You now have the architectural foundation and an inspectable environment. The next lab begins with the deterministic system and proves a repair through the Energy Hub.
 
-## 00:34:55,867–00:35:51,067 | Investigate before the next lab
+## 00:34:58,400–00:35:53,600 | Investigate before the next lab
 
 **Screen:** End on code, documentation and AI investigation questions. Stop after Unit 00 for review.
 

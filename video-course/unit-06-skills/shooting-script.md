@@ -5,7 +5,7 @@ Actual local Windows execution, baseline843e0d0. Synthetic review narration. Pro
 ## 01 — Knowing facts is not knowing a procedure
 **Picture:** Lab title card, context-engineering slide, Director before Skills is selected.
 
-**Narration:** We have given the agent a live-state tool, organizational evidence, and a store of past conclusions. Now we give it a documented way to investigate. A skill supplies procedural context: what to check, how to classify the result, and how to report it. It does not add authority to change a system. Our outcome is to connect a versioned Markdown procedure to an actual loaded skill and an evidence-grounded incident brief. We will inspect both the instructions and what the model actually did.
+**Narration:** We have given the agent a live-state tool, organizational evidence, and a store of past conclusions. Now we give it a documented way to investigate. A skill supplies procedural context: what to check, how to classify the result, and how to report the finding. It does not add authority to change a system. Our outcome is to connect a versioned Markdown procedure to an actual loaded skill and an evidence-grounded incident brief. We will inspect both the instructions and what the model actually did.
 
 ## 02 — Run an investigation
 **Picture:** Skills preparation, main-app walkthrough, Investigate click.

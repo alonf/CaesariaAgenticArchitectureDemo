@@ -5,7 +5,7 @@
       "id": "lab12-why-a2a",
       "title": "Why A2A here?",
       "actions": "The comparison table from Lab 11 with the A2A column marked, then the cells that explain the choice.",
-      "narration": "Recall the four ways for agents to work together, from Lab eleven. This lab is the last column: an A two A peer. Why A two A here? We hand over a goal, not a function call: find the work order that explains this lamp, and say why. The peer is an agent that another domain owns, with its own skills and records, and we discover it through its card. Operations still owns the answer, so the relationship is still delegation. Only the boundary changed.",
+      "narration": "Recall the four ways for agents to work together, from Lab eleven. This lab is the last column: an A two A peer. Why A two A here? We hand over a goal, not a call to a function: find the work order that explains this lamp, and say why. The peer is an agent that another domain owns, with its own skills and records, and we discover it through its card. Operations still owns the answer, so the relationship is still delegation. Only the boundary changed.",
       "shots": [
         {
           "source": "../unit-11-specialist/assets/card-collaboration.png",
@@ -18,7 +18,7 @@
       "id": "lab12-clarity-prepare",
       "title": "Select and confirm A2A Delegation",
       "actions": "Actual source footage in recorded order: Director before the change, chip selected, two-change review, confirmation, resulting stage, Command Center with amber marker, Walkthrough.",
-      "narration": "Start in Demo Director. The stage line reads Multi-Agent. On the first scenario card, select the A two A Delegation chip. The review lists two changes: apply the scenario Lights On Reported by a Client, and set the stage to A two A Delegation. So the daylight override is back, even though earlier lessons repaired it. Confirm. The update line reports the stage set to A two A Delegation, ready to present. In Command Center, the marker is amber again. The Walkthrough lists the steps: ask the workforce domain, read the consulted-peer block, ask for the technician cost, then show the work order in full.",
+      "narration": "Start in Demo Director. The stage line reads Multi-Agent. On the first scenario card, select the A two A Delegation chip. The review lists two changes: apply the scenario Lights On Reported by a Client, and set the stage to A two A Delegation. So the daylight override is back, even though earlier lessons repaired it. Confirm. The update line reports the stage set to A two A Delegation, ready to present. In Command Center, the marker is amber again. The Walkthrough lists the steps: ask the workforce domain, read the block from the consulted peer, ask for the technician cost, then show the work order in full.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-11-12.mp4",

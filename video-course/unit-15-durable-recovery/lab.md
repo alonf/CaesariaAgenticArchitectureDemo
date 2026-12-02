@@ -28,7 +28,7 @@ dotnet build Services/OperationsAgent.Functions/OperationsAgent.Functions.csproj
 
 ## Walkthrough
 
-1. Director → **15. Durable recovery** → **Prepare foundation**. Check foundation ready. This applies **Lights On Reported by a Client** and enables Workflow if necessary. A later stage is retained.
+1. Director → beat **15 Durable recovery**. Like every beat it opens **Prepare: Durable recovery** with the planned changes (start the emulators and the local Functions worker, set the stage to Workflow if it is lower, apply **Lights On Reported by a Client**) → **Confirm Durable recovery**. Check: chip 15 is lit, Now playing reads "Durable recovery (stage Workflow)", and the panel reports the foundation ready. A later stage is retained.
 2. Command Center → durable panel → **Walkthrough** → **Ask the durable agent to recover L-417**.
 3. Wait for **AwaitingApproval**, not just an operation ID. Save the original review/revision/expiry. The lamp must still be On with manual override.
 4. Director → **Crash worker and restart**. Only its owned Functions process tree is interrupted; scheduler, Docker and city stay running.
@@ -57,7 +57,7 @@ Repeat with **Decline** and verify no new command. If expired, wait for terminal
 
 If a port is occupied, use current code: Command Center discovers Demo Control through Aspire instead of hardcoding port 5187. Never stop an unrelated application to free a guessed port. This recording exposed that routing defect; `4e5a6d3` fixes it and adds two port-routing tests.
 
-Reset only after the outcome is known: Director → **Prepare foundation** for another durable run, or choose the next beat and its fixture. Preserve evidence before reset. If outcome is unknown, reconcile at the Hub first.
+Reset only after the outcome is known: Director → beat **15**, confirm, for another durable run, or choose the next beat and its fixture. Preserve evidence before reset. If outcome is unknown, reconcile at the Hub first.
 
 ## Investigate
 

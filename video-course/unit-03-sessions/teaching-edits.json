@@ -114,7 +114,7 @@
       "id": "lab03-clarity-restore",
       "title": "Locate the deterministic restore before the follow-up",
       "actions": "Actual source footage before the Restore click: operator column, current asset state, same-session Why button.",
-      "narration": "Look at the operator workflow column. Restore Scheduled Mode is the deterministic action, separate from Ask Why in the agent column. Before using it, read the current state at the bottom of the map: observed on, schedule off, override yes. Keep the same conversation for the next Why question. The comparison will be between remembered context and a new authoritative read; the conversation itself does not operate the light.",
+      "narration": "Look at the operator workflow column. Restore Scheduled Mode is the deterministic action, separate from Ask Why in the agent column. Before using it, read the current state at the bottom of the map: observed on, schedule off, override yes. Keep the same conversation; the next question asks why again. The comparison will be between remembered context and a new authoritative read; the conversation itself does not operate the light.",
       "shots": [
         {
           "source": "../production-batch/assets/windows-03-06.mp4",
@@ -177,7 +177,7 @@
       "narration": "With the starting conditions prepared, let us follow the recorded run. The lamp is on in daylight with a manual override. Open Walkthrough before starting. It predicts that the follow-up will be answered from session context alone, with zero tool calls. Keep that prediction in mind, and watch what actually happens. Ask whether L-417 is on. The answer is yes, and the trace records a fresh Energy Hub read. Below it is the session identifier. The follow-up button will send that identifier with the next question. This is how our application connects two HTTP requests to one conversation. It is not a new permission to change the city."
     },
     "lab03-07": {
-      "narration": "Pause and try it. Start a session, ask whether L-417 is on, and follow up with Why. Save the session identifier and the actual tool count. Restore scheduled mode through the deterministic UI, ask again in the same session, and verify the current state directly at the Energy Hub. Your answer may differ from mine; your explanation must account for the evidence you observed. Reapply Lights On Reported by a Client before the next lab. Then investigate three questions. Where is session expiration enforced? What happens to a session after a process restart? How would you prevent conflicting simultaneous updates? We have separated conversation continuity from operational truth. Next, we add evidence that can explain the maintenance history."
+      "narration": "Pause and try it. Start a session, ask whether L-417 is on, and follow up with Why. Save the session identifier and the actual tool count. Restore scheduled mode through the deterministic UI, ask again in the same session, and verify the current state directly at the Energy Hub. Your answer may differ from mine; your explanation must account for the evidence you observed. Before the next lab, reapply Lights-On-Reported-by-a-Client. Then investigate three questions. Where is session expiration enforced? What happens to a session after a process restart? How would you prevent conflicting simultaneous updates? We have separated conversation continuity from operational truth. Next, we add evidence that can explain the maintenance history."
     }
   },
   "phrase_markers": {

@@ -245,39 +245,28 @@
   ],
   "lab16-07": [
     {
-      "source": "../.build/pre-fix-backup-20261127/unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4",
-      "start": 79.6,
-      "seconds": 6
+      "source": "assets/lab15-review.png",
+      "seconds": 1
     },
     {
-      "source": "../.build/pre-fix-backup-20261127/unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4",
-      "start": 97.6,
-      "seconds": 5,
-      "narration_anchor": "We interrupted only",
-      "focus": [
-        0,
-        360,
-        1280,
-        720
-      ]
+      "source": "assets/lab15-restarted.png",
+      "seconds": 1,
+      "narration_anchor": "We interrupted only"
     },
     {
-      "source": "../.build/pre-fix-backup-20261127/unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4",
-      "start": 120.6,
-      "seconds": 3,
-      "narration_anchor": "After continuation",
-      "focus": [
-        0,
-        200,
-        1280,
-        720
-      ]
+      "source": "assets/lab15-unchanged.png",
+      "seconds": 1,
+      "narration_anchor": "After continuation"
     },
     {
-      "source": "../.build/pre-fix-backup-20261127/unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4",
-      "start": 157.7333,
-      "seconds": 8,
+      "source": "assets/lab15-outcome.png",
+      "seconds": 1,
       "narration_anchor": "Approval was followed"
+    },
+    {
+      "source": "assets/lab15-hub.png",
+      "seconds": 1,
+      "narration_anchor": "an independent Hub check"
     },
     {
       "source": "assets/operations.png",

@@ -1,285 +1,309 @@
 {
-  "lab15-01": [
-    {
-      "source": "assets/title.png",
-      "seconds": 5
-    },
-    {
-      "source": "assets/card-durability.png",
-      "seconds": 1,
-      "narration_anchor": "What makes an agent durable"
-    },
-    {
-      "source": "assets/learn-workflow-checkpoints-view.png",
-      "seconds": 1,
-      "narration_anchor": "Microsoft Learn says a checkpoint"
-    },
-    {
-      "source": "assets/card-durability.png",
-      "seconds": 1,
-      "narration_anchor": "A Foundry hosted agent can opt in"
-    }
-  ],
-  "lab15-02": [
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 260,
-      "seconds": 7
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 305,
-      "seconds": 9
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 318,
-      "seconds": 8
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 350,
-      "seconds": 9,
-      "hold": 12
-    }
-  ],
-  "lab15-03": [
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 384,
-      "seconds": 6,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 405,
-      "seconds": 4,
-      "hold": 1
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 419,
-      "seconds": 8,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 436,
-      "seconds": 8,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 449,
-      "seconds": 4,
-      "hold": 16
-    }
-  ],
-  "lab15-04": [
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 451.3,
-      "seconds": 2.6,
-      "hold": 0,
-      "crop": [
-        2112,
-        940,
-        1728,
-        972
-      ]
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 453.9,
-      "seconds": 6.4,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 479,
-      "seconds": 5,
-      "hold": 0
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 489,
-      "seconds": 2,
-      "hold": 2,
-      "crop": [
-        2300,
-        1250,
-        1540,
-        866
-      ]
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 515,
-      "seconds": 4,
-      "hold": 27,
-      "crop": [
-        0,
-        100,
-        2300,
-        1294
-      ]
-    }
-  ],
-  "lab15-05": [
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 545,
-      "seconds": 0.4,
-      "crop": [
-        170,
-        584,
-        2200,
-        1238
-      ]
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 560,
-      "seconds": 0.4,
-      "crop": [
-        500,
-        554,
-        2220,
-        1249
-      ],
-      "narration_anchor": "Its tool surface contains"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 576,
-      "seconds": 0.4,
-      "crop": [
-        360,
-        192,
-        2760,
-        1552
-      ],
-      "narration_anchor": "In Recovery Orchestration"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 576.2,
-      "seconds": 0.4,
-      "crop": [
-        360,
-        664,
-        2400,
-        1350
-      ],
-      "narration_anchor": "The review uses orchestration time"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 585,
-      "seconds": 0.4,
-      "crop": [
-        360,
-        568,
-        2680,
-        1508
-      ],
-      "narration_anchor": "On approval"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 594,
-      "seconds": 0.4,
-      "crop": [
-        300,
-        192,
-        2500,
-        1406
-      ],
-      "narration_anchor": "The activity checks the signed review"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 585.2,
-      "seconds": 0.4,
-      "crop": [
-        300,
-        192,
-        2500,
-        1406
-      ],
-      "narration_anchor": "Replayable orchestration code"
-    }
-  ],
-  "lab15-06": [
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 594,
-      "seconds": 0.4,
-      "crop": [
-        300,
-        468,
-        2300,
-        1294
-      ]
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 606,
-      "seconds": 0.4,
-      "crop": [
-        360,
-        730,
-        2400,
-        1350
-      ],
-      "narration_anchor": "A pending receipt means"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 594.2,
-      "seconds": 0.4,
-      "crop": [
-        300,
-        674,
-        2500,
-        1406
-      ],
-      "narration_anchor": "If the revision changed"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 606.2,
-      "seconds": 0.4,
-      "crop": [
-        280,
-        528,
-        2760,
-        1552
-      ],
-      "narration_anchor": "The orchestrator polls"
-    },
-    {
-      "source": "../production-batch/assets/windows-15b-durable.mp4",
-      "start": 621,
-      "seconds": 0.4,
-      "crop": [
-        300,
-        328,
-        2300,
-        1294
-      ],
-      "narration_anchor": "Recovery Tools allows"
-    }
-  ],
-  "lab15-07": [
-    {
-      "source": "assets/exercise.png",
-      "seconds": 5
-    },
-    {
-      "source": "assets/questions.png",
-      "seconds": 5,
-      "narration_anchor": "Then investigate three questions"
-    }
-  ]
+ "lab15-01": [
+  {
+   "source": "assets/title.png",
+   "seconds": 5
+  },
+  {
+   "source": "assets/card-durability.png",
+   "seconds": 1,
+   "narration_anchor": "What makes an agent durable"
+  },
+  {
+   "source": "assets/learn-workflow-checkpoints-view.png",
+   "seconds": 1,
+   "narration_anchor": "Microsoft Learn says a checkpoint"
+  },
+  {
+   "source": "assets/card-durability.png",
+   "seconds": 1,
+   "narration_anchor": "A Foundry hosted agent can opt in"
+  }
+ ],
+ "lab15-02": [
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 68.0,
+   "seconds": 3.0
+  },
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 70.7,
+   "seconds": 2.6,
+   "narration_anchor": "expand the durable Walkthrough"
+  },
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 75.2,
+   "seconds": 3.0,
+   "narration_anchor": "Ask the durable agent"
+  },
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 93.9,
+   "seconds": 3.6,
+   "narration_anchor": "The model reads the Hub"
+  },
+  {
+   "source": "assets/z3-review-reply.png",
+   "seconds": 1,
+   "narration_anchor": "Acceptance is not repair"
+  },
+  {
+   "source": "assets/z3-review-status.png",
+   "seconds": 1,
+   "narration_anchor": "Now inspect the actual pending review"
+  },
+  {
+   "source": "assets/z3-review-card.png",
+   "seconds": 1,
+   "narration_anchor": "The review records revision three"
+  },
+  {
+   "source": "assets/z3-lamp-on.png",
+   "seconds": 1,
+   "narration_anchor": "The lamp is still on"
+  },
+  {
+   "source": "assets/z3-review-card.png",
+   "seconds": 1,
+   "narration_anchor": "An operation identifier alone"
+  }
+ ],
+ "lab15-03": [
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 114.2,
+   "seconds": 6.0
+  },
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 138.9,
+   "seconds": 3.0,
+   "narration_anchor": "The control confirms forced termination"
+  },
+  {
+   "source": "assets/z3-crash-after.png",
+   "seconds": 1,
+   "narration_anchor": "then starts a new owned process"
+  },
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 149.6,
+   "seconds": 3.0,
+   "narration_anchor": "Return to Command Center"
+  },
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 154.3,
+   "seconds": 3.0,
+   "narration_anchor": "Continue the same conversation"
+  },
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 166.9,
+   "seconds": 3.4,
+   "narration_anchor": "The agent uses its remembered operation"
+  },
+  {
+   "source": "assets/z3-continue-status.png",
+   "seconds": 1,
+   "narration_anchor": "The reply says"
+  },
+  {
+   "source": "assets/z3-continue-unchanged.png",
+   "seconds": 1,
+   "narration_anchor": "The controller confirms"
+  }
+ ],
+ "lab15-04": [
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 181.6,
+   "seconds": 3.0
+  },
+  {
+   "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+   "start": 184.6,
+   "seconds": 4.0,
+   "narration_anchor": "Watch the map change"
+  },
+  {
+   "source": "assets/z3-timeline.png",
+   "seconds": 1,
+   "narration_anchor": "The timeline first records"
+  },
+  {
+   "source": "assets/z3-outcome.png",
+   "seconds": 1,
+   "narration_anchor": "Command executed is yes"
+  },
+  {
+   "source": "assets/z3-hub-evidence.png",
+   "seconds": 1,
+   "narration_anchor": "The timestamped Hub evidence"
+  },
+  {
+   "source": "assets/card3-hub-json.png",
+   "seconds": 1,
+   "narration_anchor": "Open the Energy Hub endpoint"
+  }
+ ],
+ "lab15-05": [
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 545,
+   "seconds": 0.4,
+   "crop": [
+    170,
+    584,
+    2200,
+    1238
+   ]
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 560,
+   "seconds": 0.4,
+   "crop": [
+    500,
+    554,
+    2220,
+    1249
+   ],
+   "narration_anchor": "Its tool surface contains"
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 576,
+   "seconds": 0.4,
+   "crop": [
+    360,
+    192,
+    2760,
+    1552
+   ],
+   "narration_anchor": "In Recovery Orchestration"
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 576.2,
+   "seconds": 0.4,
+   "crop": [
+    360,
+    664,
+    2400,
+    1350
+   ],
+   "narration_anchor": "The review uses orchestration time"
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 585,
+   "seconds": 0.4,
+   "crop": [
+    360,
+    568,
+    2680,
+    1508
+   ],
+   "narration_anchor": "On approval"
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 594,
+   "seconds": 0.4,
+   "crop": [
+    300,
+    192,
+    2500,
+    1406
+   ],
+   "narration_anchor": "The activity checks the signed review"
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 585.2,
+   "seconds": 0.4,
+   "crop": [
+    300,
+    192,
+    2500,
+    1406
+   ],
+   "narration_anchor": "Replayable orchestration code"
+  }
+ ],
+ "lab15-06": [
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 594,
+   "seconds": 0.4,
+   "crop": [
+    300,
+    468,
+    2300,
+    1294
+   ]
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 606,
+   "seconds": 0.4,
+   "crop": [
+    360,
+    730,
+    2400,
+    1350
+   ],
+   "narration_anchor": "A pending receipt means"
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 594.2,
+   "seconds": 0.4,
+   "crop": [
+    300,
+    674,
+    2500,
+    1406
+   ],
+   "narration_anchor": "If the revision changed"
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 606.2,
+   "seconds": 0.4,
+   "crop": [
+    280,
+    528,
+    2760,
+    1552
+   ],
+   "narration_anchor": "The orchestrator polls"
+  },
+  {
+   "source": "../production-batch/assets/windows-15b-durable.mp4",
+   "start": 621,
+   "seconds": 0.4,
+   "crop": [
+    300,
+    328,
+    2300,
+    1294
+   ],
+   "narration_anchor": "Recovery Tools allows"
+  }
+ ],
+ "lab15-07": [
+  {
+   "source": "assets/exercise.png",
+   "seconds": 5
+  },
+  {
+   "source": "assets/questions.png",
+   "seconds": 5,
+   "narration_anchor": "Then investigate three questions"
+  }
+ ]
 }

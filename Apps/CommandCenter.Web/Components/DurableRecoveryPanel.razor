@@ -10,7 +10,7 @@
         <p class="agent-footnote">A repair must survive a worker interruption while a supervisor considers it. The conversation and pending business process are persisted separately.</p>
         <details class="durable-walkthrough"><summary>Walkthrough</summary>
             <ol class="walkthrough-steps">
-                <li>Prepare foundation in Demo Director. <span class="walkthrough-expect">L-417 has a forgotten override; the worker and scheduler are ready.</span></li>
+                <li>In Demo Director, choose beat 15 and confirm it. <span class="walkthrough-expect">L-417 has a forgotten override; the worker and scheduler are ready.</span></li>
                 <li>Ask for recovery here. <span class="walkthrough-expect">The agent reads the Hub and starts an operation. Wait for AwaitingApproval.</span></li>
                 <li>Crash/restart the worker in Demo Director. <span class="walkthrough-expect">This page retains the session and pending review.</span></li>
                 <li>Continue the same conversation here. <span class="walkthrough-expect">The prompt contains no process ID; the original approval and deadline must survive.</span></li>
@@ -123,7 +123,7 @@
                 }
                 catch (Exception exception) when (!_stop.IsCancellationRequested)
                 {
-                    await InvokeAsync(() => { _error = $"Recovery status unavailable. Prepare foundation in Demo Director. {exception.Message}"; StateHasChanged(); });
+                    await InvokeAsync(() => { _error = $"Recovery status unavailable. Choose and confirm beat 15 in Demo Director. {exception.Message}"; StateHasChanged(); });
                 }
             } while (await timer.WaitForNextTickAsync(_stop.Token));
         }

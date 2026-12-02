@@ -1,5 +1,6 @@
 [
-  ["\\bLab fifteen\\b", "Lab 15"],
-  ["\\bLabs three, eight and ten\\b", "Labs 03, 08 and 10"],
-  ["\\bS D K\\b", "SDK"]
+ ["\\bLab fifteen\\b", "Lab 15"],
+ ["\\bLabs three, eight and ten\\b", "Labs 03, 08 and 10"],
+ ["\\bS D K\\b", "SDK"],
+ ["\\bAs-AI-Agent\\b", "AsAIAgent"]
 ]

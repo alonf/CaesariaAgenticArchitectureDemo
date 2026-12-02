@@ -40,7 +40,7 @@ New synthetic review narration over explicitly retrospective course excerpts. No
 
 ## 07 — Make progress and failure observable
 
-**Picture:** Earlier durable pending review, worker controls, then approval/Hub proof. Each cut follows a narration anchor; do not suggest scheduler failure was tested.
+**Picture:** Lab 15 (take of 2 Dec 2026): the pending review, the worker restarted, the original review unchanged after continuation, the outcome and the independent Hub read. Each cut follows a narration anchor; do not suggest scheduler failure was tested.
 
 **Narration:** Operating an agentic system means knowing which work has really completed. The durable lesson made that distinction visible. We first inspected an actual pending approval. We interrupted only the local Functions worker, while the scheduler and city services remained available. After continuation, the original review still governed the decision. Approval was followed by a terminal result and an independent Hub check. This demonstrated that particular recovery boundary, not universal exactly-once execution. Remembering a conversation and resuming a business operation are separate requirements. Choose the hosting and persistence model from those requirements, and make pending, failed, completed and unknown outcomes distinguishable to the operator.
 

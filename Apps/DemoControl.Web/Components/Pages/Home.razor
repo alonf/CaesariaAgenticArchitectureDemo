@@ -100,6 +100,31 @@
             }
         </section>
     }
+    else if (_pendingRecovery)
+    {
+        @* Beat 15 is not a stage of the main agent - it runs on its own Functions worker - but it is
+           prepared like every other beat: previewed, then confirmed. *@
+        <section id="prepare-beat" class="panel prepare-preview" aria-labelledby="prepare-beat-title">
+            <div class="panel-heading">
+                <h2 id="prepare-beat-title">Prepare: Durable recovery</h2>
+                <span class="stamp">@(Recovery.State.Busy ? "in progress" : $"{RecoveryPlannedActions.Count} change(s)")</span>
+            </div>
+            <p class="prepare-status" role="status">@(Recovery.State.Busy ? "Preparing..." : "Awaiting confirmation")</p>
+            <div class="prepare-details">
+                <ol class="planned-actions">
+                    @foreach (var action in RecoveryPlannedActions)
+                    {
+                        <li>@action</li>
+                    }
+                </ol>
+                <p class="switchboard-note">Arranged by you, not the director: one-time Functions setup (docs/runbooks/durable-recovery.md) · Docker Desktop running · Functions project built · Azure model sign-in valid</p>
+            </div>
+            <div class="stage-switch-actions">
+                <button class="button primary" @onclick="ConfirmRecoveryAsync" disabled="@(Recovery.State.Busy || !Recovery.Enabled)">@(Recovery.State.Busy ? "Preparing..." : "Confirm Durable recovery")</button>
+                <button class="button secondary" @onclick="CancelPrepare" disabled="@Recovery.State.Busy">Cancel</button>
+            </div>
+        </section>
+    }
 
 
     @* The scenarios lead: a presenter applies one every beat, and it must not sit below the
@@ -123,7 +148,13 @@
                     <p>@scenario.Description</p>
                     @if (scenario.Id == ScenarioId.ForgottenOverride)
                     {
-                        <a class="beat-chip" href="#durable-recovery" @onclick="ShowRecovery">Durable recovery · approval survives a restart</a>
+                        <button type="button" class="beat-chip @(RecoveryActive ? "current" : string.Empty) @(_pendingRecovery ? "pending" : string.Empty)" aria-expanded="@_pendingRecovery" aria-controls="prepare-beat" @onclick="BeginRecoveryPrepare" disabled="@RecoveryChipDisabled">
+                            Durable recovery · approval survives a restart
+                            @if (_pendingRecovery)
+                            {
+                                <span class="beat-pending-status">@(Recovery.State.Busy ? "Preparing..." : "Awaiting confirmation")</span>
+                            }
+                        </button>
                     }
                     @{
                         var beats = BeatsFor(scenario.Id);
@@ -165,7 +196,7 @@
 
     <section class="panel switchboard-panel now-playing">
         <div class="panel-heading">
-            <h2>Now playing@(_stageCatalog is null ? string.Empty : $": {_stageCatalog.CurrentStage.Name}")</h2>
+            <h2>Now playing@(NowPlayingName)</h2>
             <span class="stamp">@(_stageCatalog is null ? "Loading..." : _stageCatalog.CurrentStage.AppliedAt.ToLocalTime().ToString("HH:mm:ss"))</span>
         </div>
         @if (_stageCatalog is null)
@@ -260,9 +291,20 @@
                         }
                     </button>
                 }
-                <a class="stepper-step" href="#durable-recovery" @onclick="ShowRecovery">
-                    <span class="stepper-index">15</span><span class="stepper-name">Durable recovery</span>
-                </a>
+                <button type="button"
+                        class="stepper-step @(RecoveryActive ? "current" : string.Empty) @(_pendingRecovery ? "pending" : string.Empty)"
+                        title="MAF durable session + durable approval and repair process"
+                        aria-expanded="@_pendingRecovery"
+                        aria-controls="prepare-beat"
+                        @onclick="BeginRecoveryPrepare"
+                        disabled="@RecoveryChipDisabled">
+                    <span class="stepper-index">15</span>
+                    <span class="stepper-name">Durable recovery</span>
+                    @if (_pendingRecovery)
+                    {
+                        <span class="beat-pending-status">@(Recovery.State.Busy ? "Preparing..." : "Awaiting confirmation")</span>
+                    }
+                </button>
             </div>
             <p class="switchboard-note">Choosing a beat prepares it: the scenario it starts from, the stage, and the switches it starts with. The flip a beat performs on stage is left to you. Reset to Normal Operation keeps the stage.</p>
             @if (Recovery.State.BlocksCityChanges)
@@ -769,7 +811,78 @@
 
 @code {
     private bool _showRecovery;
-    private void ShowRecovery() => _showRecovery = true;
+    private bool _pendingRecovery;
+
+    // Beat 15 is being played from confirmation until its repair reaches an outcome. A finished
+    // rehearsal retained from an earlier run does not light the chip.
+    private bool RecoveryActive => Recovery.State.Prepared || (Recovery.State.SessionId is not null && !Recovery.State.Terminal);
+
+    // Beat 15 runs on the Workflow stage (or later), so Now playing names both.
+    private string NowPlayingName
+    {
+        get
+        {
+            if (_stageCatalog is null)
+            {
+                return string.Empty;
+            }
+
+            return RecoveryActive
+                ? $": Durable recovery (stage {_stageCatalog.CurrentStage.Name})"
+                : $": {_stageCatalog.CurrentStage.Name}";
+        }
+    }
+
+    private bool RecoveryChipDisabled => _prepareBusy || Recovery.State.Busy || !Recovery.Enabled || Recovery.State.BlocksCityChanges;
+
+    // What confirming beat 15 will do, read from the current demo so the preview is not a fixed text.
+    private IReadOnlyList<string> RecoveryPlannedActions
+    {
+        get
+        {
+            var actions = new List<string>
+            {
+                Recovery.WorkerProcessId is null
+                    ? "Start the scheduler and storage emulators and the local Functions worker."
+                    : "Check the scheduler, the storage emulator and the running Functions worker.",
+            };
+            if (_stageCatalog is { } catalog && catalog.CurrentStage.Id < DemoStage.Workflow)
+            {
+                actions.Add("Set the stage to Workflow: durable recovery needs Workflow or later.");
+            }
+
+            actions.Add("Apply scenario: Lights On Reported by a Client.");
+            return actions;
+        }
+    }
+
+    private void BeginRecoveryPrepare()
+    {
+        if (RecoveryBlocksChange() || RecoveryChipDisabled)
+        {
+            return;
+        }
+
+        _pendingRequest++;
+        _pendingTarget = null;
+        _pendingPrepare = null;
+        _showRecovery = true;
+        if (_rehearsal)
+        {
+            _ = ConfirmRecoveryAsync();
+            return;
+        }
+
+        _pendingRecovery = true;
+    }
+
+    private async Task ConfirmRecoveryAsync()
+    {
+        _showRecovery = true;
+        await Recovery.PrepareAsync();
+        _pendingRecovery = false;
+        await RefreshAsync();
+    }
     private bool RecoveryBlocksChange()
     {
         if (!Recovery.State.BlocksCityChanges) { return false; }
@@ -927,6 +1040,7 @@
         }
 
         var request = ++_pendingRequest;
+        _pendingRecovery = false;
         _pendingTarget = stage;
         _pendingPrepare = null;
 
@@ -973,6 +1087,7 @@
         _pendingRequest++;
         _pendingTarget = null;
         _pendingPrepare = null;
+        _pendingRecovery = false;
     }
 
     private async Task PrepareCoreAsync(DemoStage stage)
@@ -1122,6 +1237,11 @@
 
     private string StepperClass(DemoStage stage)
     {
+        if (_stageCatalog is not null && RecoveryActive)
+        {
+            return stage <= _stageCatalog.CurrentStage.Id ? "done" : string.Empty;
+        }
+
         if (_stageCatalog is null || stage == _stageCatalog.CurrentStage.Id)
         {
             return "current";

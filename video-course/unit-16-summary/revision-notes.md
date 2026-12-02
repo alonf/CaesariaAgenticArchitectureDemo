@@ -98,3 +98,5 @@ Both excerpts carry the highlight that is baked into the Lab 09 export at that m
 Labs 16 and 17 were removed, so this chapter is now Lab 16 (`unit-16-summary`, scene ids `lab16-*`). Scene 08 no longer mentions Routines or Insights and uses the rebuilt Lab 14: the ASSERT table (5 s from `lab14-04`) and the Foundry rubric card (8 s from `lab14-foundry-portal`, at "In Foundry, a rubric"). The hand-tuned `lab16-03` marker rect `[700,727,1050,88]` is now in `prepare-summary.py`, so a re-run keeps it.
 
 Re-rendered 1 Dec 2026 evening: export 9:36. Scene 08 shows two still frames from the frozen Lab 14 export (the ASSERT table and the 0.66 rubric card, `frozen_still` in `prepare-summary.py`) instead of short clips, so no "Paused for explanation" label overlaps the card caption. Media validation passes; transcript ratio 1.00.
+
+Updated 2 Dec 2026: scene 07 (durable recovery) now uses five stills from the re-recorded Lab 15 (frozen copy in `.build/lab15-v3-20261202/`): the pending review, the worker restarted, the original review unchanged, the outcome, and the Energy Hub JSON at "an independent Hub check". Narration unchanged.

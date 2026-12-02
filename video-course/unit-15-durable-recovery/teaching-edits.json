@@ -5,7 +5,7 @@
    "id": "lab15-durable-task",
    "title": "Why this lab uses Durable Task",
    "actions": "The durability table with the Durable Task options marked, the Microsoft Learn hosting-model table (Azure Functions or bring your own compute), then the real Functions Program.cs and RecoveryOrchestration.cs stills and the walkthrough panel.",
-   "narration": "This lab uses the two options marked in gold: a durable entity for the conversation, and a Durable Task orchestration for the process. A pending repair needs four things. An approval that can wait: five minutes in this run, hours or days in general. An external event that carries the supervisor's decision. A durable timer for the deadline. And replay: a new worker rebuilds the orchestration's progress from its recorded history. Foundry's resilient execution is different: it restarts your handler from the beginning, without deterministic replay or durable timers. So the agent here is an Agent Framework durable agent, run by the Durable Task runtime. Its host is Azure Functions, running locally. That is a hosting choice, not the source of durability. Functions supplies the ingress: here, H T T P triggers that we wrote, with the generated agent endpoints turned off. Lab thirteen compares what each host lets in. Microsoft Learn lists the other choice: bring your own compute. Through the Durable Task S D K, the same durable agent can run in a plain worker process, a container or Kubernetes. In our Functions program, As AI Agent builds an ordinary Agent Framework agent, and Configure Durable Agents, a few lines above, makes it durable. Conversation history lives in a durable entity, while a separate repair orchestration persists its execution history, approval event and deadline. In this run, both live in the Durable Task Scheduler's local emulator. Our outcome is to restart the worker, continue the same conversation, approve the original review, and prove the repair at the Hub. Lab nine made its workflow durable with checkpoints; this lab uses a different mechanism.",
+   "narration": "This lab uses the two options marked in gold: a durable entity for the conversation, and a Durable Task orchestration for the process. A pending repair needs four things. An approval that can wait: five minutes in this run, hours or days in general. An external event that carries the supervisor's decision. A durable timer for the deadline. And replay: a new worker rebuilds the orchestration's progress from its recorded history. Foundry's resilient execution is different: it restarts your handler from the beginning, without deterministic replay or durable timers. So the agent here is an Agent Framework durable agent, run by the Durable Task runtime. Its host is Azure Functions, running locally. That is a hosting choice, not the source of durability. Functions supplies the ingress: here, H T T P triggers that we wrote, with the generated agent endpoints turned off. Lab thirteen compares what each host lets in. The Microsoft Learn page lists the other choice: bring your own compute. Through the Durable Task S D K, the same durable agent can run in a plain worker process, a container or Kubernetes. In our Functions program, As-AI-Agent builds an ordinary Agent Framework agent, and Configure Durable Agents, a few lines above, makes it durable. Conversation history lives in a durable entity, while a separate repair orchestration persists its execution history, approval event and deadline. In this run, both live in the Durable Task Scheduler's local emulator. Our outcome is to restart the worker, continue the same conversation, approve the original review, and prove the repair at the Hub. Lab nine made its workflow durable with checkpoints; this lab uses a different mechanism.",
    "shots": [
     {
      "source": "assets/card-durability.png",
@@ -14,7 +14,7 @@
     {
      "source": "assets/learn-durable-extension-view.png",
      "seconds": 1,
-     "narration_anchor": "Microsoft Learn lists the other choice"
+     "narration_anchor": "The Microsoft Learn page lists"
     },
     {
      "source": "../production-batch/assets/windows-15b-durable.mp4",
@@ -53,15 +53,8 @@
      "narration_anchor": "approval event and deadline"
     },
     {
-     "source": "../production-batch/assets/windows-15b-durable.mp4",
-     "start": 313,
-     "seconds": 0.4,
-     "crop": [
-      2540,
-      620,
-      1280,
-      720
-     ],
+     "source": "assets/z3-cc-walkthrough.png",
+     "seconds": 1,
      "narration_anchor": "Our outcome is to restart"
     },
     {
@@ -74,32 +67,45 @@
   {
    "before": "lab15-02",
    "id": "lab15-clarity-foundation",
-   "title": "Locate beat fifteen and its preparation control",
-   "actions": "Actual source footage; deliberate close-up and editorial emphasis. Holds are labeled.",
-   "narration": "Find section fifteen in Director: Durable recovery, foundation and worker controls. Read Before the first step. Prepare foundation starts the local prerequisites and recreates the daylight anomaly. It does not ask the agent to act. Watch the preparation status change after the click. Once ready, Open Command Center demo takes us to the operator interface. That is where we start the conversation and inspect the approval. We return to Director only for the worker interruption.",
+   "title": "Choose beat fifteen and confirm",
+   "actions": "Director: chip 15 opens \"Prepare: Durable recovery\" with three planned changes and what you arranged; Confirm; chip 15 lit, Now playing \"Durable recovery (stage Workflow)\", the panel reports the foundation ready (take v3, 2 Dec 2026).",
+   "narration": "In Demo Director, choose beat fifteen, Durable recovery, the same way as every other beat. The director shows what it will change, and waits: start the scheduler and storage emulators and the local Functions worker, set the stage to Workflow, and apply the daylight scenario. It does not ask the agent to act. Below that is what you arranged once: the Functions setup from the runbook. Confirm. Chip fifteen is now lit, and Now playing reads Durable recovery, on the Workflow stage. The panel reports that the foundation is ready. We start the conversation in Command Center, and return to Director only for the worker interruption.",
    "shots": [
     {
-     "source": "../production-batch/assets/windows-15b-durable.mp4",
-     "start": 258,
-     "seconds": 1,
-     "hold": 15,
-     "crop": [
-      600,
-      674,
-      2640,
-      1485
-     ]
+     "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+     "start": 3.6,
+     "seconds": 6.4
     },
     {
-     "source": "../production-batch/assets/windows-15b-durable.mp4",
-     "start": 265,
-     "seconds": 12,
-     "crop": [
-      600,
-      674,
-      2640,
-      1485
-     ]
+     "source": "assets/z3-dialog.png",
+     "seconds": 1,
+     "narration_anchor": "The director shows what it will change"
+    },
+    {
+     "source": "assets/z3-dialog-arranged.png",
+     "seconds": 1,
+     "narration_anchor": "Below that is what you arranged"
+    },
+    {
+     "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+     "start": 25.6,
+     "seconds": 2.5,
+     "narration_anchor": "Confirm."
+    },
+    {
+     "source": "assets/z3-chip-lit.png",
+     "seconds": 1,
+     "narration_anchor": "Chip fifteen is now lit"
+    },
+    {
+     "source": "assets/z3-now-playing.png",
+     "seconds": 1,
+     "narration_anchor": "Now playing reads"
+    },
+    {
+     "source": "assets/z3-panel-ready.png",
+     "seconds": 1,
+     "narration_anchor": "The panel reports"
     }
    ]
   }
@@ -112,100 +118,98 @@
  "shots": {
   "lab15-02": [
    {
-    "source": "../production-batch/assets/windows-15b-durable.mp4",
-    "start": 310.3,
-    "seconds": 3,
-    "crop": [
-     1340,
-     152,
-     2500,
-     1406
-    ]
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 68.0,
+    "seconds": 3.0
    },
    {
-    "source": "../production-batch/assets/windows-15b-durable.mp4",
-    "start": 317,
-    "seconds": 4,
-    "crop": [
-     1340,
-     152,
-     2500,
-     1406
-    ],
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 70.7,
+    "seconds": 2.6,
+    "narration_anchor": "expand the durable Walkthrough"
+   },
+   {
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 75.2,
+    "seconds": 3.0,
     "narration_anchor": "Ask the durable agent"
    },
    {
-    "source": "../production-batch/assets/windows-15b-durable.mp4",
-    "start": 357,
-    "seconds": 2,
-    "crop": [
-     1920,
-     280,
-     1920,
-     1080
-    ],
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 93.9,
+    "seconds": 3.6,
     "narration_anchor": "The model reads the Hub"
    },
    {
-    "source": "../production-batch/assets/windows-15b-durable.mp4",
-    "start": 365,
+    "source": "assets/z3-review-reply.png",
     "seconds": 1,
-    "crop": [
-     2112,
-     1108,
-     1728,
-     972
-    ],
+    "narration_anchor": "Acceptance is not repair"
+   },
+   {
+    "source": "assets/z3-review-status.png",
+    "seconds": 1,
     "narration_anchor": "Now inspect the actual pending review"
+   },
+   {
+    "source": "assets/z3-review-card.png",
+    "seconds": 1,
+    "narration_anchor": "The review records revision three"
+   },
+   {
+    "source": "assets/z3-lamp-on.png",
+    "seconds": 1,
+    "narration_anchor": "The lamp is still on"
+   },
+   {
+    "source": "assets/z3-review-card.png",
+    "seconds": 1,
+    "narration_anchor": "An operation identifier alone"
    }
   ],
   "lab15-03": [
    {
-    "source": "../production-batch/assets/windows-15b-durable.mp4",
-    "start": 384,
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 114.2,
+    "seconds": 6.0
+   },
+   {
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 138.9,
+    "seconds": 3.0,
+    "narration_anchor": "The control confirms forced termination"
+   },
+   {
+    "source": "assets/z3-crash-after.png",
     "seconds": 1,
-    "hold": 1,
-    "crop": [
-     600,
-     660,
-     2640,
-     1485
-    ]
+    "narration_anchor": "then starts a new owned process"
    },
    {
-    "source": "../production-batch/assets/windows-15b-durable.mp4",
-    "start": 391,
-    "seconds": 9,
-    "crop": [
-     600,
-     660,
-     2640,
-     1485
-    ]
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 149.6,
+    "seconds": 3.0,
+    "narration_anchor": "Return to Command Center"
    },
    {
-    "source": "../production-batch/assets/windows-15b-durable.mp4",
-    "start": 419,
-    "seconds": 8,
-    "narration_anchor": "Return to Command Center",
-    "focus": [
-     1056,
-     300,
-     864,
-     486
-    ]
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 154.3,
+    "seconds": 3.0,
+    "narration_anchor": "Continue the same conversation"
    },
    {
-    "source": "../production-batch/assets/windows-15b-durable.mp4",
-    "start": 436,
-    "seconds": 8,
-    "narration_anchor": "The reply says",
-    "focus": [
-     1056,
-     486,
-     864,
-     486
-    ]
+    "source": "../production-batch/assets/windows-15-durable-v3.mp4",
+    "start": 166.9,
+    "seconds": 3.4,
+    "narration_anchor": "The agent uses its remembered operation"
+   },
+   {
+    "source": "assets/z3-continue-status.png",
+    "seconds": 1,
+    "narration_anchor": "The reply says"
+   },
+   {
+    "source": "assets/z3-continue-unchanged.png",
+    "seconds": 1,
+    "narration_anchor": "The controller confirms"
    }
   ]
  },
@@ -308,48 +312,6 @@
      297
     ],
     "seconds": 5.24
-   }
-  ],
-  "lab15-02": [
-   {
-    "phrase": "agent",
-    "rect": [
-     1389,
-     986,
-     473,
-     70
-    ],
-    "seconds": 1.91
-   },
-   {
-    "phrase": "and starts a supervised operation",
-    "rect": [
-     1244,
-     610,
-     612,
-     64
-    ],
-    "seconds": 1.9
-   },
-   {
-    "phrase": "Acceptance is not repair",
-    "rect": [
-     1244,
-     874,
-     612,
-     196
-    ],
-    "seconds": 1.79
-   },
-   {
-    "phrase": "The review records revision three",
-    "rect": [
-     1170,
-     223,
-     679,
-     110
-    ],
-    "seconds": 3.22
    }
   ],
   "lab15-05": [
@@ -526,48 +488,6 @@
     "seconds": 1.98
    }
   ],
-  "lab15-04": [
-   {
-    "phrase": "approve the original review",
-    "rect": [
-     1181,
-     736,
-     312,
-     79
-    ],
-    "seconds": 0.9
-   },
-   {
-    "phrase": "reported on is false",
-    "rect": [
-     30,
-     117,
-     440,
-     44
-    ],
-    "seconds": 1.8
-   },
-   {
-    "phrase": "manual override is false",
-    "rect": [
-     30,
-     273,
-     470,
-     44
-    ],
-    "seconds": 1.8
-   },
-   {
-    "phrase": "and the succeeded receipt",
-    "rect": [
-     60,
-     591,
-     1420,
-     83
-    ],
-    "seconds": 4.5
-   }
-  ],
   "lab15-durable-task": [
    {
     "phrase": "the two options marked in gold",
@@ -599,7 +519,7 @@
      1444,
      78
     ],
-    "seconds": 16.89,
+    "seconds": 17.11,
     "until": "Foundry's resilient execution is different"
    },
    {
@@ -610,7 +530,7 @@
      1444,
      117
     ],
-    "seconds": 8.05,
+    "seconds": 8.17,
     "until": "So the agent here"
    },
    {
@@ -621,18 +541,18 @@
      855,
      51
     ],
-    "seconds": 23.5,
-    "until": "Microsoft Learn lists the other choice"
+    "seconds": 23.67,
+    "until": "The Microsoft Learn page lists"
    },
    {
-    "phrase": "Microsoft Learn lists the other choice",
+    "phrase": "The Microsoft Learn page lists",
     "rect": [
      195,
      256,
      1510,
      544
     ],
-    "seconds": 4.41,
+    "seconds": 4.17,
     "until": "Through the Durable Task S D K"
    },
    {
@@ -654,7 +574,7 @@
      1590,
      52
     ],
-    "seconds": 7.67,
+    "seconds": 7.78,
     "until": "Conversation history lives"
    },
    {
@@ -665,7 +585,7 @@
      1364,
      92
     ],
-    "seconds": 2.49,
+    "seconds": 2.29,
     "until": "while a separate repair"
    },
    {
@@ -676,7 +596,7 @@
      1702,
      49
     ],
-    "seconds": 3.05,
+    "seconds": 2.97,
     "until": "approval event and deadline"
    },
    {
@@ -687,7 +607,7 @@
      1788,
      166
     ],
-    "seconds": 6.49,
+    "seconds": 6.09,
     "until": "Our outcome is to restart"
    },
    {

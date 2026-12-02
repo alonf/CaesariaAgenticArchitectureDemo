@@ -182,8 +182,7 @@ distinction too: requesting the right operation does not guarantee that it succe
 another repair, reset once more on camera. No hidden reset between lessons.
 
 **Narration:** Recover through a known fixture. Reapply Lights On Reported by a Client. Check
-that the controller is healthy and the original on-in-daylight condition is back. This reset
-is a lab operation; it is not our advice for repairing real infrastructure. It makes the
+that the controller is healthy and the original on-in-daylight condition is back. This reset is a lab operation, not advice for repairing real infrastructure. It makes the
 exercise repeatable and keeps the next lesson's starting point honest.
 
 If a request appears stuck, check service health and whether a debugger is paused before

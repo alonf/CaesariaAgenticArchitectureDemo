@@ -23,7 +23,9 @@ def excerpt(number, scene_id, offset, seconds, anchor=None, focus=None):
     # that export instead of the older one.
     # Lab 14 was rebuilt on 1 December 2026 (ASSERT and Foundry evaluation, no failed runs on
     # screen), so its excerpts come from a frozen copy of that export.
-    frozen = ROOT / {9: '.build/lab09-v3-20261129', 14: '.build/lab14-v2-20261201'}.get(number, '.build/pre-fix-backup-20261127')
+    # Lab 15 was re-recorded on 2 December 2026 after beat 15 became a real Director beat (previewed and confirmed).
+    frozen = ROOT / {9: '.build/lab09-v3-20261129', 14: '.build/lab14-v2-20261201',
+                     15: '.build/lab15-v3-20261202'}.get(number, '.build/pre-fix-backup-20261127')
     unit = frozen / 'unit-00-agentic-csharp' if number == 0 else next(frozen.glob(f'unit-{number:02}-*'))
     scene = next(s for s in json.loads((unit / 'output/timeline.json').read_text(encoding='utf-8')) if s['id'] == scene_id)
     assert offset + seconds <= scene['end'] - scene['start'], scene_id
@@ -121,11 +123,14 @@ add('Collaborate only when a boundary earns its place',
     + builds('boundaries', ['Another agent introduces', 'Keep discovery', 'A protocol connection'], 'These examples teach'))
 
 add('Make progress and failure observable',
-    'Earlier durable pending review, worker controls, then approval/Hub proof. Each cut follows a narration anchor; do not suggest scheduler failure was tested.',
+    'Lab 15 (take of 2 Dec 2026): the pending review, the worker restarted, the original review unchanged after continuation, the outcome and the independent Hub read. Each cut follows a narration anchor; do not suggest scheduler failure was tested.',
     'Operating an agentic system means knowing which work has really completed. The durable lesson made that distinction visible. We first inspected an actual pending approval. We interrupted only the local Functions worker, while the scheduler and city services remained available. After continuation, the original review still governed the decision. Approval was followed by a terminal result and an independent Hub check. This demonstrated that particular recovery boundary, not universal exactly-once execution. Remembering a conversation and resuming a business operation are separate requirements. Choose the hosting and persistence model from those requirements, and make pending, failed, completed and unknown outcomes distinguishable to the operator.',
-    [excerpt(15,'lab15-02',16,6), excerpt(15,'lab15-03',2,5,anchor='We interrupted only',focus=[0,360,1280,720]),
-     excerpt(15,'lab15-03',25,3,anchor='After continuation',focus=[0,200,1280,720]),
-     excerpt(15,'lab15-04',24,8,anchor='Approval was followed'), still('operations',anchor='Remembering a conversation')])
+    [frozen_still(15, 'lab15-02', 19.6, 'lab15-review'),
+     frozen_still(15, 'lab15-03', 8.6, 'lab15-restarted', anchor='We interrupted only'),
+     frozen_still(15, 'lab15-03', 27.0, 'lab15-unchanged', anchor='After continuation'),
+     frozen_still(15, 'lab15-04', 12.0, 'lab15-outcome', anchor='Approval was followed'),
+     frozen_still(15, 'lab15-04', 22.0, 'lab15-hub', anchor='an independent Hub check'),
+     still('operations', anchor='Remembering a conversation')])
 
 add('Measure before you expand',
     'The Lab 14 ASSERT report with its pass and fail rows, then the Foundry rubric card that explains a score, then the engineering feedback loop.',
