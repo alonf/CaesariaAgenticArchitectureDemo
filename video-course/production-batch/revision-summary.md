@@ -35,6 +35,30 @@ An every-frame sweep of the 19 finished files (129,477 frames decoded, 3,469 dis
 
 Limits: a change smaller than roughly 160 pixels between otherwise identical frames would not be caught; small text was read at full resolution on a representative frame of each screen, not on every near-duplicate; audio, metadata and subtitle text were not part of this sweep.
 
+## Final privacy sweep — 2 December 2026 (the 17 release cuts)
+
+**Method:**
+- Every frame of the 17 final files was decoded: 150,582 frames.
+- A frame was kept when the whole picture changed (mean difference ≥ 1.6), or when any 30×30 block of a 480×270 thumbnail changed (≥ 8). The block rule catches small local changes such as a typed URL or a dropdown.
+- That gave 3,129 distinct frames on 269 contact sheets. Four reviewers viewed every sheet and opened about 120 frames at full size.
+- The tooling is in `.build/sweep-20261202/`, which is local only.
+
+**Result: no Blocker.**
+- Every mask covers its area completely, with nothing at its edges and no frames where it is missing:
+  - the Foundry endpoints and Entra IDs (Unit 00);
+  - the Foundry Toolkit endpoint and the terminal prompts (Lab 01);
+  - the OneDrive link, subscription and project (Lab 13);
+  - the Mac prompts (Lab 16).
+- The one account avatar (Lab 14, Mac VS Code, 6:28–7:22) is the author's own photo.
+
+**Minor, cosmetic:**
+- A 0.1–0.3 s flash of the browser tab strip at the Command Center zoom in Labs 05, 06 and 07. It shows only the demo's own tabs and a localhost URL, and the profile corner is masked.
+- The fixed top-right mask clips "Systems operational" (known).
+- A leftover grey box at the left edge in Lab 01 at 2:13.
+
+**For the author:**
+- The About Me slide (Unit 00, 2:38–2:59) has a QR code that decodes to the text "Generate a qr code for:" followed by a Leanpub coupon link meant for a user group.
+
 ## Done for every lesson
 
 - **Voice:** Azure Speech in Foundry, `en-US-Andrew:DragonHDLatestNeural`, through a separate Azure Speech resource in East US 2 (named in the git-ignored `speech-settings.local.json`; the Caesarea resource's region has no HD voices). The unofficial `edge-tts` endpoint is no longer used.
