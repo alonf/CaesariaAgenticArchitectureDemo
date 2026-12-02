@@ -2,7 +2,19 @@
  "repo": "https://github.com/alonf/CaesariaAgenticArchitectureDemo",
  "tag": "course-agentic-csharp-v1",
  "playlist": "{PLAYLIST_URL}",
- "tags": ["C#", ".NET", "AI agents", "agentic systems", "Microsoft Agent Framework", "Microsoft Foundry", "Azure AI", "MCP", "A2A", "software architecture", "Alon Fliess"],
+ "tags": [
+  "C#",
+  ".NET",
+  "AI agents",
+  "agentic systems",
+  "Microsoft Agent Framework",
+  "Microsoft Foundry",
+  "Azure AI",
+  "MCP",
+  "A2A",
+  "software architecture",
+  "Alon Fliess"
+ ],
  "category": "Education",
  "narration": "Narration: a synthetic Azure AI Speech voice. Course, scripts, code and demos by Alon Fliess. Every screen recording is a real run of the course repository.",
  "lessons": {
@@ -23,5 +35,6 @@
   "14": "Does the agent still behave, today and after the next change? Choose graders, start a small requirement-driven suite, run ASSERT locally, and run and compare Foundry evaluations of the hosted agent.",
   "15": "Durable recovery with Durable Task: a repair waits for a supervisor's approval, the worker crashes and restarts, the same conversation continues, and the Hub proves the outcome. Starts from the durability you saw in Lab 09.",
   "16": "The journey in one view, and your next step: add an agentic layer to an existing application, or design a new C# agentic system. Finish with a design brief for your own system."
- }
+ },
+ "book": "My book, Architecting Scalable Solutions, at a course discount (coupon AgenticCSharp): https://leanpub.com/the-software-architecture-book/c/AgenticCSharp"
 }

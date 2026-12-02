@@ -107,6 +107,7 @@ The narration uses a synthetic Azure AI Speech voice. Alon Fliess wrote the cour
 ## Going further
 
 - *The Agentic Revolution in .NET*, the [companion book](../docs/companion-book.md) (free PDF).
+- *Architecting Scalable Solutions*, my software architecture book: course participants get it at a discount with the [AgenticCSharp coupon](https://leanpub.com/the-software-architecture-book/c/AgenticCSharp).
 - [Architecture and stage documentation](../docs/) and [demo runbooks](../docs/runbooks/).
 - [Architecture skills](https://github.com/alonf/agentic-architecture-skills).
 

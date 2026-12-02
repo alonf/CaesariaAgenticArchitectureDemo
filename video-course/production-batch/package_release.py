@@ -100,7 +100,7 @@ def description(number, unit, chap):
     lines = [meta['lessons'][str(number)], '',
              f'{lab}: {repo}/blob/{tag}/video-course/{unit}/lab.md',
              f'Code, as shown in this video: {repo}/tree/{tag}',
-             f"All lessons (playlist): {meta['playlist']}"]
+             f"All lessons (playlist): {meta['playlist']}", meta['book']]
     if number > 0:
         lines.append('Previous lesson: {PREVIOUS_URL}')
     if number < LESSONS[-1][0]:
