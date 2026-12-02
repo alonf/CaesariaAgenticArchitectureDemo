@@ -1,5 +1,7 @@
 # Agentic C# — Unit 00 companion lab
 
+**Video:** [Agentic C# · Introduction](https://youtu.be/xKTMY1iGhI0) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Building C# Agentic Systems with MAF and Foundry by Alon Fliess
 
 Complete this onboarding before Lab 01. The outcome is a running, inspectable agent request;

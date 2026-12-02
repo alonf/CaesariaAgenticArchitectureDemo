@@ -632,80 +632,80 @@
       {
         "phrase": "Open the Caesarea Agentic Architecture Demo",
         "rect": [
-          18,
-          36,
-          978,
-          101
+          50,
+          333,
+          735,
+          64
         ],
         "seconds": 3.29
       },
       {
         "phrase": "Apps contains the two",
         "rect": [
-          7,
-          107,
-          868,
-          89
+          64,
+          131,
+          500,
+          68
         ],
         "seconds": 2.41
       },
       {
         "phrase": "The AppHost project",
         "rect": [
-          7,
+          64,
           205,
-          868,
-          89
+          500,
+          68
         ],
         "seconds": 2.87
       },
       {
         "phrase": "Each API boundary",
         "rect": [
-          7,
-          402,
-          868,
-          89
+          64,
+          352,
+          500,
+          68
         ],
         "seconds": 3.21
       },
       {
         "phrase": "Services contains",
         "rect": [
-          7,
-          502,
-          868,
-          89
+          64,
+          426,
+          500,
+          68
         ],
         "seconds": 4.01
       },
       {
         "phrase": "Tests verifies behavior",
         "rect": [
-          7,
-          700,
-          868,
-          89
+          64,
+          574,
+          500,
+          68
         ],
         "seconds": 2.0
       },
       {
         "phrase": "docs explains",
         "rect": [
-          7,
-          897,
-          868,
-          89
+          64,
+          795,
+          500,
+          68
         ],
         "seconds": 2.5
       },
       {
         "phrase": "a stage setting selects",
         "rect": [
-          24,
-          122,
-          1831,
-          203
+          105,
+          222,
+          1145,
+          212
         ],
         "seconds": 7
       }
@@ -2246,37 +2246,22 @@
     ],
     "Find your way around the repository": [
       [
-        "orientation-repo",
-        2,
-        14,
-        [
-          140,
-          130,
-          1060,
-          596
-        ]
+        "orientation-repo-v2",
+        0,
+        16,
+        null
       ],
       [
-        "orientation-repo",
-        5,
-        15,
-        [
-          156,
-          492,
-          1040,
-          585
-        ]
+        "orientation-repo-v2",
+        16.5,
+        21.5,
+        null
       ],
       [
-        "orientation-repo",
-        41.5,
-        14,
-        [
-          170,
-          60,
-          1180,
-          664
-        ]
+        "orientation-repo-v2",
+        38.9,
+        27,
+        null
       ]
     ],
     "Locate the project and its hosted agent": [

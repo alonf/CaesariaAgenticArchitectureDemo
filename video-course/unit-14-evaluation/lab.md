@@ -1,5 +1,7 @@
 # Lab 14 — evaluation: does the agent still behave?
 
+**Video:** [Agentic C# · Lab 14](https://youtu.be/TSE7rvwCDEA) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: explain why an agent needs evaluation as well as tests, choose graders (code checks, a model judge, human
 review), start a small requirement-driven suite, and read two real evaluations of this agent: ASSERT locally and a
 Foundry evaluation of the hosted agent. Allow 45 minutes. Code baseline `59017d7`; book chapter 13 pages 172–179. Agent

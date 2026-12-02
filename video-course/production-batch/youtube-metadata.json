@@ -1,8 +1,39 @@
 {
  "repo": "https://github.com/alonf/CaesariaAgenticArchitectureDemo",
  "tag": "course-agentic-csharp-v1",
- "playlist": "{PLAYLIST_URL}",
- "tags": ["C#", ".NET", "AI agents", "agentic systems", "Microsoft Agent Framework", "Microsoft Foundry", "Azure AI", "MCP", "A2A", "software architecture", "Alon Fliess"],
+ "playlist": "https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA",
+ "videos": {
+  "0": "https://youtu.be/xKTMY1iGhI0",
+  "1": "https://youtu.be/PmEIG04G8G0",
+  "2": "https://youtu.be/dD-35sUb0_w",
+  "3": "https://youtu.be/v7FrEfOgGjA",
+  "4": "https://youtu.be/oOAsvQQAyLc",
+  "5": "https://youtu.be/vNMLtg6__gY",
+  "6": "https://youtu.be/4e0HDLPkndw",
+  "7": "https://youtu.be/EoQHiV1QHWU",
+  "8": "https://youtu.be/IEZCHRTQpI4",
+  "9": "https://youtu.be/SSg57ybY9A8",
+  "10": "https://youtu.be/W0AlOOuVqis",
+  "11": "https://youtu.be/59vL7CxwGsI",
+  "12": "https://youtu.be/EDoZqMl42D0",
+  "13": "https://youtu.be/aEXRq0Avy1g",
+  "14": "https://youtu.be/TSE7rvwCDEA",
+  "15": "https://youtu.be/kgJfdia52Do",
+  "16": "https://youtu.be/6bwj8ANK1Og"
+ },
+ "tags": [
+  "C#",
+  ".NET",
+  "AI agents",
+  "agentic systems",
+  "Microsoft Agent Framework",
+  "Microsoft Foundry",
+  "Azure AI",
+  "MCP",
+  "A2A",
+  "software architecture",
+  "Alon Fliess"
+ ],
  "category": "Education",
  "narration": "Narration: a synthetic Azure AI Speech voice. Course, scripts, code and demos by Alon Fliess. Every screen recording is a real run of the course repository.",
  "lessons": {
@@ -23,5 +54,6 @@
   "14": "Does the agent still behave, today and after the next change? Choose graders, start a small requirement-driven suite, run ASSERT locally, and run and compare Foundry evaluations of the hosted agent.",
   "15": "Durable recovery with Durable Task: a repair waits for a supervisor's approval, the worker crashes and restarts, the same conversation continues, and the Hub proves the outcome. Starts from the durability you saw in Lab 09.",
   "16": "The journey in one view, and your next step: add an agentic layer to an existing application, or design a new C# agentic system. Finish with a design brief for your own system."
- }
+ },
+ "book": "My book, Architecting Scalable Solutions, at a course discount (coupon AgenticCSharp): https://leanpub.com/the-software-architecture-book/c/AgenticCSharp"
 }

@@ -11,6 +11,7 @@ The script also records duration, loudness and SHA-256 in release/manifest.json.
 Run from the repository root:
     python -X utf8 video-course/production-batch/package_release.py [lab numbers...]
 With no lab numbers, all 17 lessons are packaged.
+Add --descriptions-only to rewrite just the description files (for example, once the video links are known).
 """
 import hashlib
 import json
@@ -93,18 +94,19 @@ def stamp(seconds):
 
 
 def description(number, unit, chap):
-    """The YouTube description. {PLAYLIST_URL}, {PREVIOUS_URL} and {NEXT_URL} are filled in after upload."""
+    """The YouTube description. Before upload the video links are placeholders ({PREVIOUS_URL}, {NEXT_URL});
+    after upload they come from 'videos' in youtube-metadata.json."""
     meta = json.loads((Path(__file__).with_name('youtube-metadata.json')).read_text(encoding='utf-8'))
-    repo, tag = meta['repo'], meta['tag']
+    repo, tag, videos = meta['repo'], meta['tag'], meta.get('videos', {})
     lab = 'Exercise' if number == 16 else 'Companion lab'
     lines = [meta['lessons'][str(number)], '',
              f'{lab}: {repo}/blob/{tag}/video-course/{unit}/lab.md',
              f'Code, as shown in this video: {repo}/tree/{tag}',
-             f"All lessons (playlist): {meta['playlist']}"]
+             f"All lessons (playlist): {meta['playlist']}", meta['book']]
     if number > 0:
-        lines.append('Previous lesson: {PREVIOUS_URL}')
+        lines.append(f"Previous lesson: {videos.get(str(number - 1), '{PREVIOUS_URL}')}")
     if number < LESSONS[-1][0]:
-        lines.append('Next lesson: {NEXT_URL}')
+        lines.append(f"Next lesson: {videos.get(str(number + 1), '{NEXT_URL}')}")
     lines += ['', 'Chapters'] + [f"{stamp(c['start'])} {c['title']}" for c in chap]
     lines += ['', meta['narration'], '', '#csharp #dotnet #aiagents']
     return '\n'.join(lines) + '\n'
@@ -139,15 +141,29 @@ def package(number, unit, title):
     assert len(chap) >= 3, (name, 'YouTube needs at least three chapters')
     (RELEASE / f'{name}.chapters.txt').write_text(
         '\n'.join(f"{stamp(c['start'])} {c['title']}" for c in chap) + '\n', encoding='utf-8')
-    label = 'Introduction' if number == 0 else f'Lab {number:02}'
+    public_title = 'Agentic C# · Introduction' if number == 0 else f'Agentic C# · Lab {number:02} · {title}'
     (RELEASE / f'{name}.description.txt').write_text(description(number, unit, chap), encoding='utf-8')
-    return {'number': number, 'unit': unit, 'file': mp4.name, 'title': f'Agentic C# · {label} · {title}',
+    return {'number': number, 'unit': unit, 'file': mp4.name, 'title': public_title,
             'seconds': round(d_out, 2), 'loudness_before': float(m['input_i']), 'loudness_after': float(after['input_i']),
             'true_peak_after': float(after['input_tp']), 'chapters': len(chap), 'sha256': sha256(mp4),
             'source_sha256': sha256(src)}
 
 
+def descriptions_only(wanted):
+    """Rewrite only the description files from the packaged MP4s (no re-encode), e.g. after the video links are known."""
+    for number, unit, title in LESSONS:
+        if wanted and number not in wanted:
+            continue
+        name = public_name(number, title)
+        chap = chapters(RELEASE / f'{name}.mp4')
+        (RELEASE / f'{name}.description.txt').write_text(description(number, unit, chap), encoding='utf-8')
+        print(f'{name}.description.txt', flush=True)
+
+
 def main():
+    if '--descriptions-only' in sys.argv:
+        descriptions_only({int(a) for a in sys.argv[1:] if a != '--descriptions-only'})
+        return
     wanted = {int(a) for a in sys.argv[1:]}
     RELEASE.mkdir(exist_ok=True)
     manifest_path = RELEASE / 'manifest.json'

@@ -78,7 +78,7 @@ Timing follows the rendered edit. Real motion is at captured speed; cuts omit wa
 
 **Screen:** GitHub repository root cropped to the folder structure, then the README section on cumulative stages.
 
-**Source:** `card:repository`; motion edits: `[['orientation-repo', 2, 14, [140, 130, 1060, 596], 1.61], ['orientation-repo', 5, 15, [156, 492, 1040, 585], 5.14], ['orientation-repo', 41.5, 14, [170, 60, 1180, 664], 0]]`. Holds are labeled.
+**Source:** `card:repository`; motion edits: `[['orientation-repo-v2', 0, 15.61, None, 0], ['orientation-repo-v2', 16.5, 20.14, None, 0], ['orientation-repo-v2', 38.9, 27, None, 0]]`. Holds are labeled.
 
 **Narration:** Before exploring the city, let us connect the moving parts. A repository is more than the agent class: it contains the executable system, its contracts, tests, and instructions for running it. Open the Caesarea Agentic Architecture Demo on GitHub. Look at the folders at the repository root. Apps contains the two user interfaces. The AppHost project starts the local system. Each API boundary has its own Contracts project. Services contains the deterministic services and the agent services. Tests verifies behavior, and docs explains the stage decisions. Now the README. It maps the cumulative stages. The demo runs as one application, and a stage setting selects which implemented capabilities are active at runtime. We do not maintain a separate application for each lesson. The public repository keeps moving, so use the companion lab: it records the exact source commit and the prerequisites for this course. You now have a map from a visible component to the place where its implementation lives.
 

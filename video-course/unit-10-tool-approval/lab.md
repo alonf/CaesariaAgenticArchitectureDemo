@@ -1,5 +1,7 @@
 # Lab 10 — runtime interception before a protected write
 
+**Video:** [Agentic C# · Lab 10](https://youtu.be/W0AlOOuVqis) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: distinguish a requested call from an executed write, and verify the one approved write in the service's own records. Allow 25 minutes. Recorded on commit `c0f137a`; the three code files below are unchanged since baseline `843e0d0`. Book chapter 10. Local services, real model calls, simulated controller fault.
 
 ## Walkthrough

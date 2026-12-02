@@ -1,5 +1,7 @@
 # Lab 09 — Workflow: a planned path, in code or in YAML
 
+**Video:** [Agentic C# · Lab 09](https://youtu.be/SSg57ybY9A8) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: run the remediation workflow through every path — deny, a stale approval, a fresh approval — under both definitions, crash the service while a run waits for approval (in memory, then checkpointed), then change the YAML definition while the application runs and restore it with git. Allow 45 minutes. Recorded on 30 November 2026 on commit `890d024` (branch `feature/workflow-durable-checkpoints`); companion book chapter 10. Real local services; SmartPole is simulated. No model call is needed in this lab: the workflow is deterministic.
 
 ## Ideas to hold while you work

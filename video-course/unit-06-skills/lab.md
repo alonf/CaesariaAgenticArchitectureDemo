@@ -1,5 +1,7 @@
 # Lab 06 — a versioned investigation procedure
 
+**Video:** [Agentic C# · Lab 06](https://youtu.be/4e0HDLPkndw) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: connect the skill artifact, executed load and resulting report. Allow 20 minutes. Baseline `843e0d0`; setup from Lab 01/README; book chapter 8. No deployment or skill edit is required.
 
 ## Prepare and execute

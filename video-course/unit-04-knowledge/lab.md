@@ -1,5 +1,7 @@
 # Lab 04 — retrieved evidence and justified explanations
 
+**Video:** [Agentic C# · Lab 04](https://youtu.be/oOAsvQQAyLc) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: distinguish Hub observation, retrieved record, and inference. Allow 20–25 minutes. Baseline `843e0d0`; same .NET 11/Aspire prerequisites as Lab 01. Existing Foundry model configuration and identity required. Local work records are simulated; no cloud deployment is needed.
 
 ## Start and prepare

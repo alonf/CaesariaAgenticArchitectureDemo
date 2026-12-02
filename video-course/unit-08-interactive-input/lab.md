@@ -1,5 +1,7 @@
 # Lab 08 — the remote tool requests operator input
 
+**Video:** [Agentic C# · Lab 08](https://youtu.be/IEZCHRTQpI4) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: denial issues no restore; explicit approval completes a new request and produces a Hub receipt. Allow 20 minutes. Baseline `843e0d0`; book chapter 9; same setup as Lab 07. Local execution with a simulated SmartPole.
 
 ## Prepare and run

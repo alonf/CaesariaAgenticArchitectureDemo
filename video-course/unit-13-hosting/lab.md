@@ -1,5 +1,7 @@
 # Lab 13 — hosting: local and Foundry habitats
 
+**Video:** [Agentic C# · Lab 13](https://youtu.be/aEXRq0Avy1g) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: trace execution, context and authorization across the local habitat and an existing Foundry-hosted deployment. Allow 20 minutes. Code baseline `4e5a6d3`; companion book chapter 12. Recorded 2026-11-27. No deployment, permission grant, consent or cloud configuration change is required or was performed.
 
 Hosted agents (generally available since 9 July 2026) and toolboxes are generally available. The built-in Work IQ tool this demo uses (`work_iq_preview`, which calls the Work IQ A2A endpoint) is a **preview** feature, so its names, commands and behavior may change; Work IQ through its standard MCP endpoint (a `type: mcp` tool) is generally available. Checked on Microsoft Learn and the Foundry blog on 30 November 2026.

@@ -1,5 +1,7 @@
 # Lab 07 — same capability, a new boundary
 
+**Video:** [Agentic C# · Lab 07](https://youtu.be/EoQHiV1QHWU) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: compare local and remote tool execution without changing operational state. Allow 20 minutes. Baseline `843e0d0`; prerequisites from README/Lab 01; book chapter 9. Real model and local services, simulated SmartPole.
 
 ## Walkthrough

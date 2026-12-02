@@ -18,7 +18,7 @@ and a documented lecture beat explaining *why* it is built that way.
 - It has 17 lessons, from the deterministic city to hosting, evaluation and durable recovery.
 - Each lesson has a companion lab.
 
-Start at the [course page](video-course/README.md).
+Start at the [course page](video-course/README.md), or go straight to the [playlist on YouTube](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA).
 
 ## VSLive San Diego 2026 — Session Materials
 

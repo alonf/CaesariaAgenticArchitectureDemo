@@ -1,5 +1,7 @@
 # Lab 11 — a specialist with a narrow disclosure boundary
 
+**Video:** [Agentic C# · Lab 11](https://youtu.be/59vL7CxwGsI) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: explain intentional daylight lighting without exposing the Security domain's operational detail. Allow 20 minutes. Book chapter 11. Local Windows services and simulated city, real model calls.
 
 ## Baseline and actual takes

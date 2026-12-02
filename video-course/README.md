@@ -44,8 +44,8 @@ The course grows one application: the fictional smart city of Caesarea.
 - An Operations Agent is added to it, capability by capability.
 - Every lab runs the real code in this repository and checks the result against the system's own state, not against the model's answer.
 
-**Watch:** [the Agentic C# playlist on YouTube](#) *(link added at release)*.
-**Code:** this repository at the course release tag *(added at release)*, so the code you clone is the code in the videos.
+**Watch:** [the Agentic C# playlist on YouTube](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA).
+**Code:** this repository at the course release tag, [`course-agentic-csharp-v1`](https://github.com/alonf/CaesariaAgenticArchitectureDemo/tree/course-agentic-csharp-v1), so the code you clone is the code in the videos.
 
 ## Lessons
 
@@ -53,23 +53,23 @@ Each video has a companion lab, with steps, checkpoints, a reset and questions t
 
 | # | Lesson | Length | What it needs | Companion lab |
 | --- | --- | --- | --- | --- |
-| 00 | Introduction: the course, the city, the architecture, your first debug session | 35:54 | .NET SDK; a Foundry model for the AI part | [Unit 00](unit-00-agentic-csharp/lab.md) |
-| 01 | Deterministic foundation: operate and verify | 12:22 | Local only, no model | [Lab 01](unit-01-deterministic-foundation/lab.md) |
-| 02 | The first function tool | 08:02 | Foundry model | [Lab 02](unit-02-agent-tool/lab.md) |
-| 03 | Sessions and current truth | 05:37 | Foundry model | [Lab 03](unit-03-sessions/lab.md) |
-| 04 | Knowledge and missing evidence | 05:24 | Foundry model | [Lab 04](unit-04-knowledge/lab.md) |
-| 05 | Case memory as a lead | 04:57 | Foundry model | [Lab 05](unit-05-memory/lab.md) |
-| 06 | Skills as procedural context | 04:40 | Foundry model | [Lab 06](unit-06-skills/lab.md) |
-| 07 | MCP: the same capability across a service boundary | 04:28 | Foundry model | [Lab 07](unit-07-mcp/lab.md) |
-| 08 | Tool-requested operator input | 05:38 | Foundry model | [Lab 08](unit-08-interactive-input/lab.md) |
-| 09 | Workflow: a planned path, in code or in YAML | 15:25 | Foundry model | [Lab 09](unit-09-workflow/lab.md) |
-| 10 | Runtime tool approval: verify the one write | 06:22 | Foundry model | [Lab 10](unit-10-tool-approval/lab.md) |
-| 11 | A security specialist behind a narrow boundary | 10:09 | Foundry model | [Lab 11](unit-11-specialist/lab.md) |
-| 12 | A2A: discover and consult a peer agent | 07:53 | Foundry model | [Lab 12](unit-12-a2a/lab.md) |
-| 13 | Hosting: local and Foundry habitats | 12:30 | Foundry hosted agent (deployed with `azd`); your own Microsoft 365 tenant for Work IQ | [Lab 13](unit-13-hosting/lab.md) |
-| 14 | Evaluation: does the agent still behave? | 10:44 | Foundry model; Python for ASSERT; Foundry evaluations | [Lab 14](unit-14-evaluation/lab.md) |
-| 15 | Durable recovery: a pending repair survives a crash | 07:41 | Foundry model; Docker; Azure Functions Core Tools | [Lab 15](unit-15-durable-recovery/lab.md) |
-| 16 | The journey and your next step | 09:36 | Nothing to run: a design exercise for your own system | [Exercise](unit-16-summary/lab.md) |
+| 00 | [Introduction: the course, the city, the architecture, your first debug session](https://youtu.be/xKTMY1iGhI0) | 35:54 | .NET SDK; a Foundry model for the AI part | [Unit 00](unit-00-agentic-csharp/lab.md) |
+| 01 | [Deterministic foundation: operate and verify](https://youtu.be/PmEIG04G8G0) | 12:22 | Local only, no model | [Lab 01](unit-01-deterministic-foundation/lab.md) |
+| 02 | [The first function tool](https://youtu.be/dD-35sUb0_w) | 08:02 | Foundry model | [Lab 02](unit-02-agent-tool/lab.md) |
+| 03 | [Sessions and current truth](https://youtu.be/v7FrEfOgGjA) | 05:37 | Foundry model | [Lab 03](unit-03-sessions/lab.md) |
+| 04 | [Knowledge and missing evidence](https://youtu.be/oOAsvQQAyLc) | 05:24 | Foundry model | [Lab 04](unit-04-knowledge/lab.md) |
+| 05 | [Case memory as a lead](https://youtu.be/vNMLtg6__gY) | 04:57 | Foundry model | [Lab 05](unit-05-memory/lab.md) |
+| 06 | [Skills as procedural context](https://youtu.be/4e0HDLPkndw) | 04:40 | Foundry model | [Lab 06](unit-06-skills/lab.md) |
+| 07 | [MCP: the same capability across a service boundary](https://youtu.be/EoQHiV1QHWU) | 04:28 | Foundry model | [Lab 07](unit-07-mcp/lab.md) |
+| 08 | [Tool-requested operator input](https://youtu.be/IEZCHRTQpI4) | 05:38 | Foundry model | [Lab 08](unit-08-interactive-input/lab.md) |
+| 09 | [Workflow: a planned path, in code or in YAML](https://youtu.be/SSg57ybY9A8) | 15:25 | Foundry model | [Lab 09](unit-09-workflow/lab.md) |
+| 10 | [Runtime tool approval: verify the one write](https://youtu.be/W0AlOOuVqis) | 06:22 | Foundry model | [Lab 10](unit-10-tool-approval/lab.md) |
+| 11 | [A security specialist behind a narrow boundary](https://youtu.be/59vL7CxwGsI) | 10:09 | Foundry model | [Lab 11](unit-11-specialist/lab.md) |
+| 12 | [A2A: discover and consult a peer agent](https://youtu.be/EDoZqMl42D0) | 07:53 | Foundry model | [Lab 12](unit-12-a2a/lab.md) |
+| 13 | [Hosting: local and Foundry habitats](https://youtu.be/aEXRq0Avy1g) | 12:30 | Foundry hosted agent (deployed with `azd`); your own Microsoft 365 tenant for Work IQ | [Lab 13](unit-13-hosting/lab.md) |
+| 14 | [Evaluation: does the agent still behave?](https://youtu.be/TSE7rvwCDEA) | 10:44 | Foundry model; Python for ASSERT; Foundry evaluations | [Lab 14](unit-14-evaluation/lab.md) |
+| 15 | [Durable recovery: a pending repair survives a crash](https://youtu.be/kgJfdia52Do) | 07:41 | Foundry model; Docker; Azure Functions Core Tools | [Lab 15](unit-15-durable-recovery/lab.md) |
+| 16 | [The journey and your next step](https://youtu.be/6bwj8ANK1Og) | 09:36 | Nothing to run: a design exercise for your own system | [Exercise](unit-16-summary/lab.md) |
 
 Total: about 2 hours 47 minutes.
 
@@ -107,6 +107,7 @@ The narration uses a synthetic Azure AI Speech voice. Alon Fliess wrote the cour
 ## Going further
 
 - *The Agentic Revolution in .NET*, the [companion book](../docs/companion-book.md) (free PDF).
+- *Architecting Scalable Solutions*, my software architecture book: course participants get it at a discount with the [AgenticCSharp coupon](https://leanpub.com/the-software-architecture-book/c/AgenticCSharp).
 - [Architecture and stage documentation](../docs/) and [demo runbooks](../docs/runbooks/).
 - [Architecture skills](https://github.com/alonf/agentic-architecture-skills).
 
