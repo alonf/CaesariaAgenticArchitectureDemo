@@ -1,5 +1,7 @@
 # Lab 03 — conversation continuity and current truth
 
+**Video:** [Agentic C# · Lab 03](https://youtu.be/v7FrEfOgGjA) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: explain which facts came from session context and which came from a fresh Hub read. Allow 20 minutes. Baseline `843e0d0`, .NET 11.0.100 / Aspire 17.0.0. Use Lab 01 and README for setup; the Agent Framework patterns also apply to .NET 10 LTS.
 
 ## Prepare and execute

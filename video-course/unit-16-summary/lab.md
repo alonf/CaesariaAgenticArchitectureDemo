@@ -1,5 +1,7 @@
 # Closing exercise — apply the architecture to your system
 
+**Video:** [Agentic C# · Lab 16](https://youtu.be/6bwj8ANK1Og) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Choose **one** path: extend an existing application, or design a new C# agentic system. The deliverable is a one-page design brief plus one bounded experiment. You do not need every mechanism from the course.
 
 ## Your design brief

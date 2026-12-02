@@ -1,5 +1,7 @@
 # Lab 15 — durable agent and pending repair
 
+**Video:** [Agentic C# · Lab 15](https://youtu.be/kgJfdia52Do) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: recover the same conversation and original approval across local Functions worker loss, then verify a terminal repair at Energy Hub. Allow 30 minutes. Recorded code `4e5a6d3`. Actual model calls, local scheduler/storage emulators, simulated SmartPole. No Azure Function App deployment is claimed.
 
 ## Durability first: what must survive a crash?

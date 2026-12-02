@@ -1,5 +1,7 @@
 # Lab 12 — discover and consult a peer agent
 
+**Video:** [Agentic C# · Lab 12](https://youtu.be/EDoZqMl42D0) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: explain the daylight override through a named Workforce peer, then prove its data boundary. Allow 25 minutes. Baseline `59017d7`; book chapter 11 pages 140–145. Local Windows services, real model calls, synthetic work records. C# source and commands also apply to the Mac setup in README.
 
 ## How the agents talk, and why A2A here

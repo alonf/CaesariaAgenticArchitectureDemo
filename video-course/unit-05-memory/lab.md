@@ -1,5 +1,7 @@
 # Lab 05 — case memory as a lead
 
+**Video:** [Agentic C# · Lab 05](https://youtu.be/vNMLtg6__gY) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: distinguish a recalled conclusion from evidence about a new asset. Allow 25 minutes. Baseline `843e0d0`; use Lab 01/README setup. Book chapter 8. Local SmartPole/work records/case store are deterministic demo fixtures; model inference uses the configured Foundry deployment.
 
 ## Fixture and main-app flow

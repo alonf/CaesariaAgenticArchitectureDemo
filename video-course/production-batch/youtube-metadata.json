@@ -1,7 +1,26 @@
 {
  "repo": "https://github.com/alonf/CaesariaAgenticArchitectureDemo",
  "tag": "course-agentic-csharp-v1",
- "playlist": "{PLAYLIST_URL}",
+ "playlist": "https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA",
+ "videos": {
+  "0": "https://youtu.be/xKTMY1iGhI0",
+  "1": "https://youtu.be/PmEIG04G8G0",
+  "2": "https://youtu.be/dD-35sUb0_w",
+  "3": "https://youtu.be/v7FrEfOgGjA",
+  "4": "https://youtu.be/oOAsvQQAyLc",
+  "5": "https://youtu.be/vNMLtg6__gY",
+  "6": "https://youtu.be/4e0HDLPkndw",
+  "7": "https://youtu.be/EoQHiV1QHWU",
+  "8": "https://youtu.be/IEZCHRTQpI4",
+  "9": "https://youtu.be/SSg57ybY9A8",
+  "10": "https://youtu.be/W0AlOOuVqis",
+  "11": "https://youtu.be/59vL7CxwGsI",
+  "12": "https://youtu.be/EDoZqMl42D0",
+  "13": "https://youtu.be/aEXRq0Avy1g",
+  "14": "https://youtu.be/TSE7rvwCDEA",
+  "15": "https://youtu.be/kgJfdia52Do",
+  "16": "https://youtu.be/6bwj8ANK1Og"
+ },
  "tags": [
   "C#",
   ".NET",

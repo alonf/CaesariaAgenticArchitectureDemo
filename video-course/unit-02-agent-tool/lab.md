@@ -1,5 +1,7 @@
 # Lab 02 — first function tool
 
+**Video:** [Agentic C# · Lab 02](https://youtu.be/dD-35sUb0_w) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Outcome: prove that a model selected a narrow function, code read the Energy Hub, and the result became context for a second model exchange. Allow 25–35 minutes. Application baseline `843e0d0`; .NET 11.0.100, Aspire 17.0.0. The patterns also apply with .NET 10 LTS. Use Lab 01 and the root README for platform setup and trusted HTTPS.
 
 ## Configure the model

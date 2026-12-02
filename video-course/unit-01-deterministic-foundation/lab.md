@@ -1,5 +1,7 @@
 # Agentic C# — Lab 01: operate and verify
 
+**Video:** [Agentic C# · Lab 01](https://youtu.be/PmEIG04G8G0) · [all lessons (playlist)](https://www.youtube.com/playlist?list=PLZ_ujyH-n0JA)
+
 Allow 30–45 minutes. Your outcome is a verified state transition, followed by a controlled
 failure and a repeatable reset. The smart pole is simulated; its command response and the Hub's
 receipt are real software results. No model call is needed for this deterministic stage.
