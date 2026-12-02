@@ -30,7 +30,7 @@ The steps are in dependency order. Every render must come before the final priva
 ## 1. Code on `main`
 
 1. Open a pull request from `video-course/remaining-lessons` to `main` (34 commits ahead), run CI, and merge with the author's OK.
-2. Tag the course release, for example `agentic-csharp-v1`. Every video description links to the tag, so the code a learner clones matches the video.
+2. Tag the course release, `course-agentic-csharp-v1` (not `agent-v*`, which triggers the hosted-agent deployment workflow). Every video description links to the tag, so the code a learner clones matches the video.
 3. Unit 00 (07:25–07:51) shows the old GitHub page. Record a 20-second pickup against the new `main` (repository root, then the README stages section) and re-render Unit 00.
 
 ## 2. Learner-facing repository

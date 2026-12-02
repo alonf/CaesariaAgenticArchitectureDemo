@@ -1,0 +1,27 @@
+{
+ "repo": "https://github.com/alonf/CaesariaAgenticArchitectureDemo",
+ "tag": "course-agentic-csharp-v1",
+ "playlist": "{PLAYLIST_URL}",
+ "tags": ["C#", ".NET", "AI agents", "agentic systems", "Microsoft Agent Framework", "Microsoft Foundry", "Azure AI", "MCP", "A2A", "software architecture", "Alon Fliess"],
+ "category": "Education",
+ "narration": "Narration: a synthetic Azure AI Speech voice. Course, scripts, code and demos by Alon Fliess. Every screen recording is a real run of the course repository.",
+ "lessons": {
+  "0": "Meet the course, the smart city of Caesarea and its architecture: why context engineering matters, and where an agent belongs next to deterministic code. Then debug a first agent run in VS Code and Visual Studio and watch the model select a function and read the returned Hub data.",
+  "1": "Before any AI: operate the deterministic city. Send a command to a simulated street lamp, verify the Energy Hub's receipt, cause a controlled failure, and reset. This is the operation that later tools and workflows will ask for.",
+  "2": "Give the agent its first function tool with the Microsoft Agent Framework. Configure your Foundry model, follow one question through the tool-call loop in the debugger, and check the answer against the Hub.",
+  "3": "Keep a conversation with AgentSession so that a follow-up such as \"Why?\" has context, and see why the session is never the source of truth: the agent re-reads the city's current state.",
+  "4": "Add retrieved knowledge as a context provider. Separate what the Hub observes, what a record says, and what the agent infers, and see how the agent answers when the evidence is missing.",
+  "5": "Add case memory with a custom AIContextProvider. A recalled case is a lead to check, not proof, and the agent says so.",
+  "6": "Give the agent a versioned investigation procedure as a skill, loaded on demand through progressive disclosure, and trace which steps it actually followed.",
+  "7": "Move a tool behind an MCP server. The same capability now crosses a service boundary with runtime tool discovery, and the city's state is unchanged by asking.",
+  "8": "Let a remote MCP tool ask the operator for input before it acts. Deny the request and verify that no command was issued.",
+  "9": "Workflows in the Microsoft Agent Framework: when a planned path beats a free agent, orchestration patterns, a graph in code or in YAML, a framework approval gate (RequestPort), and checkpoints that let a waiting run survive a crash.",
+  "10": "Runtime tool approval with ApprovalRequiredAIFunction: the model selects a protected write, the framework stops it for a person, and after approval you verify that exactly one write happened.",
+  "11": "Consult a security specialist agent with its own permission boundary over MCP. It returns a typed, sanitized assessment as structured content, so restricted records never leak into the caller's answer.",
+  "12": "Delegate to a peer agent in another domain over A2A: discover it by its agent card, hand over a goal instead of a function call, and see what the peer chooses not to share.",
+  "13": "Where can an agent run, and what can reach it? Compare your own host, a Foundry hosted agent, AKS and Azure Functions; look behind the scenes at routing, sessions and agent identity; then run the hosted agent and let Work IQ read a work order from the user's own OneDrive.",
+  "14": "Does the agent still behave, today and after the next change? Choose graders, start a small requirement-driven suite, run ASSERT locally, and run and compare Foundry evaluations of the hosted agent.",
+  "15": "Durable recovery with Durable Task: a repair waits for a supervisor's approval, the worker crashes and restarts, the same conversation continues, and the Hub proves the outcome. Starts from the durability you saw in Lab 09.",
+  "16": "The journey in one view, and your next step: add an agentic layer to an existing application, or design a new C# agentic system. Finish with a design brief for your own system."
+ }
+}
