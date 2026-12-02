@@ -1,11 +1,47 @@
 # Agentic C# — Building C# Agentic Systems with MAF and Foundry
 
-A free, self-paced video course by **Alon Fliess** for C# developers who are designing new agentic systems or adding agentic
-capabilities to existing applications. No prior agent experience is needed.
+I am **Alon Fliess**, a software architect. I have been developing software for more than 40 years, and professionally for 30. I am a Microsoft Foundry MVP, a Microsoft Regional Director, and the CTO and founder of ZioNet. I have spent my career building C# and .NET systems.
+
+This free course is what I would want a C# team to know before it builds its first agentic system, or adds agents to a system it already runs.
+
+## Who should watch, and why
+
+The course is for C# and .NET developers, architects and technical leads. You need no prior agent experience.
+
+Agents are easy to demo and hard to get right. A model that answers well in a chat window can still act on stale data, claim a repair that never happened, or reach something it should never touch. This course teaches you to build agents that:
+- read the system's own state;
+- act only through narrow, approved paths;
+- can be shown to have done what they claim.
+
+## What you will learn
+
+The course covers more than an API tour. For each capability it answers three questions:
+
+- **When:** does this problem need an agent at all?
+- **Why:** which mechanism fits? The course compares the options against each other:
+  - a function tool or an MCP server;
+  - a free agent or a planned workflow;
+  - an approval in code or in the framework;
+  - your own host or a Foundry hosted agent.
+- **How:** build it in C# with the **Microsoft Agent Framework** and **Microsoft Foundry**, then verify it against the running system. The course covers:
+  - tools, sessions, knowledge, memory and skills;
+  - MCP, operator input and runtime approval;
+  - workflows, specialist and peer agents (A2A);
+  - hosting, evaluation and durable recovery.
+
+## Why see the code when an agent writes it?
+
+Today, much of our code is written by a coding agent. Someone still has to decide what to ask for, judge what comes back, and notice when the agent made a choice it should not have made. When a coding agent decides for us, we humans still carry the responsibility.
+
+You can only instruct, observe and review what you understand. That is why this course opens the mechanism:
+- the API calls, the context the model receives, and the tool call it selects;
+- the state the system records, in the debugger and in the code.
+
+## How the course works
 
 The course grows one application: the fictional smart city of Caesarea.
 - The city starts as an ordinary, deterministic C# system.
-- An Operations Agent is added to it, capability by capability, with the **Microsoft Agent Framework** on **Microsoft Foundry**.
+- An Operations Agent is added to it, capability by capability.
 - Every lab runs the real code in this repository and checks the result against the system's own state, not against the model's answer.
 
 **Watch:** [the Agentic C# playlist on YouTube](#) *(link added at release)*.
