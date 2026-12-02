@@ -23,7 +23,7 @@ is not proven. README documents setup and port diagnosis without claiming an ups
 ## Mac recording
 
 - VS Code project, README, Apps/Services/Contracts and global.json captured from the cloned
-  `/Users/alon/Dev/caesariaagenticarchitecturedemo` checkout.
+  `~/Dev/caesariaagenticarchitecturedemo` checkout.
 - Foundry Toolkit showed existing project `caesarea-dev`, hosted `caesarea-operations`,
   version 13; the details view reported Running. This was read-only orientation.
 - Initial Hub read: revision 8, reported/desired On, daylight true, scheduled Off,

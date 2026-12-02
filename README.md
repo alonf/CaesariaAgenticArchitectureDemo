@@ -12,6 +12,14 @@ MAF in C#, this codebase and its stage-by-stage documentation are for you.** Eve
 a small, reviewable increment with the exact SDK code in a marked region, deterministic tests,
 and a documented lecture beat explaining *why* it is built that way.
 
+## Agentic C# — the video course
+
+**Building C# Agentic Systems with MAF and Foundry**: a free, self-paced video course built on this repository.
+- It has 17 lessons, from the deterministic city to hosting, evaluation and durable recovery.
+- Each lesson has a companion lab.
+
+Start at the [course page](video-course/README.md).
+
 ## VSLive San Diego 2026 — Session Materials
 
 You don't need to copy what's on the screen: this page is the permanent landing page for the slides, the

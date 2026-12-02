@@ -1,62 +1,88 @@
-# Agentic C#
+# Agentic C# — Building C# Agentic Systems with MAF and Foundry
 
-**Building C# Agentic Systems with MAF and Foundry by Alon Fliess**.
-A self-paced course for C# developers architecting, designing and implementing new agentic
-systems or adding agentic capabilities to existing applications. No prior agent knowledge required.
-The smart city is the recurring example; engineering judgment is the goal.
+A free, self-paced video course by **Alon Fliess** for C# developers who are designing new agentic systems or adding agentic
+capabilities to existing applications. No prior agent experience is needed.
 
-The improved Unit 00 preserves Alon's branded introduction and architecture foundation. It adds
-**GitHub/README/code structure → Microsoft Learn → the actual Foundry project and hosted agent →
-the architecture and context foundation → simple slide code**. City architecture now starts
-with slide 12, then 13; slide 14 explains Context Engineering before slides 16/18 introduce code. The local walkthrough follows **Aspire → Director → Command Center →
-VS Code → Visual Studio 2026**. Both IDEs attach and detach through Director. Actual motion shows
-variable drill-down, the model-selected function call, and returned Hub data. The edit uses the
-full frame without permanent title/credit strips, with larger teaching-card text and relevant
-deck diagrams. Visual Studio 2026 is Windows-only; Mac learners use VS Code. The main app's
-top-right Walkthrough is shown. Only Unit 00 is produced.
+The course grows one application: the fictional smart city of Caesarea.
+- The city starts as an ordinary, deterministic C# system.
+- An Operations Agent is added to it, capability by capability, with the **Microsoft Agent Framework** on **Microsoft Foundry**.
+- Every lab runs the real code in this repository and checks the result against the system's own state, not against the model's answer.
 
-Current edit: **33:20**, with captions and chapter markers. Review points: city architecture
-09:19, Context Engineering 13:13, tool breakpoint 24:59, model exchanges 25:58.
+**Watch:** [the Agentic C# playlist on YouTube](#) *(link added at release)*.
+**Code:** this repository at the course release tag *(added at release)*, so the code you clone is the code in the videos.
 
-- [Watch the local Unit 00 rough cut](unit-00-agentic-csharp/output/agentic-csharp-unit-00-rough-cut.mp4)
-- [Timestamped shooting script](unit-00-agentic-csharp/shooting-script.md)
-- [Companion lab: setup, debugger steps, checkpoints, reset and investigation questions](unit-00-agentic-csharp/lab.md)
-- [Captions — SRT](unit-00-agentic-csharp/output/agentic-csharp-unit-00.en.srt) · [WebVTT](unit-00-agentic-csharp/output/agentic-csharp-unit-00.en.vtt)
-- [Course storyboard and end-of-lab questions](storyboard.md)
-- [Production plan](unit-00-agentic-csharp/production-plan.md) · [Execution evidence](unit-00-agentic-csharp/execution-evidence.md)
-- [Book alignment](book-alignment.md) · [Architecture skills](https://github.com/alonf/agentic-architecture-skills)
+## Lessons
 
-The executable source is **local main**, with .NET 11 and the durable demo merged at
-`9d2f766cc19050495c52a601075df15870c4c0af`. Restore, format, build and tests passed: 469 passed,
-4 skipped, zero build errors/warnings. The merge and course remain local. Remote main has not
-been updated by this production task; see the lab's release gate before distributing clone steps.
+Each video has a companion lab, with steps, checkpoints, a reset and questions to investigate. Captions are included.
 
-This is an edited rough cut with synthetic Andrew Neural narration, not Alon's recorded voice.
-Captured motion runs at normal speed; idle waits are cut and freeze holds are labeled. Debugger
-timeouts and the separate successful retry are explicitly distinguished. The operational device
-is simulated; model inference is real. No cloud deployment or shared settings change was made.
-The Foundry portal visit is read-only orientation to an existing deployment. It does not switch
-the local debugging exercise to cloud hosting. The preceding branded cut is preserved locally
-under `unit-00-agentic-csharp/output/prior-branded-cut/`; the preceding orientation edit is
-in `output/prior-orientation-cut/`. The current revision adds synchronized debugger markers,
-refreshes slide 6, and uses Microsoft Agent Framework or Agent Framework in narration.
-The Mac take remains for a later lesson.
+| # | Lesson | Length | What it needs | Companion lab |
+| --- | --- | --- | --- | --- |
+| 00 | Introduction: the course, the city, the architecture, your first debug session | 35:54 | .NET SDK; a Foundry model for the AI part | [Unit 00](unit-00-agentic-csharp/lab.md) |
+| 01 | Deterministic foundation: operate and verify | 12:22 | Local only, no model | [Lab 01](unit-01-deterministic-foundation/lab.md) |
+| 02 | The first function tool | 08:02 | Foundry model | [Lab 02](unit-02-agent-tool/lab.md) |
+| 03 | Sessions and current truth | 05:37 | Foundry model | [Lab 03](unit-03-sessions/lab.md) |
+| 04 | Knowledge and missing evidence | 05:24 | Foundry model | [Lab 04](unit-04-knowledge/lab.md) |
+| 05 | Case memory as a lead | 04:57 | Foundry model | [Lab 05](unit-05-memory/lab.md) |
+| 06 | Skills as procedural context | 04:40 | Foundry model | [Lab 06](unit-06-skills/lab.md) |
+| 07 | MCP: the same capability across a service boundary | 04:28 | Foundry model | [Lab 07](unit-07-mcp/lab.md) |
+| 08 | Tool-requested operator input | 05:38 | Foundry model | [Lab 08](unit-08-interactive-input/lab.md) |
+| 09 | Workflow: a planned path, in code or in YAML | 15:25 | Foundry model | [Lab 09](unit-09-workflow/lab.md) |
+| 10 | Runtime tool approval: verify the one write | 06:22 | Foundry model | [Lab 10](unit-10-tool-approval/lab.md) |
+| 11 | A security specialist behind a narrow boundary | 10:09 | Foundry model | [Lab 11](unit-11-specialist/lab.md) |
+| 12 | A2A: discover and consult a peer agent | 07:53 | Foundry model | [Lab 12](unit-12-a2a/lab.md) |
+| 13 | Hosting: local and Foundry habitats | 12:30 | Foundry hosted agent (deployed with `azd`); your own Microsoft 365 tenant for Work IQ | [Lab 13](unit-13-hosting/lab.md) |
+| 14 | Evaluation: does the agent still behave? | 10:35 | Foundry model; Python for ASSERT; Foundry evaluations | [Lab 14](unit-14-evaluation/lab.md) |
+| 15 | Durable recovery: a pending repair survives a crash | 07:41 | Foundry model; Docker; Azure Functions Core Tools | [Lab 15](unit-15-durable-recovery/lab.md) |
+| 16 | The journey and your next step | 09:36 | Nothing to run: a design exercise for your own system | [Exercise](unit-16-summary/lab.md) |
 
-The older `unit-00-introduction/` and `unit-00-foundations/` pilots remain archived review
-material. Their branding, pinned-branch setup and still-capture approach are superseded here.
+Total: about 2 hours 47 minutes.
 
-## Rebuild locally
+## Before you start
 
-Narration and screen actions: `unit-00-agentic-csharp/lesson.py`. Exact motion trims:
-`build_agentic_csharp.py`. Raw video, exported slide images, voice tracks and outputs are ignored
-by Git and remain on this machine.
+- **Tools:**
+  - Git and PowerShell 7;
+  - the .NET SDK selected by [`global.json`](../global.json);
+  - VS Code (Windows, macOS, Linux) or Visual Studio 2026 (Windows).
 
-```powershell
-python -X utf8 video-course/build_agentic_csharp.py --phase audio
-python -X utf8 video-course/build_agentic_csharp.py --phase video
-```
+  See [Run locally](../README.md#run-locally) in the root README.
+- **Lab 01** runs entirely on your machine.
+- **From Lab 02 on**, the agent calls a model. You need:
+  - an Azure subscription;
+  - a Microsoft Foundry project with a chat model deployment;
+  - an Azure CLI sign-in.
 
-Requires Python, Pillow, FFmpeg/ffprobe and the existing local edge-tts dependency. The audio
-phase sends narration only to Microsoft's speech endpoint; it does not read model credentials.
-The supplied PowerPoint is unchanged. Its local PDF export and hashes are recorded in the unit's
-evidence folder. Stop after this pilot for author review.
+  Authentication uses your sign-in, and no key is stored. Lab 02 shows where to put your endpoint.
+- **Lab 13** deploys a Foundry hosted agent and connects Work IQ to your own Microsoft 365. The lab's setup table lists:
+  - each step and the script that does it;
+  - who must run it, because consent needs a Global Administrator once;
+  - how to tell when the setup is not met.
+- **Lab 15** needs Docker and Azure Functions Core Tools for the local Durable Task emulator. See the [one-time setup](../docs/runbooks/durable-recovery.md).
+
+## Cost
+
+- **Pay-as-you-go:** model calls and Foundry evaluations are billed per token. A full pass through the labs is a small amount of usage.
+- **Hosted agents (Lab 13):** billed for the compute of each active session; idle sessions are released.
+- **Remove what you create:** delete your resources when you finish (see [Deploying](../README.md#deploying)). Check current prices for your region in the Azure pricing pages.
+
+## About the narration
+
+The narration uses a synthetic Azure AI Speech voice. Alon Fliess wrote the course, the scripts, the code and the demos. Every screen recording shows real runs of this repository.
+
+## Going further
+
+- *The Agentic Revolution in .NET*, the [companion book](../docs/companion-book.md) (free PDF).
+- [Architecture and stage documentation](../docs/) and [demo runbooks](../docs/runbooks/).
+- [Architecture skills](https://github.com/alonf/agentic-architecture-skills).
+
+## For maintainers
+
+This folder also holds the tooling that produced the videos. The video files themselves are not in the repository.
+
+| What | Where |
+| --- | --- |
+| Narration, shots and edits | Each unit's `shooting-script.md`, `shots.json` and `teaching-edits.json` |
+| The build | `build_course_lab.py` |
+| How to edit and render | [production-batch/pipeline-notes.md](production-batch/pipeline-notes.md) |
+| Revision history | [production-batch/revision-summary.md](production-batch/revision-summary.md) |
+| Internal review index | [review-index.md](review-index.md) |
+| Release plan | [production-batch/release-plan.md](production-batch/release-plan.md) |
