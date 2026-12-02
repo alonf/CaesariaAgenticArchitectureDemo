@@ -1,0 +1,6 @@
+{
+ "note": "Lab 15 take v3, 2 Dec 2026: Playwright Chromium, fresh context (no profile, history or address bar); only the localhost Demo Director, Command Center and the Energy Hub JSON endpoint appear. Frames reviewed.",
+ "sources": {
+  "production-batch/assets/windows-15-durable-v3.mp4": []
+ }
+}

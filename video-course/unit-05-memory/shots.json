@@ -1,0 +1,437 @@
+{
+  "lab05-01": [
+    {
+      "source": "assets/title.png",
+      "seconds": 6
+    },
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-14.png",
+      "seconds": 10,
+      "narration_anchor": "Case memory adds something different"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 23,
+      "seconds": 1,
+      "narration_anchor": "Our outcome is",
+      "focus": [
+        300,
+        60,
+        960,
+        540
+      ]
+    }
+  ],
+  "lab05-02": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 33,
+      "seconds": 3
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 38.5,
+      "seconds": 1,
+      "narration_anchor": "Read the main-app Walkthrough",
+      "focus": [
+        1150,
+        85,
+        770,
+        433
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 41.4,
+      "seconds": 1.6,
+      "narration_anchor": "Then use Ask agent"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 121.2,
+      "seconds": 1,
+      "narration_anchor": "expand Earlier stages",
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 125.2,
+      "seconds": 1.2,
+      "narration_anchor": "and ask Why"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 169.5,
+      "seconds": 1,
+      "narration_anchor": "Check that the answer",
+      "focus": [
+        1280,
+        440,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        541.7,
+        320,
+        203.3
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 179.4,
+      "seconds": 1.2,
+      "narration_anchor": "Click Close case",
+      "focus": [
+        1280,
+        330,
+        640,
+        360
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 181,
+      "seconds": 1,
+      "narration_anchor": "The button changes",
+      "focus": [
+        1280,
+        330,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        448,
+        320,
+        140
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 182,
+      "seconds": 1,
+      "narration_anchor": "This button stores"
+    }
+  ],
+  "lab05-03": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 183.6,
+      "seconds": 1.5
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 205.5,
+      "seconds": 1,
+      "narration_anchor": "The map still displays"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 220.5,
+      "seconds": 1,
+      "narration_anchor": "The request is about",
+      "focus": [
+        1280,
+        230,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        297.3,
+        320,
+        65.3
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 231,
+      "seconds": 1,
+      "narration_anchor": "The trace shows",
+      "focus": [
+        1232,
+        478,
+        688,
+        387
+      ],
+      "point": [
+        1570,
+        480,
+        320,
+        244
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 232,
+      "seconds": 1,
+      "narration_anchor": "No relevant work evidence",
+      "focus": [
+        1232,
+        478,
+        688,
+        387
+      ],
+      "point": [
+        1570,
+        785,
+        320,
+        78
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 225.5,
+      "seconds": 1,
+      "narration_anchor": "The answer reports a manual override",
+      "focus": [
+        1280,
+        440,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        464,
+        320,
+        224
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 226,
+      "seconds": 1,
+      "narration_anchor": "A new session has no"
+    }
+  ],
+  "lab05-04": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 226.5,
+      "seconds": 2,
+      "focus": [
+        1280,
+        560,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        685.3,
+        320,
+        129.7
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 233,
+      "seconds": 1,
+      "narration_anchor": "Below it",
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        785,
+        320,
+        239.3
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 244.6,
+      "seconds": 1,
+      "narration_anchor": "Expand it",
+      "focus": [
+        1232,
+        430,
+        688,
+        387
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 246,
+      "seconds": 1,
+      "narration_anchor": "and compare the stored conclusion",
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 247,
+      "seconds": 1,
+      "narration_anchor": "These are two separate",
+      "focus": [
+        845,
+        435,
+        1075,
+        605
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 248,
+      "seconds": 1,
+      "narration_anchor": "This separation"
+    }
+  ],
+  "lab05-05": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 261.5,
+      "seconds": 1,
+      "focus": [
+        60,
+        340,
+        1244,
+        700
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 262.5,
+      "seconds": 1,
+      "narration_anchor": "The store, whose",
+      "focus": [
+        60,
+        90,
+        1280,
+        720
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 267.5,
+      "seconds": 1,
+      "narration_anchor": "The provider puts static",
+      "focus": [
+        60,
+        96,
+        1152,
+        648
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 263.5,
+      "seconds": 1,
+      "narration_anchor": "The rules say",
+      "focus": [
+        100,
+        440,
+        1067,
+        600
+      ]
+    }
+  ],
+  "lab05-06": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 310.2,
+      "seconds": 1.5
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 353,
+      "seconds": 1,
+      "narration_anchor": "The model still reads",
+      "focus": [
+        1232,
+        640,
+        688,
+        387
+      ],
+      "point": [
+        1570,
+        650,
+        320,
+        287.7
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 346,
+      "seconds": 1,
+      "narration_anchor": "It reports that",
+      "focus": [
+        1280,
+        480,
+        640,
+        360
+      ],
+      "point": [
+        1570,
+        608.7,
+        320,
+        133.3
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 354,
+      "seconds": 1,
+      "narration_anchor": "and this time there is no",
+      "focus": [
+        1232,
+        640,
+        688,
+        387
+      ],
+      "point": [
+        1570,
+        955,
+        320,
+        66
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 355,
+      "seconds": 1,
+      "narration_anchor": "Clearing memory did not",
+      "focus": [
+        0,
+        470,
+        960,
+        540
+      ],
+      "point": [
+        5,
+        738,
+        275,
+        115
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 356,
+      "seconds": 1,
+      "narration_anchor": "If an old analogy"
+    }
+  ],
+  "lab05-07": [
+    {
+      "source": "assets/exercise.png",
+      "seconds": 20
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 10,
+      "narration_anchor": "Three things to investigate"
+    }
+  ]
+}

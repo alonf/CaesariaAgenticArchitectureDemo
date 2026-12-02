@@ -23,6 +23,36 @@ public sealed class OperationsAgentApiTests
     private static readonly JsonSerializerOptions JsonOptions = CaesareaJsonDefaults.CreateSerializerOptions();
 
     [Fact]
+    public async Task ASpecialistCallCanOutliveTheDefaultShortRequestTimeout()
+    {
+        using var handler = new SpecialistResponseHandler(TimeSpan.FromSeconds(11), HttpStatusCode.OK);
+        await using var world = new ApiWorld(configureServices: services =>
+            services.AddHttpClient("securityagent-mcp").ConfigurePrimaryHttpMessageHandler(() => handler));
+        using var client = world.Services.GetRequiredService<IHttpClientFactory>().CreateClient("securityagent-mcp");
+
+        using var response = await client.PostAsync(
+            new Uri("http://localhost/mcp"), new StringContent("specialist request"), TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(1, handler.Calls);
+    }
+
+    [Fact]
+    public async Task AFailedSpecialistPostIsNotAutomaticallyRepeated()
+    {
+        using var handler = new SpecialistResponseHandler(TimeSpan.Zero, HttpStatusCode.ServiceUnavailable);
+        await using var world = new ApiWorld(configureServices: services =>
+            services.AddHttpClient("securityagent-mcp").ConfigurePrimaryHttpMessageHandler(() => handler));
+        using var client = world.Services.GetRequiredService<IHttpClientFactory>().CreateClient("securityagent-mcp");
+
+        using var response = await client.PostAsync(
+            new Uri("http://localhost/mcp"), new StringContent("specialist request"), TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        Assert.Equal(1, handler.Calls);
+    }
+
+    [Fact]
     public async Task AnUnresolvableApprovalLoopIsReportedAsAConflict()
     {
         // A model that keeps re-requesting a capability exhausts the bounded rounds. Returning its
@@ -344,6 +374,144 @@ public sealed class OperationsAgentApiTests
         Assert.Equal("McpTools", await ReadRequiredStageAsync(response));
     }
 
+    [Fact]
+    public async Task TheWorkflowDefinitionToggleIsRefusedBelowTheWorkflowStage()
+    {
+        await using var world = new ApiWorld(DemoStage.InteractiveInput);
+        using var client = world.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/operations-agent/workflow-definition/",
+            new OperationsAgentWorkflowDefinitionModeStatus(OperationsAgentWorkflowDefinitionMode.Yaml),
+            JsonOptions,
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Equal("Workflow", await ReadRequiredStageAsync(response));
+
+        // Reading the switch is harmless at any stage: the Command Center badges its panel with it.
+        var status = await client.GetFromJsonAsync<OperationsAgentWorkflowDefinitionModeStatus>(
+            "/api/operations-agent/workflow-definition/", JsonOptions, TestContext.Current.CancellationToken);
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Code, status!.Mode);
+    }
+
+    [Fact]
+    public async Task TheWorkflowDurabilityToggleIsRefusedBelowTheWorkflowStageAndReadableAtAnyStage()
+    {
+        await using var world = new ApiWorld(DemoStage.InteractiveInput);
+        using var client = world.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/operations-agent/workflow-durability/",
+            new OperationsAgentWorkflowDurabilityModeStatus(OperationsAgentWorkflowDurabilityMode.Checkpointed),
+            JsonOptions,
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Equal("Workflow", await ReadRequiredStageAsync(response));
+
+        var status = await client.GetFromJsonAsync<OperationsAgentWorkflowDurabilityModeStatus>(
+            "/api/operations-agent/workflow-durability/", JsonOptions, TestContext.Current.CancellationToken);
+        Assert.Equal(OperationsAgentWorkflowDurabilityMode.InMemory, status!.Mode);
+    }
+
+    [Fact]
+    public async Task TheWorkflowDurabilityToggleFlipsAndTheDefinitionCardFollows()
+    {
+        await using var world = new ApiWorld(DemoStage.Workflow);
+        using var client = world.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/operations-agent/workflow-durability/",
+            new OperationsAgentWorkflowDurabilityModeStatus(OperationsAgentWorkflowDurabilityMode.Checkpointed),
+            JsonOptions,
+            TestContext.Current.CancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        var definition = await client.GetFromJsonAsync<OperationsAgentWorkflowDefinition>(
+            "/api/operations-agent/remediation/definition", JsonOptions, TestContext.Current.CancellationToken);
+
+        Assert.Equal(OperationsAgentWorkflowDurabilityMode.Checkpointed, definition!.Durability);
+        Assert.NotNull(definition.ServiceStartedAt);
+    }
+
+    [Fact]
+    public async Task TheWorkflowDefinitionToggleFlipsAndTheDefinitionFollows()
+    {
+        await using var world = new ApiWorld(DemoStage.Workflow);
+        using var client = world.CreateClient();
+
+        using var response = await client.PostAsJsonAsync(
+            "/api/operations-agent/workflow-definition/",
+            new OperationsAgentWorkflowDefinitionModeStatus(OperationsAgentWorkflowDefinitionMode.Yaml),
+            JsonOptions,
+            TestContext.Current.CancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        var definition = await client.GetFromJsonAsync<OperationsAgentWorkflowDefinition>(
+            "/api/operations-agent/remediation/definition", JsonOptions, TestContext.Current.CancellationToken);
+
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Yaml, definition!.Source.Mode);
+        Assert.NotNull(definition.Source.ContentHash);
+        Assert.Null(definition.Error);
+        Assert.Contains("approval", definition.Mermaid, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task TheWorkflowDefinitionToggleRejectsAnUndefinedValue()
+    {
+        await using var world = new ApiWorld(DemoStage.Workflow);
+        using var client = world.CreateClient();
+
+        using var content = new StringContent("""{"mode":42}""", System.Text.Encoding.UTF8, "application/json");
+        using var response = await client.PostAsync(
+            new Uri("/api/operations-agent/workflow-definition/", UriKind.Relative), content, TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task ARejectedYamlDefinitionRefusesTheRunWithItsReasons()
+    {
+        // A file the declarative runtime would partly skip never runs: the start is refused with
+        // the reason, so the panel shows what to fix instead of a run that silently lost a step.
+        var path = Path.Combine(Path.GetTempPath(), $"restore-remediation-{Guid.NewGuid():N}.yaml");
+        await File.WriteAllTextAsync(
+            path,
+            """
+            kind: Workflow
+            trigger:
+              kind: OnConversationStart
+              id: broken
+              actions:
+                - kind: If
+                  id: gate
+                  condition: =true
+            """,
+            TestContext.Current.CancellationToken);
+
+        try
+        {
+            await using var world = new ApiWorld(DemoStage.Workflow, services =>
+            {
+                services.RemoveAll<RemediationWorkflowFile>();
+                services.AddSingleton(new RemediationWorkflowFile(path));
+            });
+            world.Services.GetRequiredService<WorkflowDefinitionSwitch>().Current = OperationsAgentWorkflowDefinitionMode.Yaml;
+            using var client = world.CreateClient();
+
+            using var response = await StartRemediationAsync(client, "L-417");
+
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, response.StatusCode);
+            var problem = await response.Content.ReadFromJsonAsync<JsonElement>(JsonOptions, TestContext.Current.CancellationToken);
+            Assert.Contains("kind: If", problem.GetProperty("detail").GetString(), StringComparison.Ordinal);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
     // The refusal names the stage that would allow the switch, so the switchboard can offer to go there.
     private static async Task<string?> ReadRequiredStageAsync(HttpResponseMessage response)
     {
@@ -394,11 +562,13 @@ public sealed class OperationsAgentApiTests
     {
         private readonly WebApplicationFactory<FoundryOperationsAgent> _factory;
 
-        public ApiWorld(DemoStage stage = DemoStage.ToolApproval)
+        public ApiWorld(DemoStage stage = DemoStage.ToolApproval, Action<IServiceCollection>? configureServices = null)
         {
             _factory = new WebApplicationFactory<FoundryOperationsAgent>().WithWebHostBuilder(builder =>
             {
                 builder.UseEnvironment("Development");
+                // Never the presenter's own checkpoint store: each world gets an empty one.
+                builder.UseSetting("OperationsAgentApi:WorkflowCheckpointDirectory", CheckpointDirectory);
                 builder.ConfigureServices(services =>
                 {
                     services.RemoveAll<IOperationsAgent>();
@@ -423,11 +593,15 @@ public sealed class OperationsAgentApiTests
                     {
                         services.Remove(synchronizer);
                     }
+
+                    configureServices?.Invoke(services);
                 });
             });
         }
 
         public FakeOperationsAgent Agent { get; } = new();
+
+        public string CheckpointDirectory { get; } = Path.Combine(Path.GetTempPath(), "caesarea-api-runs-" + Guid.NewGuid().ToString("N"));
 
         public IServiceProvider Services => _factory.Services;
 
@@ -456,6 +630,18 @@ public sealed class OperationsAgentApiTests
             LastReportedAt: DateTimeOffset.UtcNow,
             OperationalContext.None,
             StateRevision: 1);
+    }
+
+    private sealed class SpecialistResponseHandler(TimeSpan delay, HttpStatusCode status) : HttpMessageHandler
+    {
+        public int Calls { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Calls++;
+            await Task.Delay(delay, cancellationToken);
+            return new HttpResponseMessage(status) { Content = new StringContent("specialist result") };
+        }
     }
 }
 

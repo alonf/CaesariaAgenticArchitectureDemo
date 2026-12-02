@@ -579,6 +579,27 @@
                         {
                             <div class="agent-summary wfrun-panel">
                                 <small>Remediation workflow run</small>
+                                @if (workflowRun.Definition is { } runDefinition)
+                                {
+                                    @* Which definition this run executed, fixed when it started: a flip in
+                                       Demo Director or an edit on disk never changes a run in flight. *@
+                                    <p class="wfrun-definition-badge @DefinitionBadgeClass(runDefinition)" title="@DefinitionTitle(runDefinition)">@DefinitionBadge(runDefinition)</p>
+                                }
+                                <p class="wfrun-definition-badge wfrun-durability-badge @DurabilityBadgeClass(workflowRun.Durability)" title="@DurabilityTitle(workflowRun.Durability)">@DurabilityBadge(workflowRun.Durability)</p>
+                                @if (workflowRun.Resume is { } resume)
+                                {
+                                    @* The run outlived the process: the restarted service resumed it from the
+                                       checkpoint its gate parked at, with the same pending request. *@
+                                    <p class="wfrun-resume-marker">@ResumeMarker(resume)</p>
+                                    @if (ResumeSnapshotNote(workflowRun, resume) is { } snapshotNote)
+                                    {
+                                        <p class="wfrun-step-detail">@snapshotNote</p>
+                                    }
+                                }
+                                @if (_workflowRunUnreachable)
+                                {
+                                    <p class="wfrun-step-detail">The Operations Agent is not answering. This is the last state it reported; the run is not known to exist until it answers again.</p>
+                                }
                                 <ol class="wfrun-steps">
                                     @foreach (var step in workflowRun.Steps)
                                     {
@@ -620,15 +641,34 @@
                            that the situation in front of the operator has nothing to do with. *@
                         @if (WorkflowDefinitionIsRelevant && _workflowDefinition is not null)
                         {
+                            var yamlDefinition = _workflowDefinition.Source.Mode == OperationsAgentWorkflowDefinitionMode.Yaml;
                             <div class="agent-summary wfrun-definition">
                                 <small>Workflow definition</small>
+                                <p class="wfrun-definition-badge @DefinitionBadgeClass(_workflowDefinition.Source)" title="@DefinitionTitle(_workflowDefinition.Source)">@DefinitionBadge(_workflowDefinition.Source)</p>
+                                <p class="wfrun-definition-badge wfrun-durability-badge @DurabilityBadgeClass(_workflowDefinition.Durability)" title="@DurabilityTitle(_workflowDefinition.Durability)">@DurabilityBadge(_workflowDefinition.Durability)</p>
                                 <div class="wfrun-tabs">
-                                    <button class="wfrun-tab @(_workflowTab == "diagram" ? "active" : string.Empty)" @onclick='() => SelectWorkflowTab("diagram")'>Graph (generated)</button>
+                                    <button class="wfrun-tab @(_workflowTab == "diagram" ? "active" : string.Empty)" @onclick='() => SelectWorkflowTab("diagram")'>@(yamlDefinition ? "Graph (derived)" : "Graph (generated)")</button>
                                     <button class="wfrun-tab @(_workflowTab == "yaml" ? "active" : string.Empty)" @onclick='() => SelectWorkflowTab("yaml")'>Declarative YAML</button>
+                                    @if (yamlDefinition && _workflowDefinition.EngineMermaid is not null)
+                                    {
+                                        <button class="wfrun-tab @(_workflowTab == "engine" ? "active" : string.Empty)" @onclick='() => SelectWorkflowTab("engine")'>Engine graph</button>
+                                    }
                                 </div>
-                                <div id="workflow-diagram" class="wfrun-diagram" hidden="@(_workflowTab != "diagram")"></div>
+                                @if (_workflowDefinition.Error is { } definitionError)
+                                {
+                                    @* A refused file never runs; the reasons are what the presenter fixes. *@
+                                    <p class="wfrun-definition-error" hidden="@(_workflowTab != "diagram")">@definitionError</p>
+                                }
+                                else
+                                {
+                                    <div id="workflow-diagram" class="wfrun-diagram" hidden="@(_workflowTab != "diagram")"></div>
+                                }
                                 <pre class="wfrun-yaml" hidden="@(_workflowTab != "yaml")">@_workflowDefinition.Yaml</pre>
-                                <p class="agent-footnote">The diagram is generated from the code-built graph; the YAML is the equivalent declarative form - displayed, not executed.</p>
+                                @if (yamlDefinition && _workflowDefinition.EngineMermaid is not null)
+                                {
+                                    <div id="workflow-engine-diagram" class="wfrun-diagram wfrun-engine-diagram" hidden="@(_workflowTab != "engine")"></div>
+                                }
+                                <p class="agent-footnote">@(yamlDefinition ? YamlDefinitionFootnote : CodeDefinitionFootnote)</p>
                             </div>
                         }
 
@@ -737,10 +777,13 @@
     private bool _approvalBusy;
     private bool _workflowBusy;
     private OperationsAgentWorkflowRunReport? _workflowRun;
+    private bool _workflowRunUnreachable;
     private string? _workflowMessage;
     private OperationsAgentWorkflowDefinition? _workflowDefinition;
     private bool _workflowDefinitionLoading;
+    private volatile bool _workflowDefinitionRefreshing;
     private bool _workflowDiagramRendered;
+    private bool _engineDiagramRendered;
     private string _workflowTab = "diagram";
 
     private string StageName => _snapshot?.CurrentStage.Name ?? Configuration["DemoStage"] ?? "Deterministic";
@@ -871,11 +914,10 @@
                 </div>
 
                 <p class="agent-footnote">
-                    Answered from Foundry's hosted runtime. It read the cloud Energy Hub and, through
-                    Work IQ, your own Microsoft 365 - not this laptop's city. The cloud city is not
-                    driven by the switchboard: it permanently shows the forgotten-override situation
-                    that WO-8732 explains. The platform carried your identity to the agent; a different
-                    presenter would get a different answer.
+                    Answered from Foundry's hosted runtime. Its configured services are separate from
+                    this laptop's city and are not reset by this switchboard. Work IQ requires a configured
+                    toolbox and authorized user delegation. Check the actual answer and trace for which
+                    sources were used; this habitat label does not establish retrieval or a repair.
                     @if (_hostedResponseId is { } hostedResponseId)
                     {
                         <text> · Response @ShortCorrelation(hostedResponseId)</text>
@@ -1266,6 +1308,8 @@
             _hostedBusy = false;
         }
     }
+    private static readonly TimeSpan WorkflowDefinitionRefreshBudget = TimeSpan.FromSeconds(5);
+
     private TimeSpan PollingInterval => TimeSpan.FromSeconds(WebOptions.Value.PollingIntervalSeconds);
     private string LampClass => _snapshot?.OperationalState.ReportedIsOn == true ? "success-text" : "neutral-text";
     private string HealthClass => _snapshot?.OperationalState.ControllerHealth.Status == ControllerHealthStatus.Healthy ? "success-text" : "warning-text";
@@ -1604,10 +1648,25 @@
         if (!IsWorkflowStage)
         {
             _workflowDiagramRendered = false;
+            _engineDiagramRendered = false;
             return;
         }
 
-        if (_workflowDefinition is { } definition && !_workflowDiagramRendered)
+        // The engine's own graph is large; it renders the first time its tab is actually open.
+        if (_workflowTab == "engine" && !_engineDiagramRendered && _workflowDefinition?.EngineMermaid is { } engineMermaid)
+        {
+            try
+            {
+                await JS.InvokeVoidAsync("caesareaWorkflow.render", "workflow-engine-diagram", engineMermaid);
+                _engineDiagramRendered = true;
+            }
+            catch (JSException exception)
+            {
+                _workflowMessage = $"The engine graph could not be rendered: {exception.Message}";
+            }
+        }
+
+        if (_workflowDefinition is { Error: null } definition && !_workflowDiagramRendered)
         {
             try
             {
@@ -1630,6 +1689,114 @@
 
     private void SelectWorkflowTab(string tab) => _workflowTab = tab;
 
+    private const string CodeDefinitionFootnote =
+        "The diagram is generated from the code-built graph that runs. The YAML tab is the declarative version of the same orchestration - select YAML in Demo Director to run it instead.";
+
+    private const string YamlDefinitionFootnote =
+        "The YAML runs: it is read from disk on every run and executed by DeclarativeWorkflowBuilder through the same host and step library. The graph is derived from its steps and condition groups; the engine graph is what the runtime built.";
+
+    // The definition follows the switch and the file: re-read while the panel is relevant. It is
+    // the agent service's answer, not the city's, so it never holds up the city poll - a service
+    // paused at the WORKFLOW breakpoint must not freeze the map. One read at a time, on a short
+    // budget of its own; any failure keeps the definition on screen until the next poll.
+    private void StartWorkflowDefinitionRefresh()
+    {
+        if (_workflowDefinitionRefreshing || _workflowDefinitionLoading || !WorkflowDefinitionIsRelevant || _workflowDefinition is null)
+        {
+            return;
+        }
+
+        _workflowDefinitionRefreshing = true;
+        _ = RefreshWorkflowDefinitionAsync();
+    }
+
+    private async Task RefreshWorkflowDefinitionAsync()
+    {
+        try
+        {
+            using var budget = new CancellationTokenSource(WorkflowDefinitionRefreshBudget);
+            var latest = await OperationsAgentClient.GetWorkflowDefinitionAsync(budget.Token);
+            await InvokeAsync(() => ApplyWorkflowDefinition(latest));
+        }
+        catch (Exception)
+        {
+            // Unreachable, slow, paused or breaker-open: keep what is on screen; the next poll retries.
+        }
+        finally
+        {
+            _workflowDefinitionRefreshing = false;
+        }
+    }
+
+    // Replaced only when what it shows changed - another mode, other file content (also the text
+    // the YAML tab shows in code mode), or a different refusal. The load time alone is not a change,
+    // and the diagram is redrawn only when the diagram itself differs.
+    private void ApplyWorkflowDefinition(OperationsAgentWorkflowDefinition latest)
+    {
+        if (_workflowDefinition is not { } current
+            || (latest.Source.Mode == current.Source.Mode
+                && latest.Source.ContentHash == current.Source.ContentHash
+                && latest.Error == current.Error
+                && latest.Yaml == current.Yaml
+                && latest.Durability == current.Durability
+                && latest.ServiceStartedAt == current.ServiceStartedAt))
+        {
+            return;
+        }
+
+        if (latest.Mermaid != current.Mermaid || latest.Error != current.Error)
+        {
+            _workflowDiagramRendered = false;
+        }
+
+        if (latest.EngineMermaid != current.EngineMermaid)
+        {
+            _engineDiagramRendered = false;
+        }
+
+        if (_workflowTab == "engine" && latest.EngineMermaid is null)
+        {
+            _workflowTab = "diagram";
+        }
+
+        _workflowDefinition = latest;
+        StateHasChanged();
+    }
+
+    private static string DefinitionBadge(OperationsAgentWorkflowDefinitionSource source) =>
+        source.Mode == OperationsAgentWorkflowDefinitionMode.Yaml
+            ? $"Definition: YAML (loaded {source.LoadedAtUtc?.ToLocalTime().ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) ?? "-"}, sha {source.ContentHash ?? "none"})"
+            : "Definition: Code-built";
+
+    private static string DefinitionBadgeClass(OperationsAgentWorkflowDefinitionSource source) =>
+        source.Mode == OperationsAgentWorkflowDefinitionMode.Yaml ? "yaml" : "code";
+
+    private static string DurabilityBadge(OperationsAgentWorkflowDurabilityMode durability) =>
+        durability == OperationsAgentWorkflowDurabilityMode.Checkpointed ? "Durability: Checkpointed" : "Durability: In memory";
+
+    private static string DurabilityBadgeClass(OperationsAgentWorkflowDurabilityMode durability) =>
+        durability == OperationsAgentWorkflowDurabilityMode.Checkpointed ? "checkpointed" : "inmemory";
+
+    private static string DurabilityTitle(OperationsAgentWorkflowDurabilityMode durability) =>
+        durability == OperationsAgentWorkflowDurabilityMode.Checkpointed
+            ? "Every superstep is checkpointed to a file store beside the host's record; a run waiting for approval survives a restart"
+            : "The run lives only in the Operations Agent's memory; a restart loses it";
+
+    private static string ResumeMarker(OperationsAgentWorkflowResume resume) =>
+        $"Resumed after restart from checkpoint {(resume.CheckpointId.Length > 8 ? resume.CheckpointId[..8] : resume.CheckpointId)} at {resume.ResumedAt.ToLocalTime().ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)}";
+
+    // A resumed YAML run keeps the text it started with; say so when the file changed meanwhile.
+    private static string? ResumeSnapshotNote(OperationsAgentWorkflowRunReport run, OperationsAgentWorkflowResume resume) =>
+        run.Definition is { Mode: OperationsAgentWorkflowDefinitionMode.Yaml, ContentHash: { } snapshot }
+        && resume.CurrentFileHash is { } current && current != snapshot
+            ? $"The YAML file changed while the service was down (now sha {current}); this run kept the snapshot it started with (sha {snapshot})."
+            : null;
+
+    private static string DefinitionTitle(OperationsAgentWorkflowDefinitionSource source) =>
+        source.Mode == OperationsAgentWorkflowDefinitionMode.Yaml
+            ? $"{source.FilePath} - last written {source.LastWriteTimeUtc?.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) ?? "unknown"}"
+            : "The WorkflowBuilder graph compiled into the Operations Agent";
+
     // Read from the request itself, never inferred from what this page happens to be doing: an
     // agent-started workflow and a concurrent ask would both fool a busy-flag guess.
     private static string ApprovalFootnote(OperationsAgentPendingApproval approval) => approval.ControlPoint switch
@@ -1648,8 +1815,10 @@
         _ => "unresolved"
     };
 
-    // Projects the live run onto the generated diagram - completed nodes turn green, the active
-    // node pulses amber, and a failed node turns red. Without a run, every mark is removed.
+    // Projects the live run onto the diagram - nodes take their step's status (the active node
+    // pulses amber, a gate waiting for the operator is dashed amber), and the path the run took is
+    // colored edge by edge: green into a node that did its job, red into one that declined or
+    // failed, while edges the run never took are dimmed. Without a run, every mark is removed.
     private async Task ApplyDiagramHighlightAsync()
     {
         if (!_workflowDiagramRendered)
@@ -1658,6 +1827,7 @@
         }
 
         var states = new Dictionary<string, string>(StringComparer.Ordinal);
+        IReadOnlyList<OperationsAgentWorkflowEdge> traversed = [];
 
         if (_workflowRun is { } run)
         {
@@ -1665,11 +1835,18 @@
             {
                 states[step.ExecutorId] = step.Status.ToLowerInvariant();
             }
+
+            traversed = run.Transitions ?? [];
         }
 
         try
         {
-            await JS.InvokeVoidAsync("caesareaWorkflow.highlight", "workflow-diagram", states);
+            await JS.InvokeVoidAsync(
+                "caesareaWorkflow.highlight",
+                "workflow-diagram",
+                states,
+                traversed.Select(edge => new { from = edge.From, to = edge.To }).ToArray(),
+                _workflowRun is not null);
         }
         catch (JSException)
         {
@@ -1715,6 +1892,7 @@
     private async Task MonitorWorkflowRunAsync(OperationsAgentWorkflowRunReport report)
     {
         _workflowRun = report;
+        _workflowRunUnreachable = false;
         StateHasChanged();
         await ApplyDiagramHighlightAsync();
 
@@ -1726,16 +1904,50 @@
         {
             try
             {
-                _workflowRun = await OperationsAgentClient.GetWorkflowRunAsync(report.RunId, CancellationToken.None);
+                var latest = await OperationsAgentClient.GetWorkflowRunAsync(report.RunId, CancellationToken.None);
+                _workflowRunUnreachable = false;
+
+                if (latest is null)
+                {
+                    // The service answered and does not know the run. Nothing of it is shown any
+                    // more; the panel says what happened only as far as the facts go.
+                    _workflowMessage = await DescribeLostRunAsync(_workflowRun);
+                    _workflowRun = null;
+                    _pendingApprovals = [];
+                }
+                else
+                {
+                    _workflowRun = latest;
+                }
             }
             catch (Exception)
             {
-                // One failed poll must not end the timeline; the next tick tries again.
+                // One failed poll must not end the timeline; the next tick tries again. While the
+                // service does not answer, the panel says the state shown is the last one reported.
+                _workflowRunUnreachable = true;
             }
 
             StateHasChanged();
             await ApplyDiagramHighlightAsync();
         }
+
+        _workflowRunUnreachable = false;
+    }
+
+    private async Task<string> DescribeLostRunAsync(OperationsAgentWorkflowRunReport lost)
+    {
+        DateTimeOffset? serviceStartedAt = null;
+
+        try
+        {
+            serviceStartedAt = (await OperationsAgentClient.GetWorkflowDefinitionAsync(CancellationToken.None)).ServiceStartedAt;
+        }
+        catch (Exception)
+        {
+            // Without the service's start time the panel cannot claim a restart.
+        }
+
+        return LostWorkflowRun.Describe(lost, serviceStartedAt);
     }
 
     // At the Workflow stage the agent answers by *starting* an operation, so the answer arrives
@@ -2029,6 +2241,8 @@
                 _workflowRun = null;
                 _workflowMessage = null;
             }
+
+            StartWorkflowDefinitionRefresh();
 
             // Every stage change starts a new beat, so the rail folds back to that stage's action
             // rather than staying open from the last time the presenter looked at the history.

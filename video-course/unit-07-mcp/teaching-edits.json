@@ -1,0 +1,181 @@
+{
+  "inserts": [
+    {
+      "before": "lab07-02",
+      "id": "lab07-clarity-prepare",
+      "title": "Locate, select and confirm MCP Tools",
+      "actions": "Actual source footage in recorded order: chip, review dialog, Confirm, ready banner, Command Center.",
+      "narration": "Let us make the preparation visible. In Demo Director, locate MCP Tools. Select that named capability. Read the preparation review before confirming. This adds a service boundary. Start with Local Function selected in Tool Source so that the first request remains a useful comparison. The selected chip is a pending choice until confirmation. After applying it, check the stage and the readiness message, then return to Command Center.",
+      "shots": [
+        {
+          "source": "../production-batch/assets/windows-07-08.mp4",
+          "start": 20,
+          "seconds": 2,
+          "focus": [
+            300,
+            180,
+            960,
+            540
+          ],
+          "point": [
+            384,
+            392,
+            82,
+            28
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-07-08.mp4",
+          "start": 23.3,
+          "seconds": 0.8,
+          "narration_anchor": "Select that named capability",
+          "focus": [
+            300,
+            60,
+            960,
+            540
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-07-08.mp4",
+          "start": 26,
+          "seconds": 1,
+          "narration_anchor": "Read the preparation review",
+          "focus": [
+            1216,
+            684,
+            704,
+            396
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-07-08.mp4",
+          "start": 30.8,
+          "seconds": 0.65,
+          "narration_anchor": "After applying it",
+          "focus": [
+            300,
+            10,
+            1296,
+            729
+          ],
+          "point": [
+            320,
+            114,
+            1267,
+            42
+          ]
+        },
+        {
+          "source": "../production-batch/assets/windows-07-08.mp4",
+          "start": 32.2,
+          "seconds": 2,
+          "narration_anchor": "then return to Command Center"
+        }
+      ]
+    }
+  ],
+  "revisions": {
+    "lab07-02": {
+      "narration": "With the starting conditions prepared, let us follow the recorded run. Open the main application Walkthrough, then ask whether L-417 is on. The local trace shows one read and two model round trips. Now go back to Director and switch Tool Source from Local function to MCP remote. Ask the same question again. Look at the badge: MCP remote. The name and business capability are the same, but the tool was discovered at runtime from the Energy Hub. Both answers say the lamp is on. Neither read repairs it; the override and the operational anomaly remain."
+    },
+    "lab07-03": {
+      "narration": "Open StreetlightToolsCapability in the Operations Agent. When the tool source is MCP, the code creates a named HTTP client and adds the correlation identifier header. Further down, it creates the MCP client, lists tools, and explicitly adopts the named streetlight-state tool. That last step matters. A server may advertise capabilities that this agent should not receive. The direct restore tool is added only inside the Interactive Input stage window. From Workflow onward that direct write is withdrawn. Discovery tells us what a server offers; our composition code decides which capabilities enter this agent context."
+    },
+    "lab07-04": {
+      "narration": "In Director, arm MCP server on the Energy Hub row and attach VS Code there. The process to debug is the owner of this remote implementation. Ask again. Now the breakpoint has stopped in EnergyMcpTools with asset identifier L-417. The class and method attributes expose the C sharp method as an MCP tool. Its read-only annotations describe the capability; the deterministic implementation enforces what it actually does. Step into GetState, then print the actual twin in the debug console. Reported on is true, expected scheduled state is false, and manual override is true. These are service values, not model guesses. The state revision of zero belongs to this private in-memory object; compare published revisions through the Hub's public interface."
+    },
+    "lab07-05": {
+      "narration": "There is a real failure in this take. While the Hub was paused at the breakpoint, the client exceeded its HTTP resilience timeout, and the Command Center reports that the request could not be completed. Continuing the debugger does not turn that already-failed request into success. We detach through Director; the button on the Energy Hub row changes to Detaching. Then we make a separate read request. It succeeds and again shows the MCP remote badge. This is a useful diagnostic distinction: a debugging pause can resemble a network failure. Check correlated logs before blaming deployment or model configuration. For this read-only operation, a new request is safe; consequential commands require outcome reconciliation before any retry."
+    },
+    "lab07-06": {
+      "narration": "Pause here. Prepare MCP Tools and compare one local read with one remote read. Save the Hub JSON before and after, and compare the last command and state revision. They should be unchanged. If you debug the remote tool, continue promptly; if the request times out, detach and retry the read as a new request. Three questions to investigate in the code. Where is the discovered-tool allowlist enforced? How is correlation propagated? And why are tool annotations insufficient as authorization? We have moved a capability across a service boundary while preserving ownership. Next, the remote tool will ask for operator input."
+    }
+  },
+  "phrase_markers": {
+    "lab07-03": [
+      {
+        "phrase": "creates a named HTTP client",
+        "rect": [
+          165,
+          916,
+          1650,
+          163
+        ],
+        "seconds": 4.5
+      },
+      {
+        "phrase": "creates the MCP client",
+        "rect": [
+          300,
+          356,
+          1180,
+          209
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "explicitly adopts",
+        "rect": [
+          185,
+          772,
+          1625,
+          50
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "The direct restore tool",
+        "rect": [
+          185,
+          828,
+          1740,
+          248
+        ],
+        "seconds": 7
+      }
+    ],
+    "lab07-04": [
+      {
+        "phrase": "Reported on is true",
+        "rect": [
+          120,
+          876,
+          660,
+          62
+        ],
+        "seconds": 2.2
+      },
+      {
+        "phrase": "expected scheduled state is false",
+        "rect": [
+          120,
+          258,
+          930,
+          64
+        ],
+        "seconds": 2.5
+      },
+      {
+        "phrase": "manual override is true",
+        "rect": [
+          120,
+          690,
+          708,
+          60
+        ],
+        "seconds": 3
+      },
+      {
+        "phrase": "The state revision of zero",
+        "rect": [
+          120,
+          938,
+          620,
+          62
+        ],
+        "seconds": 5
+      }
+    ]
+  }
+}

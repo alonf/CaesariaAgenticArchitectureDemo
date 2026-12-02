@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Text.Json;
 using Azure.AI.Projects;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -25,18 +24,13 @@ public sealed partial class SecurityAssessmentAgent(
         Another city domain asks you exactly one thing: whether an active security operation
         requires an area to remain lit. Read the operations with the area security tool, which
         serves only the area you were asked about.
-        Then classify the situation and decide what the asking domain should do. Several
-        operations may overlap, with different windows and notes; use your judgment. Reply with a
-        single JSON object and nothing else:
-        {"reasonCode": "<one of: NoActiveOperation, ActiveOperationRequiresLighting,
-        ActiveOperationWithoutLightingRequirement>",
-         "recommendation": "<one of: NoActionRequired, LeaveLitUntilWindowEnds,
-        ReassessAfterWindow, ContactSecurityDesk>"}
-        Choose ContactSecurityDesk when the records are ambiguous, conflicting, or end very soon
-        and a human should decide. Do not write any other text. The asking domain is not cleared
-        for operational detail, and only these two choices cross the boundary - unit call signs,
-        authorizing officers, classifications, operation identifiers and notes never leave this
-        service.
+        Then classify the situation (reasonCode) and decide what the asking domain should do
+        (recommendation), each from the closed list the response format gives. Several operations
+        may overlap, with different windows and notes; use your judgment. Choose
+        ContactSecurityDesk when the records are ambiguous, conflicting, or end very soon and a
+        human should decide. The asking domain is not cleared for operational detail, and only
+        these two choices cross the boundary - unit call signs, authorizing officers,
+        classifications, operation identifiers and notes never leave this service.
         """;
 
     private readonly AIProjectClient _projectClient = projectClient ?? throw new ArgumentNullException(nameof(projectClient));
@@ -95,11 +89,23 @@ public sealed partial class SecurityAssessmentAgent(
             loggerFactory: _loggerFactory);
         #endregion
 
+        // Structured output: Agent Framework sends SecurityClassification's JSON schema as the
+        // response format and deserializes the reply. The schema shapes the reply; the sanitizer,
+        // not the schema, decides what crosses.
         var session = await agent.CreateSessionAsync(timeoutSource.Token);
-        var response = await agent.RunAsync(
-            $"Does an active security operation require lighting in {area}?", session, cancellationToken: timeoutSource.Token);
+        var response = await agent.RunAsync<SecurityClassification>(
+            $"Does an active security operation require lighting in {area}?",
+            session,
+            SecurityClassification.SchemaOptions,
+            cancellationToken: timeoutSource.Token);
 
-        var assessment = SecurityAssessmentSanitizer.Sanitize(area, response.Text, status, _agentName);
+        var classification = SecurityClassification.TryRead(response);
+        if (classification is null)
+        {
+            SecurityAgentLog.ClassificationUnreadable(_logger, area, correlationId);
+        }
+
+        var assessment = SecurityAssessmentSanitizer.Sanitize(area, classification, status, _agentName);
         SecurityAgentLog.AssessmentCompleted(_logger, area, assessment.RequiresLighting, assessment.ReasonCode, correlationId);
         return assessment;
     }
@@ -156,12 +162,12 @@ public static class SecurityAssessmentSanitizer
     /// Builds the sanitized assessment from the agent's classification and the records it read.
     /// </summary>
     /// <param name="area">The area assessed.</param>
-    /// <param name="answer">The agent's raw answer, from which only a known reason code is taken.</param>
+    /// <param name="classification">The agent's typed classification, or <see langword="null"/> when its reply could not be read.</param>
     /// <param name="status">The authoritative records the agent reasoned over.</param>
     /// <param name="assessedBy">The consulted agent's name, so the consult is visible in a trace.</param>
     /// <returns>The assessment safe to return across the domain boundary.</returns>
     public static SecurityLightingAssessment Sanitize(
-        string area, string? answer, SecurityAreaStatus status, string assessedBy)
+        string area, SecurityClassification? classification, SecurityAreaStatus status, string assessedBy)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(area);
         ArgumentNullException.ThrowIfNull(status);
@@ -174,7 +180,7 @@ public static class SecurityAssessmentSanitizer
         var requiresLighting = lightingOperations.Length > 0;
         var untilUtc = requiresLighting ? lightingOperations.Max(operation => operation.EndsAt) : (DateTimeOffset?)null;
 
-        var reasonCode = ResolveReasonCode(ExtractCode<SecurityLightingReason>(answer, "reasonCode"), requiresLighting, status.Operations.Count > 0);
+        var reasonCode = ResolveReasonCode(classification?.ReasonCode, requiresLighting, status.Operations.Count > 0);
 
         // The recommendation is the agent's own judgment, kept wherever it is compatible with what
         // the records say. It is not, however, allowed to contradict them: "no action required"
@@ -182,8 +188,7 @@ public static class SecurityAssessmentSanitizer
         // the schedule, and the Operations Agent is instructed not to overrule this advice - so a
         // contradictory selection would travel all the way to the operator as a recommendation to
         // switch a light off under an active operation.
-        var recommendation = ResolveRecommendation(
-            ExtractCode<SecurityLightingRecommendation>(answer, "recommendation"), requiresLighting);
+        var recommendation = ResolveRecommendation(classification?.Recommendation, requiresLighting);
 
         return new SecurityLightingAssessment(
             area,
@@ -249,49 +254,6 @@ public static class SecurityAssessmentSanitizer
             "A security operation is active in this area but does not require lighting. Operational details are withheld.",
         _ => "No active security operation affects lighting in this area."
     };
-
-    private static TCode? ExtractCode<TCode>(string? answer, string property)
-        where TCode : struct, Enum
-    {
-        if (string.IsNullOrWhiteSpace(answer))
-        {
-            return null;
-        }
-
-        var start = answer.IndexOf('{');
-        var end = answer.LastIndexOf('}');
-
-        if (start < 0 || end <= start)
-        {
-            return null;
-        }
-
-        try
-        {
-            using var document = JsonDocument.Parse(answer[start..(end + 1)]);
-
-            if (!document.RootElement.TryGetProperty(property, out var value)
-                || value.ValueKind != JsonValueKind.String)
-            {
-                return null;
-            }
-
-            // The model is told to choose from a closed set, and this is what makes that true. The
-            // answer must be one of the declared names: Enum.TryParse also accepts any numeric
-            // string ("999") and comma-separated combinations, and a combination can even land on
-            // a defined value - "ContactSecurityDesk, NoActionRequired" ORs to ContactSecurityDesk,
-            // which is a selection the specialist never made.
-            var claimed = value.GetString();
-
-            return Enum.GetNames<TCode>().FirstOrDefault(name => string.Equals(name, claimed, StringComparison.OrdinalIgnoreCase)) is { } match
-                ? Enum.Parse<TCode>(match)
-                : null;
-        }
-        catch (JsonException)
-        {
-            return null;
-        }
-    }
 }
 
 internal static partial class SecurityAgentLog
@@ -319,4 +281,10 @@ internal static partial class SecurityAgentLog
         Level = LogLevel.Warning,
         Message = "Security Agent refused a read for {RequestedArea}; this assessment is bound to {BoundArea}. CorrelationId: {CorrelationId}.")]
     internal static partial void OutOfScopeAreaRefused(ILogger logger, string requestedArea, string boundArea, string correlationId);
+
+    [LoggerMessage(
+        EventId = 1714,
+        Level = LogLevel.Warning,
+        Message = "Security Agent's classification for {Area} could not be read; the records decide. CorrelationId: {CorrelationId}.")]
+    internal static partial void ClassificationUnreadable(ILogger logger, string area, string correlationId);
 }

@@ -331,7 +331,7 @@ No cloud evaluation, Insights scan, routine provisioning, release publishing, or
 The machine-wide WinGet installer waited for Windows UAC approval. That pending attempt was stopped and replaced with the official Windows x64 SDK ZIP from Microsoft's .NET 11 release metadata. Its SHA-512 matched the published value before extraction.
 
 - Installed SDK: **11.0.100**.
-- Location: `C:\Users\alon.HOME\AppData\Local\Microsoft\dotnet11`.
+- Location: `%LOCALAPPDATA%\Microsoft\dotnet11`.
 - Installed runtimes: Microsoft.NETCore.App, Microsoft.AspNetCore.App, Microsoft.WindowsDesktop.App **11.0.0**.
 - Verified outside the repository: `dotnet.exe --version`, creation of a `net11.0` console project, restore/build/run, and `Hello, World!` output.
 - Existing machine-wide SDKs and PATH were retained. At installation the repository still pinned 10.0.115; work package B subsequently changed `global.json` to **11.0.100**. Dot-source `scripts/Use-CaesareaSdk.ps1` for current repository work.

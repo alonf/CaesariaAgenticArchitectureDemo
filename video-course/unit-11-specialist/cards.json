@@ -1,0 +1,27 @@
+{
+  "lab": 11,
+  "title": {
+    "title": "Specialist: consult across\na reasoning boundary",
+    "outcome": "Explain intentional lighting without exposing the private reason."
+  },
+  "exercise": {
+    "title": "Pause and test the boundary",
+    "steps": [
+      "Ask the daylight question with Consult OFF.",
+      "Turn Consult ON and ask again in a new session.",
+      "Save the Hub snapshot before and after.",
+      "Name the fact Operations had and the judgment Security added.",
+      "If the consultation fails, read the correlated logs. No repair."
+    ],
+    "takeaway": "Consultation explains the situation. It changes nothing."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Where is the area bound?",
+      "Where is arbitrary model text discarded?",
+      "Could a deterministic projection satisfy a simpler requirement?"
+    ],
+    "next": "Next: Lab 12 delegates a task to a peer agent over A2A."
+  }
+}

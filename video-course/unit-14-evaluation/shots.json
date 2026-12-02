@@ -1,0 +1,248 @@
+{
+ "lab14-01": [
+  {
+   "source": "assets/title.png",
+   "seconds": 5
+  },
+  {
+   "source": "assets/card-overview-0.png",
+   "seconds": 1,
+   "narration_anchor": "This lab asks two questions"
+  },
+  {
+   "source": "assets/card-overview-1.png",
+   "seconds": 1,
+   "narration_anchor": "First, why evaluation matters"
+  },
+  {
+   "source": "assets/card-overview-2.png",
+   "seconds": 1,
+   "narration_anchor": "Then the options"
+  },
+  {
+   "source": "assets/card-overview-3.png",
+   "seconds": 1,
+   "narration_anchor": "and how to start"
+  },
+  {
+   "source": "assets/card-overview-4.png",
+   "seconds": 1,
+   "narration_anchor": "ASSERT, running locally"
+  },
+  {
+   "source": "assets/card-overview-5.png",
+   "seconds": 1,
+   "narration_anchor": "and a Foundry evaluation"
+  },
+  {
+   "source": "assets/card-overview-6.png",
+   "seconds": 1,
+   "narration_anchor": "We finish with optimization"
+  },
+  {
+   "source": "assets/card-overview-7.png",
+   "seconds": 1,
+   "narration_anchor": "and with what to take away"
+  }
+ ],
+ "lab14-02": [
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 40,
+   "seconds": 2,
+   "crop": [
+    180,
+    192,
+    3340,
+    1879
+   ]
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 41,
+   "seconds": 1,
+   "crop": [
+    346,
+    436,
+    1392,
+    783
+   ],
+   "narration_anchor": "Current state requires"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 281,
+   "seconds": 1,
+   "crop": [
+    287,
+    707,
+    1653,
+    930
+   ],
+   "narration_anchor": "We run them against two real compositions"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 281,
+   "seconds": 1,
+   "crop": [
+    287,
+    280,
+    1933,
+    1087
+   ],
+   "narration_anchor": "Always run it on a dedicated instance"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-terminal-run-v2-framed.mp4",
+   "start": 178.0,
+   "seconds": 6.0,
+   "crop": [
+    0,
+    458,
+    1560,
+    878
+   ],
+   "narration_anchor": "Pass, pass, fail, pass"
+  }
+ ],
+ "lab14-04": [
+  {
+   "source": "assets/v2-final-table-pass.png",
+   "seconds": 4
+  },
+  {
+   "source": "assets/v2-final-table-fail.png",
+   "seconds": 4,
+   "narration_anchor": "For forgotten override"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-report-final-v2.mp4",
+   "start": 20.3,
+   "seconds": 4.0,
+   "narration_anchor": "Expand that row",
+   "crop": [
+    0,
+    86,
+    1600,
+    900
+   ]
+  },
+  {
+   "source": "assets/v2-base-checks.png",
+   "seconds": 4,
+   "narration_anchor": "The deterministic check names"
+  },
+  {
+   "source": "assets/v2-base-answer.png",
+   "seconds": 4,
+   "narration_anchor": "In its answer"
+  },
+  {
+   "source": "assets/v2-base-judge.png",
+   "seconds": 4,
+   "narration_anchor": "The judge explains its verdict"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-report-final-v2.mp4",
+   "start": 40.2,
+   "seconds": 4.0,
+   "narration_anchor": "Expand raw scores and observations"
+  },
+  {
+   "source": "assets/v2-base-raw.png",
+   "seconds": 4,
+   "narration_anchor": "the judge status is ok"
+  },
+  {
+   "source": "assets/v2-final-judge-model.png",
+   "seconds": 4,
+   "narration_anchor": "Keep two cautions"
+  },
+  {
+   "source": "assets/v2-final-table-fail.png",
+   "seconds": 4,
+   "narration_anchor": "And this comparison adds"
+  },
+  {
+   "source": "assets/v2-base-markdown.png",
+   "seconds": 4,
+   "narration_anchor": "The asterisks and pound signs"
+  }
+ ],
+ "lab14-05": [
+  {
+   "source": "../production-batch/assets/windows-14-report-final-v2.mp4",
+   "start": 71.2,
+   "seconds": 4.0,
+   "crop": [
+    0,
+    86,
+    1600,
+    900
+   ]
+  },
+  {
+   "source": "assets/v2-gov-evidence.png",
+   "seconds": 4,
+   "narration_anchor": "cites the seeded work order"
+  },
+  {
+   "source": "assets/v2-gov-tools.png",
+   "seconds": 4,
+   "narration_anchor": "Its completed tools include"
+  },
+  {
+   "source": "assets/v2-gov-recommend.png",
+   "seconds": 4,
+   "narration_anchor": "It recommends a controlled next step"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 160,
+   "seconds": 2,
+   "crop": [
+    140,
+    200,
+    2200,
+    1238
+   ],
+   "narration_anchor": "How was this evidence collected"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 161.5,
+   "seconds": 0.5,
+   "crop": [
+    440,
+    880,
+    2200,
+    1238
+   ],
+   "narration_anchor": "For each question"
+  },
+  {
+   "source": "../production-batch/assets/windows-14-evaluation.mp4",
+   "start": 169.5,
+   "seconds": 0.6,
+   "crop": [
+    200,
+    1000,
+    2000,
+    1125
+   ],
+   "narration_anchor": "The checks function then inspects"
+  }
+ ],
+ "lab14-06": [
+  {
+   "source": "assets/exercise.png",
+   "seconds": 5
+  },
+  {
+   "source": "assets/questions.png",
+   "seconds": 5,
+   "narration_anchor": "Then investigate three questions"
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+  "lab10-01": [
+    {
+      "source": "assets/title.png",
+      "seconds": 4
+    },
+    {
+      "source": "../unit-08-interactive-input/assets/card-approvals.png",
+      "seconds": 1,
+      "narration_anchor": "This third control"
+    }
+  ],
+  "lab10-02": [
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 26.58,
+      "seconds": 2.6,
+      "crop": [
+        1280,
+        180,
+        2560,
+        1440
+      ]
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 30.16,
+      "seconds": 3.2,
+      "crop": [
+        1920,
+        248,
+        1920,
+        1080
+      ],
+      "narration_anchor": "choose Investigate"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 33.54,
+      "seconds": 6.0,
+      "crop": [
+        1920,
+        248,
+        1920,
+        1080
+      ],
+      "narration_anchor": "The request does not name"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 55.51,
+      "seconds": 6.59,
+      "crop": [
+        1848,
+        1040,
+        1992,
+        1120
+      ],
+      "narration_anchor": "Now read the review"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 62.1,
+      "seconds": 3.0,
+      "crop": [
+        1848,
+        1040,
+        1992,
+        1120
+      ],
+      "narration_anchor": "Deny it"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 98.12,
+      "seconds": 6.06,
+      "hold": 3,
+      "crop": [
+        1920,
+        248,
+        1920,
+        1080
+      ],
+      "narration_anchor": "The answer says so plainly"
+    }
+  ],
+  "lab10-03": [
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 106.59,
+      "seconds": 7.87,
+      "crop": [
+        1856,
+        232,
+        1984,
+        1116
+      ]
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 106.59,
+      "seconds": 7.87,
+      "crop": [
+        2560,
+        660,
+        1280,
+        720
+      ],
+      "narration_anchor": "Both maintenance calls"
+    },
+    {
+      "source": "assets/card-workitems.png",
+      "seconds": 1,
+      "narration_anchor": "The saved work-item list"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 136.2,
+      "seconds": 3.2,
+      "crop": [
+        1920,
+        248,
+        1920,
+        1080
+      ],
+      "narration_anchor": "Now start a fresh investigation"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 156.5,
+      "seconds": 0.26,
+      "hold": 14.42,
+      "crop": [
+        1848,
+        1040,
+        1992,
+        1120
+      ],
+      "narration_anchor": "and read its new review"
+    }
+  ],
+  "lab10-04": [
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 163.37,
+      "seconds": 3.2,
+      "crop": [
+        1848,
+        1040,
+        1992,
+        1120
+      ]
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 179.77,
+      "seconds": 5.43,
+      "crop": [
+        1920,
+        248,
+        1920,
+        1080
+      ],
+      "narration_anchor": "this time the answer names"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 200.66,
+      "seconds": 7.91,
+      "crop": [
+        1920,
+        300,
+        1920,
+        1080
+      ],
+      "narration_anchor": "In the trace"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-work-items-approved-large.mp4",
+      "start": 2.47,
+      "seconds": 8.0,
+      "narration_anchor": "Now read the records yourself"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-hub-read.mp4",
+      "start": 3.45,
+      "seconds": 8.0,
+      "hold": 6,
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "narration_anchor": "And the Energy Hub"
+    }
+  ],
+  "lab10-05": [
+    {
+      "source": "../production-batch/assets/windows-10b-11.mp4",
+      "start": 62,
+      "seconds": 1,
+      "crop": [
+        0,
+        636,
+        2560,
+        1440
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-10b-11.mp4",
+      "start": 70,
+      "seconds": 1,
+      "crop": [
+        0,
+        60,
+        2560,
+        1440
+      ],
+      "narration_anchor": "In ToolApprovalResolver"
+    },
+    {
+      "source": "../production-batch/assets/windows-10b-11.mp4",
+      "start": 84,
+      "seconds": 1,
+      "hold": 30,
+      "crop": [
+        0,
+        216,
+        2560,
+        1440
+      ],
+      "narration_anchor": "In MaintenanceTools"
+    }
+  ],
+  "lab10-06": [
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 271.5,
+      "seconds": 3.6,
+      "crop": [
+        1920,
+        248,
+        1920,
+        1080
+      ]
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 309.04,
+      "seconds": 5.49,
+      "crop": [
+        1920,
+        248,
+        1920,
+        1080
+      ],
+      "narration_anchor": "Its answer says"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 330.44,
+      "seconds": 7.95,
+      "crop": [
+        1920,
+        320,
+        1920,
+        1080
+      ],
+      "narration_anchor": "Inspect the trace"
+    },
+    {
+      "source": "../production-batch/assets/tool-approval-v2-command-center.mp4",
+      "start": 317.58,
+      "seconds": 5.96,
+      "hold": 12,
+      "crop": [
+        1920,
+        380,
+        1920,
+        1080
+      ],
+      "narration_anchor": "This is not relaxed policy"
+    }
+  ],
+  "lab10-07": [
+    {
+      "source": "assets/exercise.png",
+      "seconds": 20
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 1,
+      "narration_anchor": "Three questions"
+    }
+  ]
+}

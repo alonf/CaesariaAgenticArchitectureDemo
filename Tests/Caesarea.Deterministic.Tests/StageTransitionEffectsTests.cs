@@ -127,6 +127,54 @@ public sealed class StageTransitionEffectsTests
     }
 
     [Fact]
+    public void DowngradeBelowWorkflowResetsTheDefinitionToTheCodeBuiltGraph()
+    {
+        // Re-entering Workflow starts from the builder, so the flip to YAML is a live beat.
+        var (effects, definition) = CreateEffectsWithDefinition();
+        definition.Current = OperationsAgentWorkflowDefinitionMode.Yaml;
+
+        effects.Apply(previous: DemoStage.Workflow, current: DemoStage.InteractiveInput);
+
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Code, definition.Current);
+    }
+
+    [Fact]
+    public void MovesAtOrAboveWorkflowKeepTheDefinitionSelection()
+    {
+        var (effects, definition) = CreateEffectsWithDefinition();
+        definition.Current = OperationsAgentWorkflowDefinitionMode.Yaml;
+
+        effects.Apply(previous: DemoStage.Workflow, current: DemoStage.ToolApproval);
+        effects.Apply(previous: DemoStage.ToolApproval, current: DemoStage.Workflow);
+
+        Assert.Equal(OperationsAgentWorkflowDefinitionMode.Yaml, definition.Current);
+    }
+
+    [Fact]
+    public void DowngradeBelowWorkflowResetsTheDurabilityToInMemory()
+    {
+        // Re-entering Workflow starts in memory, so the crash that loses the run comes first.
+        var (effects, _, _, _, _, durability) = CreateEverything();
+        durability.Current = OperationsAgentWorkflowDurabilityMode.Checkpointed;
+
+        effects.Apply(previous: DemoStage.Workflow, current: DemoStage.InteractiveInput);
+
+        Assert.Equal(OperationsAgentWorkflowDurabilityMode.InMemory, durability.Current);
+    }
+
+    [Fact]
+    public void MovesAtOrAboveWorkflowKeepTheDurabilitySelection()
+    {
+        var (effects, _, _, _, _, durability) = CreateEverything();
+        durability.Current = OperationsAgentWorkflowDurabilityMode.Checkpointed;
+
+        effects.Apply(previous: DemoStage.Workflow, current: DemoStage.ToolApproval);
+        effects.Apply(previous: DemoStage.ToolApproval, current: DemoStage.Workflow);
+
+        Assert.Equal(OperationsAgentWorkflowDurabilityMode.Checkpointed, durability.Current);
+    }
+
+    [Fact]
     public void ForwardMoveIntoHostingKeepsTheHabitatSelection()
     {
         var (effects, _, _, habitat) = CreateEffectsWithHabitat();
@@ -145,13 +193,37 @@ public sealed class StageTransitionEffectsTests
 
     private static (StageTransitionEffects Effects, PendingApprovalStore Approvals, ToolSourceSwitch ToolSource, AgentHabitatSwitch Habitat) CreateEffectsWithHabitat()
     {
+        var (effects, approvals, toolSource, habitat, _) = CreateAllEffects();
+        return (effects, approvals, toolSource, habitat);
+    }
+
+    private static (StageTransitionEffects Effects, WorkflowDefinitionSwitch Definition) CreateEffectsWithDefinition()
+    {
+        var (effects, _, _, _, definition) = CreateAllEffects();
+        return (effects, definition);
+    }
+
+    private static (StageTransitionEffects Effects, PendingApprovalStore Approvals, ToolSourceSwitch ToolSource, AgentHabitatSwitch Habitat, WorkflowDefinitionSwitch Definition) CreateAllEffects()
+    {
+        var (effects, approvals, toolSource, habitat, definition, _) = CreateEverything();
+        return (effects, approvals, toolSource, habitat, definition);
+    }
+
+    private static (StageTransitionEffects Effects, PendingApprovalStore Approvals, ToolSourceSwitch ToolSource, AgentHabitatSwitch Habitat, WorkflowDefinitionSwitch Definition, WorkflowDurabilitySwitch Durability) CreateEverything()
+    {
         var approvals = new PendingApprovalStore(new TestTimeProvider(), NullLogger<PendingApprovalStore>.Instance);
         var toolSource = new ToolSourceSwitch();
         var habitat = new AgentHabitatSwitch();
+        var definition = new WorkflowDefinitionSwitch();
+        var durability = new WorkflowDurabilitySwitch();
         var effects = new StageTransitionEffects(
-            approvals, toolSource, habitat, CreateWorkflowService(approvals), new SecurityConsultSwitch(), CreateWarmup(), CreateWorkforceWarmup(), NullLogger<StageTransitionEffects>.Instance);
-        return (effects, approvals, toolSource, habitat);
+            approvals, toolSource, habitat, CreateWorkflowService(approvals), definition, durability, new SecurityConsultSwitch(), CreateWarmup(), CreateWorkforceWarmup(), NullLogger<StageTransitionEffects>.Instance);
+        return (effects, approvals, toolSource, habitat, definition, durability);
     }
+
+    // A store folder nobody creates: these services never start a checkpointed run.
+    internal static RemediationRunStore CreateUnusedRunStore() =>
+        new(Path.Combine(Path.GetTempPath(), "caesarea-unused-runs-" + Guid.NewGuid().ToString("N")));
 
     internal static SecurityAgentWarmup CreateWarmup() =>
         new(new FakeHttpClientFactory(), NullLogger<SecurityAgentWarmup>.Instance);
@@ -166,6 +238,11 @@ public sealed class StageTransitionEffectsTests
             new FakeWorkItemGateway(),
             approvals,
             new DemoStageGate(DemoStage.Workflow),
+            new WorkflowDefinitionSwitch(),
+            new WorkflowDurabilitySwitch(),
+            new RemediationWorkflowFile(RemediationWorkflowYaml.LocateRepositoryFile()),
+            CreateUnusedRunStore(),
+            RemediationWorkflowOptions.Default,
             TimeProvider.System,
             NullLoggerFactory.Instance,
             NullLogger<RemediationWorkflowService>.Instance);

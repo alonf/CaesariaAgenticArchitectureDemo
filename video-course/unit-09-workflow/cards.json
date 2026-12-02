@@ -1,0 +1,28 @@
+{
+  "lab": 9,
+  "title": {
+    "title": "Workflow: a planned path,\nin code or in YAML",
+    "outcome": "Every path in both definitions; crash a waiting run; edit the YAML."
+  },
+  "exercise": {
+    "title": "Pause and reproduce every path",
+    "steps": [
+      "Code-built: Deny. Then a stale approval. Then a fresh approval.",
+      "Leave a run waiting and Kill and restart: In memory, then Checkpointed.",
+      "Switch Workflow Definition to YAML: approve, then deny.",
+      "Delete the approval_gate block and save: execute must refuse.",
+      "Write kind: If and save: the file must be refused.",
+      "git restore workflows/restore-remediation.yaml, then one normal run."
+    ],
+    "takeaway": "The flow can be data. The safety rule stays in code."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Which line of code refuses a restore without an approval?",
+      "Why does a refusal not create a work item?",
+      "Why is a checkpoint alone not enough to resume an approval safely?"
+    ],
+    "next": "Next: Lab 10 lets policy follow a tool that the model selects."
+  }
+}

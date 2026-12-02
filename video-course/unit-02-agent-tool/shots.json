@@ -1,0 +1,384 @@
+{
+  "lab02-01": [
+    {
+      "source": "assets/title.png",
+      "seconds": 5
+    },
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-12.png",
+      "seconds": 5,
+      "narration_anchor": "In the previous lab"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 37,
+      "seconds": 4,
+      "crop": [
+        416,
+        152,
+        3424,
+        1926
+      ],
+      "narration_anchor": "Today we add one narrow capability"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 38.5,
+      "seconds": 2,
+      "crop": [
+        2352,
+        592,
+        1488,
+        837
+      ],
+      "narration_anchor": "We are deliberately starting"
+    }
+  ],
+  "lab02-02": [
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-14.png",
+      "seconds": 5
+    }
+  ],
+  "lab02-03": [
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 41.5,
+      "seconds": 3,
+      "crop": [
+        1920,
+        150,
+        1920,
+        1080
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 47,
+      "seconds": 2,
+      "crop": [
+        2120,
+        200,
+        1720,
+        968
+      ],
+      "narration_anchor": "It lists what this stage needs"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 37.5,
+      "seconds": 2,
+      "crop": [
+        0,
+        744,
+        2368,
+        1332
+      ],
+      "narration_anchor": "Now confirm the starting facts"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 379,
+      "seconds": 2,
+      "crop": [
+        2352,
+        592,
+        1488,
+        837
+      ],
+      "narration_anchor": "The operator question is already"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 383,
+      "seconds": 3.5,
+      "crop": [
+        2352,
+        592,
+        1488,
+        837
+      ],
+      "narration_anchor": "Select Ask agent"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 393.2,
+      "seconds": 3,
+      "crop": [
+        2352,
+        592,
+        1488,
+        837
+      ],
+      "narration_anchor": "The answer says"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 401,
+      "seconds": 2,
+      "crop": [
+        2352,
+        880,
+        1488,
+        837
+      ],
+      "narration_anchor": "Below it is the capability trace"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 416,
+      "seconds": 2,
+      "crop": [
+        0,
+        744,
+        2368,
+        1332
+      ],
+      "narration_anchor": "The deterministic panels are unchanged"
+    }
+  ],
+  "lab02-04": [
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 448.5,
+      "seconds": 4,
+      "crop": [
+        440,
+        196,
+        3300,
+        1856
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 453.5,
+      "seconds": 5,
+      "crop": [
+        640,
+        960,
+        1980,
+        1114
+      ],
+      "narration_anchor": "Under Demo Breakpoints"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 471.3,
+      "seconds": 3.2,
+      "crop": [
+        640,
+        660,
+        2520,
+        1418
+      ],
+      "narration_anchor": "Then select Attach VS Code"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 477.0,
+      "seconds": 3,
+      "crop": [
+        640,
+        660,
+        2520,
+        1418
+      ],
+      "narration_anchor": "and then the status reads"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 508.6,
+      "seconds": 4,
+      "crop": [
+        2352,
+        592,
+        1488,
+        837
+      ],
+      "narration_anchor": "Return to Command Center"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 544.5,
+      "seconds": 1,
+      "crop": [
+        120,
+        190,
+        3000,
+        1688
+      ],
+      "narration_anchor": "because the breakpoint has stopped"
+    }
+  ],
+  "lab02-05": [
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 545,
+      "seconds": 2,
+      "crop": [
+        120,
+        190,
+        3000,
+        1688
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 546,
+      "seconds": 2,
+      "crop": [
+        120,
+        360,
+        1280,
+        720
+      ],
+      "narration_anchor": "Notice the watch entries"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 548,
+      "seconds": 2,
+      "crop": [
+        120,
+        190,
+        3000,
+        1688
+      ],
+      "narration_anchor": "An attribute alone"
+    },
+    {
+      "source": "assets/code-card.png",
+      "seconds": 5,
+      "narration_anchor": "Registration happens"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 586,
+      "seconds": 4,
+      "crop": [
+        1150,
+        600,
+        2600,
+        1462
+      ],
+      "narration_anchor": "Now step into"
+    }
+  ],
+  "lab02-06": [
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 753,
+      "seconds": 4,
+      "crop": [
+        120,
+        360,
+        1280,
+        720
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 760.5,
+      "seconds": 3,
+      "crop": [
+        128,
+        300,
+        1792,
+        1008
+      ],
+      "narration_anchor": "Expand the recorded model exchanges"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 786.5,
+      "seconds": 2,
+      "crop": [
+        1160,
+        570,
+        2680,
+        1508
+      ],
+      "narration_anchor": "To read complete values"
+    }
+  ],
+  "lab02-07": [
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 804,
+      "seconds": 3,
+      "crop": [
+        2352,
+        592,
+        1488,
+        837
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 814.6,
+      "seconds": 3,
+      "crop": [
+        2352,
+        592,
+        1488,
+        837
+      ],
+      "narration_anchor": "and asked again"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 827.7,
+      "seconds": 2,
+      "crop": [
+        2352,
+        880,
+        1488,
+        837
+      ],
+      "narration_anchor": "It answered with one tool call"
+    },
+    {
+      "source": "../production-batch/assets/windows-02-03.mp4",
+      "start": 831,
+      "seconds": 2,
+      "crop": [
+        0,
+        744,
+        2368,
+        1332
+      ],
+      "narration_anchor": "When a caller times out"
+    }
+  ],
+  "lab02-08": [
+    {
+      "source": "assets/exercise-1.png",
+      "seconds": 5
+    },
+    {
+      "source": "assets/exercise-2.png",
+      "seconds": 5,
+      "narration_anchor": "and save the capability trace"
+    },
+    {
+      "source": "assets/exercise-3.png",
+      "seconds": 5,
+      "narration_anchor": "Read L four seventeen directly"
+    },
+    {
+      "source": "assets/exercise-4.png",
+      "seconds": 5,
+      "narration_anchor": "Attach through Director"
+    },
+    {
+      "source": "assets/exercise.png",
+      "seconds": 5,
+      "narration_anchor": "If a request fails"
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 5,
+      "narration_anchor": "Then investigate three questions"
+    }
+  ]
+}

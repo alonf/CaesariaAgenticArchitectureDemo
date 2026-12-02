@@ -62,8 +62,8 @@
 [CmdletBinding()]
 param(
     [string] $ToolboxName = 'caesarea-workiq',
-    [string] $ExpectedTool = 'work_iq_preview',
-    [string] $ExpectedConnectionName = 'caesarea-workiq',
+    [string] $ExpectedTool = 'mcp',
+    [string] $ExpectedConnectionName = 'caesarea-workiq-mcp',
     [ValidateSet('dev', 'prod')]
     [string] $Environment = 'dev',
     [string] $ProjectEndpoint,

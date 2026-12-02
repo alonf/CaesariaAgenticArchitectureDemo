@@ -12,6 +12,14 @@ MAF in C#, this codebase and its stage-by-stage documentation are for you.** Eve
 a small, reviewable increment with the exact SDK code in a marked region, deterministic tests,
 and a documented lecture beat explaining *why* it is built that way.
 
+## Agentic C# — the video course
+
+**Building C# Agentic Systems with MAF and Foundry**: a free, self-paced video course built on this repository.
+- It has 17 lessons, from the deterministic city to hosting, evaluation and durable recovery.
+- Each lesson has a companion lab.
+
+Start at the [course page](video-course/README.md).
+
 ## VSLive San Diego 2026 — Session Materials
 
 You don't need to copy what's on the screen: this page is the permanent landing page for the slides, the
@@ -98,9 +106,9 @@ grows one capability at a time, and each stage maps to a concrete MAF concept:
 | Skills | `AgentSkillsProvider` — progressive disclosure of documented, auditable procedures |
 | McpTools | MCP server (`ModelContextProtocol.AspNetCore`) + runtime tool discovery (`McpClient`) |
 | InteractiveInput | MCP Multi Round-Trip Requests — `InputRequiredException` + elicitation handler |
-| Workflow | `Microsoft.Agents.AI.Workflows` — code-built graph (`WorkflowBuilder`), approval-gate node, self-rendered diagram |
+| Workflow | `Microsoft.Agents.AI.Workflows` — code-built graph (`WorkflowBuilder`) or declarative YAML (`DeclarativeWorkflowBuilder`), `RequestPort` approval gate, self-rendered diagram with the run's path, in-memory or checkpointed durability (`FileSystemJsonCheckpointStore`) |
 | ToolApproval | `ApprovalRequiredAIFunction` — the model selects a protected capability and the framework intercepts it |
-| MultiAgent | A second agent with its own permission boundary, consulted as a remote capability (`AsAIFunction` over MCP) |
+| MultiAgent | A second agent with its own permission boundary, consulted as a remote capability over MCP (a hand-written `[McpServerTool]` runs the agent, which classifies through `RunAsync<T>` structured output, and returns a sanitized, typed assessment as MCP structured content with an advertised output schema) |
 | A2ADelegation | `Microsoft.Agents.AI.A2A` — a peer agent in another domain, discovered by its agent card and given a task (`A2ACardResolver`, `A2AAgent`) |
 | Hosting | The Foundry hosted runtime (`AgentHost`, `AddFoundryResponses`) + `AddFoundryToolboxes` — the same agent code, platform-owned runtime and identity, with Work IQ reading the presenter's own Microsoft 365 |
 
@@ -153,13 +161,20 @@ The demo runs as one application with a presenter-controlled `DemoStage`:
   in the records it can access. Stage 10's Security Agent *holds* the secret and must be stopped
   from saying it; this one was never given it. Context minimisation beats output sanitisation
   wherever it is achievable.
-- `DemoStage=Workflow` — remediation becomes an **explicit code-built workflow**: validate,
-  policy, an operator-approval gate when a manual override would be cleared, execute, verify, and
-  a maintenance work item when the correction does not hold. The agent stops writing and starts
-  *requesting* the operation; the command carries the state revision it was decided on, so a
-  picture that moved is refused rather than acted on. The graph renders its own Mermaid diagram
-  (`WorkflowVisualizer`), live steps stream to the Command Center, and the equivalent declarative
-  YAML is displayed beside it.
+- `DemoStage=Workflow` — remediation becomes an **explicit workflow**: validate, policy, an
+  operator-approval gate (a framework `RequestPort`) when a manual override would be cleared,
+  execute, verify, and a maintenance work item when the correction does not hold. The agent stops
+  writing and starts *requesting* the operation; the command carries the state revision it was
+  decided on, so a picture that moved is refused rather than acted on. One step library runs under
+  two definitions, switched live in Demo Director: the code-built graph, or
+  `workflows/restore-remediation.yaml` executed by the C# declarative runtime and read from disk
+  on every run. The host owns the approval and the invariants — deleting the gate from the YAML or
+  forging its arguments cannot authorize a restore, and a file the runtime would partly skip is
+  refused before it runs. Live steps stream to the Command Center and the diagram (generated from
+  the graph, or derived from the YAML) colors the path the run took. A second switch sets the
+  run's **durability**: in memory (a crash loses the run) or checkpointed to a file store outside
+  the repository, so a run waiting for approval survives a kill of the Operations Agent and is
+  resumed at the same gate — Demo Director's *Kill and restart Operations Agent* shows both.
 - `DemoStage=Hosting` — the same Operations Agent, **hosted by Microsoft Foundry**. A switchboard
   toggle (`Habitat: LOCAL / FOUNDRY HOSTED`) routes the Command Center's question to the deployed
   agent: the platform owns the runtime, the endpoint and the agent's Entra identity, the Energy Hub
@@ -366,6 +381,12 @@ those ports to a city service. Restart the whole AppHost after changing configur
 new URLs from its dashboard. Keep service discovery references instead of hardcoding backend ports.
 See Aspire's [networking guidance](https://aspire.dev/fundamentals/networking-overview/)
 and [troubleshooting guide](https://aspire.dev/get-started/troubleshooting/).
+
+The durable recovery panel also uses Aspire discovery (`democontrol-web`) to reach this
+AppHost's Director. A different application on port 5187 must not receive recovery requests.
+If that panel returns 401 while the Director itself works, check the destination and the
+`WithReference(demoControlWeb)` dependency before changing credentials or stopping another app.
+This follows Aspire's [service-discovery configuration](https://aspire.dev/fundamentals/service-discovery/).
 
 ## Quality commands
 

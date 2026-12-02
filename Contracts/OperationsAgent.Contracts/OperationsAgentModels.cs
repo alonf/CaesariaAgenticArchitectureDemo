@@ -214,12 +214,13 @@ public sealed record OperationsAgentApprovalDecision(bool Approved);
 public sealed record OperationsAgentRemediationRequest(string AssetId);
 
 /// <summary>
-/// One step of a remediation workflow run, as reported by the workflow engine's event stream.
+/// One logical step of a remediation workflow run - validate, policy, approval, execute, verify,
+/// workitem, or complete - with the same meaning whichever definition ran it.
 /// </summary>
-/// <param name="ExecutorId">The workflow node that ran (validate, policy, approval, execute, verify).</param>
-/// <param name="Status">The step's semantic outcome: Running, Completed, Declined (the operator
-/// refused the gate), Skipped (nothing executed), Unresolved (verification found the anomaly
-/// still standing), or Failed.</param>
+/// <param name="ExecutorId">The logical step that ran (validate, policy, approval, execute, verify, workitem, complete).</param>
+/// <param name="Status">The step's semantic outcome: Running, Waiting (the approval gate is
+/// parked with the operator), Completed, Declined (the operator refused the gate), Skipped
+/// (nothing executed), Unresolved (verification found the anomaly still standing), or Failed.</param>
 /// <param name="At">When the step reached this status.</param>
 /// <param name="Detail">A short human-readable note about what the step decided or did.</param>
 public sealed record OperationsAgentWorkflowStep(
@@ -227,6 +228,87 @@ public sealed record OperationsAgentWorkflowStep(
     string Status,
     DateTimeOffset At,
     string? Detail);
+
+/// <summary>
+/// Which definition of the remediation workflow runs: the graph built in C#, or the declarative
+/// YAML file executed by the declarative workflow runtime. Both call the same step library through
+/// the same host, so the choice changes the orchestration's expression, never its rules.
+/// </summary>
+public enum OperationsAgentWorkflowDefinitionMode
+{
+    /// <summary>The code-built <c>WorkflowBuilder</c> graph.</summary>
+    Code,
+
+    /// <summary>The declarative YAML workflow, loaded from disk on every run.</summary>
+    Yaml
+}
+
+/// <summary>
+/// Reports the presenter-selected remediation workflow definition.
+/// </summary>
+/// <param name="Mode">The definition used by subsequent remediation runs.</param>
+public sealed record OperationsAgentWorkflowDefinitionModeStatus(OperationsAgentWorkflowDefinitionMode Mode);
+
+/// <summary>
+/// Where a remediation run keeps its state, and so whether it survives the Operations Agent
+/// process. Durability is about where state is stored, not about the host: the same workflow, in
+/// the same process, either lives only in memory or checkpoints every superstep to a file store.
+/// </summary>
+public enum OperationsAgentWorkflowDurabilityMode
+{
+    /// <summary>The run lives only in this process's memory; a restart loses it.</summary>
+    InMemory,
+
+    /// <summary>
+    /// The run checkpoints every superstep to a file store, beside the host's own record of it, so
+    /// a run waiting for approval is resumed at the same gate after a restart.
+    /// </summary>
+    Checkpointed
+}
+
+/// <summary>
+/// Reports the presenter-selected remediation workflow durability.
+/// </summary>
+/// <param name="Mode">The durability used by subsequent remediation runs.</param>
+public sealed record OperationsAgentWorkflowDurabilityModeStatus(OperationsAgentWorkflowDurabilityMode Mode);
+
+/// <summary>
+/// Marks a run that was resumed from its checkpoint after the Operations Agent restarted.
+/// </summary>
+/// <param name="CheckpointId">The checkpoint the run was resumed from: the one taken at its approval gate.</param>
+/// <param name="ResumedAt">When the restarted service resumed the run.</param>
+/// <param name="CurrentFileHash">For a YAML run, the content hash of the file on disk when the run was
+/// resumed. The run keeps the snapshot it started with; a different hash here means the file changed
+/// while the service was down.</param>
+public sealed record OperationsAgentWorkflowResume(
+    string CheckpointId,
+    DateTimeOffset ResumedAt,
+    string? CurrentFileHash = null);
+
+/// <summary>
+/// Identifies exactly which definition a run used or a diagram shows. For the YAML definition the
+/// file, its last write time and a short content hash are part of the record, so an edit made on
+/// disk without a rebuild is visible on screen.
+/// </summary>
+/// <param name="Mode">The definition mode.</param>
+/// <param name="FilePath">The YAML file that was loaded, for the YAML mode.</param>
+/// <param name="LastWriteTimeUtc">When that file was last written, for the YAML mode.</param>
+/// <param name="ContentHash">A short SHA-256 prefix of the bytes that were loaded, for the YAML mode.</param>
+/// <param name="LoadedAtUtc">When the host read the file, for the YAML mode.</param>
+public sealed record OperationsAgentWorkflowDefinitionSource(
+    OperationsAgentWorkflowDefinitionMode Mode,
+    string? FilePath = null,
+    DateTimeOffset? LastWriteTimeUtc = null,
+    string? ContentHash = null,
+    DateTimeOffset? LoadedAtUtc = null);
+
+/// <summary>
+/// One edge between two logical steps of the remediation workflow.
+/// </summary>
+/// <param name="From">The step the edge leaves.</param>
+/// <param name="To">The step the edge enters.</param>
+/// <param name="Conditional">Whether the edge is taken only when its condition holds.</param>
+public sealed record OperationsAgentWorkflowEdge(string From, string To, bool Conditional);
 
 /// <summary>
 /// A maintenance work item raised by the remediation workflow's failure branch.
@@ -257,7 +339,11 @@ public sealed record MaintenanceWorkItem(
 /// <param name="Status">The run status: Running, Succeeded, Unresolved, Failed, or Cancelled.</param>
 /// <param name="Summary">The projector-friendly outcome summary.</param>
 /// <param name="WorkItemId">The maintenance work item raised by the failure branch, if any.</param>
-/// <param name="Steps">The steps of the run, in execution order.</param>
+/// <param name="Steps">The steps of the run, in execution order, one row per logical step.</param>
+/// <param name="Definition">The definition the run executed, fixed when it started.</param>
+/// <param name="Transitions">The edges the run actually traversed so far, in order.</param>
+/// <param name="Durability">Where the run keeps its state, fixed when it started.</param>
+/// <param name="Resume">Set when the run was resumed from its checkpoint after a restart.</param>
 public sealed record OperationsAgentWorkflowRunReport(
     string RunId,
     string AssetId,
@@ -268,15 +354,36 @@ public sealed record OperationsAgentWorkflowRunReport(
     string Status,
     string Summary,
     string? WorkItemId,
-    IReadOnlyList<OperationsAgentWorkflowStep> Steps);
+    IReadOnlyList<OperationsAgentWorkflowStep> Steps,
+    OperationsAgentWorkflowDefinitionSource? Definition = null,
+    IReadOnlyList<OperationsAgentWorkflowEdge>? Transitions = null,
+    OperationsAgentWorkflowDurabilityMode Durability = OperationsAgentWorkflowDurabilityMode.InMemory,
+    OperationsAgentWorkflowResume? Resume = null);
 
 /// <summary>
-/// The remediation workflow definition in its two expressions: the diagram generated from the
-/// code-built graph, and the equivalent declarative YAML.
+/// The remediation workflow definition the next run would execute: its diagram, its logical
+/// topology, and the declarative YAML file as it stands on disk now.
 /// </summary>
-/// <param name="Mermaid">The Mermaid.js diagram produced by the workflow visualizer.</param>
-/// <param name="Yaml">The declarative YAML form of the same orchestration.</param>
-public sealed record OperationsAgentWorkflowDefinition(string Mermaid, string Yaml);
+/// <param name="Source">Which definition this is; for YAML, the file, write time and hash that were loaded.</param>
+/// <param name="Mermaid">The logical diagram: generated by the workflow visualizer from the code-built graph,
+/// or derived from the YAML file's steps and condition groups. Empty when the YAML was rejected.</param>
+/// <param name="Edges">The logical edges the diagram draws, so a run's path can be projected onto it.</param>
+/// <param name="Yaml">The declarative YAML file's content.</param>
+/// <param name="EngineMermaid">The declarative runtime's own generated graph for the YAML file, every
+/// synthetic node included, when the YAML definition is selected and valid.</param>
+/// <param name="Error">Why the YAML definition was rejected, when it was; a rejected file never runs.</param>
+/// <param name="Durability">The durability the next run would use.</param>
+/// <param name="ServiceStartedAt">When this Operations Agent process started, so a caller following
+/// a run can tell "the run is gone because the service restarted" from any other absence.</param>
+public sealed record OperationsAgentWorkflowDefinition(
+    OperationsAgentWorkflowDefinitionSource Source,
+    string Mermaid,
+    IReadOnlyList<OperationsAgentWorkflowEdge> Edges,
+    string Yaml,
+    string? EngineMermaid = null,
+    string? Error = null,
+    OperationsAgentWorkflowDurabilityMode Durability = OperationsAgentWorkflowDurabilityMode.InMemory,
+    DateTimeOffset? ServiceStartedAt = null);
 
 /// <summary>
 /// Identifies where the agent's streetlight tool comes from for a run.

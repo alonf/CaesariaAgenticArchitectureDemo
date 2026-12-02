@@ -1,0 +1,3090 @@
+{
+  "inserts": [],
+  "revisions": {
+    "agentic-01": {
+      "narration": "Welcome to Building C sharp Agentic Systems with Microsoft Agent Framework and Foundry, by Alon Fliess. Agentic C sharp for short. Agentic development is moving fast. It is easy to assemble a convincing demonstration before understanding the foundations that make its architecture dependable. This course gives you the background and the practical toolset to make informed decisions. You will learn to ask four design questions. What belongs in deterministic code? Where does a language model help? When is an agent justified? And when is explicit orchestration needed? You will run the code, inspect its behavior, and explain the tradeoffs. Our goal is engineering judgment you can use in your own applications. This course is for C sharp developers who need to architect, design, and implement new agentic systems, or add agentic capabilities to existing software. We assume familiarity with C sharp development, but no previous experience building agents. If you already know the APIs, the architectural decisions will help you understand when to use what, and why."
+    },
+    "agentic-05": {
+      "narration": "Every lab starts with an observable outcome, not a package name. First we prepare a known starting state. We call that state a fixture: for example, a streetlight that is on in daylight. We also select a stage: the set of capabilities that is switched on for that lesson. A small control page, the Demo Director, sets both. We walk through the behavior, then connect it to a small piece of code. You pause and reproduce it, check the expected result, and investigate one failure path. Keep four questions in mind. What did the system observe? What did the agent infer? Who can authorize a change? And what evidence proves that change happened? A plausible answer is not an execution receipt. A remembered incident is a lead to investigate, not proof of today's cause. This distinction connects all the lessons, from the first read-only tool to protected actions, collaboration, and recovery. The goal is not to memorize the Director's buttons. It is to know when a capability solves a real requirement and when simpler deterministic code is sufficient."
+    },
+    "agentic-07": {
+      "narration": "Microsoft Agent Framework, abbreviated M A F on the slides, gives us application building blocks for agents and workflows. In this C sharp application, an agent combines a model connection, instructions, and capabilities such as callable tools. Sessions carry conversational context between related interactions. Context providers can add the information a request needs. Workflow code can coordinate steps and explicit gates. These are useful building blocks, but they do not decide our domain architecture for us. We choose which tools are available at each stage, how those tools cross service boundaries, which actions require approval, and how outcomes are verified. The first agent in this course has one narrow read tool. That small starting point is intentional: it lets us see the complete model and tool loop without hiding the responsibility of each component behind a large toolbox. Later lessons add capabilities only when the incident gives us a reason to add them."
+    },
+    "agentic-08": {
+      "narration": "Start with deterministic code when the rules and sequence are known. Comparing a reported lamp state with its schedule does not require a language model. A direct model call is useful when one bounded interpretation or generation task is enough. An agent becomes useful when the next step depends on what it discovers, and it must choose among permitted tools. Multiple agents become useful when there are real responsibility, permission, or context boundaries. They are not automatically an improvement over one well-designed agent. A workflow is useful when required steps and gates must be explicit, even though individual steps may use an agent. On the slide, H I L stands for human in the loop: a person approves a step. Ask what each added boundary buys you, and what new failure modes it introduces. We will revisit this decision map throughout the course. Learning when not to add an agent is part of learning to build an agentic system well."
+    },
+    "agentic-09": {
+      "narration": "Alon's agentic architecture skills repository turns this decision map into a practical design aid. A skill here is an instruction file that a coding assistant loads on demand. The architecture router helps decompose responsibilities and choose the least autonomous mechanism that meets the requirement. The Microsoft Agent Framework mapping skill then translates an agreed architecture into framework decisions. The list on the right names them: agent, session, knowledge, M C P for Model Context Protocol, W F for workflow, A two A for agent to agent, and then hosting, governance, and assurance. Use these skills with a coding assistant to challenge your design, not simply to generate more agents. Their advice still needs review, tests, and enforcement in your application. In the lab exercise, bring one responsibility from your own system, ask for a recommendation, and verify the reasoning against the code and current documentation. The two commands at the bottom of the slide install the skills as a coding assistant plugin from the GitHub repository. The companion lab has the link.",
+      "actions": "Show Alon's architecture skills slide; point to the router, the mapping list and the two plugin commands."
+    },
+    "agentic-10": {
+      "narration": "Before exploring the city, let us connect the moving parts. A repository is more than the agent class: it contains the executable system, its contracts, tests, and instructions for running it. Open the Caesarea Agentic Architecture Demo on GitHub. Look at the folders at the repository root. Apps contains the two user interfaces. The AppHost project starts the local system. Each API boundary has its own Contracts project. Services contains the deterministic services and the agent services. Tests verifies behavior, and docs explains the stage decisions. Now the README. It maps the cumulative stages. The demo runs as one application, and a stage setting selects which implemented capabilities are active at runtime. We do not maintain a separate application for each lesson. The public repository keeps moving, so use the companion lab: it records the exact source commit and the prerequisites for this course. You now have a map from a visible component to the place where its implementation lives.",
+      "actions": "GitHub repository root cropped to the folder structure, then the README section on cumulative stages."
+    },
+    "agentic-11": {
+      "narration": "The platform is the next moving part. A Foundry project supplies the environment in which model and agent resources are organized. Here is the home page of this solution's existing project. Open Agents. The list contains caesarea operations, with type Hosted and status Running. Its details page identifies an active version, an identity, and a Responses endpoint. The identifiers are masked in this recording. This is a real deployed agent, not a slide illustration. This visit is read-only: we are locating an existing deployment, not deploying one. Keep two execution paths distinct. Our upcoming debugger exercise runs the Operations Agent locally and calls remote model inference. The hosted agent runs in Foundry and uses cloud copies of the city services; the local Director does not reset that cloud city. Later hosting lessons will explain its composition and identity boundaries. For now, recognize where the platform lives and how to locate an agent. You do not need to create a hosted agent to complete the local introductory exercise.",
+      "actions": "Actual existing Foundry project, agent list and details with identifiers masked; then the two-paths card."
+    },
+    "agentic-12": {
+      "narration": "Our example is Caesarea, a smart city. The city is our means of learning agentic architecture; the course goal is the engineering you can transfer to another domain. The slide shows the city operations center, a command and control center, abbreviated C and C. A city is not one application with one database. Lighting, water, waste, cameras, traffic, and other operational domains already have systems, owners, and policies. They may use different vendors and different representations of the same physical place. Our architecture connects these systems without pretending that one model owns them all. A domain Hub is the service that fronts one domain. It provides a focused interface and normalizes the operational information that its domain is responsible for. A city operator can ask a cross-domain question while each domain still controls what it discloses and what commands it accepts. The agentic layer sits above this core and reaches it through defined interfaces. On the slide, H I L means human in the loop. The diagram shows the architectural breadth. The executable lab deliberately implements a smaller slice: a lamp, a simulator, the Energy Hub, Command Center, and agent services, with additional domain capabilities introduced as the stages grow. For example, the main UI explicitly labels Mobility as not connected. We will always distinguish the architectural idea from behavior this checkout actually demonstrates."
+    },
+    "agentic-13": {
+      "visual": "card:slice",
+      "actions": "Authored diagram of the running slice; highlight each service as it is named.",
+      "narration": "At the bottom of our running slice, the Smart Pole simulator stands in for a device controller. The Energy Hub is the domain Hub for lighting. It exposes the operational twin, which is the Hub's current record of each asset, and the permitted energy commands. Command Center assembles the operator's view and manages its own incident responsibilities. These services form the deterministic core. They continue to own operational facts when we enable an agent. The agent layer uses focused endpoints and tools instead of reaching around the Hub into its internals. That separation has practical value. We can reason about a command's validation independently of the model's wording. We can correlate a request across HTTP boundaries. We can test stale-state rejection and device failure without hoping that a prompt will enforce them. In a system of systems, integration and authority are software contracts. The model can help decide what to investigate, but those contracts still determine what the application is allowed to do."
+    },
+    "agentic-14": {
+      "actions": "Show the operational twin terms; highlight each as it is explained."
+    },
+    "agentic-15": {
+      "narration": "Now we can add the agentic layer without moving the source of truth. This slide is the conceptual target for a whole city. The lab implements a slice of it: the citizen app, the traffic and environment agents, the weather server, and crew dispatch shown here are not built in this repository. The Operations Agent, labeled Caesarea Agent on the slide, observes current state through a tool. It may retrieve evidence, infer a likely explanation, recommend a next step, or request a bounded action. The model chooses among the capabilities the application admits. The runtime invokes the selected tool, and the domain service still applies its rules. When an action completes, the system must verify the receipt and resulting state. This is why observation, inference, authority, and verification remain separate in our lesson structure. The model's ability to keep a conversation does not make it a digital twin. A session can remember what the operator said; a Hub tells us what the operational system currently reports. Likewise, a remembered case can suggest where to look, but current evidence and policy must decide whether the same explanation applies today."
+    },
+    "agentic-18": {
+      "narration": "Now start with the small construction example in the slides. It is simplified from the repository code. An AI Agent combines a model, instructions, and capabilities. The project client is supplied by our application. As AI Agent selects the model and gives this agent a name and instructions. Notice the instruction to use evidence and never invent operational facts. That expresses the intended behavior; validation and permissions still belong in code. The calling pattern is ordinary asynchronous C sharp: pass the question to Run Async, await the response, and return the result to the caller. This slide isolates construction, while the debugger will show the actual invocation. Remember the context engineering diagram: awaiting one agent call does not mean there was only one model call. The framework can run the tool loop inside it. We will add that capability next."
+    },
+    "agentic-19": {
+      "narration": "A language model cannot inspect a streetlight by itself. We give it a focused function that obtains the state from the Energy Hub. On this slide, simplified from the repository, Get Streetlight State Async is an ordinary C sharp method accepting an asset identifier. The real method also takes a cancellation token. The Description attribute explains the function to the model. In the real implementation, the asset parameter also has a Description explaining its meaning and giving L four seventeen as an example. These descriptions help form the tool schema. They do not register the tool by themselves. AI Function Factory dot Create wraps the method as a callable function, and adding it to the agent's tools makes it available. The class is an ordinary C sharp class; this local function path needs no special tool-class attribute. The model can request the function by name with arguments, and the framework invokes the registered method subject to our controls. That method calls the Hub, and its returned data feeds the next model request, exactly as in Context Engineering. The tool name and metadata guide selection; deterministic code performs the work. We will keep this teaching pattern in later lessons: a short slide example first, then the real implementation and its behavior."
+    },
+    "agentic-24": {
+      "narration": "The Demo Director is our laboratory control panel. A scenario sets the operational starting conditions, the fixture. A stage controls which implemented capabilities take part. In this recording the Director starts on the Deterministic stage. The ready to present line shows that the scenario Lights On Reported by a Client is applied. For this onboarding exercise, select Investigation Agent in the row of stages. The Director does not switch yet. It shows a preparation review with one change: set the stage to Investigation Agent. This changes the stage only. It is not a repair, and it does not ask the agent anything. Confirm. Now playing changes to Investigation Agent, and the scenario is still ready. If you repaired the lamp in an earlier run, apply the scenario again to reset the fixture. The Director also provides teaching breakpoints and debugger attachment under Advanced controls. Keep the two responsibilities separate: the Director prepares; Command Center is where we ask the question and observe the result.",
+      "actions": "One linear take: Deterministic stage, select Investigation Agent, preparation review, confirm, resulting state."
+    },
+    "agentic-25": {
+      "narration": "Now switch to the main Command Center. This is the operator's application. The map identifies L four seventeen at North Promenade, with a customer report that the light is on during the day. The selected asset panel reports the lamp on, while the schedule and the effective target are off, and the controller is healthy. These are observations from the deterministic system. They do not yet explain why the lamp is on. On the right, the agent panel is idle. It holds a deliberately small question: is streetlight L four seventeen on? We will use that question to learn the debugging workflow. Leave Restore Scheduled Mode alone for now; repair is the first lab after onboarding. Notice that the operator workflow and the agent panel coexist. Enabling the agent did not replace the core. Open Walkthrough at the upper right. It lists the starting conditions, the numbered steps, the code references, and the point of the demonstration. This is your in-app guide throughout the labs; close it when you need the agent controls. Before the debugger exercise, read the Energy Hub endpoint using the companion lab's command and save the process ID. Those checkpoints let us verify both operational state and detach behavior later.",
+      "actions": "Command Center before any question: map, selected asset, idle agent panel, then the Walkthrough panel."
+    },
+    "agentic-27": {
+      "narration": "Click Ask agent in Command Center. The panel shows that it is working, and Visual Studio Code stops at the Agent Creation teaching point. The yellow execution marker shows where this request is paused. In Locals, the question variable is exactly: is streetlight L four seventeen on? Two Watch entries are red. They name values that do not exist yet at this line, so the debugger reports an exception; they will resolve at the breakpoint after Run Async. Now read the agent construction code below the marker: it supplies the model, instructions, and tools, and the stage has already determined which capabilities were composed. This is the connection between the framework diagram and ordinary application code. Press F ten to step. In this take the marker stays on the same line: the stop happened inside the pause helper, and the step returns to the statement that called it. The call stack label changes from paused on breakpoint to paused on step. Press F five to continue. The threads show running. Because Function Tool is armed, the next stop will show the C sharp method that the model selected.",
+      "actions": "Ask agent click, the Agent Creation stop, Locals and Watch, the construction code, F10 and F5 with their visible effect."
+    },
+    "agentic-33": {
+      "narration": "There is a useful failure case here. A long debugger pause can outlast the web client's timeout, even though the agent service relaxes its own budget when a debugger is attached. Our recording encountered this: the browser reported a timeout of one minute and forty seconds. That number belongs to the build we recorded. Current code uses longer budgets, so read the values in your own checkout rather than memorizing ours. The debugger returned a model answer, while the browser had already stopped waiting. That does not prove a deployment failure. Continue the paused request, remove ordinary breakpoints, detach, and verify the Hub. Then retry this read-only question as a fresh request. The later browser answer belongs to that fresh retry. For write tools, do not generalize this advice into blindly resending commands. First reconcile the receipt and current state. Pause the video to study the code; keep pauses in your live HTTP request short.",
+      "actions": "Recovery card, the recorded timeout message in Command Center, then the recovery steps."
+    },
+    "agentic-34": {
+      "narration": "Choose the debugger that suits you. On a Mac, use VS Code. On Windows, either VS Code or Visual Studio twenty twenty-six is suitable; Visual Studio twenty twenty-six is Windows only. Both editors inspect the same C sharp request. VS Code is already detached. In the Director, choose Attach Visual Studio twenty twenty-six on the Operations Agent row, and watch the status become attached. Arm Agent Creation and Function Tool, and set the ordinary breakpoint after Run Async. Ask the same read-only question in Command Center. The yellow marker shows the creation stop. Watch contains the operator question; the two red entries are not in scope yet. Continue to the selected function. At Energy Tools, the inline asset ID is L four seventeen. Continue to the returned response. Watch now contains the answer and two exchanges. Expand Exchanges and item zero. Then expand Received: this is the model response containing the tool request. Now item one, and its Sent list: this is the next model request, containing the tool result. The tree gives you the path; the string visualizer can show longer values. Continue, remove the ordinary breakpoint, and click Detach Visual Studio twenty twenty-six in the Director. The row returns to debugger not attached. We followed the same request through creation, tool invocation, and model response with the editor of our choice. The service remains running."
+    },
+    "agentic-35": {
+      "narration": "Back in Command Center, the agent panel still shows the timeout from the paused request. Ask the same read-only question again, now with no debugger attached. The panel shows working while the request runs; the recording skips the wait. This fresh request returns the answer: yes, streetlight L four seventeen is currently reported on. The capability trace marks get streetlight state as ran, with one tool call over two model round trips. The Hub still reports that the lamp is on, and the operator has not issued a repair command. The Operations Agent process is still alive after detaching the debugger. These observations answer our four questions. The Hub supplied operational state. The model selected a read tool and formed an answer from its result. No authority to change the lamp was exercised in this onboarding request. And the fresh Hub read confirms that we did not silently turn the investigation into a repair. This is how the course will treat results: a UI message, a tool trace, and authoritative state each contribute evidence, but they answer different questions. Keep that habit when later labs introduce actions that can actually change the city.",
+      "actions": "Timeout message, the fresh Ask agent click, the answer and RAN trace, then saved Hub and process evidence."
+    },
+    "agentic-21": {
+      "narration": "The lab code is dot net eleven code. Using dot net ten L T S with Microsoft Agent Framework follows the same concepts and development patterns. This particular checkout targets dot net eleven, so use its required SDK to reproduce the lab. The companion lab records the exact commit and prerequisites. Clone the repository and open its root folder. Read global dot json, select the SDK, restore, build, and run the test project. Open this same folder in your preferred editor so the source matches the running binaries. Install the repository's VS Code attach extension, or on Windows build the Visual Studio helper. For the AI exercises, use an existing Foundry project and model deployment that your account can invoke. Set the local environment variables shown in the lab, then start the AppHost from that shell. Keep the shell open. The services run locally, with remote model inference. Complete sign-in before starting and keep private tokens out of recordings. The lab provides copyable steps and checks for each prerequisite."
+    },
+    "agentic-26": {
+      "narration": "Keep the same checkout open in Visual Studio Code, and go back to the Director. Expand Advanced controls and Demo Breakpoints. Verify that the attach extension is ready. Attach the Operations Agent row, then arm Agent Creation and Function Tool. The attached status matters: arming a checkbox by itself does not connect a debugger. These teaching stops are consumed on the next matching execution. We will also set an ordinary breakpoint in Foundry Operations Agent, immediately after the awaited Run Async call, so we can inspect its returned result. This is an attach session to an existing process started by Aspire. We are not launching a second copy of the application. Prepare the expressions you want to inspect before asking the question. Keep the live pauses short; we can freeze the edited video to explain the source without holding a real HTTP request open for several minutes."
+    },
+    "agentic-37": {
+      "narration": "Before moving on, investigate three questions. First, trace the state read from Energy Tools to the Energy Hub endpoint. Which service owns the answer, and how is the correlation identifier propagated? Second, find the agent service and web client timeout budgets in your own checkout. Why can one request produce a debugger result but no browser answer? Third, give an AI assistant a proposed responsibility and the agentic architecture skills. Ask whether it belongs in code, a model call, an agent, or a workflow. Challenge its recommendation with one failure case, then verify its claims in source and official documentation. Save your answer with a file location or source link and a reproducible observation. Every later lab ends with this kind of investigation. You now have the foundation, the tools, and a way to test what you learn. Enjoy building Agentic C sharp."
+    }
+  },
+  "shots": {},
+  "phrase_markers": {
+    "agentic-01": [
+      {
+        "phrase": "What belongs in deterministic code",
+        "rect": [
+          75,
+          260,
+          918,
+          73
+        ],
+        "seconds": 2.33
+      },
+      {
+        "phrase": "Where does a language model help",
+        "rect": [
+          75,
+          364,
+          901,
+          76
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "When is an agent justified",
+        "rect": [
+          75,
+          471,
+          892,
+          73
+        ],
+        "seconds": 2.01
+      },
+      {
+        "phrase": "when is explicit orchestration needed",
+        "rect": [
+          75,
+          574,
+          1009,
+          71
+        ],
+        "seconds": 3
+      },
+      {
+        "phrase": "We assume familiarity",
+        "rect": [
+          75,
+          454,
+          822,
+          70
+        ],
+        "seconds": 2.57
+      },
+      {
+        "phrase": "no previous experience",
+        "rect": [
+          75,
+          526,
+          884,
+          70
+        ],
+        "seconds": 3.5
+      }
+    ],
+    "agentic-02": [
+      {
+        "phrase": "Microsoft Agent Framework as our development framework",
+        "rect": [
+          75,
+          238,
+          929,
+          70
+        ],
+        "seconds": 3.01
+      },
+      {
+        "phrase": "Microsoft Foundry as our platform",
+        "rect": [
+          75,
+          310,
+          654,
+          70
+        ],
+        "seconds": 3.5
+      },
+      {
+        "phrase": "The framework gives our C sharp application",
+        "rect": [
+          75,
+          238,
+          929,
+          70
+        ],
+        "seconds": 7.21
+      },
+      {
+        "phrase": "The platform provides",
+        "rect": [
+          75,
+          310,
+          654,
+          70
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "Here we focus on C sharp",
+        "rect": [
+          75,
+          454,
+          293,
+          70
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-03": [
+      {
+        "phrase": "reliable deterministic code",
+        "rect": [
+          205,
+          418,
+          295,
+          150
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "knowledge to interpret",
+        "rect": [
+          650,
+          662,
+          680,
+          120
+        ],
+        "seconds": 2.05
+      },
+      {
+        "phrase": "tools that give it",
+        "rect": [
+          1408,
+          428,
+          300,
+          125
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "ordinary code",
+        "rect": [
+          205,
+          418,
+          295,
+          150
+        ],
+        "seconds": 2.65
+      },
+      {
+        "phrase": "a single agent",
+        "rect": [
+          722,
+          398,
+          468,
+          192
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "a planned workflow",
+        "rect": [
+          730,
+          855,
+          425,
+          150
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "collaboration among agents",
+        "rect": [
+          1360,
+          252,
+          345,
+          155
+        ],
+        "seconds": 4
+      }
+    ],
+    "agentic-04": [
+      {
+        "phrase": "Microsoft Foundry MVP",
+        "rect": [
+          170,
+          438,
+          625,
+          103
+        ],
+        "seconds": 3.61
+      },
+      {
+        "phrase": "chief technology officer at ZioNet",
+        "rect": [
+          170,
+          272,
+          260,
+          50
+        ],
+        "seconds": 3
+      },
+      {
+        "phrase": "more than forty years",
+        "rect": [
+          170,
+          330,
+          520,
+          103
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "The companion book",
+        "rect": [
+          160,
+          722,
+          242,
+          342
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-05": [
+      {
+        "phrase": "an observable outcome",
+        "rect": [
+          75,
+          253,
+          778,
+          68
+        ],
+        "seconds": 3.05
+      },
+      {
+        "phrase": "First we prepare",
+        "rect": [
+          75,
+          344,
+          926,
+          68
+        ],
+        "seconds": 7.85
+      },
+      {
+        "phrase": "We also select a stage",
+        "rect": [
+          75,
+          436,
+          982,
+          68
+        ],
+        "seconds": 4.25
+      },
+      {
+        "phrase": "We walk through the behavior",
+        "rect": [
+          75,
+          528,
+          1026,
+          68
+        ],
+        "seconds": 3.66
+      },
+      {
+        "phrase": "You pause and reproduce",
+        "rect": [
+          75,
+          620,
+          1082,
+          68
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "What did the system observe",
+        "rect": [
+          75,
+          238,
+          839,
+          70
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "What did the agent infer",
+        "rect": [
+          75,
+          310,
+          794,
+          70
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "Who can authorize a change",
+        "rect": [
+          75,
+          382,
+          813,
+          70
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "what evidence proves",
+        "rect": [
+          75,
+          454,
+          725,
+          70
+        ],
+        "seconds": 3.5
+      }
+    ],
+    "agentic-06": [
+      {
+        "phrase": "It operates inside an application",
+        "rect": [
+          1198,
+          585,
+          222,
+          388
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "Using a coding assistant to produce a tool",
+        "rect": [
+          470,
+          615,
+          340,
+          400
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "During debugging",
+        "rect": [
+          888,
+          640,
+          262,
+          380
+        ],
+        "seconds": 7
+      },
+      {
+        "phrase": "A coding assistant can help",
+        "rect": [
+          470,
+          615,
+          340,
+          400
+        ],
+        "seconds": 3.85
+      },
+      {
+        "phrase": "The Operations Agent inside",
+        "rect": [
+          888,
+          640,
+          262,
+          380
+        ],
+        "seconds": 5.21
+      },
+      {
+        "phrase": "Our course is about that second system",
+        "rect": [
+          888,
+          585,
+          535,
+          435
+        ],
+        "seconds": 6
+      }
+    ],
+    "agentic-07": [
+      {
+        "phrase": "an agent combines a model connection",
+        "rect": [
+          842,
+          150,
+          373,
+          380
+        ],
+        "seconds": 3.25
+      },
+      {
+        "phrase": "capabilities such as callable tools",
+        "rect": [
+          425,
+          598,
+          1055,
+          335
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "Workflow code can coordinate",
+        "rect": [
+          1160,
+          632,
+          270,
+          228
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "one narrow read tool",
+        "rect": [
+          478,
+          632,
+          262,
+          228
+        ],
+        "seconds": 6
+      }
+    ],
+    "agentic-08": [
+      {
+        "phrase": "Start with deterministic code",
+        "rect": [
+          163,
+          165,
+          340,
+          585
+        ],
+        "seconds": 7.77
+      },
+      {
+        "phrase": "A direct model call",
+        "rect": [
+          520,
+          165,
+          370,
+          585
+        ],
+        "seconds": 5.13
+      },
+      {
+        "phrase": "An agent becomes useful",
+        "rect": [
+          905,
+          165,
+          365,
+          585
+        ],
+        "seconds": 6.41
+      },
+      {
+        "phrase": "Multiple agents become useful",
+        "rect": [
+          1288,
+          425,
+          378,
+          325
+        ],
+        "seconds": 9.83
+      },
+      {
+        "phrase": "A workflow is useful",
+        "rect": [
+          163,
+          798,
+          1503,
+          170
+        ],
+        "seconds": 7.21
+      },
+      {
+        "phrase": "H I L stands for",
+        "rect": [
+          1140,
+          885,
+          170,
+          65
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-09": [
+      {
+        "phrase": "The architecture router helps",
+        "rect": [
+          102,
+          273,
+          646,
+          477
+        ],
+        "seconds": 6.65
+      },
+      {
+        "phrase": "mapping skill then translates",
+        "rect": [
+          1087,
+          269,
+          758,
+          577
+        ],
+        "seconds": 4.35
+      },
+      {
+        "phrase": "M C P for Model Context Protocol",
+        "rect": [
+          1143,
+          631,
+          134,
+          48
+        ],
+        "seconds": 2.49
+      },
+      {
+        "phrase": "W F for workflow",
+        "rect": [
+          1143,
+          685,
+          113,
+          48
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "A two A for agent to agent",
+        "rect": [
+          1143,
+          739,
+          126,
+          48
+        ],
+        "seconds": 2.5
+      },
+      {
+        "phrase": "The two commands at the bottom",
+        "rect": [
+          5,
+          868,
+          1440,
+          150
+        ],
+        "seconds": 7
+      }
+    ],
+    "agentic-10": [
+      {
+        "phrase": "Open the Caesarea Agentic Architecture Demo",
+        "rect": [
+          18,
+          36,
+          978,
+          101
+        ],
+        "seconds": 3.29
+      },
+      {
+        "phrase": "Apps contains the two",
+        "rect": [
+          7,
+          107,
+          868,
+          89
+        ],
+        "seconds": 2.41
+      },
+      {
+        "phrase": "The AppHost project",
+        "rect": [
+          7,
+          205,
+          868,
+          89
+        ],
+        "seconds": 2.87
+      },
+      {
+        "phrase": "Each API boundary",
+        "rect": [
+          7,
+          402,
+          868,
+          89
+        ],
+        "seconds": 3.21
+      },
+      {
+        "phrase": "Services contains",
+        "rect": [
+          7,
+          502,
+          868,
+          89
+        ],
+        "seconds": 4.01
+      },
+      {
+        "phrase": "Tests verifies behavior",
+        "rect": [
+          7,
+          700,
+          868,
+          89
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "docs explains",
+        "rect": [
+          7,
+          897,
+          868,
+          89
+        ],
+        "seconds": 2.5
+      },
+      {
+        "phrase": "a stage setting selects",
+        "rect": [
+          24,
+          122,
+          1831,
+          203
+        ],
+        "seconds": 7
+      }
+    ],
+    "agentic-11": [
+      {
+        "phrase": "with type Hosted",
+        "rect": [
+          34,
+          240,
+          1854,
+          68
+        ],
+        "seconds": 2.36
+      },
+      {
+        "phrase": "an active version",
+        "rect": [
+          474,
+          348,
+          516,
+          150
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "an identity",
+        "rect": [
+          1004,
+          186,
+          516,
+          310
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "a Responses endpoint",
+        "rect": [
+          474,
+          576,
+          516,
+          192
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "Our upcoming debugger exercise",
+        "rect": [
+          85,
+          290,
+          820,
+          350
+        ],
+        "seconds": 6.01
+      },
+      {
+        "phrase": "The hosted agent runs in Foundry",
+        "rect": [
+          995,
+          290,
+          820,
+          350
+        ],
+        "seconds": 8
+      }
+    ],
+    "agentic-12": [
+      {
+        "phrase": "agent services",
+        "rect": [
+          357,
+          177,
+          918,
+          270
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "labels Mobility as not connected",
+        "rect": [
+          1300,
+          832,
+          220,
+          140
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "We will always distinguish",
+        "rect": [
+          360,
+          1000,
+          1540,
+          65
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "the city operations center",
+        "rect": [
+          177,
+          91,
+          966,
+          52
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "Lighting, water, waste",
+        "rect": [
+          25,
+          582,
+          1895,
+          341
+        ],
+        "seconds": 8
+      },
+      {
+        "phrase": "A domain Hub is the service",
+        "rect": [
+          50,
+          293,
+          261,
+          213
+        ],
+        "seconds": 8.84
+      },
+      {
+        "phrase": "A city operator can ask",
+        "rect": [
+          1560,
+          180,
+          340,
+          800
+        ],
+        "seconds": 7
+      },
+      {
+        "phrase": "The agentic layer sits above",
+        "rect": [
+          51,
+          13,
+          1745,
+          513
+        ],
+        "seconds": 4.89
+      },
+      {
+        "phrase": "H I L means human",
+        "rect": [
+          1477,
+          829,
+          291,
+          243
+        ],
+        "seconds": 2.28
+      },
+      {
+        "phrase": "deliberately implements a smaller slice",
+        "rect": [
+          360,
+          606,
+          157,
+          128
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "a lamp",
+        "rect": [
+          357,
+          832,
+          228,
+          140
+        ],
+        "seconds": 4
+      }
+    ],
+    "agentic-13": [
+      {
+        "phrase": "We can reason about a command",
+        "rect": [
+          750,
+          510,
+          420,
+          140
+        ],
+        "seconds": 4.25
+      },
+      {
+        "phrase": "We can correlate a request",
+        "rect": [
+          85,
+          260,
+          1750,
+          390
+        ],
+        "seconds": 2.89
+      },
+      {
+        "phrase": "We can test stale-state rejection",
+        "rect": [
+          750,
+          510,
+          1085,
+          140
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "The model can help decide",
+        "rect": [
+          750,
+          260,
+          420,
+          140
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "the Smart Pole simulator stands in",
+        "rect": [
+          1415,
+          510,
+          420,
+          140
+        ],
+        "seconds": 3.13
+      },
+      {
+        "phrase": "The Energy Hub is the domain Hub",
+        "rect": [
+          750,
+          510,
+          420,
+          140
+        ],
+        "seconds": 9.37
+      },
+      {
+        "phrase": "Command Center assembles",
+        "rect": [
+          85,
+          260,
+          420,
+          390
+        ],
+        "seconds": 5.13
+      },
+      {
+        "phrase": "These services form the deterministic core",
+        "rect": [
+          85,
+          510,
+          1750,
+          140
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "The agent layer uses focused endpoints",
+        "rect": [
+          750,
+          260,
+          420,
+          140
+        ],
+        "seconds": 6
+      }
+    ],
+    "agentic-16": [
+      {
+        "phrase": "One call from our application",
+        "rect": [
+          962,
+          400,
+          220,
+          208
+        ],
+        "seconds": 7
+      },
+      {
+        "phrase": "Normally the answer returns",
+        "rect": [
+          1268,
+          337,
+          278,
+          92
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "Errors, cancellation",
+        "rect": [
+          1627,
+          596,
+          242,
+          45
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "the first model exchange requests",
+        "rect": [
+          1268,
+          443,
+          278,
+          108
+        ],
+        "seconds": 2.42
+      },
+      {
+        "phrase": "the second uses the returned facts",
+        "rect": [
+          903,
+          728,
+          674,
+          88
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-14": [
+      {
+        "phrase": "Reported state tells us",
+        "rect": [
+          75,
+          230,
+          839,
+          68
+        ],
+        "seconds": 2.73
+      },
+      {
+        "phrase": "Desired state expresses",
+        "rect": [
+          75,
+          307,
+          632,
+          64
+        ],
+        "seconds": 2.49
+      },
+      {
+        "phrase": "The schedule expresses",
+        "rect": [
+          75,
+          382,
+          819,
+          65
+        ],
+        "seconds": 2.81
+      },
+      {
+        "phrase": "an override can explain",
+        "rect": [
+          75,
+          460,
+          953,
+          64
+        ],
+        "seconds": 3.81
+      },
+      {
+        "phrase": "Health tells us",
+        "rect": [
+          75,
+          534,
+          710,
+          64
+        ],
+        "seconds": 2.49
+      },
+      {
+        "phrase": "Revisions help detect",
+        "rect": [
+          75,
+          610,
+          1114,
+          65
+        ],
+        "seconds": 4.33
+      },
+      {
+        "phrase": "A command receipt records",
+        "rect": [
+          75,
+          686,
+          977,
+          67
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-15": [
+      {
+        "phrase": "When an action completes",
+        "rect": [
+          692,
+          842,
+          400,
+          110
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "A session can remember",
+        "rect": [
+          800,
+          645,
+          165,
+          110
+        ],
+        "seconds": 2.41
+      },
+      {
+        "phrase": "a Hub tells us",
+        "rect": [
+          180,
+          335,
+          298,
+          315
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "a remembered case can suggest",
+        "rect": [
+          800,
+          645,
+          165,
+          110
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "the citizen app",
+        "rect": [
+          700,
+          180,
+          205,
+          95
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "the traffic and environment agents",
+        "rect": [
+          1318,
+          232,
+          296,
+          107
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "the weather server",
+        "rect": [
+          1502,
+          615,
+          186,
+          37
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "crew dispatch",
+        "rect": [
+          1448,
+          878,
+          230,
+          68
+        ],
+        "seconds": 3
+      },
+      {
+        "phrase": "labeled Caesarea Agent",
+        "rect": [
+          672,
+          375,
+          520,
+          190
+        ],
+        "seconds": 2.09
+      },
+      {
+        "phrase": "observes current state through a tool",
+        "rect": [
+          1412,
+          375,
+          285,
+          172
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "It may retrieve evidence",
+        "rect": [
+          603,
+          637,
+          680,
+          122
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "the domain service still applies",
+        "rect": [
+          180,
+          335,
+          298,
+          315
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-18": [
+      {
+        "phrase": "The calling pattern is ordinary",
+        "rect": [
+          936,
+          446,
+          694,
+          43
+        ],
+        "seconds": 7
+      },
+      {
+        "phrase": "Remember the context engineering diagram",
+        "rect": [
+          215,
+          780,
+          555,
+          184
+        ],
+        "seconds": 7
+      },
+      {
+        "phrase": "The project client is supplied",
+        "rect": [
+          936,
+          382,
+          724,
+          50
+        ],
+        "seconds": 2.41
+      },
+      {
+        "phrase": "As AI Agent selects the model",
+        "rect": [
+          936,
+          446,
+          694,
+          169
+        ],
+        "seconds": 4.65
+      },
+      {
+        "phrase": "Notice the instruction",
+        "rect": [
+          1066,
+          805,
+          694,
+          86
+        ],
+        "seconds": 6
+      }
+    ],
+    "agentic-19": [
+      {
+        "phrase": "Get Streetlight State Async is an ordinary",
+        "rect": [
+          996,
+          702,
+          878,
+          84
+        ],
+        "seconds": 8.49
+      },
+      {
+        "phrase": "The Description attribute explains",
+        "rect": [
+          997,
+          616,
+          688,
+          90
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "AI Function Factory dot Create wraps",
+        "rect": [
+          1061,
+          478,
+          684,
+          91
+        ],
+        "seconds": 4.89
+      },
+      {
+        "phrase": "adding it to the",
+        "rect": [
+          1065,
+          955,
+          215,
+          40
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "That method calls the Hub",
+        "rect": [
+          688,
+          878,
+          230,
+          148
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-20": [
+      {
+        "phrase": "First, investigate",
+        "rect": [
+          75,
+          252,
+          1131,
+          118
+        ],
+        "seconds": 10.65
+      },
+      {
+        "phrase": "Second, control",
+        "rect": [
+          75,
+          400,
+          1091,
+          118
+        ],
+        "seconds": 14.59
+      },
+      {
+        "phrase": "Third, collaborate",
+        "rect": [
+          75,
+          545,
+          923,
+          66
+        ],
+        "seconds": 6.25
+      },
+      {
+        "phrase": "Fourth, operate",
+        "rect": [
+          75,
+          640,
+          1015,
+          119
+        ],
+        "seconds": 7
+      }
+    ],
+    "agentic-21": [
+      {
+        "phrase": "This particular checkout targets dot net eleven",
+        "rect": [
+          75,
+          336,
+          733,
+          64
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "Clone the repository",
+        "rect": [
+          75,
+          252,
+          907,
+          64
+        ],
+        "seconds": 2.73
+      },
+      {
+        "phrase": "Read global dot json",
+        "rect": [
+          75,
+          336,
+          733,
+          64
+        ],
+        "seconds": 3.22
+      },
+      {
+        "phrase": "restore, build",
+        "rect": [
+          75,
+          420,
+          797,
+          64
+        ],
+        "seconds": 3.13
+      },
+      {
+        "phrase": "Open this same folder",
+        "rect": [
+          75,
+          504,
+          750,
+          64
+        ],
+        "seconds": 4.17
+      },
+      {
+        "phrase": "Install the repository",
+        "rect": [
+          75,
+          588,
+          1093,
+          118
+        ],
+        "seconds": 5.77
+      },
+      {
+        "phrase": "use an existing Foundry project",
+        "rect": [
+          75,
+          252,
+          1097,
+          64
+        ],
+        "seconds": 3.93
+      },
+      {
+        "phrase": "Set the local environment variables",
+        "rect": [
+          75,
+          340,
+          944,
+          64
+        ],
+        "seconds": 2.65
+      },
+      {
+        "phrase": "then start the AppHost",
+        "rect": [
+          75,
+          428,
+          1013,
+          64
+        ],
+        "seconds": 3.69
+      },
+      {
+        "phrase": "Complete sign-in",
+        "rect": [
+          75,
+          516,
+          999,
+          64
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-22": [
+      {
+        "phrase": "Find the simulator",
+        "rect": [
+          12,
+          504,
+          900,
+          50
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "Energy Hub",
+        "rect": [
+          12,
+          306,
+          900,
+          50
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "Command Center API",
+        "rect": [
+          12,
+          108,
+          900,
+          50
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "Operations Agent",
+        "rect": [
+          12,
+          356,
+          900,
+          50
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "the two web applications",
+        "rect": [
+          12,
+          158,
+          900,
+          99
+        ],
+        "seconds": 3.5
+      },
+      {
+        "phrase": "Check their status",
+        "rect": [
+          600,
+          108,
+          110,
+          544
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "use their endpoint links",
+        "rect": [
+          1605,
+          108,
+          285,
+          544
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-23": [
+      {
+        "phrase": "The operator uses Command Center",
+        "rect": [
+          1178,
+          872,
+          220,
+          198
+        ],
+        "seconds": 2.17
+      },
+      {
+        "phrase": "The Operations Agent reaches",
+        "rect": [
+          799,
+          860,
+          210,
+          196
+        ],
+        "seconds": 4.33
+      },
+      {
+        "phrase": "The Energy Hub connects",
+        "rect": [
+          994,
+          104,
+          534,
+          328
+        ],
+        "seconds": 2.68
+      },
+      {
+        "phrase": "Attaching to Command Center Web",
+        "rect": [
+          1178,
+          872,
+          220,
+          198
+        ],
+        "seconds": 4.93
+      },
+      {
+        "phrase": "Likewise, an agent-side breakpoint",
+        "rect": [
+          799,
+          860,
+          210,
+          196
+        ],
+        "seconds": 4.36
+      },
+      {
+        "phrase": "One is the Director",
+        "rect": [
+          638,
+          459,
+          192,
+          192
+        ],
+        "seconds": 2.25
+      },
+      {
+        "phrase": "the other is the main operator application",
+        "rect": [
+          1178,
+          872,
+          220,
+          198
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-24": [
+      {
+        "phrase": "starts on the Deterministic stage",
+        "rect": [
+          27,
+          37,
+          827,
+          62
+        ],
+        "seconds": 2.09
+      },
+      {
+        "phrase": "The ready to present line",
+        "rect": [
+          41,
+          196,
+          1820,
+          97
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "select Investigation Agent in the row",
+        "rect": [
+          470,
+          710,
+          296,
+          38
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "set the stage to Investigation Agent",
+        "rect": [
+          408,
+          828,
+          720,
+          77
+        ],
+        "seconds": 4
+      }
+    ],
+    "agentic-25": [
+      {
+        "phrase": "The map identifies",
+        "rect": [
+          677,
+          487,
+          455,
+          159
+        ],
+        "seconds": 2.97
+      },
+      {
+        "phrase": "a customer report",
+        "rect": [
+          999,
+          688,
+          751,
+          392
+        ],
+        "seconds": 2.52
+      },
+      {
+        "phrase": "reports the lamp on",
+        "rect": [
+          18,
+          811,
+          599,
+          233
+        ],
+        "seconds": 7
+      },
+      {
+        "phrase": "a deliberately small question",
+        "rect": [
+          1138,
+          576,
+          720,
+          142
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "Leave Restore Scheduled Mode alone",
+        "rect": [
+          279,
+          978,
+          789,
+          91
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "the numbered steps",
+        "rect": [
+          1068,
+          228,
+          800,
+          476
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "read the Energy Hub endpoint",
+        "rect": [
+          75,
+          262,
+          1285,
+          68
+        ],
+        "seconds": 3.25
+      },
+      {
+        "phrase": "save the process ID",
+        "rect": [
+          75,
+          360,
+          850,
+          68
+        ],
+        "seconds": 4
+      }
+    ],
+    "agentic-26": [
+      {
+        "phrase": "Attach the Operations Agent row",
+        "rect": [
+          30,
+          970,
+          620,
+          80
+        ],
+        "seconds": 2.04
+      },
+      {
+        "phrase": "then arm Agent Creation and Function Tool",
+        "rect": [
+          38,
+          633,
+          440,
+          38
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "arm Agent Creation and Function Tool",
+        "rect": [
+          38,
+          784,
+          425,
+          38
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "The attached status matters",
+        "rect": [
+          1636,
+          555,
+          199,
+          44
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-32": [
+      {
+        "phrase": "choose Detach VS Code",
+        "rect": [
+          35,
+          975,
+          230,
+          70
+        ],
+        "seconds": 3
+      }
+    ],
+    "agentic-27": [
+      {
+        "phrase": "The yellow execution marker",
+        "rect": [
+          758,
+          569,
+          1034,
+          40
+        ],
+        "seconds": 3.64
+      },
+      {
+        "phrase": "the question variable is exactly",
+        "rect": [
+          210,
+          172,
+          860,
+          56
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "Two Watch entries are red",
+        "rect": [
+          154,
+          490,
+          1366,
+          112
+        ],
+        "seconds": 8
+      },
+      {
+        "phrase": "it supplies the model",
+        "rect": [
+          367,
+          289,
+          1133,
+          416
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "The call stack label changes",
+        "rect": [
+          900,
+          579,
+          210,
+          48
+        ],
+        "seconds": 4.52
+      },
+      {
+        "phrase": "The threads show running",
+        "rect": [
+          120,
+          540,
+          1020,
+          344
+        ],
+        "seconds": 4
+      }
+    ],
+    "agentic-28": [
+      {
+        "phrase": "The yellow execution marker",
+        "rect": [
+          758,
+          454,
+          1034,
+          40
+        ],
+        "seconds": 4
+      },
+      {
+        "phrase": "In Locals",
+        "rect": [
+          200,
+          168,
+          520,
+          62
+        ],
+        "seconds": 7
+      },
+      {
+        "phrase": "above the method",
+        "rect": [
+          196,
+          97,
+          1381,
+          44
+        ],
+        "seconds": 2.0
+      },
+      {
+        "phrase": "on the asset parameter",
+        "rect": [
+          262,
+          211,
+          1133,
+          45
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "Here we see execution",
+        "rect": [
+          0,
+          360,
+          1705,
+          61
+        ],
+        "seconds": 6.01
+      },
+      {
+        "phrase": "call the Energy read gateway",
+        "rect": [
+          262,
+          603,
+          1461,
+          58
+        ],
+        "seconds": 9
+      }
+    ],
+    "agentic-30": [
+      {
+        "phrase": "evaluate the first Sent string",
+        "rect": [
+          97,
+          810,
+          410,
+          28
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "Reported Is On is true",
+        "rect": [
+          93,
+          672,
+          547,
+          56
+        ],
+        "seconds": 4.41
+      },
+      {
+        "phrase": "Is Daylight is true",
+        "rect": [
+          1200,
+          672,
+          510,
+          56
+        ],
+        "seconds": 1.48
+      },
+      {
+        "phrase": "The expected scheduled state is false",
+        "rect": [
+          208,
+          721,
+          602,
+          54
+        ],
+        "seconds": 5.21
+      },
+      {
+        "phrase": "Manual Override is true",
+        "rect": [
+          830,
+          721,
+          582,
+          54
+        ],
+        "seconds": 1.53
+      },
+      {
+        "phrase": "They came through the Energy Hub",
+        "rect": [
+          98,
+          834,
+          1817,
+          184
+        ],
+        "seconds": 6
+      }
+    ],
+    "agentic-33": [
+      {
+        "phrase": "a timeout of one minute",
+        "rect": [
+          999,
+          676,
+          868,
+          163
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "Continue the paused request",
+        "rect": [
+          75,
+          454,
+          785,
+          70
+        ],
+        "seconds": 5.69
+      },
+      {
+        "phrase": "Then retry this read-only question",
+        "rect": [
+          75,
+          526,
+          735,
+          70
+        ],
+        "seconds": 5
+      },
+      {
+        "phrase": "For write tools",
+        "rect": [
+          75,
+          670,
+          773,
+          70
+        ],
+        "seconds": 7
+      }
+    ],
+    "agentic-34": [
+      {
+        "phrase": "this is the model response",
+        "rect": [
+          222,
+          549,
+          1684,
+          56
+        ],
+        "seconds": 3.32
+      },
+      {
+        "phrase": "this is the next model request",
+        "rect": [
+          222,
+          700,
+          1684,
+          56
+        ],
+        "seconds": 5
+      }
+    ],
+    "agentic-35": [
+      {
+        "phrase": "still shows the timeout",
+        "rect": [
+          1320,
+          638,
+          566,
+          106
+        ],
+        "seconds": 2.68
+      },
+      {
+        "phrase": "yes, streetlight L four seventeen",
+        "rect": [
+          1334,
+          696,
+          540,
+          144
+        ],
+        "seconds": 4.01
+      },
+      {
+        "phrase": "The capability trace marks",
+        "rect": [
+          1334,
+          864,
+          540,
+          192
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "The Hub still reports that the lamp",
+        "rect": [
+          75,
+          382,
+          537,
+          71
+        ],
+        "seconds": 4.81
+      },
+      {
+        "phrase": "The Operations Agent process is still alive",
+        "rect": [
+          75,
+          528,
+          560,
+          141
+        ],
+        "seconds": 3.96
+      },
+      {
+        "phrase": "The Hub supplied operational state",
+        "rect": [
+          75,
+          238,
+          839,
+          70
+        ],
+        "seconds": 2.09
+      },
+      {
+        "phrase": "The model selected a read tool",
+        "rect": [
+          75,
+          310,
+          794,
+          70
+        ],
+        "seconds": 3.21
+      },
+      {
+        "phrase": "No authority to change",
+        "rect": [
+          75,
+          382,
+          813,
+          70
+        ],
+        "seconds": 4.01
+      },
+      {
+        "phrase": "the fresh Hub read confirms",
+        "rect": [
+          75,
+          454,
+          725,
+          70
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "a UI message, a tool trace",
+        "rect": [
+          75,
+          238,
+          839,
+          286
+        ],
+        "seconds": 7
+      }
+    ],
+    "agentic-36": [
+      {
+        "phrase": "repeat one attach",
+        "rect": [
+          75,
+          252,
+          627,
+          148
+        ],
+        "seconds": 6
+      },
+      {
+        "phrase": "check the Hub and the process ID",
+        "rect": [
+          75,
+          420,
+          814,
+          64
+        ],
+        "seconds": 2.09
+      },
+      {
+        "phrase": "Explain aloud",
+        "rect": [
+          75,
+          504,
+          1128,
+          118
+        ],
+        "seconds": 8
+      }
+    ],
+    "agentic-37": [
+      {
+        "phrase": "First, trace",
+        "rect": [
+          75,
+          240,
+          1288,
+          110
+        ],
+        "seconds": 9.29
+      },
+      {
+        "phrase": "Second, find",
+        "rect": [
+          75,
+          374,
+          1314,
+          110
+        ],
+        "seconds": 9.61
+      },
+      {
+        "phrase": "Third, give",
+        "rect": [
+          75,
+          508,
+          1216,
+          160
+        ],
+        "seconds": 12
+      }
+    ]
+  },
+  "motion": {
+    "Agentic C#": [
+      [
+        "card:title",
+        0,
+        12,
+        null
+      ],
+      [
+        "card:decisions",
+        0,
+        12,
+        null
+      ],
+      [
+        "card:audience",
+        0,
+        12,
+        null
+      ]
+    ],
+    "The questions behind the labs": [
+      [
+        "card:pattern",
+        0,
+        20,
+        null
+      ],
+      [
+        "card:outcomes",
+        0,
+        20,
+        null
+      ]
+    ],
+    "Find your way around the repository": [
+      [
+        "orientation-repo",
+        2,
+        14,
+        [
+          140,
+          130,
+          1060,
+          596
+        ]
+      ],
+      [
+        "orientation-repo",
+        5,
+        15,
+        [
+          156,
+          492,
+          1040,
+          585
+        ]
+      ],
+      [
+        "orientation-repo",
+        41.5,
+        14,
+        [
+          170,
+          60,
+          1180,
+          664
+        ]
+      ]
+    ],
+    "Locate the project and its hosted agent": [
+      [
+        "orientation-foundry",
+        2,
+        9.5,
+        null
+      ],
+      [
+        "orientation-foundry",
+        28,
+        8,
+        [
+          240,
+          75,
+          1680,
+          945
+        ]
+      ],
+      [
+        "orientation-foundry",
+        60,
+        12,
+        [
+          250,
+          65,
+          1600,
+          900
+        ]
+      ],
+      [
+        "card:paths",
+        0,
+        20,
+        null
+      ]
+    ],
+    "Caesarea is a system of systems": [
+      [
+        "deck:12",
+        0,
+        20,
+        null
+      ],
+      [
+        "deck:12",
+        0,
+        20,
+        [
+          330,
+          430,
+          1155,
+          650
+        ]
+      ],
+      [
+        "deck:12",
+        0,
+        20,
+        null
+      ],
+      [
+        "deck:12",
+        0,
+        20,
+        [
+          330,
+          170,
+          1010,
+          568
+        ]
+      ],
+      [
+        "deck:12",
+        0,
+        20,
+        null
+      ]
+    ],
+    "Use the Microsoft Learn starting point": [
+      [
+        "orientation-learn",
+        2,
+        17,
+        null
+      ],
+      [
+        "orientation-learn",
+        38.9,
+        14,
+        null
+      ]
+    ],
+    "Prepare a reproducible checkout": [
+      [
+        "card:setup",
+        0,
+        30,
+        null
+      ],
+      [
+        "card:setup2",
+        0,
+        30,
+        null
+      ]
+    ],
+    "Aspire is our starting point": [
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-resources-dark.mp4",
+        10.9,
+        2.2,
+        [
+          0,
+          100,
+          1280,
+          720
+        ]
+      ]
+    ],
+    "Read the resource graph": [
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        20.6,
+        2.6,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        41.0,
+        3.0,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        36.8,
+        2.8,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        28.45,
+        2.4,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        20.6,
+        2.6,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        41.0,
+        3.0,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        36.8,
+        2.8,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        20.6,
+        2.6,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        45.25,
+        2.8,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ],
+      [
+        "production-batch/assets/pickups-v2/aspire-dashboard-graph-dark.mp4",
+        41.0,
+        3.0,
+        [
+          480,
+          150,
+          1400,
+          788
+        ]
+      ]
+    ],
+    "Director prepares the starting fixture": [
+      [
+        "director-live",
+        46.6,
+        9.3,
+        [
+          310,
+          205,
+          1300,
+          731
+        ]
+      ],
+      [
+        "director-live",
+        55.8,
+        3,
+        null
+      ],
+      [
+        "director-live",
+        58,
+        2,
+        [
+          1120,
+          630,
+          800,
+          450
+        ]
+      ],
+      [
+        "director-live",
+        64.6,
+        4.2,
+        null
+      ]
+    ],
+    "Command Center is the operator's application": [
+      [
+        "director-live",
+        72.6,
+        5,
+        null
+      ],
+      [
+        "director-live",
+        72.5,
+        6,
+        [
+          280,
+          250,
+          907,
+          510
+        ]
+      ],
+      [
+        "director-live",
+        73,
+        6,
+        [
+          0,
+          380,
+          840,
+          472
+        ]
+      ],
+      [
+        "director-live",
+        74,
+        6,
+        [
+          1080,
+          110,
+          840,
+          472
+        ]
+      ],
+      [
+        "director-live",
+        80.0,
+        9.5,
+        [
+          958,
+          76,
+          960,
+          540
+        ]
+      ],
+      [
+        "card:before",
+        0,
+        12,
+        null
+      ]
+    ],
+    "Attach VS Code": [
+      [
+        "vscode-values",
+        4,
+        8,
+        [
+          320,
+          330,
+          1300,
+          732
+        ]
+      ],
+      [
+        "vscode-values",
+        12.5,
+        3,
+        [
+          320,
+          330,
+          1300,
+          732
+        ]
+      ],
+      [
+        "vscode-values",
+        26.8,
+        4,
+        [
+          320,
+          330,
+          1300,
+          732
+        ]
+      ]
+    ],
+    "Stop and single-step in C sharp": [
+      [
+        "vscode-values",
+        78.6,
+        3.4,
+        [
+          1000,
+          110,
+          920,
+          517
+        ]
+      ],
+      [
+        "vscode-values",
+        88.5,
+        6,
+        null
+      ],
+      [
+        "vscode-values",
+        92,
+        5,
+        [
+          0,
+          90,
+          960,
+          540
+        ]
+      ],
+      [
+        "vscode-values",
+        94,
+        5,
+        [
+          770,
+          470,
+          1010,
+          568
+        ]
+      ],
+      [
+        "vscode-values",
+        100.4,
+        2.4,
+        [
+          0,
+          330,
+          1280,
+          720
+        ]
+      ],
+      [
+        "vscode-values",
+        107.9,
+        2.5,
+        [
+          0,
+          330,
+          1280,
+          720
+        ]
+      ]
+    ],
+    "Inspect the tool boundary": [
+      [
+        "vscode-values",
+        117.6,
+        6,
+        null
+      ],
+      [
+        "vscode-values",
+        121,
+        2,
+        [
+          0,
+          90,
+          960,
+          540
+        ]
+      ],
+      [
+        "vscode-values",
+        121,
+        2,
+        [
+          770,
+          240,
+          1150,
+          647
+        ]
+      ]
+    ],
+    "The Hub result becomes the next context": [
+      [
+        "vscode-values",
+        322,
+        3,
+        null
+      ],
+      [
+        "vscode-values",
+        323,
+        2,
+        [
+          960,
+          500,
+          960,
+          540
+        ]
+      ],
+      [
+        "vscode-values",
+        323,
+        2,
+        [
+          0,
+          500,
+          960,
+          540
+        ]
+      ],
+      [
+        "vscode-values",
+        323,
+        2,
+        null
+      ]
+    ],
+    "A real timeout and recovery": [
+      [
+        "card:recovery",
+        0,
+        12,
+        null
+      ],
+      [
+        "retry-live",
+        2.0,
+        8,
+        [
+          1190,
+          225,
+          730,
+          411
+        ]
+      ],
+      [
+        "card:recovery",
+        0,
+        12,
+        null
+      ]
+    ],
+    "Switch debuggers without restarting the service": [
+      [
+        "card:editors",
+        0,
+        16,
+        null
+      ],
+      [
+        "vs-values",
+        134,
+        5.5,
+        [
+          320,
+          330,
+          1300,
+          732
+        ]
+      ],
+      [
+        "vs-values",
+        180,
+        10,
+        [
+          320,
+          330,
+          1300,
+          732
+        ]
+      ],
+      [
+        "vs-values",
+        236,
+        9.5,
+        [
+          250,
+          45,
+          1660,
+          934
+        ]
+      ],
+      [
+        "vs-values",
+        274.2,
+        3.7,
+        [
+          250,
+          45,
+          1660,
+          934
+        ]
+      ],
+      [
+        "vs-values",
+        283.6,
+        6,
+        [
+          250,
+          45,
+          1660,
+          934
+        ]
+      ],
+      [
+        "vs-values",
+        332.6,
+        2.5,
+        [
+          255,
+          625,
+          650,
+          366
+        ]
+      ],
+      [
+        "vs-values",
+        344.2,
+        2.5,
+        [
+          255,
+          625,
+          650,
+          366
+        ]
+      ],
+      [
+        "vs-values",
+        408.2,
+        3,
+        [
+          255,
+          625,
+          650,
+          366
+        ]
+      ],
+      [
+        "vs-values",
+        524,
+        14,
+        [
+          320,
+          340,
+          1300,
+          732
+        ]
+      ]
+    ],
+    "Verify the outcome at the Hub": [
+      [
+        "retry-live",
+        9.0,
+        3,
+        [
+          800,
+          110,
+          1120,
+          630
+        ]
+      ],
+      [
+        "retry-live",
+        12.6,
+        2.4,
+        [
+          800,
+          110,
+          1120,
+          630
+        ]
+      ],
+      [
+        "retry-live",
+        22.6,
+        3,
+        [
+          800,
+          110,
+          1120,
+          630
+        ]
+      ],
+      [
+        "card:hub-checkpoint",
+        0,
+        23,
+        null
+      ],
+      [
+        "card:outcomes",
+        0,
+        23,
+        null
+      ]
+    ],
+    "Pause, practice, and prepare Lab 01": [
+      [
+        "card:practice",
+        0,
+        30,
+        null
+      ],
+      [
+        "reset-live",
+        15,
+        5,
+        null
+      ],
+      [
+        "reset-live",
+        52,
+        10,
+        null
+      ]
+    ]
+  },
+  "motion_anchors": {
+    "agentic-01": [
+      null,
+      "This course gives you the background",
+      "This course is for C sharp developers"
+    ],
+    "agentic-05": [
+      null,
+      "Keep four questions in mind"
+    ],
+    "agentic-10": [
+      null,
+      "Look at the folders",
+      "Now the README"
+    ],
+    "agentic-11": [
+      null,
+      "Open Agents",
+      "Its details page identifies",
+      "Keep two execution paths distinct"
+    ],
+    "agentic-12": [
+      null,
+      "Lighting, water, waste",
+      "A city operator can ask",
+      "The agentic layer sits above",
+      "The diagram shows the architectural breadth"
+    ],
+    "agentic-17": [
+      null,
+      "Add Tools adds a callable function"
+    ],
+    "agentic-21": [
+      null,
+      "For the AI exercises"
+    ],
+    "agentic-22": [
+      null
+    ],
+    "agentic-23": [
+      null,
+      "The operator uses Command Center",
+      "The Operations Agent reaches",
+      "The Energy Hub connects",
+      "These process boundaries matter",
+      "Attaching to Command Center Web",
+      "Likewise, an agent-side breakpoint",
+      "We will attach to the process",
+      "One is the Director",
+      "and the other is the main operator"
+    ],
+    "agentic-24": [
+      null,
+      "select Investigation Agent in the row",
+      "It shows a preparation review",
+      "Confirm"
+    ],
+    "agentic-25": [
+      null,
+      "The map identifies",
+      "The selected asset panel reports",
+      "On the right, the agent panel",
+      "Open Walkthrough at the upper right",
+      "Before the debugger exercise"
+    ],
+    "agentic-26": [
+      null,
+      "Attach the Operations Agent row",
+      "then arm Agent Creation"
+    ],
+    "agentic-27": [
+      null,
+      "Visual Studio Code stops",
+      "In Locals, the question variable",
+      "Now read the agent construction code",
+      "Press F ten to step",
+      "Press F five to continue"
+    ],
+    "agentic-28": [
+      null,
+      "In Locals, the asset identifier",
+      "Look at the Description attribute"
+    ],
+    "agentic-30": [
+      null,
+      "Reported Is On is true",
+      "The expected scheduled state",
+      "Those are separate observations"
+    ],
+    "agentic-33": [
+      null,
+      "Our recording encountered this",
+      "The debugger returned a model answer"
+    ],
+    "agentic-34": [
+      null,
+      "In the Director, choose Attach",
+      "Arm Agent Creation",
+      "The yellow marker shows",
+      "Continue to the selected function",
+      "Continue to the returned response",
+      "Expand Exchanges and item zero",
+      "Then expand Received",
+      "Now item one",
+      "Continue, remove the ordinary breakpoint"
+    ],
+    "agentic-35": [
+      null,
+      "Ask the same read-only question again",
+      "This fresh request returns",
+      "The Hub still reports that the lamp",
+      "These observations answer our four questions"
+    ],
+    "agentic-36": [
+      null,
+      "When you are ready for Lab one",
+      "Review and confirm"
+    ]
+  }
+}

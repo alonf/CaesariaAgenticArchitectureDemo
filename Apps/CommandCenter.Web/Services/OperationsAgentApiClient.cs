@@ -100,6 +100,10 @@ internal sealed class OperationsAgentApiClient
             static payload => payload.GetProperty("evidencePresent").GetBoolean() ? DemoSwitchValues.EvidencePresent : DemoSwitchValues.EvidenceAbsent, values, cancellationToken);
         await TryReadSwitchAsync(DemoSwitch.AgentHabitat, "/api/operations-agent/habitat/",
             static payload => payload.GetProperty("habitat").GetString(), values, cancellationToken);
+        await TryReadSwitchAsync(DemoSwitch.WorkflowDefinition, "/api/operations-agent/workflow-definition/",
+            static payload => payload.GetProperty("mode").GetString(), values, cancellationToken);
+        await TryReadSwitchAsync(DemoSwitch.WorkflowDurability, "/api/operations-agent/workflow-durability/",
+            static payload => payload.GetProperty("mode").GetString(), values, cancellationToken);
         return values;
     }
 
@@ -182,7 +186,24 @@ internal sealed class OperationsAgentApiClient
         request.Headers.Add(CorrelationHeaderNames.XCorrelationId, CorrelationIds.Create());
         using var response = await _httpClient.SendAsync(request, cancellationToken);
 
-        response.EnsureSuccessStatusCode();
+        if (!response.IsSuccessStatusCode)
+        {
+            // A refusal carries its reason - an asset already running, a rejected YAML definition -
+            // and the panel shows that sentence rather than a status code.
+            string? detail = null;
+
+            try
+            {
+                detail = (await response.Content.ReadFromJsonAsync<ProblemDetails>(SerializerOptions, cancellationToken))?.Detail;
+            }
+            catch (JsonException)
+            {
+                // No problem document: the status code is all there is to say.
+            }
+
+            throw new HttpRequestException(
+                detail ?? $"HTTP {(int)response.StatusCode} {response.ReasonPhrase}".TrimEnd(), null, response.StatusCode);
+        }
 
         return await response.Content.ReadFromJsonAsync<OperationsAgentWorkflowRunReport>(SerializerOptions, cancellationToken)
             ?? throw new InvalidOperationException("Workflow start response was empty.");
@@ -209,11 +230,21 @@ internal sealed class OperationsAgentApiClient
         return await response.Content.ReadFromJsonAsync<OperationsAgentWorkflowRunReport>(SerializerOptions, cancellationToken);
     }
 
-    public async Task<OperationsAgentWorkflowRunReport> GetWorkflowRunAsync(string runId, CancellationToken cancellationToken)
+    /// <summary>
+    /// Reads one workflow run. A run the service does not know is <see langword="null"/>, not an
+    /// error: after a restart an in-memory run is simply gone, and the panel must say so rather than
+    /// keep showing it.
+    /// </summary>
+    public async Task<OperationsAgentWorkflowRunReport?> GetWorkflowRunAsync(string runId, CancellationToken cancellationToken)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/operations-agent/remediation/runs/{Uri.EscapeDataString(runId)}");
         request.Headers.Add(CorrelationHeaderNames.XCorrelationId, CorrelationIds.Create());
         using var response = await _httpClient.SendAsync(request, cancellationToken);
+
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+        {
+            return null;
+        }
 
         response.EnsureSuccessStatusCode();
 

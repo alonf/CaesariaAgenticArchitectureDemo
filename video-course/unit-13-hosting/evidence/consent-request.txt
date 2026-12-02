@@ -1,0 +1,8 @@
+PS> # the same direct call, made before this person had signed in to Work IQ (1 Dec 2026)
+PS> $r.status
+incomplete
+PS> $r.output | Select-Object type, server_label
+type                   server_label
+oauth_consent_request  workiq
+PS> $r.output[0].consent_link
+https://logic-westus3-001.consent.azure-apihub.net/login?data=<one-time sign-in link, masked>

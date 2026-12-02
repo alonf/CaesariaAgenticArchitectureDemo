@@ -1,0 +1,942 @@
+{
+  "lab01-01": [
+    {
+      "source": "assets/card-title.png",
+      "seconds": 4
+    },
+    {
+      "source": "assets/deck-12-fixed.png",
+      "seconds": 10
+    },
+    {
+      "source": "assets/deck-14-fixed.png",
+      "seconds": 12
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 3,
+      "seconds": 14
+    }
+  ],
+  "lab01-02": [
+    {
+      "source": "assets/mac-editor.mp4",
+      "start": 40,
+      "seconds": 10,
+      "focus": [
+        0,
+        20,
+        1440,
+        810
+      ]
+    },
+    {
+      "source": "assets/mac-editor.mp4",
+      "start": 62,
+      "seconds": 11,
+      "focus": [
+        0,
+        28,
+        1200,
+        675
+      ],
+      "narration_anchor": "Start with the README"
+    },
+    {
+      "source": "assets/mac-editor.mp4",
+      "start": 140,
+      "seconds": 8,
+      "focus": [
+        325,
+        20,
+        1200,
+        675
+      ],
+      "narration_anchor": "The lab code is"
+    },
+    {
+      "source": "assets/mac-editor.mp4",
+      "start": 148,
+      "seconds": 1,
+      "focus": [
+        325,
+        20,
+        1200,
+        675
+      ],
+      "point": [
+        385,
+        160,
+        223.8,
+        21
+      ],
+      "narration_anchor": "Check the version"
+    },
+    {
+      "source": "assets/mac-editor.mp4",
+      "start": 84,
+      "seconds": 4,
+      "focus": [
+        420,
+        0,
+        1100,
+        619
+      ],
+      "point": [
+        668,
+        175.4,
+        200,
+        26
+      ],
+      "narration_anchor": "C sharp Dev Kit supplies"
+    },
+    {
+      "source": "assets/mac-editor.mp4",
+      "start": 66,
+      "seconds": 2,
+      "focus": [
+        0,
+        28,
+        1200,
+        675
+      ],
+      "narration_anchor": "We already introduced debugging"
+    }
+  ],
+  "lab01-03": [
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 13,
+      "seconds": 8,
+      "focus": [
+        0,
+        20,
+        1440,
+        810
+      ]
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 33,
+      "seconds": 1,
+      "focus": [
+        0,
+        20,
+        533,
+        300
+      ],
+      "point": [
+        78,
+        94,
+        170,
+        25.6
+      ],
+      "narration_anchor": "Here is our existing project"
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 34,
+      "seconds": 1,
+      "focus": [
+        0,
+        20,
+        533,
+        300
+      ],
+      "point": [
+        88,
+        247,
+        205,
+        28
+      ],
+      "narration_anchor": "and here is the hosted"
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 46,
+      "seconds": 2,
+      "focus": [
+        325,
+        30,
+        1550,
+        872
+      ],
+      "narration_anchor": "These are cloud resources"
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 50,
+      "seconds": 1,
+      "focus": [
+        340,
+        40,
+        1100,
+        619
+      ],
+      "point": [
+        363.8,
+        120,
+        465.4,
+        35.5
+      ],
+      "narration_anchor": "The portal and Toolkit"
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 52,
+      "seconds": 1,
+      "focus": [
+        325,
+        30,
+        1550,
+        872
+      ],
+      "narration_anchor": "This distinction matters"
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 54,
+      "seconds": 1,
+      "focus": [
+        1100,
+        150,
+        820,
+        461
+      ],
+      "point": [
+        1132,
+        214,
+        140,
+        46
+      ],
+      "narration_anchor": "We are not invoking"
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 56,
+      "seconds": 1,
+      "focus": [
+        325,
+        30,
+        1550,
+        872
+      ],
+      "narration_anchor": "If you do not have access"
+    },
+    {
+      "source": "assets/mac-editor.mp4",
+      "start": 68,
+      "seconds": 1,
+      "focus": [
+        0,
+        28,
+        1200,
+        675
+      ],
+      "narration_anchor": "the editor is our development"
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 16,
+      "seconds": 1,
+      "focus": [
+        0,
+        20,
+        1440,
+        810
+      ],
+      "narration_anchor": "Foundry supplies platform"
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 3,
+      "seconds": 3,
+      "hold": 2,
+      "narration_anchor": "and the Energy Hub remains"
+    }
+  ],
+  "lab01-04": [
+    {
+      "source": "assets/card-outcomes-1.png",
+      "seconds": 3
+    },
+    {
+      "source": "assets/card-outcomes-2.png",
+      "seconds": 3,
+      "narration_anchor": "distinguish an intended"
+    },
+    {
+      "source": "assets/card-outcomes-3.png",
+      "seconds": 3,
+      "narration_anchor": "and prove both"
+    },
+    {
+      "source": "assets/card-outcomes-4.png",
+      "seconds": 3,
+      "narration_anchor": "You should also"
+    },
+    {
+      "source": "assets/card-outcomes-5.png",
+      "seconds": 3,
+      "narration_anchor": "This is why we start"
+    },
+    {
+      "source": "assets/card-outcomes-6.png",
+      "seconds": 7,
+      "narration_anchor": "Later an agent"
+    }
+  ],
+  "lab01-05": [
+    {
+      "source": "assets/aspire17-overview.mp4",
+      "start": 0,
+      "seconds": 6,
+      "focus": [
+        0,
+        60,
+        1280,
+        720
+      ]
+    },
+    {
+      "source": "assets/mac-foundry.mp4",
+      "start": 135,
+      "seconds": 6,
+      "focus": [
+        250,
+        92,
+        1425,
+        801
+      ],
+      "narration_anchor": "Open the Director"
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 21,
+      "seconds": 3,
+      "focus": [
+        1250,
+        50,
+        670,
+        376
+      ],
+      "narration_anchor": "Now read the walkthrough"
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 18,
+      "seconds": 1,
+      "focus": [
+        0,
+        560,
+        720,
+        405
+      ],
+      "point": [
+        8,
+        812.8,
+        275,
+        104.2
+      ],
+      "narration_anchor": "Check the facts"
+    },
+    {
+      "source": "assets/mac-proof.mp4",
+      "start": 8,
+      "seconds": 3,
+      "focus": [
+        350,
+        70,
+        1152,
+        648
+      ],
+      "hold": 12,
+      "narration_anchor": "The Hub read provides"
+    }
+  ],
+  "lab01-06": [
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 139,
+      "seconds": 1
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 139.2,
+      "seconds": 0.5,
+      "focus": [
+        1280,
+        330,
+        640,
+        360
+      ],
+      "narration_anchor": "The Hub reads the controller"
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 139.5,
+      "seconds": 0.5,
+      "narration_anchor": "We will locate the pending"
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 140,
+      "seconds": 15,
+      "narration_anchor": "Now the operator requests"
+    },
+    {
+      "source": "assets/mac-proof.mp4",
+      "start": 65,
+      "seconds": 2,
+      "focus": [
+        350,
+        70,
+        1152,
+        648
+      ],
+      "hold": 10,
+      "narration_anchor": "then verify it at the Hub"
+    }
+  ],
+  "lab01-07": [
+    {
+      "source": "assets/mac-proof.mp4",
+      "start": 65,
+      "seconds": 12,
+      "focus": [
+        350,
+        70,
+        1152,
+        648
+      ]
+    },
+    {
+      "source": "assets/mac-proof.mp4",
+      "start": 109.5,
+      "seconds": 5,
+      "focus": [
+        350,
+        425,
+        1152,
+        648
+      ],
+      "narration_anchor": "Follow its correlation"
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 148,
+      "seconds": 6,
+      "narration_anchor": "Our physical device"
+    },
+    {
+      "source": "assets/mac-main.mp4",
+      "start": 153,
+      "seconds": 1,
+      "focus": [
+        0,
+        560,
+        720,
+        405
+      ],
+      "point": [
+        8,
+        812.8,
+        275,
+        104.2
+      ],
+      "hold": 9,
+      "narration_anchor": "Keep the source of truth"
+    }
+  ],
+  "lab01-08": [
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 112.7,
+      "seconds": 12,
+      "focus": [
+        70,
+        90,
+        1720,
+        967
+      ]
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 128,
+      "seconds": 9,
+      "focus": [
+        70,
+        90,
+        1720,
+        967
+      ],
+      "narration_anchor": "The gateway crosses"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 149,
+      "seconds": 6,
+      "focus": [
+        60,
+        290,
+        1344,
+        756
+      ],
+      "narration_anchor": "Inside the Hub"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 165,
+      "seconds": 4,
+      "focus": [
+        60,
+        280,
+        1344,
+        756
+      ],
+      "narration_anchor": "The method rereads"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 177,
+      "seconds": 5,
+      "focus": [
+        60,
+        205,
+        1440,
+        810
+      ],
+      "narration_anchor": "and records a pending"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 191,
+      "seconds": 4,
+      "focus": [
+        60,
+        210,
+        1440,
+        810
+      ],
+      "narration_anchor": "Now follow the call"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 196,
+      "seconds": 1,
+      "focus": [
+        60,
+        310,
+        1280,
+        720
+      ],
+      "point": [
+        155,
+        382,
+        1115,
+        29.3
+      ],
+      "narration_anchor": "The confirmation guard below"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 197,
+      "seconds": 1,
+      "focus": [
+        60,
+        310,
+        1280,
+        720
+      ],
+      "point": [
+        155,
+        671.3,
+        860,
+        98
+      ],
+      "narration_anchor": "Only then does this path"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 197.5,
+      "seconds": 1,
+      "focus": [
+        60,
+        210,
+        1440,
+        810
+      ],
+      "narration_anchor": "A success label without"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 198,
+      "seconds": 1,
+      "focus": [
+        70,
+        90,
+        1720,
+        967
+      ],
+      "narration_anchor": "These are ordinary"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 198.5,
+      "seconds": 1,
+      "focus": [
+        60,
+        310,
+        1280,
+        720
+      ],
+      "point": [
+        155,
+        382,
+        1115,
+        29.3
+      ],
+      "hold": 6,
+      "narration_anchor": "The debugger and source view"
+    }
+  ],
+  "lab01-09": [
+    {
+      "source": "assets/windows-orientation.mp4",
+      "start": 30.5,
+      "seconds": 2.5,
+      "focus": [
+        310,
+        70,
+        1344,
+        756
+      ]
+    },
+    {
+      "source": "assets/windows-orientation.mp4",
+      "start": 33.3,
+      "seconds": 3.4,
+      "focus": [
+        310,
+        70,
+        1344,
+        756
+      ],
+      "point": [
+        335,
+        150,
+        1250,
+        130
+      ],
+      "narration_anchor": "On Windows attach"
+    },
+    {
+      "source": "assets/windows-orientation.mp4",
+      "start": 44.4,
+      "seconds": 0.9,
+      "focus": [
+        310,
+        70,
+        1344,
+        756
+      ],
+      "point": [
+        335,
+        150,
+        1250,
+        130
+      ],
+      "narration_anchor": "The row now reads"
+    },
+    {
+      "source": "assets/windows-vs-hq.mp4",
+      "start": 46,
+      "seconds": 2,
+      "crop": [
+        0,
+        0,
+        2400,
+        1350
+      ],
+      "narration_anchor": "This is an optional"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 217,
+      "seconds": 2,
+      "focus": [
+        320,
+        0,
+        1300,
+        731
+      ],
+      "narration_anchor": "Before this take"
+    },
+    {
+      "source": "assets/windows-vs-hq.mp4",
+      "start": 58,
+      "seconds": 3,
+      "crop": [
+        0,
+        0,
+        2400,
+        1350
+      ],
+      "narration_anchor": "An ordinary breakpoint"
+    },
+    {
+      "source": "assets/windows-vs-hq.mp4",
+      "start": 67,
+      "seconds": 8,
+      "crop": [
+        0,
+        1072,
+        1660,
+        934
+      ],
+      "narration_anchor": "Expand command Result"
+    },
+    {
+      "source": "assets/windows-vs-hq.mp4",
+      "start": 85,
+      "seconds": 6,
+      "crop": [
+        0,
+        250,
+        3000,
+        1686
+      ],
+      "narration_anchor": "Step over the condition"
+    },
+    {
+      "source": "assets/windows-vs-hq.mp4",
+      "start": 97,
+      "seconds": 8,
+      "crop": [
+        0,
+        250,
+        3000,
+        1686
+      ],
+      "narration_anchor": "Execution skips"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 16,
+      "seconds": 3,
+      "narration_anchor": "There is another useful"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 20,
+      "seconds": 2,
+      "focus": [
+        0,
+        80,
+        1280,
+        720
+      ],
+      "point": [
+        8,
+        134,
+        1240,
+        40
+      ],
+      "narration_anchor": "Holding the Hub"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 24,
+      "seconds": 2,
+      "narration_anchor": "After continuing"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 53,
+      "seconds": 5,
+      "focus": [
+        320,
+        100,
+        1300,
+        731
+      ],
+      "narration_anchor": "Now detach through"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 79,
+      "seconds": 9,
+      "narration_anchor": "Having verified"
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 98,
+      "seconds": 7,
+      "focus": [
+        60,
+        90,
+        1152,
+        648
+      ],
+      "hold": 10,
+      "narration_anchor": "Here is the freshly"
+    }
+  ],
+  "lab01-10": [
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 219,
+      "seconds": 8,
+      "focus": [
+        320,
+        0,
+        1300,
+        731
+      ]
+    },
+    {
+      "source": "assets/windows-screen.mp4",
+      "start": 239,
+      "seconds": 6,
+      "focus": [
+        60,
+        90,
+        1152,
+        648
+      ],
+      "narration_anchor": "Check that the controller"
+    },
+    {
+      "source": "assets/windows-orientation.mp4",
+      "start": 30,
+      "seconds": 2,
+      "focus": [
+        310,
+        70,
+        1344,
+        756
+      ],
+      "point": [
+        335,
+        150,
+        1250,
+        130
+      ],
+      "narration_anchor": "If a request appears stuck"
+    },
+    {
+      "source": "assets/mac-reset.mp4",
+      "start": 43,
+      "seconds": 7,
+      "hold": 8,
+      "narration_anchor": "Back on the Mac"
+    }
+  ],
+  "lab01-11": [
+    {
+      "source": "assets/card-exercise-1.png",
+      "seconds": 3
+    },
+    {
+      "source": "assets/card-exercise-2.png",
+      "seconds": 3,
+      "narration_anchor": "Restore the schedule"
+    },
+    {
+      "source": "assets/card-exercise-3.png",
+      "seconds": 3,
+      "narration_anchor": "Then prepare Controller Fault"
+    },
+    {
+      "source": "assets/card-exercise-4.png",
+      "seconds": 3,
+      "narration_anchor": "Finally reset"
+    },
+    {
+      "source": "assets/card-evidence.png",
+      "seconds": 3,
+      "narration_anchor": "Your evidence note"
+    },
+    {
+      "source": "assets/card-expected-1.png",
+      "seconds": 3,
+      "narration_anchor": "The expected successful"
+    },
+    {
+      "source": "assets/card-expected-2.png",
+      "seconds": 3,
+      "narration_anchor": "The failure keeps"
+    },
+    {
+      "source": "assets/card-expected-3.png",
+      "seconds": 3,
+      "narration_anchor": "Your final reset"
+    },
+    {
+      "source": "assets/card-expected-4.png",
+      "seconds": 10,
+      "narration_anchor": "If your results differ"
+    }
+  ],
+  "lab01-12": [
+    {
+      "source": "assets/card-questions-1.png",
+      "seconds": 3
+    },
+    {
+      "source": "assets/card-questions-2.png",
+      "seconds": 3,
+      "narration_anchor": "What happens if"
+    },
+    {
+      "source": "assets/card-questions-3.png",
+      "seconds": 3,
+      "narration_anchor": "Where does a stale"
+    },
+    {
+      "source": "assets/card-questions-4.png",
+      "seconds": 3,
+      "narration_anchor": "You can consult"
+    },
+    {
+      "source": "assets/card-questions-5.png",
+      "seconds": 3,
+      "narration_anchor": "Finally ask"
+    },
+    {
+      "source": "assets/deck-6-fixed.png",
+      "seconds": 3,
+      "narration_anchor": "That is the decision map"
+    },
+    {
+      "source": "assets/mac-reset.mp4",
+      "start": 43,
+      "seconds": 9,
+      "narration_anchor": "In the next module"
+    }
+  ],
+  "highlights": {
+    "lab01-01": [
+      {
+        "rect": [
+          350,
+          530,
+          920,
+          215
+        ],
+        "start": 5,
+        "end": 12
+      },
+      {
+        "rect": [
+          700,
+          735,
+          1050,
+          80
+        ],
+        "start": 18,
+        "end": 24
+      }
+    ]
+  }
+}

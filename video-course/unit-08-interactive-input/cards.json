@@ -1,0 +1,27 @@
+{
+  "lab": 8,
+  "title": {
+    "title": "Interactive input: a remote tool\nasks the operator",
+    "outcome": "Deny a restore and prove no command ran; then approve a new request."
+  },
+  "exercise": {
+    "title": "Pause and prove both decisions",
+    "steps": [
+      "Reset the daylight anomaly and save a Hub snapshot.",
+      "Request the restore and Deny. Compare the Hub receipt before and after.",
+      "Request again, review the asset and effect, then Approve.",
+      "Verify Off, override cleared, receipt Succeeded.",
+      "If the wait expires, start a fresh request."
+    ],
+    "takeaway": "A refusal is a successful exercise of control."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Where is the request state issued, and where is it consumed?",
+      "Does the server know who approved?",
+      "What if the lamp changes state while a question is open?"
+    ],
+    "next": "Next: Lab 09 puts the correction on an explicit workflow path."
+  }
+}

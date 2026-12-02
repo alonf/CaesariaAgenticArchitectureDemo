@@ -1,0 +1,22 @@
+{
+ "note": "Clean-profile Playwright captures, 2026-11-27: no browser chrome, history or account.",
+ "sources": {
+  "production-batch/assets/pickups-v2/aspire-dashboard-graph.mp4": [],
+  "production-batch/assets/pickups-v2/aspire-dashboard-resources.mp4": [],
+  "production-batch/assets/pickups-v2/director-01-deterministic.mp4": [],
+  "production-batch/assets/pickups-v2/director-02-investigation-agent.mp4": [],
+  "production-batch/assets/pickups-v2/director-03-session.mp4": [],
+  "production-batch/assets/pickups-v2/director-04-knowledge.mp4": [],
+  "production-batch/assets/pickups-v2/director-05-memory.mp4": [],
+  "production-batch/assets/pickups-v2/director-06-skills.mp4": [],
+  "production-batch/assets/pickups-v2/director-07-mcp-tools.mp4": [],
+  "production-batch/assets/pickups-v2/director-08-interactive-input.mp4": [],
+  "production-batch/assets/pickups-v2/director-09-workflow.mp4": [],
+  "production-batch/assets/pickups-v2/director-10-tool-approval.mp4": [],
+  "production-batch/assets/pickups-v2/director-11-multi-agent.mp4": [],
+  "production-batch/assets/pickups-v2/director-12-a2a-delegation.mp4": [],
+  "production-batch/assets/pickups-v2/director-13-hosting.mp4": [],
+  "production-batch/assets/pickups-v2/director-14-evaluation.mp4": [],
+  "production-batch/assets/pickups-v2/security-consult-off-to-on.mp4": []
+ }
+}

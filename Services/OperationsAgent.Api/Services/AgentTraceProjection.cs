@@ -99,7 +99,7 @@ public static class AgentTraceProjection
 
             try
             {
-                assessment = JsonSerializer.Deserialize<ConsultedSecurityAssessment>(payload, SerializerOptions);
+                assessment = ReadPublishedAssessment(payload);
             }
             catch (JsonException exception)
             {
@@ -144,6 +144,22 @@ public static class AgentTraceProjection
             Reason: string.Empty,
             DetailsWithheld: false,
             status);
+
+    // The specialist publishes its result as MCP structured content, and the MCP client then hands
+    // the model the whole CallToolResult - text content and structuredContent side by side. The
+    // contract is the structuredContent object; a bare payload (a server without structured
+    // content) is read as the contract itself.
+    private static ConsultedSecurityAssessment? ReadPublishedAssessment(string payload)
+    {
+        using var document = JsonDocument.Parse(payload);
+        var root = document.RootElement;
+        var published = root.ValueKind == JsonValueKind.Object
+            && root.TryGetProperty("structuredContent", out var structuredContent)
+                ? structuredContent
+                : root;
+
+        return published.Deserialize<ConsultedSecurityAssessment>(SerializerOptions);
+    }
 
     // The specialist never said which area it judged, so the row names the one the model asked about.
     private static string AreaAskedAbout(string arguments)

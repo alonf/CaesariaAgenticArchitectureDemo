@@ -93,7 +93,7 @@ Proposed title: **The worker stops. The approval survives.**
 Place immediately after the Hosting slide(s). Show the short sequence:
 **Request → Awaiting approval → Worker crash → Same session resumes → Supervisor decision → Hub result**.
 
-Use Director beat **15. Durable recovery**, after Evaluation. Prepare foundation in the Director, run the conversation and approval in Command Center, and switch back only to crash/restart the worker. Continue the same conversation explicitly in Command Center. Its panel supplies the narration, timeline, review and result. UI beat numbering does not dictate slide placement.
+Use Director beat **15. Durable recovery**, after Evaluation. Choose it and confirm it in the Director like any other beat, run the conversation and approval in Command Center, and switch back only to crash/restart the worker. Continue the same conversation explicitly in Command Center. Its panel supplies the narration, timeline, review and result. UI beat numbering does not dictate slide placement.
 
 Speaker notes: both Foundry and Functions can persist conversation/session state. Foundry's opt-in
 resilient execution re-enters a handler; framework/application checkpoints preserve progress.

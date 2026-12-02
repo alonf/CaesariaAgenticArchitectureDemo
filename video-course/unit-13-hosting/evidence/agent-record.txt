@@ -1,0 +1,17 @@
+PS> $a = Invoke-RestMethod "$endpoint/agents/caesarea-operations?api-version=v1" -Headers $bearer
+PS> # selected fields of the record (identities, image digest and URLs left out)
+{
+  "name": "caesarea-operations",
+  "state": "enabled",
+  "latest_version": "13",
+  "kind": "hosted",
+  "status": "active",
+  "cpu": "1",
+  "memory": "2Gi",
+  "container_protocols": ["responses 2.0.0"],
+  "environment": {"MODEL_DEPLOYMENT_NAME": "gpt-5.5", "SKILLS_MODE": "provider", "WORKIQ_TOOLBOX": "caesarea-workiq"},
+  "endpoint_protocols": ["activity", "responses"],
+  "authorization": ["Entra", "BotServiceRbac"],
+  "traffic": ["@latest 100%"],
+  "identity_status": "active"
+}

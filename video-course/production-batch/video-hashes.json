@@ -1,0 +1,87 @@
+[
+  {
+    "file": "unit-00-agentic-csharp/output/agentic-csharp-unit-00-rough-cut.mp4",
+    "bytes": 67060575,
+    "sha256": "825b11259e5a8f6dc767f88b80cb317be19b35e927ff292c39a57052b1f7034c"
+  },
+  {
+    "file": "unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4",
+    "bytes": 25195472,
+    "sha256": "01eea5b4d5dcace3c8b21d9ba2ac564bc84a835392fc0fb35c62e05033c8fb32"
+  },
+  {
+    "file": "unit-02-agent-tool/output/agentic-csharp-lab-02-rough-cut.mp4",
+    "bytes": 16118921,
+    "sha256": "9fee1324481d3e46ca8bf046143aae2e90a9de0a8b5577c7b3855129f64f94f3"
+  },
+  {
+    "file": "unit-03-sessions/output/agentic-csharp-lab-03-rough-cut.mp4",
+    "bytes": 10123266,
+    "sha256": "6669ff55d02879562caad6745c4c9b969dac7c910f33e1af9f8f9af4f4e9edf9"
+  },
+  {
+    "file": "unit-04-knowledge/output/agentic-csharp-lab-04-rough-cut.mp4",
+    "bytes": 11204019,
+    "sha256": "a2b375f170dd1dceab65823c498ee18f04cfcf6ba842abf65d8031b4c90d63ec"
+  },
+  {
+    "file": "unit-05-memory/output/agentic-csharp-lab-05-rough-cut.mp4",
+    "bytes": 11421797,
+    "sha256": "f91c0fcb170ccd7b04bed78974fa51bf57529b749d20e33b76792b3713c6b1d5"
+  },
+  {
+    "file": "unit-06-skills/output/agentic-csharp-lab-06-rough-cut.mp4",
+    "bytes": 9778672,
+    "sha256": "eb12071e46ef5718233e012ff671d1ae0a29ece273d017b63940912c257833bf"
+  },
+  {
+    "file": "unit-07-mcp/output/agentic-csharp-lab-07-rough-cut.mp4",
+    "bytes": 9995078,
+    "sha256": "fa5cfd8374f3f35a7a8423b064de3f4efdbce9d6c9de3de87387a4aa00dd2a4b"
+  },
+  {
+    "file": "unit-08-interactive-input/output/agentic-csharp-lab-08-rough-cut.mp4",
+    "bytes": 9365548,
+    "sha256": "65ebbb9b5512b0d9ef889f36ff43d2db777c5e0025199f037068f74efdcc48ea"
+  },
+  {
+    "file": "unit-09-workflow/output/agentic-csharp-lab-09-rough-cut.mp4",
+    "bytes": 12055568,
+    "sha256": "e343eae8c57252837724725a95774e84488ad6092395177d78b9bd523b4edc08"
+  },
+  {
+    "file": "unit-10-tool-approval/output/agentic-csharp-lab-10-rough-cut.mp4",
+    "bytes": 11583756,
+    "sha256": "c1a3d2327b762fa9270ed1ea84023294c726f39cb1ae80b13e44f75fd117ad8b"
+  },
+  {
+    "file": "unit-11-specialist/output/agentic-csharp-lab-11-rough-cut.mp4",
+    "bytes": 9029966,
+    "sha256": "0a3b57e9059b14a0f56a9ffac5827e7a2fc603b574e43fe76ae733cc35f1959d"
+  },
+  {
+    "file": "unit-12-a2a/output/agentic-csharp-lab-12-rough-cut.mp4",
+    "bytes": 11039829,
+    "sha256": "f0addcd188b4c93c7f1673d5e509593fe4436b003bf27255fb2aaa95361a8ddd"
+  },
+  {
+    "file": "unit-13-hosting/output/agentic-csharp-lab-13-rough-cut.mp4",
+    "bytes": 10188057,
+    "sha256": "a986b06b97bff74d7f3228e0332c51b6691e4ae8b406356a94117a01b2469aac"
+  },
+  {
+    "file": "unit-14-evaluation/output/agentic-csharp-lab-14-rough-cut.mp4",
+    "bytes": 7254956,
+    "sha256": "f1939f47ea45388e6aa1302c66c10b07bf68cb96de33717e60fd543929880fb5"
+  },
+  {
+    "file": "unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4",
+    "bytes": 11225016,
+    "sha256": "140bfee45aabc382ad3143c8b39327e678aad71e9c0015444d70e8eee432337d"
+  },
+  {
+    "file": "unit-16-summary/output/agentic-csharp-lab-16-rough-cut.mp4",
+    "bytes": 22957460,
+    "sha256": "d9dbb299caf210140c50be3b3c4ca64db41414bb0d82326b6e6256cb609a034b"
+  }
+]

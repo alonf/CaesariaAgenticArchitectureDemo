@@ -3,15 +3,17 @@ namespace OperationsAgent.Api.Services;
 /// <summary>
 /// Applies the side effects of a demo stage transition. Going backward fully restores the earlier
 /// composition: pending interactive-input requests composed at a higher stage are cancelled (they
-/// can never be approved and executed at a lower one), and the tool source returns to the local
+/// can never be approved and executed at a lower one), the tool source returns to the local
 /// function below the MCP stage, so re-entering MCP Tools starts from LOCAL as the lecture beat
-/// expects.
+/// expects, and the workflow definition and durability return to code-built and in memory below Workflow.
 /// </summary>
 public sealed partial class StageTransitionEffects(
     PendingApprovalStore pendingApprovals,
     ToolSourceSwitch toolSourceSwitch,
     AgentHabitatSwitch habitatSwitch,
     RemediationWorkflowService remediationWorkflow,
+    WorkflowDefinitionSwitch workflowDefinition,
+    WorkflowDurabilitySwitch workflowDurability,
     SecurityConsultSwitch securityConsult,
     SecurityAgentWarmup securityAgentWarmup,
     WorkforceAgentWarmup workforceAgentWarmup,
@@ -64,6 +66,22 @@ public sealed partial class StageTransitionEffects(
             remediationWorkflow.CancelActiveRuns();
         }
 
+        // Re-entering Workflow starts from the code-built graph, so the flip to YAML is always a
+        // live beat rather than a leftover of an earlier rehearsal.
+        if (current < DemoStage.Workflow && workflowDefinition.Current != OperationsAgentWorkflowDefinitionMode.Code)
+        {
+            workflowDefinition.Current = OperationsAgentWorkflowDefinitionMode.Code;
+            StageTransitionLog.WorkflowDefinitionReset(logger, current);
+        }
+
+        // And from in memory, so the crash that loses the run is always shown before the one that
+        // does not.
+        if (current < DemoStage.Workflow && workflowDurability.Current != OperationsAgentWorkflowDurabilityMode.InMemory)
+        {
+            workflowDurability.Current = OperationsAgentWorkflowDurabilityMode.InMemory;
+            StageTransitionLog.WorkflowDurabilityReset(logger, current);
+        }
+
         // Re-entering MultiAgent starts with the consult off, so the contrast beat always begins
         // from the same place.
         if (current < DemoStage.MultiAgent && securityConsult.Enabled)
@@ -114,4 +132,16 @@ internal static partial class StageTransitionLog
         Level = LogLevel.Information,
         Message = "Agent habitat reset to Local by the stage downgrade to {Stage}.")]
     internal static partial void HabitatReset(ILogger logger, DemoStage stage);
+
+    [LoggerMessage(
+        EventId = 2638,
+        Level = LogLevel.Information,
+        Message = "Workflow definition reset to the code-built graph by the stage downgrade to {Stage}.")]
+    internal static partial void WorkflowDefinitionReset(ILogger logger, DemoStage stage);
+
+    [LoggerMessage(
+        EventId = 2639,
+        Level = LogLevel.Information,
+        Message = "Workflow durability reset to in memory by the stage downgrade to {Stage}.")]
+    internal static partial void WorkflowDurabilityReset(ILogger logger, DemoStage stage);
 }

@@ -1,0 +1,27 @@
+{
+  "lab": 15,
+  "title": {
+    "title": "Durable recovery: a pending approval survives a worker restart",
+    "outcome": "Restart the worker, continue, approve, and prove it at the Hub."
+  },
+  "exercise": {
+    "title": "Pause, reproduce and define the boundary",
+    "steps": [
+      "Prepare the foundation; ask the durable agent to recover L-417.",
+      "Check Awaiting Approval, the revision and the expiry before the crash.",
+      "Crash and restart the worker; continue the same conversation.",
+      "Compare revision and expiry; approve; verify the Hub receipt.",
+      "Decline a fresh request; verify that no new command receipt appears."
+    ],
+    "takeaway": "Never use the scheduler Terminate action as a worker restart."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Where does the conversation history live, and where does the approval wait?",
+      "What proves the repair: the completed orchestration, or the Hub receipt?",
+      "What would you inspect before retrying after an unknown outcome?"
+    ],
+    "next": "Local proof only: verify identity, scale and availability in Azure."
+  }
+}

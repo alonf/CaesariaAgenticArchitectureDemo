@@ -17,6 +17,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Win32_Process: the Workflow beat's crash control resolves the Operations Agent's process
+         from its command line before it kills it. -->
+    <PackageReference Include="System.Management" Version="10.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="Caesarea.Deterministic.Tests" />
   </ItemGroup>
 

@@ -1,0 +1,27 @@
+{
+  "lab": 6,
+  "title": {
+    "title": "Skills: procedures as versioned context",
+    "outcome": "Connect a Markdown procedure to a loaded skill and its report."
+  },
+  "exercise": {
+    "title": "Pause: verify the procedure",
+    "steps": [
+      "Investigate L-417 in a new session.",
+      "Compare each report section with SKILL.md.",
+      "Check each factual claim against the returned evidence.",
+      "Withhold work evidence; investigate again in a fresh session.",
+      "Compare with the Unexplained override row; restore evidence."
+    ],
+    "takeaway": "A procedure supplies context, not authority."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "What enters the initial context, and what only after load_skill?",
+      "What makes the interface mark a skill as loaded?",
+      "How would you review and test a procedure change?"
+    ],
+    "next": "Next: Lab 07 moves a tool across an MCP boundary."
+  }
+}

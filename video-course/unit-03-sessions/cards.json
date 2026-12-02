@@ -1,0 +1,27 @@
+{
+  "lab": 3,
+  "title": {
+    "title": "Sessions: a conversation remembers;\nthe Hub knows",
+    "outcome": "Tell conversation continuity apart from a fresh observation."
+  },
+  "exercise": {
+    "title": "Pause and prove it",
+    "steps": [
+      "Start a session: ask whether L-417 is on, then ask Why.",
+      "Save the session identifier and the actual tool count.",
+      "Restore scheduled mode through the deterministic UI.",
+      "Ask Why again in the same session; verify at the Energy Hub.",
+      "Reapply Lights On Reported by a Client before the next lab."
+    ],
+    "takeaway": "Your answer may differ; your explanation must fit your evidence."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Where is session expiration enforced?",
+      "What happens to a session after a process restart?",
+      "How would you prevent conflicting simultaneous updates?"
+    ],
+    "next": "Next: Lab 04 adds evidence that can explain the maintenance history."
+  }
+}

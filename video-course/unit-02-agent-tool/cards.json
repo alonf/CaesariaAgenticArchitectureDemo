@@ -1,0 +1,27 @@
+{
+  "lab": 2,
+  "title": {
+    "title": "The first function tool",
+    "outcome": "Prove the model chose a C# function and our code read the Hub."
+  },
+  "exercise": {
+    "title": "Pause and prove the boundary",
+    "steps": [
+      "Reapply the daylight fixture; ask: Is streetlight L-417 on?",
+      "Save the capability trace and the correlation identifier.",
+      "Read L-417 at the Energy Hub before and after: nothing repaired.",
+      "Attach through Director; inspect the tool request and the second exchange.",
+      "Fails before a tool runs? Check Aspire logs and the model settings in lab.md."
+    ],
+    "takeaway": "Explain: selection → execution → context → answer."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Where is the function registered?",
+      "What describes its parameter to the model?",
+      "Where is the correlation identifier propagated?"
+    ],
+    "next": "Next: Lab 03 adds conversational continuity."
+  }
+}

@@ -1,0 +1,664 @@
+{
+ "inserts": [
+  {
+   "before": "lab13-02",
+   "id": "lab13-hosting-options",
+   "title": "Where can an agent run?",
+   "actions": "Comparison card of four hosts (own process or container, Foundry hosted agent, Foundry hosted agent on your AKS, Azure Functions), one column marked at a time; the Microsoft Learn hosted-agents page for what the platform keeps.",
+   "narration": "Before the demo, a wider question: where can an agent run at all? Here are four options. One: your own process or container. You run the runtime, on any dot net host: Aspire on a laptop, Container Apps, App Service, or Kubernetes. The platform keeps only what you build. Labs one to twelve run this way. Two: a Foundry hosted agent, the subject of this lab. Microsoft runs the runtime, and you ship a container image with A Z D. The platform keeps the conversation history for you. Microsoft Learn adds two more things. Each session's files persist, even across idle periods. And long-lived work can survive a process interruption, if you opt in. Each session runs in its own sandbox, and outbound traffic can use your own virtual network. Three: a Foundry hosted agent on your own A K S cluster. It was announced at Ignite twenty twenty-six, and it is in preview. Foundry runs the agent runtime; your team runs the cluster, the network, the registry and the storage. The APIs, the A Z D flow and the endpoint stay the same, and each session runs in its own pod, inside a lightweight virtual machine. This course explains it; it does not demonstrate it. Four: Azure Functions. It is one more place to host an agent. A plain agent in a function is ordinary dot net code, with no durability at all. Add the Agent Framework durable extension, which runs on Durable Functions, and the agent gets durable state, history, external events and timers. Lab fifteen dives into that, running locally. So durability is a separate question from hosting. Hosting decides where the code runs. Durability depends on where the state is stored, and Lab fifteen answers that question.",
+   "shots": [
+    {
+     "source": "assets/card-hosting.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/learn-hosted-agents-view.png",
+     "seconds": 1,
+     "narration_anchor": "Microsoft Learn adds two more"
+    },
+    {
+     "source": "assets/card-hosting.png",
+     "seconds": 1,
+     "narration_anchor": "Each session runs in its own sandbox"
+    }
+   ]
+  },
+  {
+   "before": "lab13-02",
+   "id": "lab13-hosting-tradeoffs",
+   "title": "Pros and cons of each host",
+   "actions": "Pros-and-cons card, one quadrant per host, marked as it is read.",
+   "narration": "The pros and cons, in short. Your own host gives you full control and any stack, but you build state, scaling and operations yourself. A Foundry hosted agent leaves you the least to operate, with platform-managed state and resilience, but you get less control over the runtime. Foundry on your own A K S keeps Foundry's model, with compute and storage in your own cluster. But you still operate that cluster, and it is new, still in preview. Azure Functions is serverless and event-driven, and it can scale to zero. But Functions alone is not durability. Now, back to this lab: one question, asked in two habitats.",
+   "shots": [
+    {
+     "source": "assets/card-hosting-tradeoffs.png",
+     "seconds": 1
+    }
+   ]
+  },
+  {
+   "before": "lab13-02",
+   "id": "lab13-setup",
+   "title": "Set up the hosted habitat",
+   "actions": "Setup card (seven steps, the script for each, who runs it), one row marked as it is read; the real Test-FoundryToolbox.ps1 output from 1 Dec 2026.",
+   "narration": "Before the demo, the setup. The local habitat needs nothing new. The hosted habitat needs seven steps, and each has a script in the repository. One: deploy the hosted agent with the deploy hosted agent workflow. With its first version, Foundry creates the agent's own Entra identity. Two: give that identity its rights. Grant Agent Project Access gives it the Foundry User role, and Grant Agent Energy Hub Access gives it one app role: read the Energy Hub. That second grant needs directory rights. Three: connect Work IQ. Connect Work IQ creates the app registration, the admin consent, the connection to the Work IQ M C P endpoint, and the toolbox. The admin consent needs a Global Administrator, once per tenant. Four: Start Caesarea Demo tells the Command Center where the hosted agent lives. Five: New Caesarea Work Order puts the work order in your own OneDrive. Six: Test Foundry Toolbox verifies the toolbox. Its default version must carry exactly one Work IQ tool, and its endpoint must answer. Seven belongs to each person: the first time Work IQ acts for you, it asks you to sign in.",
+   "shots": [
+    {
+     "source": "assets/card-setup.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/cli-toolbox-test.png",
+     "seconds": 1,
+     "narration_anchor": "Its default version must carry"
+    },
+    {
+     "source": "assets/card-setup.png",
+     "seconds": 1,
+     "narration_anchor": "Seven belongs to each person"
+    }
+   ]
+  },
+  {
+   "before": "lab13-08",
+   "id": "lab13-protocols",
+   "title": "What can reach your agent",
+   "actions": "Host-by-protocol card, one column marked at a time; the Workforce A2A line in WorkforceAgent.Api; the Microsoft Learn hosted-agent contract table; the Responses-only protocol registration; the hosted Workforce comment (no A2A code).",
+   "narration": "Hosting also decides what can reach your agent, and over which protocol. In your own A S P dot net Core process, anything you write can. Agent Framework packages map the OpenAI Responses protocol, A2A and A G U I onto your agent, and the M C P SDK serves it as a tool. Lab twelve's Workforce agent served A2A this way. In return, you own security, scale and operations. A Foundry hosted agent accepts only protocols the platform knows. Your container serves them on port eighty eighty-eight: Responses for conversations, Invocations for any JSON, webhooks or custom streaming, a WebSocket variant for voice, and Activity for Teams. The platform can also adapt one protocol onto another. Our Operations Agent's container serves only Responses, yet Teams reaches it, because Foundry translates Activity into Responses. The hosted Workforce agent has no A2A code at all: Foundry publishes its A2A endpoint and card. Azure Functions takes calls through triggers, H T T P or an M C P tool trigger. A Durable Task worker on its own has no ingress; you add one.",
+   "shots": [
+    {
+     "source": "assets/card-protocols.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/code-workforce-a2a.png",
+     "seconds": 1,
+     "narration_anchor": "Lab twelve's Workforce agent"
+    },
+    {
+     "source": "assets/card-protocols.png",
+     "seconds": 1,
+     "narration_anchor": "A Foundry hosted agent accepts only"
+    },
+    {
+     "source": "assets/learn-hosted-contract-view.png",
+     "seconds": 1,
+     "narration_anchor": "Your container serves them on port"
+    },
+    {
+     "source": "assets/code-protocol.png",
+     "seconds": 1,
+     "narration_anchor": "Our Operations Agent's container"
+    },
+    {
+     "source": "assets/code-workforce-hosted.png",
+     "seconds": 1,
+     "narration_anchor": "The hosted Workforce agent has no"
+    },
+    {
+     "source": "assets/card-protocols.png",
+     "seconds": 1,
+     "narration_anchor": "Azure Functions takes calls"
+    }
+   ]
+  },
+  {
+   "before": "lab13-08",
+   "id": "lab13-behind-scenes",
+   "title": "Behind the scenes: one request",
+   "actions": "Request-path diagram (caller, Foundry gateway, session sandbox, the agent's identity, acting as the user), each part marked as it is named; the Microsoft Learn agent identity page.",
+   "narration": "What happens to one request? The caller signs in with Entra and calls the agent's endpoint. Foundry's gateway checks the token and the protocol, then finds the session: the routing key is the session, not a replica. If the session has no running compute, Foundry starts an isolated micro virtual machine for it, and restores its files. After fifteen idle minutes, by default, the compute is released. Foundry keeps the conversation and the files, not the process: anything that lives only in memory is gone. On the way in, the gateway drops the caller's token. It passes only who is calling, and a call identifier. So whose identity does the agent use? Its own. Foundry creates a Microsoft Entra agent identity, and your code gets tokens from a service outside the sandbox; no secret lives in the container. That identity starts with no rights on your resources. Ours was granted one: read the Energy Hub. Acting as the user is a property of the tool connection: our Work IQ connection signs each user in to Microsoft 365, which is why a first-time user sees a consent link. Agent identity, consent and Conditional Access are a subject of their own; Microsoft Learn is the place to continue.",
+   "shots": [
+    {
+     "source": "assets/card-request-path.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/learn-agent-identity-view.png",
+     "seconds": 1,
+     "narration_anchor": "Agent identity, consent and Conditional"
+    }
+   ]
+  },
+  {
+   "before": "lab13-07",
+   "id": "lab13-setup-missing",
+   "title": "When the setup is not met",
+   "actions": "Symptom card (what you see, cause, fix), one row marked at a time; the real consent request (1 Dec 2026, before the first sign-in) and the real 27 Nov toolbox failure with the preview connection.",
+   "narration": "When a piece of the setup is missing, the agent does not crash. It answers with less, and each gap has its own sign. The first is not a fault at all. A person who has not signed in yet gets no answer, but a consent request: status incomplete, and a link. That is identity at work: the agent cannot read your OneDrive until you allow it. If the toolbox lists no tools, the agent says that no Work IQ tool was available. An earlier recording of this lab showed exactly that, with the preview Work IQ connection: connection resolution failed, forbidden. Test Foundry Toolbox finds it. If the agent's identity lacks the Foundry User role, its calls fail with principal does not have access. Without the Energy Hub role, the state read is refused. Without Copilot Credits billing or admin consent, Work IQ answers forbidden. And if the cloud lamp is already off, the cloud city was restored; restart its simulator, then its Hub. Each fix is on this card, and in the lab sheet.",
+   "shots": [
+    {
+     "source": "assets/card-setup-missing.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/cli-consent.png",
+     "seconds": 1,
+     "narration_anchor": "A person who has not signed in"
+    },
+    {
+     "source": "assets/card-setup-missing.png",
+     "seconds": 1,
+     "narration_anchor": "If the toolbox lists no tools"
+    },
+    {
+     "source": "assets/cli-toolbox-2.png",
+     "seconds": 1,
+     "narration_anchor": "An earlier recording of this lab"
+    },
+    {
+     "source": "assets/card-setup-missing.png",
+     "seconds": 1,
+     "narration_anchor": "Test Foundry Toolbox finds it"
+    }
+   ]
+  }
+ ],
+ "revisions": {},
+ "shots": {},
+ "phrase_markers": {
+  "lab13-hosting-options": [
+   {
+    "phrase": "One: your own process or container",
+    "rect": [
+     318,
+     259,
+     374,
+     646
+    ],
+    "seconds": 14.33,
+    "until": "Two: a Foundry hosted agent"
+   },
+   {
+    "phrase": "Two: a Foundry hosted agent",
+    "rect": [
+     698,
+     259,
+     374,
+     646
+    ],
+    "seconds": 10.57,
+    "until": "Microsoft Learn adds two more"
+   },
+   {
+    "phrase": "Each session's files persist",
+    "rect": [
+     160,
+     653,
+     1556,
+     276
+    ],
+    "seconds": 8.25,
+    "until": "Each session runs in its own sandbox"
+   },
+   {
+    "phrase": "Each session runs in its own sandbox",
+    "rect": [
+     698,
+     259,
+     374,
+     646
+    ],
+    "seconds": 4.81,
+    "until": "Three: a Foundry hosted agent"
+   },
+   {
+    "phrase": "Three: a Foundry hosted agent on your own",
+    "rect": [
+     1078,
+     259,
+     369,
+     125
+    ],
+    "seconds": 7.82,
+    "until": "Foundry runs the agent runtime"
+   },
+   {
+    "phrase": "Foundry runs the agent runtime",
+    "rect": [
+     1078,
+     386,
+     337,
+     117
+    ],
+    "seconds": 6.09,
+    "until": "The APIs, the A Z D flow"
+   },
+   {
+    "phrase": "The APIs, the A Z D flow",
+    "rect": [
+     1078,
+     503,
+     333,
+     117
+    ],
+    "seconds": 3.65,
+    "until": "and each session runs in its own pod"
+   },
+   {
+    "phrase": "and each session runs in its own pod",
+    "rect": [
+     1078,
+     737,
+     362,
+     84
+    ],
+    "seconds": 3.81,
+    "until": "This course explains it"
+   },
+   {
+    "phrase": "This course explains it",
+    "rect": [
+     1078,
+     259,
+     369,
+     125
+    ],
+    "seconds": 2.49,
+    "until": "Four: Azure Functions"
+   },
+   {
+    "phrase": "Four: Azure Functions",
+    "rect": [
+     1458,
+     259,
+     374,
+     646
+    ],
+    "seconds": 4.89,
+    "until": "A plain agent in a function"
+   },
+   {
+    "phrase": "A plain agent in a function",
+    "rect": [
+     1458,
+     503,
+     364,
+     84
+    ],
+    "seconds": 4.65,
+    "until": "Add the Agent Framework durable extension"
+   },
+   {
+    "phrase": "Add the Agent Framework durable extension",
+    "rect": [
+     1458,
+     620,
+     369,
+     115
+    ],
+    "seconds": 12.05,
+    "until": "So durability is a separate question"
+   },
+   {
+    "phrase": "So durability is a separate question",
+    "rect": [
+     88,
+     912,
+     1096,
+     55
+    ],
+    "seconds": 10.76
+   }
+  ],
+  "lab13-hosting-tradeoffs": [
+   {
+    "phrase": "Your own host gives you",
+    "rect": [
+     88,
+     260,
+     619,
+     220
+    ],
+    "seconds": 6.49,
+    "until": "A Foundry hosted agent leaves"
+   },
+   {
+    "phrase": "A Foundry hosted agent leaves",
+    "rect": [
+     988,
+     260,
+     617,
+     263
+    ],
+    "seconds": 7.53,
+    "until": "Foundry on your own A K S"
+   },
+   {
+    "phrase": "Foundry on your own A K S",
+    "rect": [
+     88,
+     638,
+     802,
+     308
+    ],
+    "seconds": 9.07,
+    "until": "Azure Functions is serverless"
+   },
+   {
+    "phrase": "Azure Functions is serverless",
+    "rect": [
+     988,
+     745,
+     712,
+     52
+    ],
+    "seconds": 4.41,
+    "until": "But Functions alone"
+   },
+   {
+    "phrase": "But Functions alone is not durability",
+    "rect": [
+     988,
+     803,
+     523,
+     55
+    ],
+    "seconds": 2.57,
+    "until": "Now, back to this lab"
+   }
+  ],
+  "lab13-protocols": [
+   {
+    "phrase": "In your own A S P dot net Core process",
+    "rect": [
+     428,
+     259,
+     354,
+     570
+    ],
+    "until": "Lab twelve's Workforce agent",
+    "seconds": 13.77
+   },
+   {
+    "phrase": "A Foundry hosted agent accepts only",
+    "rect": [
+     788,
+     259,
+     354,
+     570
+    ],
+    "until": "Your container serves them on port",
+    "seconds": 3.77
+   },
+   {
+    "phrase": "Your container serves them on port",
+    "rect": [
+     122,
+     384,
+     1676,
+     682
+    ],
+    "until": "The platform can also adapt",
+    "seconds": 11.85
+   },
+   {
+    "phrase": "Azure Functions takes calls",
+    "rect": [
+     1148,
+     259,
+     354,
+     570
+    ],
+    "until": "A Durable Task worker on its own",
+    "seconds": 5.13
+   },
+   {
+    "phrase": "A Durable Task worker on its own",
+    "rect": [
+     1508,
+     259,
+     354,
+     570
+    ],
+    "seconds": 3.5
+   }
+  ],
+  "lab13-behind-scenes": [
+   {
+    "phrase": "The caller signs in with Entra",
+    "rect": [
+     118,
+     287,
+     315,
+     181
+    ],
+    "until": "Foundry's gateway checks",
+    "seconds": 3.45
+   },
+   {
+    "phrase": "Foundry's gateway checks",
+    "rect": [
+     588,
+     344,
+     430,
+     92
+    ],
+    "until": "If the session has no running",
+    "seconds": 6.97
+   },
+   {
+    "phrase": "If the session has no running",
+    "rect": [
+     1248,
+     344,
+     377,
+     92
+    ],
+    "until": "After fifteen idle minutes",
+    "seconds": 6.89
+   },
+   {
+    "phrase": "After fifteen idle minutes",
+    "rect": [
+     1248,
+     428,
+     439,
+     134
+    ],
+    "until": "On the way in",
+    "seconds": 9.58
+   },
+   {
+    "phrase": "On the way in",
+    "rect": [
+     588,
+     428,
+     411,
+     92
+    ],
+    "until": "So whose identity",
+    "seconds": 6.49
+   },
+   {
+    "phrase": "So whose identity",
+    "rect": [
+     118,
+     649,
+     722,
+     191
+    ],
+    "until": "Acting as the user is",
+    "seconds": 18.11
+   },
+   {
+    "phrase": "Acting as the user is",
+    "rect": [
+     1078,
+     649,
+     544,
+     149
+    ],
+    "until": "Agent identity, consent",
+    "seconds": 9.69
+   },
+   {
+    "phrase": "Microsoft Learn is the place",
+    "rect": [
+     123,
+     866,
+     1642,
+     196
+    ],
+    "seconds": 3
+   }
+  ],
+  "lab13-setup": [
+   {
+    "phrase": "One: deploy the hosted agent",
+    "rect": [
+     90,
+     323,
+     1496,
+     91
+    ],
+    "until": "Two: give that identity",
+    "seconds": 8.73
+   },
+   {
+    "phrase": "Two: give that identity",
+    "rect": [
+     90,
+     421,
+     1710,
+     91
+    ],
+    "until": "Three: connect Work IQ",
+    "seconds": 13.75
+   },
+   {
+    "phrase": "Three: connect Work IQ",
+    "rect": [
+     90,
+     519,
+     1741,
+     91
+    ],
+    "until": "Four: Start Caesarea Demo",
+    "seconds": 14.81
+   },
+   {
+    "phrase": "Four: Start Caesarea Demo",
+    "rect": [
+     90,
+     617,
+     1496,
+     91
+    ],
+    "until": "Five: New Caesarea Work Order",
+    "seconds": 4.97
+   },
+   {
+    "phrase": "Five: New Caesarea Work Order",
+    "rect": [
+     90,
+     715,
+     1496,
+     53
+    ],
+    "until": "Six: Test Foundry Toolbox",
+    "seconds": 4.09
+   },
+   {
+    "phrase": "Six: Test Foundry Toolbox",
+    "rect": [
+     90,
+     775,
+     1496,
+     53
+    ],
+    "until": "Its default version must carry",
+    "seconds": 4.12
+   },
+   {
+    "phrase": "Seven belongs to each person",
+    "rect": [
+     90,
+     835,
+     1702,
+     53
+    ],
+    "seconds": 6
+   }
+  ],
+  "lab13-setup-missing": [
+   {
+    "phrase": "The first is not a fault",
+    "rect": [
+     90,
+     323,
+     1700,
+     91
+    ],
+    "until": "A person who has not signed in",
+    "seconds": 2.25
+   },
+   {
+    "phrase": "If the toolbox lists no tools",
+    "rect": [
+     90,
+     421,
+     1621,
+     121
+    ],
+    "until": "An earlier recording of this lab",
+    "seconds": 4.85
+   },
+   {
+    "phrase": "Test Foundry Toolbox finds it",
+    "rect": [
+     90,
+     421,
+     1621,
+     121
+    ],
+    "until": "If the agent's identity lacks",
+    "seconds": 1.85
+   },
+   {
+    "phrase": "If the agent's identity lacks",
+    "rect": [
+     90,
+     557,
+     1674,
+     53
+    ],
+    "until": "Without the Energy Hub role",
+    "seconds": 6.01
+   },
+   {
+    "phrase": "Without the Energy Hub role",
+    "rect": [
+     90,
+     617,
+     1735,
+     53
+    ],
+    "until": "Without Copilot Credits",
+    "seconds": 3.93
+   },
+   {
+    "phrase": "Without Copilot Credits",
+    "rect": [
+     90,
+     677,
+     1655,
+     83
+    ],
+    "until": "And if the cloud lamp",
+    "seconds": 4.98
+   },
+   {
+    "phrase": "And if the cloud lamp",
+    "rect": [
+     90,
+     775,
+     1735,
+     53
+    ],
+    "until": "Each fix is on this card",
+    "seconds": 6.25
+   }
+  ]
+ }
+}

@@ -89,6 +89,8 @@ public sealed class DemoStageSynchronizerTests
             new ToolSourceSwitch(),
             new AgentHabitatSwitch(),
             StageTransitionEffectsTests.CreateWorkflowService(approvals),
+            new WorkflowDefinitionSwitch(),
+            new WorkflowDurabilitySwitch(),
             new SecurityConsultSwitch(),
             StageTransitionEffectsTests.CreateWarmup(),
             StageTransitionEffectsTests.CreateWorkforceWarmup(),

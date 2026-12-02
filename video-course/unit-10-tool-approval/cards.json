@@ -1,0 +1,27 @@
+{
+  "lab": 10,
+  "title": {
+    "title": "Tool approval: policy follows\nthe protected function",
+    "outcome": "Tell a requested call from an executed write, and verify the one that ran."
+  },
+  "exercise": {
+    "title": "Pause, verify and compare",
+    "steps": [
+      "Save the work-item list before you start.",
+      "Investigate and Deny: nothing is added.",
+      "Investigate again and Approve: exactly one item, lamp still faulted.",
+      "Match the item's correlation to the run you approved.",
+      "Apply Existing Incident: the lookup avoids duplicate work."
+    ],
+    "takeaway": "Believe the records, not the prose: check the write where it lives."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Where does the approval bind to a call?",
+      "How are repeated requests refused?",
+      "How does the write recheck its stage?"
+    ],
+    "next": "Next: Lab 11 consults a specialist agent across a boundary."
+  }
+}

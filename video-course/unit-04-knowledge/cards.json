@@ -1,0 +1,27 @@
+{
+  "lab": 4,
+  "title": {
+    "title": "Knowledge: evidence that explains\nthe anomaly",
+    "outcome": "Separate a live observation, a retrieved record, and the conclusion."
+  },
+  "exercise": {
+    "title": "Pause and compare the evidence",
+    "steps": [
+      "With evidence present, ask Why and open the technician note.",
+      "Find the sentence that supports the explanation.",
+      "Withhold evidence; start a new conversation and ask again.",
+      "Inspect the empty retrieval result; save the correlation IDs.",
+      "Verify the Hub state is unchanged; restore the evidence switch."
+    ],
+    "takeaway": "A citation badge is not a correctness proof."
+  },
+  "questions": {
+    "title": "Investigate in the code",
+    "items": [
+      "How does a query naming another asset avoid L-417's work order?",
+      "How does the UI award the Cited in answer badge?",
+      "Why is that badge weaker than validating the answer?"
+    ],
+    "next": "Next: Lab 05 reuses a past conclusion as a lead, not as proof."
+  }
+}

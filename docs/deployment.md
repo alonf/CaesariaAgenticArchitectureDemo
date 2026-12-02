@@ -398,15 +398,15 @@ Re-running is free — an already-licensed user is reported and left alone.
 ## Step 6 — Connect Work IQ
 
 Work IQ is the Microsoft 365 intelligence layer. Connected this way, the agent asks it questions **as
-the signed-in user**: Foundry performs the OAuth on-behalf-of exchange, the agent never holds a user
-token, and Microsoft 365 decides what comes back — permissions and sensitivity labels included.
+the signed-in user**: each person signs in to Microsoft 365 once through the connection's OAuth flow,
+Foundry keeps that person's token, the agent never holds it, and Microsoft 365 decides what comes back — permissions and sensitivity labels included.
 Application-only access is not supported, and that is the point. An agent that could read everyone's
 mail would be a weaker governance demonstration, not a stronger one.
 
 ```powershell
 ./scripts/Connect-WorkIQ.ps1 -Environment dev -WhatIf   # preview
 ./scripts/Connect-WorkIQ.ps1 -Environment dev
-./scripts/Test-FoundryToolbox.ps1 -ToolboxName caesarea-workiq   # verify
+./scripts/Test-FoundryToolbox.ps1 -ToolboxName caesarea-workiq   # verify: default version carries the MCP tool
 ```
 
 After the toolbox gate passes, enable it for the hosted agent and release a new version:
@@ -426,10 +426,15 @@ Seven steps, all API calls, no portal step:
 2. Register a single-tenant confidential client app — the app an admin authorises.
 3. Add delegated `WorkIQAgent.Ask` and grant tenant-wide consent.
 4. Mint a client secret, handed straight to the connection and never printed.
-5. Create the project connection — `RemoteA2A`, because **Work IQ is itself an A2A agent**.
+5. Create the project connection — `RemoteTool` (OAuth2) to the generally available **Work IQ MCP
+   endpoint**, `https://workiq.svc.cloud.microsoft/mcp`. An earlier version connected the preview
+   A2A built-in (`work_iq_preview`); on 1 December 2026 that connection stopped resolving
+   (`Connection resolution failed ... Forbidden`) while the MCP path, on the same app and consent,
+   worked. Microsoft Learn recommends the MCP path for new toolboxes.
 6. Read the OAuth redirect URL the connection returns and register it on the app. The ordering is
    forced: the URL does not exist until the connection does.
-7. Ensure the toolbox's **default version** carries `work_iq_preview` — what a hosted agent reaches
+7. Ensure the toolbox's **default version** carries the Work IQ MCP tool (`type: mcp`,
+   `server_label: workiq`) — what a hosted agent reaches
    through `AddFoundryToolboxes`. The default is compared first; on drift an exactly-matching staged
    version is reused (or one is created), its own MCP endpoint is exercised — initialize, then
    tools/list, with the documented `CONSENT_REQUIRED` answer accepted as a healthy unconsented
@@ -451,12 +456,17 @@ user, the hosted run returns `status: incomplete` with an `oauth_consent_request
 carrying a consent link instead of text. The Command Center renders it as a consent prompt; open
 it, consent as yourself, ask again. Do this in rehearsal, not on stage.
 
-**Two prerequisites this script cannot give you**, both of which fail at runtime rather than at setup:
+**How to tell the setup is not met.** Every one of these fails at runtime, not at setup:
 
-| Symptom | Cause |
-| --- | --- |
-| `403 Forbidden` | Work IQ API calls need usage-based billing with Copilot Credits |
-| `Principal does not have access to API/Operation` | The agent's runtime identity needs **Foundry User** on the project |
+| What you see | Cause | Fix |
+| --- | --- | --- |
+| The hosted answer says no Work IQ or work-record tool was available | The toolbox listed no tools: not configured, or its connection does not resolve | `./scripts/Test-FoundryToolbox.ps1`; re-run `Connect-WorkIQ.ps1` |
+| `tools/list` error `Connection resolution failed ... Forbidden` | The connection cannot be resolved (seen with the preview A2A connection) | Use the MCP connection this script creates |
+| `status: incomplete` with an `oauth_consent_request` | This person has not signed in to Work IQ yet — expected once per person | Open the consent link, sign in, ask again |
+| `Principal does not have access to API/Operation` | The agent's identity lacks **Foundry User** on the account and project | `./scripts/Grant-AgentProjectAccess.ps1` |
+| The Energy Hub call fails with 401/403 | The agent's identity lacks the `EnergyHub.Read` app role | `./scripts/Grant-AgentEnergyHubAccess.ps1` |
+| `403 Forbidden` from Work IQ | Usage-based billing with Copilot Credits is not enabled, or admin consent is missing | Enable billing; re-run this script as Global Administrator |
+| The cloud lamp is off, no override | The cloud city was restored since it booted | Restart the `smartpole-simulator-api` and then the `energyhub-api` revision |
 
 A Foundry connection's fields **cannot be edited after creation**. The script compares an existing
 connection's non-secret fields against what it would have created: a match is reported and left

@@ -796,6 +796,24 @@ Add tests for:
 >
 > **An elicitation solved a single interaction. A workflow solves a process.**
 
+### As built (Stage 8)
+
+The workflow runs under two definitions selected live in Demo Director — the code-built
+`WorkflowBuilder` graph and `workflows/restore-remediation.yaml` executed by the C# declarative
+runtime — over one step library and one host. The approval activity is the framework's
+`RequestPort` (code) or `RequestExternalInput` (YAML), answered through the existing operator
+approval panel; the host, not the definition, decides whether approval is required (from a fresh
+authoritative read) and accepts it only for the exact state revision the operator was shown. The
+YAML is loaded from disk on every run and refused before it runs when the runtime would silently
+skip part of it. Checkpoint/resume (item 9) is a second live switch, **Workflow durability: IN
+MEMORY / CHECKPOINTED**: checkpointed, every superstep is written to the framework's
+`FileSystemJsonCheckpointStore` beside the host's own run record, and a run waiting for approval
+is resumed at the same gate, with the same request, after the Operations Agent is killed and
+restarted (Demo Director's **Kill and restart Operations Agent**). A resumed run keeps every
+execute rule, an answer found on disk authorizes nothing, and a run that cannot be resumed exactly
+where it parked is reported as Unresolved and never executed. See
+[Stage 8 — Workflow](prompts/08-workflow.md).
+
 ---
 
 ## 7. Prompt 5 — Event-Driven Agent
@@ -926,6 +944,12 @@ Add tests/evals for:
 > **Introduce another agent only when the boundary buys you something real.**
 >
 > **Agent as Tool means consultation. Handoff means responsibility moves.**
+
+Implementation note: use the frameworks' typed paths at both ends of the consult rather than
+JSON-in-prose. The specialist obtains its closed-set classification with Agent Framework
+structured output (`RunAsync<T>`, which sends the type's JSON schema as the response format), and
+the MCP tool returns its sanitized result with `UseStructuredContent = true`. Neither replaces the
+sanitizer: an unreadable or out-of-set reply falls back to what the records support.
 
 ---
 

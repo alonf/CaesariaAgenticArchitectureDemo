@@ -1,0 +1,784 @@
+{
+  "coordinates": "1920x1080 normalized source pixels; applied before crop and hold",
+  "sources": {
+    "unit-01-deterministic-foundation/assets/mac-main.mp4": [],
+    "unit-01-deterministic-foundation/assets/mac-editor.mp4": [
+      {
+        "rect": [
+          0,
+          960,
+          45,
+          45
+        ],
+        "reason": "Incidental editor account avatar"
+      }
+    ],
+    "unit-01-deterministic-foundation/assets/mac-foundry.mp4": [
+      {
+        "rect": [
+          0,
+          960,
+          45,
+          45
+        ],
+        "reason": "Incidental editor account avatar"
+      },
+      {
+        "start": 64,
+        "end": 74,
+        "rect": [
+          370,
+          75,
+          140,
+          15
+        ],
+        "reason": "Local shell user and machine name; command and result remain visible"
+      },
+      {
+        "start": 64,
+        "end": 74,
+        "rect": [
+          370,
+          104,
+          140,
+          15
+        ],
+        "reason": "Local shell user and machine name; command and result remain visible"
+      },
+      {
+        "start": 64,
+        "end": 74,
+        "rect": [
+          370,
+          132,
+          140,
+          16
+        ],
+        "reason": "Local shell user and machine name; command and result remain visible"
+      },
+      {
+        "start": 41.2,
+        "end": 56,
+        "rect": [
+          380,
+          330,
+          750,
+          36
+        ],
+        "reason": "Incidental container registry asset identifier"
+      }
+    ],
+    "unit-01-deterministic-foundation/assets/aspire17-overview.mp4": [],
+    "unit-01-deterministic-foundation/assets/mac-proof.mp4": [
+      {
+        "rect": [
+          0,
+          960,
+          45,
+          45
+        ],
+        "reason": "Incidental editor account avatar"
+      },
+      {
+        "rect": [
+          370,
+          73,
+          141,
+          19
+        ],
+        "start": 0,
+        "end": 100000,
+        "reason": "Personal shell account and machine identifier"
+      },
+      {
+        "rect": [
+          370,
+          549,
+          141,
+          20
+        ],
+        "start": 0,
+        "end": 90,
+        "reason": "Personal shell account and machine identifier"
+      },
+      {
+        "rect": [
+          370,
+          508,
+          141,
+          20
+        ],
+        "start": 90,
+        "end": 114.9,
+        "reason": "Personal shell account and machine identifier"
+      },
+      {
+        "rect": [
+          370,
+          1010,
+          141,
+          22
+        ],
+        "start": 90,
+        "end": 114.9,
+        "reason": "Personal shell account and machine identifier"
+      }
+    ],
+    "unit-01-deterministic-foundation/assets/windows-screen.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      },
+      {
+        "start": 210,
+        "end": 216.8,
+        "rect": [
+          55,
+          30,
+          1610,
+          340
+        ],
+        "reason": "Browser address-bar suggestions and navigation history"
+      }
+    ],
+    "unit-01-deterministic-foundation/assets/windows-orientation.mp4": [
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      },
+      {
+        "start": 45.5,
+        "end": 50,
+        "rect": [
+          55,
+          30,
+          1610,
+          320
+        ],
+        "reason": "Browser address-bar suggestions and navigation history"
+      }
+    ],
+    "unit-01-deterministic-foundation/assets/windows-vs-hq.mp4": [
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "unit-01-deterministic-foundation/assets/mac-reset.mp4": [],
+    "production-batch/assets/windows-02-03.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      },
+      {
+        "start": 31.5,
+        "end": 36,
+        "rect": [
+          55,
+          30,
+          1610,
+          640
+        ],
+        "reason": "Browser address-bar suggestions and navigation history"
+      },
+      {
+        "start": 423,
+        "end": 440,
+        "rect": [
+          55,
+          30,
+          1610,
+          640
+        ],
+        "reason": "Browser address-bar suggestions and navigation history"
+      }
+    ],
+    "production-batch/assets/windows-03-06.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Conceal incidental editor status bar; reviewed fullscreen browser intervals have no editor bar and retain the actual confirmation buttons.",
+        "reviewedFullscreenIntervals": [
+          [
+            378,
+            396
+          ]
+        ]
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "production-batch/assets/windows-05-06.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Conceal incidental editor status bar; reviewed fullscreen browser intervals have no editor bar and retain the actual confirmation buttons.",
+        "reviewedFullscreenIntervals": [
+          [
+            24,
+            32
+          ],
+          [
+            361,
+            374
+          ]
+        ]
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "production-batch/assets/windows-07-08.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Conceal incidental editor status bar; reviewed fullscreen browser intervals have no editor bar and retain the actual confirmation buttons.",
+        "reviewedFullscreenIntervals": [
+          [
+            19,
+            32
+          ],
+          [
+            431,
+            444
+          ]
+        ]
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "production-batch/assets/windows-09-10.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Conceal incidental editor status bar; reviewed fullscreen browser intervals have no editor bar and retain the actual confirmation buttons.",
+        "reviewedFullscreenIntervals": [
+          [
+            22,
+            37
+          ],
+          [
+            765,
+            775
+          ]
+        ]
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "production-batch/assets/windows-10b-11.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "production-batch/assets/windows-11-12.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Conceal incidental editor status bar; reviewed fullscreen browser intervals have no editor bar and retain the actual confirmation buttons.",
+        "reviewedFullscreenIntervals": [
+          [
+            14,
+            27
+          ],
+          [
+            240,
+            254
+          ]
+        ]
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "production-batch/assets/windows-13-hosting.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Conceal incidental editor status bar; reviewed fullscreen browser intervals have no editor bar and retain the actual confirmation buttons.",
+        "reviewedFullscreenIntervals": [
+          [
+            29,
+            38
+          ]
+        ]
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "production-batch/assets/windows-14-evaluation.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      },
+      {
+        "start": 172.5,
+        "end": 176,
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "reason": "Excluded personal browser new-tab and navigation interval; keep out of the edit"
+      }
+    ],
+    "production-batch/assets/windows-15b-durable.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Conceal incidental editor status bar; reviewed fullscreen browser intervals have no editor bar and retain the actual confirmation buttons.",
+        "reviewedFullscreenIntervals": [
+          [
+            258,
+            278
+          ],
+          [
+            384,
+            402
+          ]
+        ]
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "production-batch/assets/windows-16-17.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/orientation-repo.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/orientation-code.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/orientation-foundry.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      },
+      {
+        "rect": [
+          65,
+          35,
+          1590,
+          34
+        ],
+        "reason": "Portal address containing environment identifiers",
+        "start": 0,
+        "end": 15
+      },
+      {
+        "start": 0,
+        "end": 15,
+        "rect": [
+          860,
+          450,
+          850,
+          45
+        ],
+        "reason": "Incidental cloud endpoint identifiers on project home"
+      }
+    ],
+    ".build/orientation-learn.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/aspire-live.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/director-live.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Conceal incidental editor status bar; reviewed fullscreen Director interval retains the actual confirmation button.",
+        "reviewedFullscreenIntervals": [
+          [
+            55,
+            72
+          ]
+        ]
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/retry-live.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/vscode-values.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/vs-values.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    ".build/reset-live.mp4": [
+      {
+        "rect": [
+          0,
+          1040,
+          1920,
+          40
+        ],
+        "reason": "Incidental editor status-bar account/profile identifiers"
+      },
+      {
+        "rect": [
+          1740,
+          0,
+          180,
+          75
+        ],
+        "reason": "Incidental browser or IDE account avatar and identity controls"
+      }
+    ],
+    "unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4": [],
+    "unit-00-agentic-csharp/output/agentic-csharp-unit-00-rough-cut.mp4": [],
+    "unit-04-knowledge/output/agentic-csharp-lab-04-rough-cut.mp4": [],
+    "unit-10-tool-approval/output/agentic-csharp-lab-10-rough-cut.mp4": [],
+    "unit-11-specialist/output/agentic-csharp-lab-11-rough-cut.mp4": [],
+    "unit-12-a2a/output/agentic-csharp-lab-12-rough-cut.mp4": [],
+    "unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4": [],
+    "unit-14-evaluation/output/agentic-csharp-lab-14-rough-cut.mp4": [],
+    "unit-02-agent-tool/output/agentic-csharp-lab-02-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-00-agentic-csharp/output/agentic-csharp-unit-00-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-04-knowledge/output/agentic-csharp-lab-04-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-10-tool-approval/output/agentic-csharp-lab-10-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-11-specialist/output/agentic-csharp-lab-11-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-12-a2a/output/agentic-csharp-lab-12-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-15-durable-recovery/output/agentic-csharp-lab-15-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-14-evaluation/output/agentic-csharp-lab-14-rough-cut.mp4": [],
+    ".build/pre-fix-backup-20261127/unit-02-agent-tool/output/agentic-csharp-lab-02-rough-cut.mp4": []
+  },
+  "cuts": {
+    "production-batch/assets/windows-02-03.mp4": [
+      {
+        "start": 420.3,
+        "end": 422.7,
+        "reason": "Browser address-bar dropdown"
+      }
+    ],
+    ".build/director-live.mp4": [
+      {
+        "start": 68.8,
+        "end": 70.2,
+        "reason": "Browser address-bar dropdown"
+      }
+    ],
+    "production-batch/assets/windows-11-12.mp4": [
+      {
+        "start": 23.5,
+        "end": 25.4,
+        "reason": "Browser address-bar dropdown"
+      }
+    ],
+    "unit-01-deterministic-foundation/assets/mac-reset.mp4": [
+      {
+        "start": 30.0,
+        "end": 34.7,
+        "reason": "Browser address-bar dropdown"
+      }
+    ]
+  }
+}

@@ -6,9 +6,9 @@
 
 .DESCRIPTION
     Work IQ is the Microsoft 365 intelligence layer. Connected this way, the agent asks it questions
-    **as the signed-in user** - Foundry performs the OAuth on-behalf-of exchange, so the agent never
-    holds a user token, and Microsoft 365 permissions and sensitivity labels are enforced by M365
-    rather than by the agent. Application-only access is not supported, which is the point: an agent
+    **as the signed-in user** - each user signs in to Microsoft 365 once through the connection's OAuth
+    flow, Foundry keeps that user's token, and the agent never holds it. Microsoft 365 permissions and
+    sensitivity labels are enforced by M365 rather than by the agent. Application-only access is not supported, which is the point: an agent
     that could read everyone's mail would be a worse demonstration of governance, not a better one.
 
     Every step here is an API call. There is no portal step.
@@ -19,10 +19,13 @@
          it is what makes "which application may read M365 data through Work IQ" an explicit decision.
       3. Add the delegated WorkIQAgent.Ask permission and grant tenant-wide admin consent.
       4. Mint a client secret, and hand it straight to the connection without printing it.
-      5. Create the project connection (RemoteA2A, OAuth2) - note that Work IQ is itself an A2A agent.
+      5. Create the project connection (RemoteTool, OAuth2) to the generally available Work IQ MCP
+         endpoint. (An earlier version used the preview A2A built-in, work_iq_preview; on 1 Dec 2026
+         its connection stopped resolving - "Connection resolution failed ... Forbidden" - while the
+         MCP path, on the same app and consent, worked.)
       6. Read the OAuth redirect URL the connection returns and add it to the app registration. This
          ordering is forced: the URL does not exist until the connection does.
-      7. Ensure the toolbox's DEFAULT version carries the work_iq_preview tool - creating and
+      7. Ensure the toolbox's DEFAULT version carries the Work IQ MCP tool - creating and
          promoting a new version only when it does not. The default version is what a hosted agent
          reaches through AddFoundryToolboxes.
 
@@ -62,7 +65,7 @@
 param(
     [ValidateSet('dev', 'prod')]
     [string] $Environment = 'dev',
-    [string] $ConnectionName = 'caesarea-workiq',
+    [string] $ConnectionName = 'caesarea-workiq-mcp',
     [string] $ToolboxName = 'caesarea-workiq',
     [string] $ApplicationName,
     [string] $SubscriptionId,
@@ -79,7 +82,8 @@ Set-StrictMode -Version Latest
 # The Work IQ resource application. Fixed by Microsoft, not by this tenant.
 $WorkIqAppId = 'fdcc1f02-fc51-4226-8753-f668596af7f7'
 $WorkIqScopeName = 'WorkIQAgent.Ask'
-$WorkIqA2AEndpoint = 'https://workiq.svc.cloud.microsoft/a2a/'
+$WorkIqMcpEndpoint = 'https://workiq.svc.cloud.microsoft/mcp'
+$WorkIqServerLabel = 'workiq'
 $GraphBase = 'https://graph.microsoft.com/v1.0'
 
 if (-not $ApplicationName) { $ApplicationName = "caesarea-workiq-client-$Environment" }
@@ -449,12 +453,12 @@ if ($existingConnection) {
 
     $desired = [ordered]@{
         'authType'               = 'OAuth2'
-        'category'               = 'RemoteA2A'
-        'target'                 = $WorkIqA2AEndpoint
+        'category'               = 'RemoteTool'
+        'target'                 = $WorkIqMcpEndpoint
         'tokenUrl'               = "https://login.microsoftonline.com/$tenantId/oauth2/v2.0/token"
         'authorizationUrl'       = "https://login.microsoftonline.com/$tenantId/oauth2/v2.0/authorize"
         'refreshUrl'             = "https://login.microsoftonline.com/$tenantId/oauth2/v2.0/token"
-        'metadata.type'          = 'work_iq_preview'
+        'metadata.type'          = 'generic_mcp'
         'metadata.oAuthProvider' = 'custom'
         'scopes'                 = (@($desiredScopes | Sort-Object) -join ' ')
     }
@@ -497,8 +501,8 @@ elseif ($PSCmdlet.ShouldProcess($ConnectionName, 'Create the Work IQ connection'
             properties = @{
                 authType         = 'OAuth2'
                 group            = 'ServicesAndApps'
-                category         = 'RemoteA2A'
-                target           = $WorkIqA2AEndpoint
+                category         = 'RemoteTool'
+                target           = $WorkIqMcpEndpoint
                 isSharedToAll    = $true
                 TokenUrl         = "https://login.microsoftonline.com/$tenantId/oauth2/v2.0/token"
                 AuthorizationUrl = "https://login.microsoftonline.com/$tenantId/oauth2/v2.0/authorize"
@@ -513,7 +517,7 @@ elseif ($PSCmdlet.ShouldProcess($ConnectionName, 'Create the Work IQ connection'
                 # first call then fails with "ApiHub CreateConnection failed ... StatusCode=404 Not Found"
                 # and an HTML error page, naming nothing useful. `type` is what selects the connector.
                 # Established by creating one through the portal and diffing the two records.
-                metadata         = @{ oAuthProvider = 'custom'; type = 'work_iq_preview' }
+                metadata         = @{ oAuthProvider = 'custom'; type = 'generic_mcp' }
             }
         }
 
@@ -552,7 +556,7 @@ elseif ($PSCmdlet.ShouldProcess($ConnectionName, 'Create the Work IQ connection'
         $checkMetadata = if ($check.properties.PSObject.Properties.Name -contains 'metadata' -and $check.properties.metadata) { $check.properties.metadata } else { $null }
         $checkType = if ($checkMetadata -and $checkMetadata.PSObject.Properties.Name -contains 'type') { "$($checkMetadata.type)" } else { '' }
 
-        if ($checkType -eq 'work_iq_preview' -and "$($check.properties.target)" -eq $WorkIqA2AEndpoint) {
+        if ($checkType -eq 'generic_mcp' -and "$($check.properties.target)" -eq $WorkIqMcpEndpoint) {
             # The PUT landed; only the response was lost. The connection holds the secret, so the
             # secret stays, and the run continues on the adopted record.
             Write-Warn "The create call reported a failure but the connection exists and matches; adopting it. (Original error: $($creationError.Exception.Message))"
@@ -631,15 +635,16 @@ if ($toolbox) {
         -What "Reading toolbox version $defaultVersion"
 
     # Exactly one tool of exactly the desired shape. A duplicated tool is drift too - one live
-    # version of this very toolbox carries work_iq_preview twice.
+    # version of this very toolbox once carried its Work IQ tool twice.
     $tools = @($currentDefault.tools)
     $defaultMatches = $tools.Count -eq 1 -and
-        "$($tools[0].type)" -eq 'work_iq_preview' -and
+        "$($tools[0].type)" -eq 'mcp' -and
+        "$($tools[0].server_url)" -eq $WorkIqMcpEndpoint -and
         "$($tools[0].project_connection_id)" -eq $connectionId
 }
 
 if ($defaultMatches) {
-    Write-Exists "default version $defaultVersion already carries work_iq_preview -> '$ConnectionName'"
+    Write-Exists "default version $defaultVersion already carries the Work IQ MCP tool -> '$ConnectionName'"
     Write-Note "MCP endpoint: $projectEndpoint/toolboxes/$ToolboxName/versions/$defaultVersion/mcp?api-version=v1"
 }
 elseif ($PSCmdlet.ShouldProcess($ToolboxName, 'Ensure a verified toolbox version carries the Work IQ tool and is the default')) {
@@ -657,7 +662,8 @@ elseif ($PSCmdlet.ShouldProcess($ToolboxName, 'Ensure a verified toolbox version
             Where-Object {
                 $candidateTools = @($_.tools)
                 $candidateTools.Count -eq 1 -and
-                    "$($candidateTools[0].type)" -eq 'work_iq_preview' -and
+                    "$($candidateTools[0].type)" -eq 'mcp' -and
+                    "$($candidateTools[0].server_url)" -eq $WorkIqMcpEndpoint -and
                     "$($candidateTools[0].project_connection_id)" -eq $connectionId
             } |
             Sort-Object { [int]$_.version } -Descending |
@@ -678,7 +684,9 @@ elseif ($PSCmdlet.ShouldProcess($ToolboxName, 'Ensure a verified toolbox version
                 # this toolbox is instructed to use it for evidence retrieval only, and that boundary
                 # lives in the agent's instructions, not in this grant.
                 description = 'Work IQ: Microsoft 365 context, asked as the signed-in user. The delegated permission can act as well as read; agents on this toolbox are constrained to evidence retrieval by instruction.'
-                tools       = @(@{ type = 'work_iq_preview'; project_connection_id = $connectionId })
+                # require_approval 'never': the agent reads evidence through this tool inside a
+                # single answer; a pending MCP approval would stall a hosted run with nobody to approve.
+                tools       = @(@{ type = 'mcp'; server_label = $WorkIqServerLabel; server_url = $WorkIqMcpEndpoint; require_approval = 'never'; project_connection_id = $connectionId })
             }
 
         Write-Created "toolbox '$ToolboxName' version $($version.version)"
@@ -730,11 +738,12 @@ if ($ShowClientSecret) {
 
 Write-Step 'Done'
 Write-Host @"
-  Work IQ is connected as an A2A peer, reached through a toolbox.
+  Work IQ is connected through its MCP endpoint, reached through a toolbox.
 
   What this buys, and it is worth saying precisely: the agent asks Work IQ questions **as the
-  signed-in user**. Foundry performs the on-behalf-of exchange, so the agent never holds a user
-  token, and Microsoft 365 decides what comes back - permissions, sensitivity labels and all. An
+  signed-in user**. Each user signs in once through the connection's OAuth flow (the first hosted
+  run returns a consent link); Foundry keeps that user's token, the agent never holds it, and
+  Microsoft 365 decides what comes back - permissions, sensitivity labels and all. An
   admin controls which application may do this at all, by consenting to one named delegated
   permission for one named app.
 

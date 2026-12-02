@@ -23,6 +23,9 @@ public sealed partial class PendingApprovalStore(TimeProvider timeProvider, ILog
     /// <param name="controlPoint">Which control point raised the request.</param>
     /// <param name="toolName">The capability awaiting a decision, when one is named.</param>
     /// <param name="toolArguments">The arguments that capability would run with, when known.</param>
+    /// <param name="id">The identifier to park the question under - a checkpointed workflow gate
+    /// resumed after a restart asks again under the id the operator already saw. A new one when omitted.</param>
+    /// <param name="requestedAt">When the question was first asked, for a resumed gate. Now when omitted.</param>
     /// <returns>The pending approval identifier and the decision task.</returns>
     public (string Id, Task<bool> Decision) Create(
         string message,
@@ -30,23 +33,28 @@ public sealed partial class PendingApprovalStore(TimeProvider timeProvider, ILog
         CancellationToken cancellationToken,
         OperationsAgentControlPoint controlPoint = OperationsAgentControlPoint.InteractiveInput,
         string? toolName = null,
-        IReadOnlyList<OperationsAgentToolArgument>? toolArguments = null)
+        IReadOnlyList<OperationsAgentToolArgument>? toolArguments = null,
+        string? id = null,
+        DateTimeOffset? requestedAt = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(message);
         ArgumentException.ThrowIfNullOrWhiteSpace(correlationId);
 
-        var id = Guid.NewGuid().ToString("N");
+        id ??= Guid.NewGuid().ToString("N");
         var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var entry = new PendingEntry(
             new OperationsAgentPendingApproval(
-                id, message, timeProvider.GetUtcNow(), correlationId, controlPoint, toolName, toolArguments),
+                id, message, requestedAt ?? timeProvider.GetUtcNow(), correlationId, controlPoint, toolName, toolArguments),
             completion);
 
         // Insert before registering the cancellation callback, so a token that fires at any
         // moment - including one that is already cancelled - always finds the entry to remove.
         lock (_gate)
         {
-            _pending[id] = entry;
+            if (!_pending.TryAdd(id, entry))
+            {
+                throw new InvalidOperationException($"An approval with id {id} is already awaiting the operator.");
+            }
         }
 
         entry.Registration = cancellationToken.Register(() => Cancel(id, cancellationToken));

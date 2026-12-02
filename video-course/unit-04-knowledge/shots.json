@@ -1,0 +1,356 @@
+{
+  "lab04-01": [
+    {
+      "source": "assets/title.png",
+      "seconds": 6
+    },
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-14.png",
+      "seconds": 10,
+      "narration_anchor": "In the previous lessons"
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 245.4,
+      "seconds": 1.4,
+      "narration_anchor": "Our outcome is",
+      "focus": [
+        200,
+        0,
+        1280,
+        720
+      ]
+    }
+  ],
+  "lab04-02": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 396.5,
+      "seconds": 3
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 400.0,
+      "seconds": 1.2,
+      "narration_anchor": "Open the top-right Walkthrough"
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 402,
+      "seconds": 1,
+      "narration_anchor": "and read the steps",
+      "focus": [
+        1150,
+        85,
+        770,
+        433
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 404.9,
+      "seconds": 1.2,
+      "narration_anchor": "Close it"
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 416.2,
+      "seconds": 1,
+      "narration_anchor": "That narrow question",
+      "focus": [
+        1280,
+        480,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        620,
+        328,
+        165
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 423.9,
+      "seconds": 1.5,
+      "narration_anchor": "Then ask Why"
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 489.2,
+      "seconds": 1,
+      "narration_anchor": "Now the trace adds",
+      "focus": [
+        1280,
+        500,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        545,
+        328,
+        175
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 490.2,
+      "seconds": 1,
+      "narration_anchor": "Two tools ran",
+      "focus": [
+        1280,
+        500,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        732,
+        328,
+        42.7
+      ]
+    }
+  ],
+  "lab04-03": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 484.5,
+      "seconds": 2,
+      "focus": [
+        1280,
+        440,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        552,
+        328,
+        208.7
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 492.0,
+      "seconds": 1.2,
+      "narration_anchor": "Open the note",
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ]
+    },
+    {
+      "source": "assets/note-expanded.png",
+      "seconds": 5,
+      "narration_anchor": "It says the light"
+    },
+    {
+      "source": "assets/note-expanded.png",
+      "seconds": 5,
+      "narration_anchor": "Notice the provenance label",
+      "point": [
+        1135,
+        922,
+        610,
+        92
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 489.5,
+      "seconds": 1,
+      "narration_anchor": "The cards show what retrieval returned",
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        820,
+        328,
+        129
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 490.5,
+      "seconds": 1,
+      "narration_anchor": "The cited-in-answer badge",
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ],
+      "point": [
+        1722,
+        822,
+        140,
+        34
+      ]
+    },
+    {
+      "source": "assets/note-expanded.png",
+      "seconds": 5,
+      "narration_anchor": "Read the record"
+    }
+  ],
+  "lab04-04": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 613.2,
+      "seconds": 4,
+      "focus": [
+        60,
+        300,
+        1280,
+        720
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 621.3,
+      "seconds": 2,
+      "narration_anchor": "The options select",
+      "focus": [
+        60,
+        270,
+        1344,
+        756
+      ]
+    }
+  ],
+  "lab04-05": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 536,
+      "seconds": 3
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 540.2,
+      "seconds": 1.5,
+      "narration_anchor": "ask whether"
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 553.9,
+      "seconds": 1.2,
+      "narration_anchor": "then ask Why"
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 560,
+      "seconds": 1,
+      "narration_anchor": "The operational fixture remains on",
+      "focus": [
+        0,
+        470,
+        960,
+        540
+      ],
+      "point": [
+        5,
+        738,
+        275,
+        115
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 562,
+      "seconds": 1,
+      "narration_anchor": "This comparison shows"
+    }
+  ],
+  "lab04-06": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 596.2,
+      "seconds": 1,
+      "focus": [
+        1232,
+        630,
+        688,
+        387
+      ],
+      "point": [
+        1562,
+        634,
+        328,
+        292.8
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 597.2,
+      "seconds": 1,
+      "narration_anchor": "The retrieval card explicitly",
+      "focus": [
+        1232,
+        630,
+        688,
+        387
+      ],
+      "point": [
+        1562,
+        931.7,
+        328,
+        82.4
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 598.2,
+      "seconds": 1,
+      "narration_anchor": "The answer says",
+      "focus": [
+        1280,
+        370,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        474,
+        328,
+        142
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 599.2,
+      "seconds": 1,
+      "narration_anchor": "It still reports",
+      "focus": [
+        1280,
+        100,
+        640,
+        360
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 600.2,
+      "seconds": 1,
+      "narration_anchor": "That is a useful boundary"
+    }
+  ],
+  "lab04-07": [
+    {
+      "source": "assets/exercise.png",
+      "seconds": 20
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 10,
+      "narration_anchor": "Then investigate in the code"
+    }
+  ]
+}

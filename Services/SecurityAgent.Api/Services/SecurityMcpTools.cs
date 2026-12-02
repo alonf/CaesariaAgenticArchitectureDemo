@@ -22,8 +22,8 @@ public sealed class SecurityMcpTools(SecurityAssessmentAgent assessmentAgent, IH
     /// </summary>
     /// <param name="area">The area to assess.</param>
     /// <param name="cancellationToken">The token used to cancel the operation.</param>
-    /// <returns>The sanitized lighting assessment.</returns>
-    [McpServerTool(Name = AssessLightingRequirementToolName, ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
+    /// <returns>The sanitized lighting assessment, advertised as the tool's output schema and returned as structured content.</returns>
+    [McpServerTool(Name = AssessLightingRequirementToolName, ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false, UseStructuredContent = true)]
     [Description("Asks the Caesarea Security Operations Agent whether an active security operation requires an area to remain lit. Returns a decision and a non-sensitive justification; operational detail is restricted and is never disclosed.")]
     public async Task<SecurityLightingAssessment> AssessLightingRequirementAsync(
         [Description("The area to assess, for example North Promenade.")] string area,

@@ -1,0 +1,27 @@
+{
+  "lab": 7,
+  "title": {
+    "title": "MCP: same capability, a new boundary",
+    "outcome": "Compare a local tool with a remote one; the Hub still owns state."
+  },
+  "exercise": {
+    "title": "Pause and compare the boundary",
+    "steps": [
+      "Prepare MCP Tools; run one local and one remote read.",
+      "Save the Hub JSON before and after.",
+      "Compare the last command and the state revision.",
+      "If you debug the remote tool, continue promptly.",
+      "On a timeout: detach, then retry as a new request."
+    ],
+    "takeaway": "A read must leave the Hub state unchanged."
+  },
+  "questions": {
+    "title": "Investigate in the code",
+    "items": [
+      "Where is the discovered-tool allowlist enforced?",
+      "How is correlation propagated?",
+      "Why are tool annotations insufficient as authorization?"
+    ],
+    "next": "Next: Lab 08 lets the remote tool ask for operator input."
+  }
+}

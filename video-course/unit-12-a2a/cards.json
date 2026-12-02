@@ -1,0 +1,27 @@
+{
+  "lab": 12,
+  "title": {
+    "title": "A2A: delegate to a peer agent,\nkeep the answer",
+    "outcome": "Explain the override through a peer, then prove its data boundary."
+  },
+  "exercise": {
+    "title": "Pause and reproduce both questions",
+    "steps": [
+      "Ask the workforce domain about L-417.",
+      "Save the discovered agent card.",
+      "Compare the peer block with the final Operations answer.",
+      "Ask for the technician and labour cost.",
+      "Verify the unchanged Hub state. Reset with A2A Delegation."
+    ],
+    "takeaway": "A work-order explanation is not a repair receipt."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Would removing the card description expose the private fields?",
+      "How does the client select a binding?",
+      "How is a failed peer reported without a pretended model call?"
+    ],
+    "next": "Next: Lab 13 hosts the agent in Foundry."
+  }
+}

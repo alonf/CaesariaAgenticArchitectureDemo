@@ -1,0 +1,6 @@
+[
+  ["\\bM R T R\\b", "MRTR"],
+  ["\\bLab eight\\b", "Lab 08"],
+  ["\\bfive four B D\\b", "54bd"],
+  ["\\bRestore L-417 to scheduled mode, agent\\b", "Restore L-417 to scheduled mode (agent)"]
+]

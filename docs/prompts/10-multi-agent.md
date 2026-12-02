@@ -77,6 +77,21 @@ does not imply group chat. Those are independent axes."* This stage picks one po
   an abbreviation contains none either. The agent's snapshot is also the sanitizer's snapshot -
   one read, served to the model by a tool bound to the area under assessment - so nothing can be
   disclosed that was not also examined.
+- **Typed in, typed out, both through the frameworks.** The agent answers through Agent
+  Framework's structured output: `RunAsync<SecurityClassification>` sends the classification's
+  JSON schema as the response format (`text.format` of type `json_schema`, both enums as their
+  names, both fields required; the Foundry Responses endpoint reports it back as `strict: true`),
+  so the instructions no longer describe a JSON shape in prose. The reply is still untrusted
+  input: `SecurityClassification.TryRead` accepts exactly one declared name per field (the stock
+  string-enum converter would accept `"A, B"` and OR it into a defined member), and an empty,
+  refused, non-JSON or out-of-set reply reads as *no classification* - the sanitizer then answers
+  from the records, never with an error the asking domain could read as "no requirement". The
+  schema shapes the reply; the sanitizer decides what crosses. On the MCP side the tool sets
+  `UseStructuredContent = true`, so `tools/list` advertises an object `outputSchema` (enums as
+  strings, `untilUtc` nullable) and `tools/call` returns `structuredContent` alongside the JSON
+  text block for clients that ignore it. The Agent Framework MCP client then hands the Operations
+  Agent's model the whole `CallToolResult` (text block and `structuredContent` together), and the
+  delegation trace reads the verdict from `structuredContent`.
 - **The lighting domain learns the requirement, not its origin.** `OperationalContext` carries
   `RequiresLighting` and a non-attributed summary — deliberately no "security operation active"
   flag. Deterministic automation stays safe (the workflow still refuses to "correct" a lamp that
@@ -108,8 +123,11 @@ does not imply group chat. Those are independent axes."* This stage picks one po
 ## Verification
 
 - Deterministic tests pin the sanitizer against a model that leaks whole restricted values,
-  fragments, paraphrases and abbreviations; that the verdict and deadline come from the records
-  rather than from the model; that the restricted tool refuses an out-of-scope area and serves the
+  fragments, paraphrases and abbreviations, each reply read through the same typed
+  `AgentResponse<SecurityClassification>` path production uses; that unknown names, numbers,
+  comma combinations, missing fields, refusals and non-JSON replies fail closed to the records;
+  that the schema sent to the model and the tool's MCP output schema list the closed sets as
+  names; that the verdict and deadline come from the records rather than from the model; that the restricted tool refuses an out-of-scope area and serves the
   same snapshot the result is computed from; that the hub rejects the wrong caller on each route
   over real HTTP; and that the Operations Agent has no path to the Security Hub.
 - The live walk applies the scenario, checks that the Security Hub agrees with it, asks with the

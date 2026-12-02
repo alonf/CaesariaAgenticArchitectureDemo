@@ -1,0 +1,327 @@
+{
+  "lab06-01": [
+    {
+      "source": "assets/title.png",
+      "seconds": 5
+    },
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-14.png",
+      "seconds": 14,
+      "narration_anchor": "Now we give it"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 359.2,
+      "seconds": 3,
+      "narration_anchor": "Our outcome is",
+      "focus": [
+        140,
+        75,
+        1600,
+        900
+      ]
+    }
+  ],
+  "lab06-02": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 374.6,
+      "seconds": 2
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 377.7,
+      "seconds": 1.5,
+      "narration_anchor": "Open Walkthrough in the main app"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 380,
+      "seconds": 1,
+      "focus": [
+        1152,
+        90,
+        768,
+        432
+      ],
+      "point": [
+        1490,
+        340,
+        395,
+        70.4
+      ],
+      "narration_anchor": "Its last step"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 384.5,
+      "seconds": 1.3,
+      "narration_anchor": "Then click Investigate"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 386,
+      "seconds": 1,
+      "focus": [
+        1280,
+        330,
+        640,
+        360
+      ],
+      "narration_anchor": "Watch for the skill-load call"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 405.6,
+      "seconds": 1.4,
+      "narration_anchor": "We will check"
+    }
+  ],
+  "lab06-03": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 407,
+      "seconds": 2,
+      "focus": [
+        1280,
+        640,
+        640,
+        360
+      ],
+      "point": [
+        1578,
+        700,
+        312,
+        135
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 455.6,
+      "seconds": 1,
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ],
+      "narration_anchor": "observed-state table"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 465,
+      "seconds": 1,
+      "focus": [
+        1280,
+        500,
+        640,
+        360
+      ],
+      "narration_anchor": "evidence, assessment"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 466,
+      "seconds": 1,
+      "focus": [
+        1280,
+        500,
+        640,
+        360
+      ],
+      "point": [
+        1578,
+        809.3,
+        312,
+        46.7
+      ],
+      "narration_anchor": "It classifies"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 467,
+      "seconds": 1,
+      "focus": [
+        1280,
+        500,
+        640,
+        360
+      ],
+      "point": [
+        1578,
+        636,
+        312,
+        139
+      ],
+      "narration_anchor": "while the technician note"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 472,
+      "seconds": 1,
+      "focus": [
+        1280,
+        560,
+        640,
+        360
+      ],
+      "point": [
+        1578,
+        612,
+        312,
+        145.3
+      ],
+      "narration_anchor": "Read the recommendation carefully"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 473,
+      "seconds": 1,
+      "focus": [
+        40,
+        200,
+        1280,
+        720
+      ],
+      "point": [
+        590,
+        470,
+        330,
+        90
+      ],
+      "narration_anchor": "The lamp remains on"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 474,
+      "seconds": 1,
+      "narration_anchor": "A polished report format"
+    }
+  ],
+  "lab06-04": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 477.2,
+      "seconds": 2,
+      "focus": [
+        1280,
+        400,
+        640,
+        360
+      ],
+      "point": [
+        1578,
+        440,
+        312,
+        62
+      ]
+    },
+    {
+      "source": "assets/procedure-loaded.png",
+      "seconds": 3,
+      "narration_anchor": "The procedure card says",
+      "point": [
+        915,
+        830,
+        865,
+        155
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 493,
+      "seconds": 2,
+      "focus": [
+        100,
+        100,
+        1664,
+        936
+      ],
+      "narration_anchor": "Now open skills"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 496,
+      "seconds": 1,
+      "focus": [
+        100,
+        100,
+        1664,
+        936
+      ],
+      "point": [
+        150,
+        359.1,
+        1600,
+        125.7
+      ],
+      "narration_anchor": "Its ordered steps"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 505.2,
+      "seconds": 1,
+      "focus": [
+        100,
+        300,
+        1280,
+        720
+      ],
+      "point": [
+        160,
+        640,
+        1000,
+        205
+      ],
+      "narration_anchor": "Its report format"
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 507,
+      "seconds": 1,
+      "focus": [
+        100,
+        300,
+        1280,
+        720
+      ],
+      "narration_anchor": "We did not edit"
+    }
+  ],
+  "lab06-05": [
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 513,
+      "seconds": 2,
+      "focus": [
+        130,
+        420,
+        1100,
+        619
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-05-06.mp4",
+      "start": 516,
+      "seconds": 1,
+      "focus": [
+        130,
+        420,
+        1100,
+        619
+      ],
+      "narration_anchor": "Names and descriptions"
+    }
+  ],
+  "lab06-06": [
+    {
+      "source": "assets/exercise.png",
+      "seconds": 20
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 20,
+      "narration_anchor": "Three questions to investigate"
+    }
+  ]
+}

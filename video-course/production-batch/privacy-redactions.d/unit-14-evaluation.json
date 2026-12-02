@@ -1,0 +1,96 @@
+{
+ "note": "Lab 14 captures of 2026-11-27. Terminal clips: one dedicated console window captured by title with ffmpeg gdigrab (client area only, no desktop), prompt 'PS caesarea>', repository-relative commands; the only absolute paths are under C:\\Dev\\CaesariaAgenticArchitectureDemo. Report clips: generated report.html in a profile-less Playwright Chromium context (no address bar). Every distinct frame reviewed. The -framed files are the same captures cropped to the text block, centred (log clip also enlarged 1.19x); no new pixels. | 1 Dec 2026: lab14-foundry-vscode.mp4 and lab14-foundry-portal.mp4 are the author's own Mac (approved by the author for this recording) seen through TigerVNC. Every distinct frame reviewed (82 VS Code, 19 portal, scene-difference sweep). VS Code: full-screen window only; bottom panel (terminal) closed before the take; the result.json breadcrumb shows the Mac user path (Users > alon > .aitk ...) and is masked from 225 s to the end. Portal (Safari, full screen): the tab strip (other sites' page titles), the subscription name under the project and the account avatar are masked for the whole take. Visible and acceptable: project name caesarea-dev, region, agent name and version, the author's name (Created by), run and conversation/trace identifiers (opaque, not credentials), ai.azure.com. | lab14-foundry-row6.mp4: same Safari window and masks as the portal take. The capture began with the Windows desktop in front for about 10 s; those first 11 s were removed before the file was saved (only the trimmed file exists). The remaining frames were checked at 1 fps and by scene-difference sweep: portal only.",
+ "sources": {
+  "production-batch/assets/windows-14-terminal-error-v2.mp4": [],
+  "production-batch/assets/windows-14-terminal-run-v2.mp4": [],
+  "production-batch/assets/windows-14-terminal-log-v2.mp4": [],
+  "production-batch/assets/windows-14-report-error-v2.mp4": [],
+  "production-batch/assets/windows-14-report-final-v2.mp4": [],
+  "production-batch/assets/windows-14-terminal-error-v2-framed.mp4": [],
+  "production-batch/assets/windows-14-terminal-run-v2-framed.mp4": [],
+  "production-batch/assets/windows-14-terminal-log-v2-framed.mp4": [],
+  "production-batch/assets/lab14-foundry-vscode.mp4": [
+   {
+    "start": 225,
+    "end": 298,
+    "rect": [
+     355,
+     70,
+     970,
+     20
+    ],
+    "reason": "result.json breadcrumb shows the Mac user path"
+   }
+  ],
+  "production-batch/assets/lab14-foundry-portal.mp4": [
+   {
+    "start": 0,
+    "end": 213,
+    "rect": [
+     0,
+     50,
+     1920,
+     36
+    ],
+    "reason": "Safari tab strip: titles of other open sites"
+   },
+   {
+    "start": 0,
+    "end": 213,
+    "rect": [
+     190,
+     112,
+     240,
+     22
+    ],
+    "reason": "subscription name under the project"
+   },
+   {
+    "start": 0,
+    "end": 213,
+    "rect": [
+     1862,
+     92,
+     40,
+     40
+    ],
+    "reason": "account avatar"
+   }
+  ],
+  "production-batch/assets/lab14-foundry-row6.mp4": [
+   {
+    "start": 0,
+    "end": 179,
+    "rect": [
+     0,
+     50,
+     1920,
+     36
+    ],
+    "reason": "Safari tab strip: titles of other open sites"
+   },
+   {
+    "start": 0,
+    "end": 179,
+    "rect": [
+     190,
+     112,
+     240,
+     22
+    ],
+    "reason": "subscription name under the project"
+   },
+   {
+    "start": 0,
+    "end": 179,
+    "rect": [
+     1862,
+     92,
+     40,
+     40
+    ],
+    "reason": "account avatar"
+   }
+  ]
+ }
+}

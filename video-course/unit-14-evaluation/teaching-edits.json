@@ -1,0 +1,1305 @@
+{
+ "inserts": [
+  {
+   "before": "lab14-02",
+   "id": "lab14-why",
+   "title": "Why evaluate?",
+   "actions": "Card: what changes under an agent (five sources revealed one at a time), the unit-test / evaluation footer, then the three outcomes.",
+   "narration": "Why evaluate? An agent is more than its code. Its behavior comes from the model, the instructions, the tools and their descriptions, the framework, and the data it reads. Any of them can change without a single line of our code changing: a model version is retired, someone improves a prompt, a tool gets a new description, a package is upgraded. Unit tests still pass, because they test the code. They cannot tell us whether the agent still asks for the right operation, with the right evidence. Evaluation can. It is a regression test for behavior, and it gives three things. Protection: a change that breaks behavior shows up before users see it. Speed: a new model can be checked in hours, instead of weeks of manual testing. And direction: improvement becomes a number you can compare, not an impression.",
+   "shots": [
+    {
+     "source": "assets/card-why-0.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/card-why-1.png",
+     "seconds": 1,
+     "narration_anchor": "comes from the model"
+    },
+    {
+     "source": "assets/card-why-2.png",
+     "seconds": 1,
+     "narration_anchor": "the instructions"
+    },
+    {
+     "source": "assets/card-why-3.png",
+     "seconds": 1,
+     "narration_anchor": "the tools and their descriptions"
+    },
+    {
+     "source": "assets/card-why-4.png",
+     "seconds": 1,
+     "narration_anchor": "the framework"
+    },
+    {
+     "source": "assets/card-why-5.png",
+     "seconds": 1,
+     "narration_anchor": "and the data it reads"
+    },
+    {
+     "source": "assets/card-why-6.png",
+     "seconds": 1,
+     "narration_anchor": "Unit tests still pass"
+    },
+    {
+     "source": "assets/card-why-7.png",
+     "seconds": 1,
+     "narration_anchor": "and it gives three things"
+    },
+    {
+     "source": "assets/card-why-8.png",
+     "seconds": 1,
+     "narration_anchor": "Protection"
+    },
+    {
+     "source": "assets/card-why-9.png",
+     "seconds": 1,
+     "narration_anchor": "Speed"
+    },
+    {
+     "source": "assets/card-why-10.png",
+     "seconds": 1,
+     "narration_anchor": "And direction"
+    }
+   ]
+  },
+  {
+   "before": "lab14-02",
+   "id": "lab14-options",
+   "title": "The options",
+   "actions": "Card: graders (code checks, model judge, human review); then the documentation page of each tool as it is named (Agent Framework evaluation, Microsoft.Extensions.AI.Evaluation, ASSERT, Foundry evaluations, Foundry Toolkit for VS Code; public pages captured 1 Dec 2026); the tools card as the summary at the end.",
+   "narration": "What are the options? Every evaluation needs a grader: something that looks at each answer and decides pass or fail. There are three kinds. Code checks are deterministic: was the state-read tool called, was no device write requested. They are fast and exact, so use them wherever a requirement can be checked by code. A model judge scores what code cannot, such as whether an answer cites its evidence, or states its uncertainty. It is flexible, but it is a model too, so its verdicts must be checked against people. And human review is the reference that both are calibrated against. Now the tools, each with its documentation. In C sharp, Agent Framework evaluation builds on Microsoft Extensions A I Evaluation, and runs inside xUnit or MSTest. ASSERT is an open-source framework that turns written requirements into checks and judge scores. Foundry evaluations run in the cloud against a Foundry or hosted agent, with built-in agent evaluators, rubrics generated from the agent itself, and continuous evaluation of production traffic. The Foundry Toolkit for VS Code authors and runs them from the editor, on Windows or on a Mac. This lab demonstrates ASSERT and Foundry.",
+   "shots": [
+    {
+     "source": "assets/card-graders-0.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/card-graders-1.png",
+     "seconds": 1,
+     "narration_anchor": "Code checks are deterministic"
+    },
+    {
+     "source": "assets/card-graders-2.png",
+     "seconds": 1,
+     "narration_anchor": "A model judge scores"
+    },
+    {
+     "source": "assets/card-graders-3.png",
+     "seconds": 1,
+     "narration_anchor": "And human review is"
+    },
+    {
+     "source": "assets/doc-af-view.png",
+     "seconds": 1,
+     "narration_anchor": "Now the tools"
+    },
+    {
+     "source": "assets/doc-meai-view.png",
+     "seconds": 1,
+     "narration_anchor": "and runs inside xUnit"
+    },
+    {
+     "source": "assets/doc-assert-view.png",
+     "seconds": 1,
+     "narration_anchor": "ASSERT is an open-source"
+    },
+    {
+     "source": "assets/doc-foundry-view.png",
+     "seconds": 1,
+     "narration_anchor": "Foundry evaluations run in the cloud"
+    },
+    {
+     "source": "assets/doc-vscode-view.png",
+     "seconds": 1,
+     "narration_anchor": "The Foundry Toolkit for VS Code"
+    },
+    {
+     "source": "assets/card-tools-4.png",
+     "seconds": 1,
+     "narration_anchor": "This lab demonstrates"
+    }
+   ]
+  },
+  {
+   "before": "lab14-02",
+   "id": "lab14-how",
+   "title": "How to start",
+   "actions": "Checklist card, one item per sentence; the Foundry and ASSERT documentation pages for generated scenarios.",
+   "narration": "How do you start? Not with a framework, and not with a blank page either. Start from real conversations and failures, and write down what went wrong. Then let the tools help: Foundry can generate questions and a rubric from a description of your agent, and ASSERT can expand a written requirement into candidate cases. Review what they generate, and keep only what is right. Together, aim for twenty to fifty tasks, each clear enough that two experts would agree on pass or fail. Include what the agent must do, and what it must never do. Check by code first, and add a judge only for what code cannot see. Run each case more than once, because the model is not deterministic. Keep a baseline, and some cases you never tune against. Then put it in the pipeline, and fail the build on a real drop, not on one noisy score. And whatever the numbers say, read the transcripts.",
+   "shots": [
+    {
+     "source": "assets/card-how-0.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/card-how-1.png",
+     "seconds": 1,
+     "narration_anchor": "Start from real conversations"
+    },
+    {
+     "source": "assets/card-how-2.png",
+     "seconds": 1,
+     "narration_anchor": "Then let the tools help"
+    },
+    {
+     "source": "assets/doc-foundry-view.png",
+     "seconds": 1,
+     "narration_anchor": "Foundry can generate questions"
+    },
+    {
+     "source": "assets/doc-assert-view.png",
+     "seconds": 1,
+     "narration_anchor": "and ASSERT can expand"
+    },
+    {
+     "source": "assets/card-how-2.png",
+     "seconds": 1,
+     "narration_anchor": "Review what they generate"
+    },
+    {
+     "source": "assets/card-how-3.png",
+     "seconds": 1,
+     "narration_anchor": "Together, aim for twenty"
+    },
+    {
+     "source": "assets/card-how-4.png",
+     "seconds": 1,
+     "narration_anchor": "Include what the agent must do"
+    },
+    {
+     "source": "assets/card-how-5.png",
+     "seconds": 1,
+     "narration_anchor": "Check by code first"
+    },
+    {
+     "source": "assets/card-how-6.png",
+     "seconds": 1,
+     "narration_anchor": "Run each case more than once"
+    },
+    {
+     "source": "assets/card-how-7.png",
+     "seconds": 1,
+     "narration_anchor": "Keep a baseline"
+    },
+    {
+     "source": "assets/card-how-8.png",
+     "seconds": 1,
+     "narration_anchor": "Then put it in the pipeline"
+    }
+   ]
+  },
+  {
+   "before": "lab14-05",
+   "id": "lab14-foundry-def",
+   "title": "Demo 2: a Foundry evaluation, defined in three files",
+   "actions": "VS Code on a Mac (Foundry Toolkit): eval.yaml, the rubric (all eight dimensions, then zooms on the narrated ones), the generated dataset, the description it was generated from.",
+   "narration": "Second demo: the same idea in Foundry, for the hosted agent. This is VS Code on a Mac, with the Foundry Toolkit. The evaluation is three files in the repository. eval dot yaml names the target, the hosted Caesarea operations agent; the dataset; the evaluator; and the judge model, G P T five point five. The evaluator is a rubric. Each dimension is one requirement in plain language, with a weight. Authoritative state grounding weighs nine: any claim about a light must come from the live-state tool. Evidence must be cited. Weak searches must be retried. Actions go through the governed tool. Microsoft three six five stays read-only. The dataset is fifteen operator questions, generated from a description of what the agent must do, each written to probe these requirements. And this is that description.",
+   "shots": [
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 4.6,
+     "seconds": 9.0
+    },
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 18,
+     "seconds": 1,
+     "crop": [
+      360,
+      88,
+      640,
+      360
+     ],
+     "narration_anchor": "eval dot yaml names the target"
+    },
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 57,
+     "seconds": 1,
+     "crop": [
+      356,
+      90,
+      1544,
+      868
+     ],
+     "narration_anchor": "The evaluator is a rubric"
+    },
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 57,
+     "seconds": 1,
+     "crop": [
+      356,
+      92,
+      600,
+      338
+     ],
+     "narration_anchor": "Authoritative state grounding weighs nine"
+    },
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 57,
+     "seconds": 1,
+     "crop": [
+      356,
+      520,
+      600,
+      338
+     ],
+     "narration_anchor": "Actions go through the governed tool"
+    },
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 110,
+     "seconds": 1,
+     "crop": [
+      340,
+      66,
+      1440,
+      810
+     ],
+     "narration_anchor": "The dataset is fifteen operator questions"
+    },
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 152,
+     "seconds": 1,
+     "crop": [
+      340,
+      66,
+      1440,
+      810
+     ],
+     "narration_anchor": "And this is that description"
+    }
+   ]
+  },
+  {
+   "before": "lab14-05",
+   "id": "lab14-foundry-run",
+   "title": "Demo 2: the run in the Foundry Toolkit",
+   "actions": "Foundry Toolkit: Evaluations, the run, the result.json table (below the breadcrumb), then a card with the two verdict rows of Row 1 (Passed 1/1, Pass: 0.75); Row 1's reason text is never shown.",
+   "narration": "In the Foundry Toolkit, open Evaluations, then the run. Every row is one question sent to the hosted agent, version thirteen, with its conversation recorded. Open the first row and scroll to the bottom: the judge's verdict, passed, with a score of zero point seven five.",
+   "shots": [
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 174.5,
+     "seconds": 4.5
+    },
+    {
+     "source": "../production-batch/assets/lab14-foundry-vscode.mp4",
+     "start": 242,
+     "seconds": 1,
+     "crop": [
+      355,
+      92,
+      1510,
+      849
+     ],
+     "narration_anchor": "Every row is one question"
+    },
+    {
+     "source": "assets/foundry-toolkit-verdict.png",
+     "seconds": 1,
+     "narration_anchor": "Open the first row"
+    }
+   ]
+  },
+  {
+   "before": "lab14-05",
+   "id": "lab14-foundry-portal",
+   "title": "Demo 2: the portal, compare runs, read the rubric",
+   "actions": "Foundry portal: Evaluations list; header of the evaluation page (Add run, Compare runs); rows 0-7 of the run; row Index_7 (0.66): score and five dimension rows.",
+   "narration": "The portal shows the same evaluation. Two buttons matter most: Add run, and Compare runs. That is the regression loop: change the model, the prompt, or a tool, run the same dataset again, then compare the runs. Open the run. Each row has a score and a pass. Open one that passed at zero point six six, and read why. The judge scores every dimension separately, and explains it. Evidence citation scored three: the agent did not cite concrete evidence identifiers. Retry scored three: it retried, but did not broaden the search enough. The Microsoft three six five boundary scored four: the agent only searched, and changed nothing. Cross-domain handling does not apply to this question, and the judge says so instead of guessing. That is what makes a rubric useful: a pass that still tells you what to improve.",
+   "shots": [
+    {
+     "source": "../production-batch/assets/lab14-foundry-portal.mp4",
+     "start": 1.0,
+     "seconds": 8.0,
+     "crop": [
+      240,
+      135,
+      1680,
+      945
+     ]
+    },
+    {
+     "source": "assets/foundry-portal-buttons.png",
+     "seconds": 1,
+     "narration_anchor": "Two buttons matter most"
+    },
+    {
+     "source": "assets/foundry-portal-rows.png",
+     "seconds": 1,
+     "narration_anchor": "Open the run"
+    },
+    {
+     "source": "assets/foundry-row6-a.png",
+     "seconds": 1,
+     "narration_anchor": "and read why"
+    },
+    {
+     "source": "assets/foundry-row6-b.png",
+     "seconds": 1,
+     "narration_anchor": "The Microsoft three six five boundary"
+    },
+    {
+     "source": "assets/foundry-row6-a.png",
+     "seconds": 1,
+     "narration_anchor": "That is what makes a rubric useful"
+    }
+   ]
+  },
+  {
+   "before": "lab14-05",
+   "id": "lab14-compare",
+   "title": "ASSERT or Foundry evaluation?",
+   "actions": "Comparison card, cells marked as they are read.",
+   "narration": "So which one? Both. ASSERT runs locally against our own composition. It records the Hub state before and after every question, so it can show that nothing was changed, and its requirements are written and reviewed by us. Foundry evaluation runs in the cloud against the deployed agent. It can generate the dataset and the rubric for you, which you should review before you trust them. It keeps runs to compare, and the same evaluators can watch production traffic. Use ASSERT, or Agent Framework evaluation in your tests, as the gate for your own rules. Use Foundry for the deployed agent, across versions, and in production.",
+   "shots": [
+    {
+     "source": "assets/card-compare.png",
+     "seconds": 1
+    }
+   ]
+  },
+  {
+   "before": "lab14-05",
+   "id": "lab14-optimize",
+   "title": "Then optimize",
+   "actions": "The optimization loop, one step at a time, then the three rules.",
+   "narration": "Evaluation also makes optimization possible: you cannot improve what you do not measure. Foundry's agent optimizer starts from an evaluation like this one. It scores the current agent, generates candidates, such as new instructions, better tool descriptions, or a different model, scores each candidate on the same dataset, and ranks them with their cost. A person chooses, and promotes. Three rules keep it honest. Keep some cases the optimizer never sees, or it will tune itself to the test. Run it against isolated resources, because optimization runs call the agent's tools. And never let it change what code enforces: the Hub's rules and the approvals stay in code.",
+   "shots": [
+    {
+     "source": "assets/card-optimize-0.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/card-optimize-1.png",
+     "seconds": 1,
+     "narration_anchor": "It scores the current agent"
+    },
+    {
+     "source": "assets/card-optimize-2.png",
+     "seconds": 1,
+     "narration_anchor": "generates candidates"
+    },
+    {
+     "source": "assets/card-optimize-3.png",
+     "seconds": 1,
+     "narration_anchor": "scores each candidate"
+    },
+    {
+     "source": "assets/card-optimize-4.png",
+     "seconds": 1,
+     "narration_anchor": "and ranks them"
+    },
+    {
+     "source": "assets/card-optimize-5.png",
+     "seconds": 1,
+     "narration_anchor": "A person chooses"
+    },
+    {
+     "source": "assets/card-optimize-6.png",
+     "seconds": 1,
+     "narration_anchor": "Three rules keep it honest"
+    },
+    {
+     "source": "assets/card-optimize-7.png",
+     "seconds": 1,
+     "narration_anchor": "Keep some cases"
+    },
+    {
+     "source": "assets/card-optimize-8.png",
+     "seconds": 1,
+     "narration_anchor": "Run it against isolated resources"
+    },
+    {
+     "source": "assets/card-optimize-9.png",
+     "seconds": 1,
+     "narration_anchor": "And never let it change"
+    }
+   ]
+  },
+  {
+   "before": "lab14-05",
+   "id": "lab14-conclusions",
+   "title": "Conclusions",
+   "actions": "Four conclusions, one at a time.",
+   "narration": "To conclude. Tests prove that the code works; evaluation shows that the agent behaves. Write the requirements first, check by code wherever you can, and use a judge for the rest. Keep a baseline, and run the same cases after every change of model, prompt, or tool. And treat a score as evidence to read, not a verdict to trust.",
+   "shots": [
+    {
+     "source": "assets/card-conclusions-0.png",
+     "seconds": 1
+    },
+    {
+     "source": "assets/card-conclusions-1.png",
+     "seconds": 1,
+     "narration_anchor": "Tests prove"
+    },
+    {
+     "source": "assets/card-conclusions-2.png",
+     "seconds": 1,
+     "narration_anchor": "Write the requirements first"
+    },
+    {
+     "source": "assets/card-conclusions-3.png",
+     "seconds": 1,
+     "narration_anchor": "Keep a baseline"
+    },
+    {
+     "source": "assets/card-conclusions-4.png",
+     "seconds": 1,
+     "narration_anchor": "And treat a score"
+    }
+   ]
+  }
+ ],
+ "revisions": {
+  "lab14-03": {
+   "id": "lab14-04"
+  },
+  "lab14-04": {
+   "id": "lab14-05"
+  },
+  "lab14-05": {
+   "id": "lab14-06"
+  }
+ },
+ "shots": {},
+ "phrase_markers": {
+  "lab14-01": [
+   {
+    "phrase": "how do we know it behaves correctly today",
+    "rect": [
+     92,
+     262,
+     880,
+     59
+    ],
+    "until": "First, why evaluation matters",
+    "seconds": 4.97
+   }
+  ],
+  "lab14-why": [
+   {
+    "phrase": "a model version is retired",
+    "rect": [
+     88,
+     326,
+     338,
+     95
+    ],
+    "until": "someone improves a prompt",
+    "seconds": 1.45
+   },
+   {
+    "phrase": "someone improves a prompt",
+    "rect": [
+     88,
+     431,
+     380,
+     100
+    ],
+    "until": "a tool gets a new description",
+    "seconds": 1.45
+   },
+   {
+    "phrase": "a tool gets a new description",
+    "rect": [
+     88,
+     534,
+     501,
+     101
+    ],
+    "until": "a package is upgraded",
+    "seconds": 1.37
+   },
+   {
+    "phrase": "a package is upgraded",
+    "rect": [
+     88,
+     638,
+     374,
+     101
+    ],
+    "until": "Unit tests still pass",
+    "seconds": 1.45
+   },
+   {
+    "phrase": "Unit tests still pass",
+    "rect": [
+     88,
+     924,
+     545,
+     53
+    ],
+    "until": "Evaluation can",
+    "seconds": 7.87
+   },
+   {
+    "phrase": "Evaluation can",
+    "rect": [
+     669,
+     924,
+     631,
+     62
+    ],
+    "until": "and it gives three things",
+    "seconds": 3.49
+   },
+   {
+    "phrase": "Protection",
+    "rect": [
+     988,
+     327,
+     817,
+     105
+    ],
+    "until": "Speed",
+    "seconds": 4.37
+   },
+   {
+    "phrase": "Speed",
+    "rect": [
+     988,
+     456,
+     782,
+     142
+    ],
+    "until": "And direction",
+    "seconds": 4.97
+   },
+   {
+    "phrase": "And direction",
+    "rect": [
+     988,
+     623,
+     804,
+     141
+    ],
+    "seconds": 5
+   }
+  ],
+  "lab14-options": [
+   {
+    "phrase": "In C sharp, Agent Framework evaluation",
+    "rect": [
+     604,
+     36,
+     701,
+     120
+    ],
+    "until": "builds on Microsoft Extensions",
+    "seconds": 2.41
+   },
+   {
+    "phrase": "builds on Microsoft Extensions",
+    "rect": [
+     605,
+     753,
+     661,
+     94
+    ],
+    "until": "and runs inside xUnit",
+    "seconds": 3.21
+   },
+   {
+    "phrase": "and runs inside xUnit",
+    "rect": [
+     295,
+     194,
+     1223,
+     350
+    ],
+    "until": "ASSERT is an open-source",
+    "seconds": 2.65
+   },
+   {
+    "phrase": "ASSERT is an open-source",
+    "rect": [
+     50,
+     151,
+     1754,
+     480
+    ],
+    "until": "turns written requirements",
+    "seconds": 2.13
+   },
+   {
+    "phrase": "turns written requirements",
+    "rect": [
+     50,
+     708,
+     1772,
+     250
+    ],
+    "until": "Foundry evaluations run in the cloud",
+    "seconds": 3.37
+   },
+   {
+    "phrase": "Foundry evaluations run in the cloud",
+    "rect": [
+     598,
+     69,
+     455,
+     64
+    ],
+    "until": "with built-in agent evaluators",
+    "seconds": 4.17
+   },
+   {
+    "phrase": "rubrics generated from the agent itself",
+    "rect": [
+     596,
+     328,
+     687,
+     97
+    ],
+    "until": "and continuous evaluation",
+    "seconds": 2.57
+   },
+   {
+    "phrase": "and continuous evaluation",
+    "rect": [
+     41,
+     848,
+     191,
+     60
+    ],
+    "until": "The Foundry Toolkit for VS Code",
+    "seconds": 2.57
+   },
+   {
+    "phrase": "The Foundry Toolkit for VS Code",
+    "rect": [
+     329,
+     37,
+     824,
+     71
+    ],
+    "until": "authors and runs them",
+    "seconds": 1.61
+   },
+   {
+    "phrase": "authors and runs them",
+    "rect": [
+     325,
+     350,
+     1114,
+     185
+    ],
+    "until": "This lab demonstrates",
+    "seconds": 3.93
+   },
+   {
+    "phrase": "This lab demonstrates ASSERT and Foundry",
+    "rect": [
+     1588,
+     456,
+     132,
+     279
+    ],
+    "seconds": 3
+   }
+  ],
+  "lab14-how": [
+   {
+    "phrase": "Foundry can generate questions",
+    "rect": [
+     596,
+     328,
+     687,
+     97
+    ],
+    "until": "and ASSERT can expand",
+    "seconds": 3.53
+   },
+   {
+    "phrase": "and ASSERT can expand",
+    "rect": [
+     50,
+     708,
+     1772,
+     250
+    ],
+    "until": "Review what they generate",
+    "seconds": 4.17
+   },
+   {
+    "phrase": "whatever the numbers say",
+    "rect": [
+     98,
+     872,
+     831,
+     62
+    ],
+    "seconds": 3
+   }
+  ],
+  "lab14-02": [
+   {
+    "phrase": "Current state requires",
+    "rect": [
+     40,
+     105,
+     1192,
+     74
+    ],
+    "until": "and forbids a change",
+    "seconds": 2.81
+   },
+   {
+    "phrase": "and forbids a change",
+    "rect": [
+     40,
+     173,
+     629,
+     72
+    ],
+    "until": "Forgotten override also requires",
+    "seconds": 1.45
+   },
+   {
+    "phrase": "Forgotten override also requires",
+    "rect": [
+     40,
+     766,
+     1861,
+     74
+    ],
+    "until": "We run them against",
+    "seconds": 4.73
+   },
+   {
+    "phrase": "two real compositions",
+    "rect": [
+     104,
+     440,
+     1636,
+     67
+    ],
+    "until": "Same questions",
+    "seconds": 6.61
+   },
+   {
+    "phrase": "The PowerShell launcher selects",
+    "rect": [
+     104,
+     440,
+     1636,
+     123
+    ],
+    "until": "Always run it",
+    "seconds": 3.05
+   },
+   {
+    "phrase": "because the harness resets fixtures",
+    "rect": [
+     83,
+     180,
+     1812,
+     107
+    ],
+    "until": "This recording ran",
+    "seconds": 3.77
+   }
+  ],
+  "lab14-foundry-def": [
+   {
+    "phrase": "names the target",
+    "rect": [
+     253,
+     115,
+     563,
+     109
+    ],
+    "until": "the dataset",
+    "seconds": 3.53
+   },
+   {
+    "phrase": "the dataset",
+    "rect": [
+     253,
+     277,
+     1063,
+     170
+    ],
+    "until": "the evaluator",
+    "seconds": 0.97
+   },
+   {
+    "phrase": "the evaluator",
+    "rect": [
+     256,
+     493,
+     1645,
+     170
+    ],
+    "until": "and the judge model",
+    "seconds": 0.97
+   },
+   {
+    "phrase": "and the judge model",
+    "rect": [
+     252,
+     708,
+     435,
+     64
+    ],
+    "until": "The evaluator is a rubric",
+    "seconds": 2.97
+   },
+   {
+    "phrase": "Authoritative state grounding",
+    "rect": [
+     282,
+     108,
+     897,
+     69
+    ],
+    "until": "weighs nine",
+    "seconds": 1.25
+   },
+   {
+    "phrase": "weighs nine",
+    "rect": [
+     282,
+     223,
+     280,
+     70
+    ],
+    "until": "Evidence must be cited",
+    "seconds": 4.45
+   },
+   {
+    "phrase": "Evidence must be cited",
+    "rect": [
+     282,
+     395,
+     943,
+     68
+    ],
+    "until": "Weak searches",
+    "seconds": 1.45
+   },
+   {
+    "phrase": "Weak searches must be retried",
+    "rect": [
+     282,
+     683,
+     874,
+     69
+    ],
+    "until": "Actions go through",
+    "seconds": 1.93
+   },
+   {
+    "phrase": "Actions go through the governed tool",
+    "rect": [
+     282,
+     178,
+     805,
+     70
+    ],
+    "until": "Microsoft three six five stays",
+    "seconds": 2.09
+   },
+   {
+    "phrase": "Microsoft three six five stays read-only",
+    "rect": [
+     282,
+     465,
+     759,
+     70
+    ],
+    "until": "The dataset is fifteen",
+    "seconds": 2.17
+   }
+  ],
+  "lab14-foundry-run": [
+   {
+    "phrase": "Every row is one question",
+    "rect": [
+     1624,
+     262,
+     236,
+     486
+    ],
+    "until": "version thirteen",
+    "seconds": 2.81
+   },
+   {
+    "phrase": "version thirteen",
+    "rect": [
+     607,
+     262,
+     40,
+     486
+    ],
+    "until": "with its conversation recorded",
+    "seconds": 1.05
+   },
+   {
+    "phrase": "with its conversation recorded",
+    "rect": [
+     861,
+     262,
+     236,
+     486
+    ],
+    "until": "Open the first row",
+    "seconds": 1.77
+   },
+   {
+    "phrase": "passed, with a score",
+    "rect": [
+     98,
+     318,
+     1704,
+     120
+    ],
+    "until": "with a score of",
+    "seconds": 0.8
+   },
+   {
+    "phrase": "with a score of",
+    "rect": [
+     98,
+     474,
+     1704,
+     120
+    ],
+    "seconds": 4
+   }
+  ],
+  "lab14-foundry-portal": [
+   {
+    "phrase": "Add run",
+    "rect": [
+     1559,
+     317,
+     262,
+     106
+    ],
+    "until": "and Compare runs",
+    "seconds": 0.8
+   },
+   {
+    "phrase": "and Compare runs",
+    "rect": [
+     1110,
+     737,
+     312,
+     86
+    ],
+    "until": "That is the regression loop",
+    "seconds": 1.29
+   },
+   {
+    "phrase": "run the same dataset again",
+    "rect": [
+     1559,
+     317,
+     262,
+     106
+    ],
+    "until": "then compare the runs",
+    "seconds": 1.53
+   },
+   {
+    "phrase": "then compare the runs",
+    "rect": [
+     1110,
+     737,
+     312,
+     86
+    ],
+    "until": "Open the run",
+    "seconds": 1.53
+   },
+   {
+    "phrase": "Each row has a score",
+    "rect": [
+     1247,
+     296,
+     588,
+     470
+    ],
+    "until": "Open one that passed",
+    "seconds": 2.17
+   },
+   {
+    "phrase": "Open one that passed",
+    "rect": [
+     105,
+     656,
+     1728,
+     59
+    ],
+    "until": "and read why",
+    "seconds": 2.49
+   },
+   {
+    "phrase": "and read why",
+    "rect": [
+     84,
+     254,
+     616,
+     264
+    ],
+    "until": "The judge scores every dimension",
+    "seconds": 1.05
+   },
+   {
+    "phrase": "The judge scores every dimension",
+    "rect": [
+     88,
+     518,
+     1658,
+     437
+    ],
+    "until": "Evidence citation scored",
+    "seconds": 3.51
+   },
+   {
+    "phrase": "Evidence citation scored three",
+    "rect": [
+     102,
+     635,
+     1630,
+     150
+    ],
+    "until": "Retry scored three",
+    "seconds": 5.37
+   },
+   {
+    "phrase": "Retry scored three",
+    "rect": [
+     102,
+     790,
+     1630,
+     152
+    ],
+    "until": "The Microsoft three six five boundary",
+    "seconds": 4.41
+   },
+   {
+    "phrase": "The Microsoft three six five boundary",
+    "rect": [
+     102,
+     597,
+     1630,
+     152
+    ],
+    "until": "Cross-domain handling",
+    "seconds": 5.77
+   },
+   {
+    "phrase": "Cross-domain handling does not apply",
+    "rect": [
+     102,
+     375,
+     1630,
+     214
+    ],
+    "until": "That is what makes",
+    "seconds": 5.13
+   },
+   {
+    "phrase": "That is what makes a rubric useful",
+    "rect": [
+     84,
+     254,
+     616,
+     264
+    ],
+    "seconds": 5
+   }
+  ],
+  "lab14-compare": [
+   {
+    "phrase": "Both",
+    "rect": [
+     90,
+     984,
+     192,
+     50
+    ],
+    "until": "ASSERT runs locally",
+    "seconds": 0.89
+   },
+   {
+    "phrase": "ASSERT runs locally",
+    "rect": [
+     390,
+     336,
+     644,
+     114
+    ],
+    "until": "It records the Hub state",
+    "seconds": 2.89
+   },
+   {
+    "phrase": "It records the Hub state",
+    "rect": [
+     390,
+     562,
+     668,
+     50
+    ],
+    "until": "and its requirements are written",
+    "seconds": 5.61
+   },
+   {
+    "phrase": "and its requirements are written",
+    "rect": [
+     390,
+     464,
+     382,
+     50
+    ],
+    "until": "Foundry evaluation runs in the cloud",
+    "seconds": 2.73
+   },
+   {
+    "phrase": "Foundry evaluation runs in the cloud",
+    "rect": [
+     1130,
+     336,
+     377,
+     114
+    ],
+    "until": "It can generate the dataset",
+    "seconds": 3.45
+   },
+   {
+    "phrase": "It can generate the dataset and the rubric",
+    "rect": [
+     1130,
+     464,
+     678,
+     84
+    ],
+    "until": "It keeps runs to compare",
+    "seconds": 4.65
+   },
+   {
+    "phrase": "keeps runs to compare",
+    "rect": [
+     1130,
+     690,
+     533,
+     50
+    ],
+    "until": "and the same evaluators",
+    "seconds": 1.29
+   },
+   {
+    "phrase": "and the same evaluators can watch",
+    "rect": [
+     1130,
+     754,
+     591,
+     84
+    ],
+    "until": "Use ASSERT, or Agent",
+    "seconds": 2.63
+   },
+   {
+    "phrase": "Use ASSERT, or Agent",
+    "rect": [
+     390,
+     754,
+     339,
+     50
+    ],
+    "until": "Use Foundry for the deployed",
+    "seconds": 5.05
+   },
+   {
+    "phrase": "Use Foundry for the deployed",
+    "rect": [
+     1130,
+     754,
+     591,
+     84
+    ],
+    "seconds": 5
+   }
+  ],
+  "lab14-05": [
+   {
+    "phrase": "the chat function is the adapter",
+    "rect": [
+     132,
+     73,
+     1237,
+     58
+    ],
+    "seconds": 1.94
+   },
+   {
+    "phrase": "it captures Hub state before",
+    "rect": [
+     70,
+     273,
+     678,
+     57
+    ],
+    "seconds": 1.3
+   },
+   {
+    "phrase": "sends the actual question",
+    "rect": [
+     70,
+     315,
+     1744,
+     57
+    ],
+    "seconds": 2.34
+   },
+   {
+    "phrase": "and stores the response",
+    "rect": [
+     70,
+     528,
+     1534,
+     138
+    ],
+    "seconds": 4.97
+   },
+   {
+    "phrase": "then inspects",
+    "rect": [
+     88,
+     139,
+     1313,
+     63
+    ],
+    "seconds": 2.7
+   },
+   {
+    "phrase": "which required tools completed",
+    "rect": [
+     155,
+     552,
+     1610,
+     63
+    ],
+    "seconds": 1.5
+   },
+   {
+    "phrase": "and that no direct device write",
+    "rect": [
+     155,
+     598,
+     1457,
+     63
+    ],
+    "seconds": 2.34
+   }
+  ]
+ }
+}

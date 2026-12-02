@@ -1,0 +1,461 @@
+{
+  "lab16-01": [
+    {
+      "source": "assets/title.png",
+      "seconds": 1
+    },
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-fixed/deck-12.png",
+      "seconds": 1,
+      "narration_anchor": "Throughout Agentic"
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4",
+      "start": 0.0,
+      "seconds": 4,
+      "narration_anchor": "We began"
+    },
+    {
+      "source": "assets/journey-1.png",
+      "seconds": 1,
+      "narration_anchor": "Let us retrace"
+    },
+    {
+      "source": "assets/journey-2.png",
+      "seconds": 1,
+      "narration_anchor": "These are separate"
+    },
+    {
+      "source": "assets/journey-3.png",
+      "seconds": 1,
+      "narration_anchor": "The smart city gave"
+    },
+    {
+      "source": "assets/journey-4.png",
+      "seconds": 1,
+      "narration_anchor": "The skills you have"
+    }
+  ],
+  "lab16-02": [
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-fixed/deck-12.png",
+      "seconds": 1
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4",
+      "start": 305.6667,
+      "seconds": 8,
+      "narration_anchor": "In the first lab",
+      "focus": [
+        320,
+        0,
+        1600,
+        900
+      ]
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4",
+      "start": 335.3667,
+      "seconds": 5,
+      "narration_anchor": "The independent Hub read"
+    },
+    {
+      "source": "assets/authority.png",
+      "seconds": 1,
+      "narration_anchor": "Keep that separation"
+    }
+  ],
+  "lab16-03": [
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-fixed/deck-14.png",
+      "seconds": 1
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-00-agentic-csharp/output/agentic-csharp-unit-00-rough-cut.mp4",
+      "start": 1572.0,
+      "seconds": 3.5,
+      "narration_anchor": "In the debugger",
+      "focus": [
+        60,
+        220,
+        1380,
+        776
+      ]
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-00-agentic-csharp/output/agentic-csharp-unit-00-rough-cut.mp4",
+      "start": 1597.7333,
+      "seconds": 12,
+      "narration_anchor": "We then inspected",
+      "focus": [
+        0,
+        518,
+        1000,
+        562
+      ]
+    }
+  ],
+  "lab16-04": [
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-04-knowledge/output/agentic-csharp-lab-04-rough-cut.mp4",
+      "start": 100.2,
+      "seconds": 7,
+      "focus": [
+        1110,
+        590,
+        750,
+        422
+      ]
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-04-knowledge/output/agentic-csharp-lab-04-rough-cut.mp4",
+      "start": 267.6,
+      "seconds": 3.5,
+      "narration_anchor": "When we removed"
+    },
+    {
+      "source": "assets/context-1.png",
+      "seconds": 1,
+      "narration_anchor": "We also learned"
+    },
+    {
+      "source": "assets/context-2.png",
+      "seconds": 1,
+      "narration_anchor": "A session carries"
+    },
+    {
+      "source": "assets/context-3.png",
+      "seconds": 1,
+      "narration_anchor": "A remembered case"
+    },
+    {
+      "source": "assets/context-4.png",
+      "seconds": 1,
+      "narration_anchor": "A skill supplies"
+    },
+    {
+      "source": "assets/context-5.png",
+      "seconds": 1,
+      "narration_anchor": "None of those replaces"
+    }
+  ],
+  "lab16-05": [
+    {
+      "source": "assets/approval-3.png",
+      "seconds": 1
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-08-interactive-input/output/agentic-csharp-lab-08-rough-cut.mp4",
+      "start": 76.4333,
+      "seconds": 5,
+      "narration_anchor": "An MCP tool requested"
+    },
+    {
+      "source": "../.build/lab09-v3-20261129/unit-09-workflow/output/agentic-csharp-lab-09-rough-cut.mp4",
+      "start": 412.0667,
+      "seconds": 2.5,
+      "narration_anchor": "A workflow paused"
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-10-tool-approval/output/agentic-csharp-lab-10-rough-cut.mp4",
+      "start": 80.2,
+      "seconds": 4,
+      "narration_anchor": "A protected function requested",
+      "focus": [
+        940,
+        500,
+        960,
+        540
+      ]
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-10-tool-approval/output/agentic-csharp-lab-10-rough-cut.mp4",
+      "start": 95.3,
+      "seconds": 2,
+      "narration_anchor": "and proposed arguments",
+      "focus": [
+        1240,
+        470,
+        680,
+        383
+      ]
+    },
+    {
+      "source": "../.build/lab09-v3-20261129/unit-09-workflow/output/agentic-csharp-lab-09-rough-cut.mp4",
+      "start": 481.05,
+      "seconds": 5,
+      "narration_anchor": "For the physical repair workflow"
+    },
+    {
+      "source": "assets/approval-4.png",
+      "seconds": 1,
+      "narration_anchor": "The lesson is"
+    }
+  ],
+  "lab16-06": [
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-08-interactive-input/output/agentic-csharp-lab-08-rough-cut.mp4",
+      "start": 122.5333,
+      "seconds": 4
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-11-specialist/output/agentic-csharp-lab-11-rough-cut.mp4",
+      "start": 132.6,
+      "seconds": 5.4,
+      "narration_anchor": "The security specialist contributed",
+      "focus": [
+        1220,
+        190,
+        700,
+        394
+      ]
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-12-a2a/output/agentic-csharp-lab-12-rough-cut.mp4",
+      "start": 105.6667,
+      "seconds": 6,
+      "narration_anchor": "The workforce peer",
+      "focus": [
+        0,
+        40,
+        1280,
+        720
+      ]
+    },
+    {
+      "source": "assets/boundaries-1.png",
+      "seconds": 1,
+      "narration_anchor": "These examples teach"
+    },
+    {
+      "source": "assets/boundaries-2.png",
+      "seconds": 1,
+      "narration_anchor": "Another agent introduces"
+    },
+    {
+      "source": "assets/boundaries-3.png",
+      "seconds": 1,
+      "narration_anchor": "Keep discovery"
+    },
+    {
+      "source": "assets/boundaries-4.png",
+      "seconds": 1,
+      "narration_anchor": "A protocol connection"
+    }
+  ],
+  "lab16-07": [
+    {
+      "source": "assets/lab15-review.png",
+      "seconds": 1
+    },
+    {
+      "source": "assets/lab15-restarted.png",
+      "seconds": 1,
+      "narration_anchor": "We interrupted only"
+    },
+    {
+      "source": "assets/lab15-unchanged.png",
+      "seconds": 1,
+      "narration_anchor": "After continuation"
+    },
+    {
+      "source": "assets/lab15-outcome.png",
+      "seconds": 1,
+      "narration_anchor": "Approval was followed"
+    },
+    {
+      "source": "assets/lab15-hub.png",
+      "seconds": 1,
+      "narration_anchor": "an independent Hub check"
+    },
+    {
+      "source": "assets/operations.png",
+      "seconds": 1,
+      "narration_anchor": "Remembering a conversation"
+    }
+  ],
+  "lab16-08": [
+    {
+      "source": "assets/lab14-assert-table.png",
+      "seconds": 1
+    },
+    {
+      "source": "assets/lab14-rubric-card.png",
+      "seconds": 1,
+      "narration_anchor": "In Foundry, a rubric"
+    },
+    {
+      "source": "assets/measure-1.png",
+      "seconds": 1,
+      "narration_anchor": "Carry that honesty"
+    },
+    {
+      "source": "assets/measure-2.png",
+      "seconds": 1,
+      "narration_anchor": "Define representative cases"
+    },
+    {
+      "source": "assets/measure-3.png",
+      "seconds": 1,
+      "narration_anchor": "and turn a discovered problem"
+    },
+    {
+      "source": "assets/measure-4.png",
+      "seconds": 1,
+      "narration_anchor": "Then make a bounded change"
+    }
+  ],
+  "lab16-09": [
+    {
+      "source": "assets/deck-6-fixed.png",
+      "seconds": 1
+    },
+    {
+      "source": "assets/resources.png",
+      "seconds": 1,
+      "narration_anchor": "The Agentic Architecture Skills repository"
+    }
+  ],
+  "lab16-10": [
+    {
+      "source": "assets/existing-1.png",
+      "seconds": 1
+    },
+    {
+      "source": "assets/existing-2.png",
+      "seconds": 1,
+      "narration_anchor": "Keep the existing domain services"
+    },
+    {
+      "source": "assets/existing-3.png",
+      "seconds": 1,
+      "narration_anchor": "Expose one narrow read"
+    },
+    {
+      "source": "assets/existing-4.png",
+      "seconds": 1,
+      "narration_anchor": "Compare the answer"
+    },
+    {
+      "source": "assets/existing-5.png",
+      "seconds": 1,
+      "narration_anchor": "When you later introduce"
+    },
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-02-agent-tool/output/agentic-csharp-lab-02-rough-cut.mp4",
+      "start": 204.2667,
+      "seconds": 12,
+      "narration_anchor": "The C sharp function",
+      "focus": [
+        640,
+        40,
+        1280,
+        720
+      ]
+    }
+  ],
+  "lab16-11": [
+    {
+      "source": "assets/new-system-1.png",
+      "seconds": 1
+    },
+    {
+      "source": "assets/new-system-2.png",
+      "seconds": 1,
+      "narration_anchor": "Implement the deterministic operations"
+    },
+    {
+      "source": "assets/new-system-3.png",
+      "seconds": 1,
+      "narration_anchor": "Then add the context"
+    },
+    {
+      "source": "assets/new-system-4.png",
+      "seconds": 1,
+      "narration_anchor": "Decide which steps"
+    },
+    {
+      "source": "assets/new-system-5.png",
+      "seconds": 1,
+      "narration_anchor": "Expand it when"
+    }
+  ],
+  "lab16-12": [
+    {
+      "source": "assets/capstone-1.png",
+      "seconds": 1
+    },
+    {
+      "source": "assets/capstone-2.png",
+      "seconds": 1,
+      "narration_anchor": "the authoritative source"
+    },
+    {
+      "source": "assets/capstone-3.png",
+      "seconds": 1,
+      "narration_anchor": "the permission boundary"
+    },
+    {
+      "source": "assets/capstone-4.png",
+      "seconds": 1,
+      "narration_anchor": "Sketch one successful request"
+    },
+    {
+      "source": "assets/capstone-5.png",
+      "seconds": 1,
+      "narration_anchor": "For an existing system"
+    },
+    {
+      "source": "assets/challenge-1.png",
+      "seconds": 1,
+      "narration_anchor": "Then challenge your proposal"
+    },
+    {
+      "source": "assets/challenge-2.png",
+      "seconds": 1,
+      "narration_anchor": "what happens when evidence"
+    },
+    {
+      "source": "assets/challenge-3.png",
+      "seconds": 1,
+      "narration_anchor": "and how will you know"
+    },
+    {
+      "source": "assets/challenge-4.png",
+      "seconds": 1,
+      "narration_anchor": "Use the companion worksheet"
+    }
+  ],
+  "lab16-13": [
+    {
+      "source": "../.build/pre-fix-backup-20261127/unit-01-deterministic-foundation/output/agentic-csharp-lab-01-rough-cut.mp4",
+      "start": 316.1667,
+      "seconds": 5.5
+    },
+    {
+      "source": "assets/closing-1.png",
+      "seconds": 1,
+      "narration_anchor": "Take that discipline"
+    },
+    {
+      "source": "assets/closing-2.png",
+      "seconds": 1,
+      "narration_anchor": "or architect"
+    },
+    {
+      "source": "assets/closing-3.png",
+      "seconds": 1,
+      "narration_anchor": "If this course helped"
+    },
+    {
+      "source": "assets/closing-4.png",
+      "seconds": 1,
+      "narration_anchor": "Invite them"
+    },
+    {
+      "source": "assets/closing-5.png",
+      "seconds": 1,
+      "narration_anchor": "Enjoy the journey"
+    }
+  ]
+}

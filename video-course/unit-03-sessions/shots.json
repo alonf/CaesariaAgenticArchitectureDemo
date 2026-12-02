@@ -1,0 +1,365 @@
+{
+  "lab03-01": [
+    {
+      "source": "assets/title.png",
+      "seconds": 6
+    },
+    {
+      "source": "../unit-00-agentic-csharp/assets/deck-14.png",
+      "seconds": 10,
+      "narration_anchor": "Now we add continuity"
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 5,
+      "seconds": 3,
+      "narration_anchor": "Our outcome is",
+      "focus": [
+        160,
+        95,
+        1600,
+        900
+      ]
+    }
+  ],
+  "lab03-02": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 24,
+      "seconds": 3,
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 29.1,
+      "seconds": 1.6,
+      "narration_anchor": "Open Walkthrough before starting",
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 31,
+      "seconds": 1,
+      "narration_anchor": "It predicts",
+      "focus": [
+        1280,
+        150,
+        640,
+        360
+      ],
+      "point": [
+        1492,
+        330,
+        390,
+        62
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 35.6,
+      "seconds": 2.4,
+      "narration_anchor": "Ask whether",
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 47.4,
+      "seconds": 1,
+      "narration_anchor": "The answer is yes",
+      "focus": [
+        1280,
+        600,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        690,
+        328,
+        155
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 48.6,
+      "seconds": 1,
+      "narration_anchor": "Below it is the session identifier",
+      "focus": [
+        1280,
+        600,
+        640,
+        360
+      ],
+      "point": [
+        1568,
+        902,
+        326,
+        44
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 50,
+      "seconds": 1,
+      "narration_anchor": "This is how our application",
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    }
+  ],
+  "lab03-03": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 61.6,
+      "seconds": 2.4,
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 72.4,
+      "seconds": 2,
+      "narration_anchor": "The question does not repeat",
+      "focus": [
+        1200,
+        440,
+        720,
+        405
+      ],
+      "point": [
+        1573,
+        632,
+        302,
+        68
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 100.6,
+      "seconds": 1,
+      "narration_anchor": "Notice the actual trace",
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        936,
+        328,
+        48
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 102,
+      "seconds": 1,
+      "narration_anchor": "It identifies the manual override",
+      "focus": [
+        1184,
+        388,
+        736,
+        414
+      ],
+      "point": [
+        1562,
+        402.2,
+        328,
+        105.8
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 103,
+      "seconds": 1,
+      "narration_anchor": "but cannot verify",
+      "focus": [
+        1184,
+        388,
+        736,
+        414
+      ],
+      "point": [
+        1562,
+        684,
+        328,
+        111.2
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 105,
+      "seconds": 1,
+      "narration_anchor": "We have continuity",
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    }
+  ],
+  "lab03-04": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 119,
+      "seconds": 2.6,
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 121.5,
+      "seconds": 1,
+      "narration_anchor": "The Hub reports the lamp off",
+      "focus": [
+        0,
+        165,
+        1556,
+        875
+      ],
+      "point": [
+        770,
+        968,
+        405,
+        52
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 125.8,
+      "seconds": 2.4,
+      "narration_anchor": "Ask Why again",
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 156.6,
+      "seconds": 1,
+      "narration_anchor": "This run performs another fresh read",
+      "focus": [
+        1184,
+        395,
+        736,
+        414
+      ],
+      "point": [
+        1562,
+        411.1,
+        328,
+        67.1
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 158,
+      "seconds": 1,
+      "narration_anchor": "That is the important evidence",
+      "focus": [
+        204,
+        75,
+        1716,
+        965
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 159,
+      "seconds": 1,
+      "narration_anchor": "Inspect the tool trace",
+      "focus": [
+        1280,
+        680,
+        640,
+        360
+      ],
+      "point": [
+        1562,
+        832,
+        328,
+        158.7
+      ]
+    }
+  ],
+  "lab03-05": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 170,
+      "seconds": 6,
+      "focus": [
+        60,
+        90,
+        1280,
+        720
+      ]
+    },
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 201.5,
+      "seconds": 3,
+      "narration_anchor": "In FoundryOperationsAgent",
+      "focus": [
+        60,
+        300,
+        1280,
+        720
+      ]
+    }
+  ],
+  "lab03-06": [
+    {
+      "source": "../production-batch/assets/windows-03-06.mp4",
+      "start": 212,
+      "seconds": 5,
+      "focus": [
+        60,
+        90,
+        1440,
+        810
+      ]
+    }
+  ],
+  "lab03-07": [
+    {
+      "source": "assets/exercise.png",
+      "seconds": 20
+    },
+    {
+      "source": "assets/questions.png",
+      "seconds": 10,
+      "narration_anchor": "Then investigate three questions"
+    }
+  ]
+}

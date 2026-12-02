@@ -1,0 +1,28 @@
+{
+  "lab": 13,
+  "title": {
+    "title": "Hosting: the same agent in a local\nand a Foundry habitat",
+    "outcome": "Tell where the agent runs apart from what it is allowed to reach."
+  },
+  "exercise": {
+    "title": "Pause and compare the two habitats",
+    "steps": [
+      "Ask the work-records question in the LOCAL habitat; note the provenance label.",
+      "With an authorized hosted deployment: switch the habitat and ask again.",
+      "Keep the response identifier and read the agent record.",
+      "Say what is configured and what is authorized.",
+      "Return the habitat to LOCAL before the next lab."
+    ],
+    "takeaway": "A habitat label is not evidence. Missing evidence stays missing."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "Which code is shared, and what did the hosted composition omit?",
+      "What would prove that a specific document was read?",
+      "Why can the cloud answer and the laptop map differ?",
+      "What changes when a delegated tool runs with no user present?"
+    ],
+    "next": "Next: Lab 14 measures agent behavior against written requirements."
+  }
+}

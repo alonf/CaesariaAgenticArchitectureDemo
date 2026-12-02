@@ -1,0 +1,33 @@
+Operator question
+
+What do our maintenance records say about streetlight L-417? Name the work order you used, summarise what it requires, and state where the record lives.
+
+Agent answer
+
+Maintenance records for streetlight L-417 point to work order WO-8732.
+
+Work order used: WO-8732
+What it requires / says: Scheduled luminaire maintenance was completed on L-417 at the North Promenade. A manual override was engaged during the work, and a technician note says the light was left ON for post-maintenance verification. The override is to be cleared after the afternoon inspection confirms the luminaire is stable.
+Where the record lives: Simulated work knowledge
+Source documents: “Work order WO-8732” and “Technician note WO-8732/NOTE-1”.
+Capability trace
+search_work_knowledge({"userQuestion":"L-417"})
+RAN
+
+1 tool call(s) ran over 2 model round trip(s) · CorrelationId 359b6c820e6c
+
+Retrieved evidence
+WO-8732
+Streetlight L-417 luminaire maintenance
+CITED IN ANSWER
+WO-8732/NOTE-1
+Post-maintenance verification for L-417
+CITED IN ANSWER
+
+What the search returned; the badge marks what the answer cited. Retrieval ≠ citation.
+
+Procedure
+streetlight-investigation
+AVAILABLE
+
+Documented procedures the agent discovers and loads on demand. Versioned, expert-authored, auditable.

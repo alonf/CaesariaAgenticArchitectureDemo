@@ -21,13 +21,17 @@ and the narrow Hub gateways. Do not describe it as the unchanged Stage 8 graph r
 
 ## Present through Director and Command Center
 
-After one-time setup, choose **15. Durable recovery** at the end of Demo Director's beat list,
-after Evaluation. It is also linked from **Lights On Reported by a Client**. The presenter entry
-number is not a new runtime permission stage: the process still requires Workflow or later.
+After one-time setup, choose beat **15. Durable recovery** at the end of Demo Director's beat list,
+after Evaluation (it is also on the **Lights On Reported by a Client** card). Like every other beat
+it opens **Prepare: Durable recovery** with the planned changes and waits for **Confirm Durable
+recovery**; while it is played its chip is lit and Now playing reads "Durable recovery (stage
+Workflow)". The beat number is not a new runtime permission stage: the process still requires
+Workflow or later.
 
-1. In **Demo Director**, click **Prepare foundation**. It starts the existing local emulators and
-   its owned Functions worker, applies the forgotten-override scenario, and enables Workflow only
-   if the current stage is earlier. It does **not** call the model or start a repair.
+1. In **Demo Director**, choose beat **15** and confirm. Confirming starts the existing local
+   emulators and its owned Functions worker, applies the forgotten-override scenario, and sets the
+   stage to Workflow only if the current stage is earlier. It does **not** call the model or start
+   a repair.
 2. Open **Command Center**. Its investigation rail contains the durable-agent panel, using the
    existing agent-answer, approval and workflow visual styles. Click **Ask the durable agent to
    recover L-417**. Read the real model response and wait for **AwaitingApproval**.
@@ -57,6 +61,9 @@ does not repeat model turns, repair requests or supervisor decisions. A persiste
 still stops the action and retains evidence for inspection.
 
 Both pages read the same retained rehearsal. Page refresh does not start another operation.
+Command Center reaches the Director through Aspire service discovery (`democontrol-web`),
+not the launch-profile HTTP port. Start both pages under the same AppHost; a 401 from another
+local listener is a routing problem, not a reason to rotate the private recovery credentials.
 The Director owns process controls; Command Center exposes conversation/status/decision actions
 through a focused local API authenticated separately for operator and supervisor. The API does
 not expose shell commands, PIDs or process control. Both web apps restrict local Development

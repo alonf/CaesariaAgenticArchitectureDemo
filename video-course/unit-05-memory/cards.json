@@ -1,0 +1,27 @@
+{
+  "lab": 5,
+  "title": {
+    "title": "Memory: a remembered case is a lead",
+    "outcome": "Reuse a past conclusion without treating it as proof."
+  },
+  "exercise": {
+    "title": "Pause: memory is a lead, not proof",
+    "steps": [
+      "Save an explained L-417 case.",
+      "Ask about L-528 in a new session.",
+      "Separate current facts, missing evidence and analogy.",
+      "Verify L-528 directly through the Hub.",
+      "Clear the demo memory; repeat in a fresh session."
+    ],
+    "takeaway": "Experience across sessions is not operational truth."
+  },
+  "questions": {
+    "title": "Investigate",
+    "items": [
+      "What are the store's capacity and matching threshold?",
+      "Where does the interface truncate the closing summary?",
+      "Where is the boundary between trusted rules and stored text?"
+    ],
+    "next": "Next: Lab 06 gives the agent a documented procedure."
+  }
+}

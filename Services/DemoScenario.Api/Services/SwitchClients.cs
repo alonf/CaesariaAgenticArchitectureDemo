@@ -16,7 +16,7 @@ public interface IOperationsAgentSwitchClient
 }
 
 /// <summary>
-/// The HTTP client for the agent's four switch endpoints. Each endpoint has its own small payload;
+/// The HTTP client for the agent's switch endpoints. Each endpoint has its own small payload;
 /// the translation to and from the shared vocabulary lives here and nowhere else.
 /// </summary>
 public sealed partial class HttpOperationsAgentSwitchClient(HttpClient httpClient, ILogger<HttpOperationsAgentSwitchClient> logger) : IOperationsAgentSwitchClient
@@ -89,6 +89,8 @@ public sealed partial class HttpOperationsAgentSwitchClient(HttpClient httpClien
         DemoSwitch.SecurityConsult => "/api/operations-agent/security-consult/",
         DemoSwitch.WorkKnowledge => "/api/operations-agent/work-knowledge/",
         DemoSwitch.AgentHabitat => "/api/operations-agent/habitat/",
+        DemoSwitch.WorkflowDefinition => "/api/operations-agent/workflow-definition/",
+        DemoSwitch.WorkflowDurability => "/api/operations-agent/workflow-durability/",
         _ => throw new ArgumentOutOfRangeException(nameof(demoSwitch), demoSwitch, "Unknown presenter switch.")
     };
 
@@ -98,6 +100,8 @@ public sealed partial class HttpOperationsAgentSwitchClient(HttpClient httpClien
         DemoSwitch.SecurityConsult => payload.GetProperty("enabled").GetBoolean() ? DemoSwitchValues.On : DemoSwitchValues.Off,
         DemoSwitch.WorkKnowledge => payload.GetProperty("evidencePresent").GetBoolean() ? DemoSwitchValues.EvidencePresent : DemoSwitchValues.EvidenceAbsent,
         DemoSwitch.AgentHabitat => payload.GetProperty("habitat").GetString() ?? string.Empty,
+        DemoSwitch.WorkflowDefinition => payload.GetProperty("mode").GetString() ?? string.Empty,
+        DemoSwitch.WorkflowDurability => payload.GetProperty("mode").GetString() ?? string.Empty,
         _ => throw new ArgumentOutOfRangeException(nameof(demoSwitch), demoSwitch, "Unknown presenter switch.")
     };
 
@@ -107,6 +111,8 @@ public sealed partial class HttpOperationsAgentSwitchClient(HttpClient httpClien
         DemoSwitch.SecurityConsult => new { enabled = string.Equals(value, DemoSwitchValues.On, StringComparison.OrdinalIgnoreCase) },
         DemoSwitch.WorkKnowledge => new { evidencePresent = string.Equals(value, DemoSwitchValues.EvidencePresent, StringComparison.OrdinalIgnoreCase) },
         DemoSwitch.AgentHabitat => new { habitat = value },
+        DemoSwitch.WorkflowDefinition => new { mode = value },
+        DemoSwitch.WorkflowDurability => new { mode = value },
         _ => throw new ArgumentOutOfRangeException(nameof(demoSwitch), demoSwitch, "Unknown presenter switch.")
     };
 }

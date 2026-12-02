@@ -1,0 +1,12 @@
+{
+ "note": "Lab 10 (tool approval v2) captures, one session on 2026-11-30 00:00-00:07: clean Playwright Chromium, fresh context, dark colour scheme, one window per page, CDP screencast of the page surface only at 3840x2160. No browser chrome, history, account or desktop. The three JSON reads are the service responses in a plain browser page (960x540 at 4x), raw and then pretty-printed. Review: every distinct frame of the five recordings (5 fps frame-difference sweep; the JSON recordings with a lower threshold) was looked at on contact sheets to confirm that only the Demo Director, the Command Center and the JSON pages appear; the page text was read at full resolution on a still of each screen (Director column, Command Center with the review, the three answers and traces, the Active Incident panel, the work-item list, the Hub state). Visible identifiers are fixture data (L-417, WO-8732, INC-L417-001, WI-1), clock times and correlation ids. No mask or cut is needed. Added later the same night: tool-approval-v2-work-items-approved-large.mp4, a second read of the same work-item list in a narrower page (640x360 at 6x, with a side margin) so that the text is larger; it shows only that JSON page, raw and then pretty-printed, and every distinct frame was looked at.",
+ "sources": {
+  "production-batch/assets/tool-approval-v2-director.mp4": [],
+  "production-batch/assets/tool-approval-v2-command-center.mp4": [],
+  "production-batch/assets/tool-approval-v2-work-items-denied.mp4": [],
+  "production-batch/assets/tool-approval-v2-work-items-approved.mp4": [],
+  "production-batch/assets/tool-approval-v2-hub-read.mp4": [],
+  "production-batch/assets/tool-approval-v2-work-items-approved-large.mp4": []
+ },
+ "cuts": {}
+}

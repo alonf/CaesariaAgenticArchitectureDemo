@@ -1,0 +1,7 @@
+PS> # Work IQ toolbox "caesarea-workiq", default version, called as the signed-in person
+PS> POST $endpoint/toolboxes/caesarea-workiq/versions/1/mcp   method: initialize
+HTTP 200  serverInfo: {"name": "Foundry Toolbox MCP", "version": "1.0.0"}
+
+PS> POST $endpoint/toolboxes/caesarea-workiq/versions/1/mcp   method: tools/list
+HTTP 200  error.code: -32007
+error.message: tools/list failed for 1 tool source(s), succeeded for 0 tool source(s) {"errors":[{"name":"caesarea-workiq","type":"a2a_preview","error":{"code":"HTTP_403","message":"Connection resolution failed for '/subscriptions/<subscription>/.../projects/<project>/connections/caesarea-workiq'. HTTP status: Forbidden."}}]}
