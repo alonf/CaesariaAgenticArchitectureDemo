@@ -31,7 +31,7 @@ Each video has a companion lab, with steps, checkpoints, a reset and questions t
 | 11 | A security specialist behind a narrow boundary | 10:09 | Foundry model | [Lab 11](unit-11-specialist/lab.md) |
 | 12 | A2A: discover and consult a peer agent | 07:53 | Foundry model | [Lab 12](unit-12-a2a/lab.md) |
 | 13 | Hosting: local and Foundry habitats | 12:30 | Foundry hosted agent (deployed with `azd`); your own Microsoft 365 tenant for Work IQ | [Lab 13](unit-13-hosting/lab.md) |
-| 14 | Evaluation: does the agent still behave? | 10:35 | Foundry model; Python for ASSERT; Foundry evaluations | [Lab 14](unit-14-evaluation/lab.md) |
+| 14 | Evaluation: does the agent still behave? | 10:44 | Foundry model; Python for ASSERT; Foundry evaluations | [Lab 14](unit-14-evaluation/lab.md) |
 | 15 | Durable recovery: a pending repair survives a crash | 07:41 | Foundry model; Docker; Azure Functions Core Tools | [Lab 15](unit-15-durable-recovery/lab.md) |
 | 16 | The journey and your next step | 09:36 | Nothing to run: a design exercise for your own system | [Exercise](unit-16-summary/lab.md) |
 

@@ -748,7 +748,7 @@
      74
     ],
     "until": "and forbids a change",
-    "seconds": 2.97
+    "seconds": 2.81
    },
    {
     "phrase": "and forbids a change",
@@ -759,7 +759,7 @@
      72
     ],
     "until": "Forgotten override also requires",
-    "seconds": 1.29
+    "seconds": 1.45
    },
    {
     "phrase": "Forgotten override also requires",
@@ -770,7 +770,7 @@
      74
     ],
     "until": "We run them against",
-    "seconds": 4.49
+    "seconds": 4.73
    },
    {
     "phrase": "two real compositions",
@@ -781,7 +781,7 @@
      67
     ],
     "until": "Same questions",
-    "seconds": 6.39
+    "seconds": 6.61
    },
    {
     "phrase": "The PowerShell launcher selects",
@@ -792,7 +792,7 @@
      123
     ],
     "until": "Always run it",
-    "seconds": 2.89
+    "seconds": 3.05
    },
    {
     "phrase": "because the harness resets fixtures",
@@ -802,8 +802,8 @@
      1812,
      107
     ],
-    "until": "This run covered",
-    "seconds": 3.85
+    "until": "This recording ran",
+    "seconds": 3.77
    }
   ],
   "lab14-foundry-def": [

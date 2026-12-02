@@ -63,27 +63,35 @@ Limits: a change smaller than roughly 160 pixels between otherwise identical fra
 
 ## Still open
 
-Needs the author:
+Rewritten 2 Dec 2026. Every finding of the 27 Nov review was checked against the current cuts, by frame or by caption. The release order is in [release-plan.md](release-plan.md).
 
-1. **Push `main`.** The GitHub footage in Unit 00 is still the pre-push repository. After the push, record a 20-second pickup (repository root, then the README stages section).
-2. **Lab 16 real run.** `azd` reports "logged in" but its Foundry token fails with an expired multi-factor sign-in. Run `azd auth login --scope https://ai.azure.com/.default`, decide the routine's target and identity (the deployed agent has `WORKIQ_TOOLBOX` set; the script requires it unset for unattended runs), then follow the runbook lines 22–34.
-3. **Lab 13 Work IQ.** A real retrieval needs the `caesarea-workiq` connection authorized for the calling identity.
-4. **Lab 17 finding.** Showing a generated finding needs an Insights monitor; none exists.
-5. **Listen** to every final cut. No reviewer could hear the audio.
-6. **Master deck.** Apply the slide corrections listed in `.build/deck-fix/` to the PowerPoint source (slides 6, 10, 12, 13, 15–18, 46).
+Before release:
 
-Code and app follow-ups:
+1. **Code on `main`.** Several narration lines describe code that is only on the course branch:
+   - the longer timeout budgets (Unit 00 30:24, Lab 02 06:00);
+   - `RequestPort` (Lab 09);
+   - `RunAsync<SecurityClassification>` (Lab 11);
+   - Work IQ over MCP (Lab 13).
 
-- `scripts/Invoke-AssertDemo.ps1` fails on this machine with a judge credential conflict; `run-with-aad.py` works. Give the launcher the wrapper's isolation or document the wrapper.
-- The Director's Hosting stage notes and the "Work IQ asks as you" subtitle still describe the fully configured path (`StageCatalog.cs` lines 73, 235, 243; `Home.razor` line 409).
+   Merge PR #7, tag `course-agentic-csharp-v1`, and link the tag from every description. Then record the 20-second Unit 00 pickup of the GitHub page (now 08:10–09:13).
+2. **Final privacy sweep and packaging.** Run both after the last render (release plan, step 3).
 
-Optional pickups (footage that was never recorded):
+Fixed on 2 Dec:
+- Lab 14: the CAPTURED / NOT LIVE banner is cropped out of the two report shots (04:35, 05:32) and the table stills.
+- Lab 14: the ASSERT narration now says the recording ran the harness through the lab's `run-with-aad` wrapper.
+- Captions: a caption no longer breaks inside a multi-word term (Unit 00 29:34 read "L four / seventeen"). This takes effect on each unit's next render.
 
-- Lab 01: Visual Studio setting the breakpoint at the confirmation guard; the Restore click with the debugger attached.
-- Lab 05: `InMemoryCaseMemoryStore.Recall`. Lab 06: `PrepareAsync` and `Describe`. Lab 07: transport lines 48–58.
-- Lab 08: Hub state before and after the denial.
+Accepted (author-approved cuts):
+- Unit 00: aging screen details (the Foundry "Version 13" date, `--prerelease` on the Learn page). The narration says the platform moves.
+- Lab 03: the walkthrough's "Zero tool calls" text (`StageCatalog.cs:119`) is presented as a prediction and then tested. The app text was not changed; an earlier note in this file said it was.
+- Lab 07: the timeout is asserted from a generic client message, which is zoomed and named.
+- The "Paused for explanation" label on held frames.
 
-Known cosmetics: "Paused for explanation" appears on held frames; the corner mask clips "Systems operational"; clocks and revisions differ between takes in Labs 01, 02 and 11; the About Me slide is first person.
+Not part of this release:
+- `scripts/Invoke-AssertDemo.ps1` fails with a judge credential conflict on the recording machine; `run-with-aad.py` works.
+- The master PowerPoint corrections listed in `.build/deck-fix/`.
+- Optional pickups: Lab 01 Visual Studio breakpoint, Lab 05 `Recall`, Lab 06 `PrepareAsync`/`Describe`, Lab 07 transport lines, Lab 08 Hub state before and after the denial.
+- Removed lessons: the old Lab 16 Routines run, the Lab 17 Insights finding, and the Lab 13 Work IQ gap, which is now resolved.
 
 ## Cloud and machine state
 

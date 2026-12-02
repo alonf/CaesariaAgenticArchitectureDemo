@@ -8,5 +8,6 @@
   ["\\bMicrosoft three six five\\b", "Microsoft 365"],
   ["\\bV S Code\\b", "VS Code"],
   ["\\bX unit\\b", "xUnit"],
-  ["\\bM S Test\\b", "MSTest"]
+  ["\\bM S Test\\b", "MSTest"],
+  ["\\brun with A A D\\b", "run-with-aad"]
 ]

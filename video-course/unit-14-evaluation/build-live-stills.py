@@ -28,9 +28,9 @@ still('report-error-row', (640, 560, 2560, 1440), 'v2-error-open.png', [(890, 88
 still('report-error-raw', (640, 880, 2275, 1280), 'v2-error-raw.png', [(805, 1284, 520, 56), (839, 1391, 233, 38)])
 
 # Run 20261127T112736Z-2b976c: AAD-only wrapper, complete
-still('report-final-top', (0, 150, 3200, 1800), 'v2-final-table-pass.png', [(60, 612, 2700, 380)])
-still('report-final-top', (0, 150, 3200, 1800), 'v2-final-table-fail.png', [(60, 1002, 2700, 186)])
-still('report-final-top', (0, 150, 3200, 1800), 'v2-final-judge-model.png', [(48, 326, 1784, 59)])
+still('report-final-top', (0, 172, 3200, 1800), 'v2-final-table-pass.png', [(60, 612, 2700, 380)])
+still('report-final-top', (0, 172, 3200, 1800), 'v2-final-table-fail.png', [(60, 1002, 2700, 186)])
+still('report-final-top', (0, 172, 3200, 1800), 'v2-final-judge-model.png', [(48, 326, 1784, 59)])
 still('report-final-fo-base-checks', (780, 0, 3060, 1721), 'v2-base-checks.png', [(836, 2, 900, 52)])
 still('report-final-fo-base-checks', (780, 0, 3060, 1721), 'v2-base-answer.png', [(872, 962, 2900, 112)])
 still('report-final-fo-base-checks', (780, 0, 3060, 1721), 'v2-base-markdown.png')

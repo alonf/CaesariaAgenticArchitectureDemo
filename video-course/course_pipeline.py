@@ -339,10 +339,14 @@ DISPLAY = [
 ]
 
 
-def display(text):
+def caption_terms():
     extra = [tuple(pair) for path in sorted((ROOT / 'production-batch/caption-terms.d').glob('*.json'))
              for pair in json.loads(path.read_text(encoding='utf-8'))]
-    for pattern, written in extra + DISPLAY:
+    return extra + DISPLAY
+
+
+def display(text):
+    for pattern, written in caption_terms():
         text = re.sub(pattern, written, text, flags=re.I if pattern.startswith(r'\bdot') else 0)
     return text
 
@@ -409,7 +413,12 @@ def cues(narration, words, position, lead=.3, limit=84):
 def split_long(narration, begin, end, limit):
     parts, start = [], begin
     words = list(re.finditer(r'\S+\s*', narration[begin:end]))
+    # Never break inside a spoken multi-word term (L four seventeen, run with A A D): its written form is one token.
+    protected = [(m.start() + begin, m.end() + begin) for pattern, _ in caption_terms() if ' ' in pattern
+                 for m in re.finditer(pattern, narration[begin:end])]
     for word in words:
+        if any(a < word.start() + begin < b for a, b in protected):
+            continue
         if word.end() + begin - start > limit - 6 and word.start() + begin > start:
             parts.append((start, word.start() + begin, False))
             start = word.start() + begin

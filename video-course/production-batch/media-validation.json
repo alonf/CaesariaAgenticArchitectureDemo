@@ -141,9 +141,9 @@
   },
   {
     "unit": "unit-14-evaluation",
-    "duration": 634.59,
+    "duration": 644.38,
     "chapters": 14,
-    "captions": 198,
+    "captions": 200,
     "maxNarrationTailSeconds": 1.093,
     "silencesOver2_5Seconds": 0,
     "decode": "passed",

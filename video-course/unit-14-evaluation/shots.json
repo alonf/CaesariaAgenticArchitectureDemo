@@ -120,7 +120,13 @@
    "source": "../production-batch/assets/windows-14-report-final-v2.mp4",
    "start": 20.3,
    "seconds": 4.0,
-   "narration_anchor": "Expand that row"
+   "narration_anchor": "Expand that row",
+   "crop": [
+    0,
+    86,
+    1600,
+    900
+   ]
   },
   {
    "source": "assets/v2-base-checks.png",
@@ -168,7 +174,13 @@
   {
    "source": "../production-batch/assets/windows-14-report-final-v2.mp4",
    "start": 71.2,
-   "seconds": 4.0
+   "seconds": 4.0,
+   "crop": [
+    0,
+    86,
+    1600,
+    900
+   ]
   },
   {
    "source": "assets/v2-gov-evidence.png",
