@@ -265,7 +265,7 @@ user secrets, outside committed appsettings files.
 Prerequisites, on any OS: the .NET SDK named in [global.json](global.json) (11.0.100 or a later
 11.0 feature band); PowerShell 7 for the scripts; the Azure CLI, signed in to a tenant that holds
 a Foundry project with a `gpt-5.5` deployment, for every stage past Deterministic. Nothing else is
-installed for the core demo: Aspire 17.0.0 is pinned by the AppHost's hosting packages, and
+installed for the core demo: Aspire 17.0.1 is pinned by the AppHost's hosting packages, and
 `dotnet run` obtains its matching CLI/dashboard bundle on first launch. Allow that first download
 to finish. A separate global Aspire installation is optional.
 [docs/deployment.md](docs/deployment.md) lists what the cloud half needs on top.
